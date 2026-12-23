@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "中文",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050：更快的比特币节点",
+    "HOME": {
+      "TITLE": "Bitcoin 2050：更快的比特币节点",
+      "DESCRIPTION": "Bitcoin 2050 是用 Rust 编写的更快的比特币节点：从快照出发更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘，并在后台验证此前的历史。"
+    },
+    "SPEED": {
+      "TITLE": "快速同步的比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 节点在 mainnet 上的速度：从快照到网络链尖，以及快照本身的加载，每一项都在相同数据上实测，并注明测量日期与机器。"
+    },
+    "DISK": {
+      "TITLE": "不到 10 GB 的完整比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 让完整的比特币节点占用不到 10 GB 磁盘：紧凑的 UTXO 状态、共享的脚本表和默认修剪；需要时，也可以保存从创世区块起的整条链。"
+    },
+    "MINERS": {
+      "TITLE": "为矿工打造的比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "为矿工打造的比特币节点：按挖矿软件期望的方式提供 getblocktemplate 与 submitblock，支持 Stratum V1 矿池、Stratum V2 模板提供方和 ZMQ 通知。"
+    },
+    "WALLET": {
+      "TITLE": "内置于节点的比特币钱包 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 节点有自己的钱包，从零编写：标准描述符、四种标准地址类型，并能读取旧的钱包文件，使用大家熟悉的钱包命令即可操作。"
+    },
+    "QUANTUM": {
+      "TITLE": "比特币抗量子地址 | Bitcoin 2050",
+      "DESCRIPTION": "Waystone 为比特币提出的抗量子地址（BIP-360、BIP-363）：我们自己实现的 P-521 上的 Schnorr 与 SHRINCS，将以 MIT 许可证发布。"
+    },
+    "OPEN": {
+      "TITLE": "Bitcoin 2050 节点的 Rust 源代码",
+      "DESCRIPTION": "Bitcoin 2050 节点依据规范用 Rust 从零编写，其代码将以 AGPL-3.0 许可证发布。每一次改动都从五个方面测试，没有复制任何他人的代码。"
+    },
+    "ROADMAP": {
+      "TITLE": "Bitcoin 2050 节点路线图",
+      "DESCRIPTION": "Bitcoin 2050 节点的路线图，一步一步：从真实对等节点自行同步，不到 10 GB 的 mainnet，在 mainnet 上挖矿，然后是我们自己的脚本解释器。"
+    },
+    "DOWNLOAD": {
+      "TITLE": "下载 Bitcoin 2050 节点",
+      "DESCRIPTION": "下载 Bitcoin 2050 节点：每个程序的作用、如何用 SHA-256 校验和核对文件、如何启动节点，以及节点在每个系统上存放数据的位置。"
+    }
+  },
+  "HEADER": {
+    "SKIP": "跳到正文",
+    "HOME": "Bitcoin 2050，首页",
+    "LANGUAGE": "语言",
+    "MENU": "菜单"
+  },
+  "NAV": {
+    "HOME": "首页",
+    "SPEED": "速度",
+    "DISK": "磁盘",
+    "MINERS": "挖矿",
+    "WALLET": "钱包",
+    "QUANTUM": "抗量子",
+    "OPEN": "源代码",
+    "ROADMAP": "路线图",
+    "DOWNLOAD": "下载"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "下载",
+    "SEE_SPEED": "查看速度",
+    "GITHUB": "GitHub 上的 Bitcoin 2050"
+  },
+  "HOME": {
+    "PILL": "用 Rust 编写",
+    "TITLE": "更快的比特币节点。",
+    "SUB": "更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘。",
+    "STATS": {
+      "MAINNET": "从快照到 mainnet 链尖更快",
+      "SNAPSHOT": "更快加载 mainnet 快照",
+      "DISK": "mainnet 上的完整比特币节点",
+      "UTXO": "mainnet 上的 UTXO 状态更小",
+      "VERSUS": "{{ours}} 对 {{theirs}}",
+      "DISK_DETAIL": "默认修剪，不到 10 GB"
+    },
+    "COMPARE_LINK": "查看逐项对比",
+    "TOPICS_TITLE": "了解更多",
+    "TERMINAL_LABEL": "从快照启动的节点及其日志的前几行"
+  },
+  "SPEED": {
+    "TITLE": "同步更快的比特币节点",
+    "TEXT": "从 UTXO 集合的快照出发，Bitcoin 2050 更早到达 mainnet 链尖，随后在后台验证此前的历史。",
+    "CARD": "从快照到 mainnet 链尖，更早到达。",
+    "TABLE": {
+      "TITLE": "逐项对比",
+      "TEXT": "在相同数据上，Bitcoin 2050 与 Bitcoin Core 32.1 并排比较：每一行是一项测量。",
+      "MEASURE": "测量项目",
+      "RESULT": "结果",
+      "FASTER": "快 {{value}}",
+      "SMALLER": "小 {{value}}",
+      "SMALLER_ONLY": "更小"
+    }
+  },
+  "DISK": {
+    "TITLE": "不到 10 GB 的完整比特币节点",
+    "TEXT": "紧凑的 UTXO 状态、共享的脚本表和默认修剪让节点保持小巧。将 prune 设为零，它就会保存整条链。",
+    "CARD": "不到 10 GB 的完整节点，默认修剪。",
+    "FIGURES_TITLE": "磁盘实测"
+  },
+  "MINERS": {
+    "TITLE": "为矿工打造的比特币节点",
+    "TEXT": "挖矿软件对节点的期望：区块模板及其提交、Stratum 矿池，以及每个新区块的通知。",
+    "CARD": "区块模板、Stratum 矿池、ZMQ 通知。",
+    "POINTS_TITLE": "挖矿软件连接的接口",
+    "TEMPLATES_TITLE": "getblocktemplate 与 submitblock",
+    "TEMPLATES_TEXT": "区块模板与区块提交按挖矿软件期望的方式应答。",
+    "STRATUM_TITLE": "Stratum 矿池",
+    "STRATUM_TEXT": "Stratum V1 矿池通过节点挖矿，Stratum V2 模板提供方连接到它的 IPC 接口。",
+    "ZMQ_TITLE": "ZMQ 通知",
+    "ZMQ_TEXT": "新区块和新交易通过 ZMQ 发布。"
+  },
+  "WALLET": {
+    "TITLE": "内置于节点的比特币钱包",
+    "TEXT": "节点有自己的钱包，从零编写，使用熟悉的钱包命令。",
+    "CARD": "自己的钱包，采用标准描述符。",
+    "POINTS_TITLE": "钱包包含什么",
+    "DESCRIPTORS_TITLE": "标准描述符",
+    "DESCRIPTORS_TEXT": "每个钱包都由标准输出描述符构成，钱包可以列出并导入它们。",
+    "ADDRESSES_TITLE": "标准地址",
+    "ADDRESSES_TEXT": "传统、嵌套 SegWit、原生 SegWit 和 Taproot 地址，各自来自其描述符。",
+    "LEGACY_TITLE": "旧钱包文件",
+    "LEGACY_TEXT": "钱包工具可以读取并导出旧钱包文件，便于迁移已有的钱包。"
+  },
+  "QUANTUM": {
+    "BADGE": "提案，未激活",
+    "TITLE": "提前准备的比特币抗量子地址",
+    "TEXT": "2026年12月，Bitcoin 开发者把抗量子签名列为首要任务。他们的设计 Waystone 提出了 P2MR 输出（BIP-360），其密钥可以是基于更大椭圆曲线 P-521 的 Schnorr、基于哈希的抗量子签名 SHRINCS（BIP-363，草案），或两者兼有。其地址将以 bc1z 开头。",
+    "CARD": "为比特币提出的新地址，提前准备。",
+    "WARNING": "这些地址类型需要经 Bitcoin 社区接受的软分叉。它们在 Bitcoin 上并未激活，今天无法使用。切勿向任何自称抗量子的地址发送资金。",
+    "EXAMPLE_LABEL": "提议的格式，仅作示意。这不是地址。",
+    "OURS_TITLE": "我们的贡献",
+    "OURS_TEXT": "我们依据规范编写的自有实现：用 Rust 实现的 P-521 上的 Schnorr 和 SHRINCS。它们将连同证明一起以 MIT 许可证向社区发布。",
+    "SOURCES": "来源：Waystone 提案（Delving Bitcoin，主题 3789）、面向 Bitcoin 的 P-521 探讨（主题 3723），以及 BIP-360 和 BIP-363 草案。格式仍可能改变。"
+  },
+  "OPEN": {
+    "TITLE": "我们的比特币节点的源代码",
+    "TEXT": "节点的代码将在此处以 AGPL-3.0 许可证发布。它依据规范用 Rust 编写，并从五个方面测试。",
+    "CARD": "AGPL-3.0，依据规范编写。",
+    "POINTS_TITLE": "它是如何做成的",
+    "LICENCE_TITLE": "AGPL-3.0 或更高版本",
+    "LICENCE_TEXT": "节点的代码将以 GNU Affero General Public License 第 3 版或任何更高版本发布。",
+    "WRITTEN_TITLE": "不复制任何人的代码",
+    "WRITTEN_TEXT": "不复制任何其他节点的代码：我们阅读规范，自己编写。",
+    "TESTS_TITLE": "从五个方面测试",
+    "TESTS_TEXT": "每项改动都附带五类测试：预期路径、被拒绝的路径、不应改变的内容、反向操作，以及间接后果。",
+    "MIT_TITLE": "面向社区的 MIT",
+    "MIT_TEXT": "面向社区的抗量子库将以 MIT 许可证发布，任何比特币项目都可以采用。"
+  },
+  "ROADMAP": {
+    "TITLE": "Bitcoin 2050 节点路线图",
+    "TEXT": "每一步都有在动工前写下的可衡量标准和五类测试。",
+    "CARD": "每一步，以及进展到哪里。",
+    "STEPS_TITLE": "一步一步走向 mainnet",
+    "STATE_REACHED": "已达成",
+    "STATE_IN_PROGRESS": "进行中",
+    "STATE_PLANNED": "计划中",
+    "STEPS": {
+      "N0": {
+        "TITLE": "独立同步",
+        "TEXT": "从真实对等节点同步，以精确的 UTXO 集合结束，强制停止后能继续，并跟随链尖。"
+      },
+      "N1": {
+        "TITLE": "mainnet 低于 10 GB",
+        "TEXT": "从 mainnet 快照启动，通过相同的对等节点在后台重新验证历史，跟随链尖，默认修剪，并用一条命令启动。"
+      },
+      "N2": {
+        "TITLE": "对矿工有用",
+        "TEXT": "mempool 与中继、双向紧凑区块、区块模板，以及 mainnet 上的挖矿。"
+      },
+      "N3": {
+        "TITLE": "我们自己的解释器",
+        "TEXT": "每个脚本都由我们自己的解释器执行，并实现进程隔离。"
+      },
+      "G5": {
+        "TITLE": "推荐用于生产环境",
+        "TEXT": "当以上每一步都已达成，并有任何人都能复现的构建时。"
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "关于 Bitcoin 2050 节点的问题",
+    "TEXT": "对最常被问到的问题的简短回答。",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050 是什么？",
+      "ANSWER": "一个用 Rust 编写的完整比特币节点。从快照出发，它更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘。"
+    },
+    "DISK": {
+      "QUESTION": "需要多少磁盘？",
+      "ANSWER": "在默认配置下不到 10 GB，默认配置会修剪旧区块。将 prune 设为零，它就会保存整条链。"
+    },
+    "DOWNLOAD": {
+      "QUESTION": "在哪里下载？",
+      "ANSWER": "在下载页面。首个版本将在那里发布，附各平台的文件及其 SHA-256 校验和；该页面也说明了如何启动节点。"
+    },
+    "FIGURES": {
+      "QUESTION": "数字从哪里来？",
+      "ANSWER": "来自项目自己的测量，在 Apple M4 Max 上测得。"
+    },
+    "QUANTUM": {
+      "QUESTION": "今天可以使用抗量子地址吗？",
+      "ANSWER": "不可以。提议的地址类型需要经 Bitcoin 社区接受的软分叉，目前没有任何一种在 Bitcoin 上激活。我们将发布自己的实现及其证明；决定权属于社区。"
+    },
+    "LICENCE": {
+      "QUESTION": "采用什么许可证？",
+      "ANSWER": "节点的代码将以 AGPL-3.0 或任何更高版本发布，面向社区的抗量子库将以 MIT 发布。"
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "下载 Bitcoin 2050 节点",
+    "TEXT": "首个版本将在本页面发布，包含各平台的节点及其工具，并附上每个文件的 SHA-256 校验和。",
+    "RELEASES_TITLE": "版本",
+    "RELEASED_ON": "发布于 {{date}}",
+    "PLATFORM": "平台",
+    "FILE": "文件",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "一个版本包含什么",
+    "PROGRAMS_TEXT": "节点、它的命令行、一个钱包工具、一个交易工具，以及一条启动全部的命令；bitcoin.conf 沿用熟悉的语法。",
+    "PROGRAMS": {
+      "DAEMON": "节点本身：同步、验证每个区块，并提供 JSON-RPC。",
+      "CLI": "向运行中的节点发送命令并显示其回复。",
+      "WALLET": "离线处理钱包文件：信息、创建和导出。",
+      "TX": "创建或修改原始交易。",
+      "WRAPPER": "一个启动其余四个程序的命令。"
+    },
+    "VERIFY_TITLE": "运行前先校验文件",
+    "VERIFY_TEXT": "计算所下载文件的 SHA-256 校验和，并与该版本列出的值比较：两者必须完全一致。",
+    "START_TITLE": "启动节点",
+    "START_TEXT": "节点读取其数据目录中的 bitcoin.conf，沿用熟悉的语法。",
+    "START": {
+      "RUN": "在 mainnet 上启动节点，默认修剪。",
+      "FULL": "改为保存所有区块。",
+      "INFO": "显示节点的当前进度。",
+      "STOP": "停止节点。",
+      "HELP": "列出所有选项。"
+    },
+    "DATA_DIRECTORY": "数据目录"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "{{date}} 的数字，在 Apple M4 Max 上测得。"
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} 秒",
+    "MICROSECONDS": "{{value}} 微秒",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}} 倍",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "从 mainnet 快照启动",
+      "HEADLINE": "快 {{ratio}}",
+      "DETAIL": "快照加载并验证用时 {{ours}}。"
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet，从快照到链尖",
+      "HEADLINE": "快 {{ratio}}",
+      "DETAIL": "从快照到网络链尖用时 {{ours}}，来自真实对等节点。"
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "修剪配置",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "UTXO 状态、BIP159 要求的近期区块、撤销数据和索引：高负载下为 {{stress}}。"
+    },
+    "UTXO_STATE": {
+      "TITLE": "mainnet 的 UTXO 状态",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "整个 mainnet UTXO 集合，小 {{reduction}}。"
+    },
+    "MAINNET_DISK": {
+      "TITLE": "今天在 mainnet 上",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "节点在区块 {{height}} 时的占用，用 du 测得：状态 {{state}}，修剪后的区块 {{blocks}}。"
+    },
+    "P521_VERIFY": {
+      "TITLE": "P-521 上的 Schnorr，自主实现",
+      "HEADLINE": "{{low}} 至 {{high}}",
+      "DETAIL": "在 Apple M4 上每次验证的耗时，速度为 OpenSSL 的 {{openssl}}。在草案向量上以及与 OpenSSL 的双向比较中完全准确，并经过模糊测试。"
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS，自主实现",
+      "HEADLINE": "{{cases}} 个用例",
+      "DETAIL": "对照 BIP-363 参考实现的差分用例，没有一处不一致；参考实现的 {{signatures}} 个签名全部被接受。"
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "一个独立项目。"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Bahasa Indonesia",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: node Bitcoin yang lebih cepat",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: node Bitcoin yang lebih cepat",
+      "DESCRIPTION": "Bitcoin 2050 adalah node Bitcoin yang lebih cepat dalam Rust: dari snapshot ia mencapai ujung mainnet lebih awal dan menjaga node penuh di bawah 10 GB."
+    },
+    "SPEED": {
+      "TITLE": "Sinkronisasi node Bitcoin yang cepat | Bitcoin 2050",
+      "DESCRIPTION": "Seberapa cepat node Bitcoin 2050 di mainnet: dari snapshot ke ujung jaringan, dan snapshot yang dimuat, setiap ukuran diambil pada data yang sama."
+    },
+    "DISK": {
+      "TITLE": "Node Bitcoin penuh di bawah 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 menjalankan node Bitcoin penuh di bawah 10 GB disk: state UTXO yang ringkas, pemangkasan bawaan, dan seluruh rantai saat Anda memintanya."
+    },
+    "MINERS": {
+      "TITLE": "Node Bitcoin untuk penambang | Bitcoin 2050",
+      "DESCRIPTION": "Node Bitcoin untuk penambang: getblocktemplate dan submitblock seperti yang diharapkan perangkat lunak penambangan, pool Stratum V1, Stratum V2, ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Dompet Bitcoin di dalam node | Bitcoin 2050",
+      "DESCRIPTION": "Node Bitcoin 2050 punya dompetnya sendiri: deskriptor standar, empat jenis alamat standar, dan pembacaan file dompet lama, dengan perintah yang biasa."
+    },
+    "QUANTUM": {
+      "TITLE": "Alamat Bitcoin pascakuantum | Bitcoin 2050",
+      "DESCRIPTION": "Alamat pascakuantum yang diusulkan untuk Bitcoin oleh Waystone (BIP-360, BIP-363): Schnorr pada P-521 dan SHRINCS kami, akan terbit berlisensi MIT."
+    },
+    "OPEN": {
+      "TITLE": "Kode sumber node Bitcoin 2050, dalam Rust",
+      "DESCRIPTION": "Kode node Bitcoin 2050, ditulis dalam Rust dari spesifikasi, akan diterbitkan dengan lisensi AGPL-3.0. Setiap perubahan diuji dari lima sisi."
+    },
+    "ROADMAP": {
+      "TITLE": "Peta jalan node Bitcoin 2050",
+      "DESCRIPTION": "Peta jalan node Bitcoin 2050, tahap demi tahap: sinkronisasi sendiri, mainnet di bawah 10 GB, penambangan di mainnet, lalu interpreter skrip kami."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Unduh node Bitcoin 2050",
+      "DESCRIPTION": "Unduh node Bitcoin 2050: fungsi setiap program, cara memeriksa file dengan checksum SHA-256, cara menjalankan node, dan tempat node menyimpan data."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Langsung ke konten",
+    "HOME": "Bitcoin 2050, beranda",
+    "LANGUAGE": "Bahasa",
+    "MENU": "Menu"
+  },
+  "NAV": {
+    "HOME": "Beranda",
+    "SPEED": "Kecepatan",
+    "DISK": "Disk",
+    "MINERS": "Penambangan",
+    "WALLET": "Dompet",
+    "QUANTUM": "Pascakuantum",
+    "OPEN": "Kode sumber",
+    "ROADMAP": "Peta jalan",
+    "DOWNLOAD": "Unduh"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Unduh",
+    "SEE_SPEED": "Lihat kecepatannya",
+    "GITHUB": "Bitcoin 2050 di GitHub"
+  },
+  "HOME": {
+    "PILL": "Ditulis dalam Rust",
+    "TITLE": "Node Bitcoin yang lebih cepat.",
+    "SUB": "Mencapai ujung mainnet lebih awal dan menjaga node penuh di bawah 10 GB disk.",
+    "STATS": {
+      "MAINNET": "lebih cepat dari snapshot ke ujung mainnet",
+      "SNAPSHOT": "lebih cepat memuat snapshot mainnet",
+      "DISK": "node Bitcoin penuh di mainnet",
+      "UTXO": "state UTXO lebih kecil di mainnet",
+      "VERSUS": "{{ours}} lawan {{theirs}}",
+      "DISK_DETAIL": "dipangkas secara bawaan, di bawah 10 GB"
+    },
+    "COMPARE_LINK": "Semua perbandingan, ukuran demi ukuran",
+    "TOPICS_TITLE": "Pelajari lebih lanjut",
+    "TERMINAL_LABEL": "Node yang dijalankan dari snapshot, dan baris pertama lognya"
+  },
+  "SPEED": {
+    "TITLE": "Node Bitcoin yang tersinkron lebih cepat",
+    "TEXT": "Dari snapshot set UTXO, Bitcoin 2050 mencapai ujung mainnet lebih awal, lalu memvalidasi riwayat sebelumnya di latar belakang.",
+    "CARD": "Dari snapshot ke ujung mainnet, lebih awal.",
+    "TABLE": {
+      "TITLE": "Dibandingkan, ukuran demi ukuran",
+      "TEXT": "Bitcoin 2050 berdampingan dengan Bitcoin Core 32.1, pada data yang sama: setiap baris adalah satu ukuran.",
+      "MEASURE": "Ukuran",
+      "RESULT": "Hasil",
+      "FASTER": "{{value}} lebih cepat",
+      "SMALLER": "{{value}} lebih kecil",
+      "SMALLER_ONLY": "lebih kecil"
+    }
+  },
+  "DISK": {
+    "TITLE": "Node Bitcoin penuh di bawah 10 GB",
+    "TEXT": "State UTXO yang ringkas, tabel skrip bersama, dan pemangkasan bawaan membuat node tetap kecil. Setel prune ke nol dan node menyimpan seluruh rantai.",
+    "CARD": "Node penuh di bawah 10 GB, dipangkas secara bawaan.",
+    "FIGURES_TITLE": "Diukur di disk"
+  },
+  "MINERS": {
+    "TITLE": "Node Bitcoin untuk penambang",
+    "TEXT": "Yang diharapkan perangkat lunak penambangan dari sebuah node: templat blok dan pengirimannya, pool Stratum, serta kabar setiap blok baru.",
+    "CARD": "Templat blok, pool Stratum, notifikasi ZMQ.",
+    "POINTS_TITLE": "Yang dihubungkan perangkat lunak penambangan",
+    "TEMPLATES_TITLE": "getblocktemplate dan submitblock",
+    "TEMPLATES_TEXT": "Templat blok dan pengiriman blok menjawab seperti yang diharapkan perangkat lunak penambangan.",
+    "STRATUM_TITLE": "Pool Stratum",
+    "STRATUM_TEXT": "Pool Stratum V1 menambang melalui node, dan penyedia templat Stratum V2 terhubung ke antarmuka IPC-nya.",
+    "ZMQ_TITLE": "Notifikasi ZMQ",
+    "ZMQ_TEXT": "Blok dan transaksi baru diumumkan melalui ZMQ."
+  },
+  "WALLET": {
+    "TITLE": "Dompet Bitcoin yang terpasang di node",
+    "TEXT": "Node punya dompetnya sendiri, ditulis dari nol, dengan perintah dompet yang biasa.",
+    "CARD": "Dompetnya sendiri, dengan deskriptor standar.",
+    "POINTS_TITLE": "Isi dompet",
+    "DESCRIPTORS_TITLE": "Deskriptor standar",
+    "DESCRIPTORS_TEXT": "Setiap dompet terdiri dari deskriptor output standar, yang dapat ia daftar dan impor.",
+    "ADDRESSES_TITLE": "Alamat standar",
+    "ADDRESSES_TEXT": "Alamat lama, SegWit bersarang, SegWit asli, dan Taproot, masing-masing dari deskriptornya.",
+    "LEGACY_TITLE": "File dompet lama",
+    "LEGACY_TEXT": "Alat dompet membaca file dompet lama dan mengekspornya, agar dompet yang ada dapat dipindahkan."
+  },
+  "QUANTUM": {
+    "BADGE": "Usulan, belum aktif",
+    "TITLE": "Alamat Bitcoin pascakuantum, disiapkan lebih awal",
+    "TEXT": "Pada Desember 2026, para pengembang Bitcoin menjadikan tanda tangan pascakuantum sebagai prioritas mereka. Rancangan mereka, Waystone, mengusulkan output P2MR (BIP-360) yang kuncinya dapat berupa Schnorr pada P-521, kurva eliptik yang lebih besar, SHRINCS, tanda tangan pascakuantum berbasis hash (BIP-363, draf), atau keduanya. Alamatnya akan diawali dengan bc1z.",
+    "CARD": "Alamat baru yang diusulkan untuk Bitcoin, disiapkan lebih awal.",
+    "WARNING": "Jenis alamat ini memerlukan soft fork yang diterima oleh komunitas Bitcoin. Jenis ini belum aktif di Bitcoin dan tidak dapat digunakan hari ini. Jangan pernah mengirim dana ke alamat yang disebut pascakuantum.",
+    "EXAMPLE_LABEL": "Format yang diusulkan, hanya sebagai ilustrasi. Ini bukan alamat.",
+    "OURS_TITLE": "Kontribusi kami",
+    "OURS_TEXT": "Implementasi kami sendiri, ditulis dari spesifikasi: Schnorr pada P-521 dan SHRINCS, dalam Rust. Keduanya akan diterbitkan untuk komunitas beserta buktinya, dengan lisensi MIT.",
+    "SOURCES": "Sumber: usulan Waystone (Delving Bitcoin, topik 3789), eksplorasi P-521 untuk Bitcoin (topik 3723), serta draf BIP-360 dan BIP-363. Formatnya masih dapat berubah."
+  },
+  "OPEN": {
+    "TITLE": "Kode sumber node Bitcoin kami",
+    "TEXT": "Kode node akan diterbitkan di sini, dengan lisensi AGPL-3.0. Kode ini ditulis dalam Rust dari spesifikasi dan diuji dari lima sisi.",
+    "CARD": "AGPL-3.0, ditulis dari spesifikasi.",
+    "POINTS_TITLE": "Cara pembuatannya",
+    "LICENCE_TITLE": "AGPL-3.0 atau lebih baru",
+    "LICENCE_TEXT": "Kode node akan diterbitkan di bawah GNU Affero General Public License, versi 3 atau versi apa pun yang lebih baru.",
+    "WRITTEN_TITLE": "Tanpa menyalin kode siapa pun",
+    "WRITTEN_TEXT": "Tidak ada kode node lain yang disalin: kami membaca spesifikasi dan menulis kode kami sendiri.",
+    "TESTS_TITLE": "Diuji dari lima sisi",
+    "TESTS_TEXT": "Setiap perubahan membawa uji dari lima keluarga: jalur yang diharapkan, jalur yang ditolak, apa yang tidak boleh berubah, operasi kebalikannya, dan akibat tidak langsung.",
+    "MIT_TITLE": "MIT untuk komunitas",
+    "MIT_TEXT": "Pustaka pascakuantum untuk komunitas akan diterbitkan dengan lisensi MIT, agar proyek Bitcoin mana pun dapat mengadopsinya."
+  },
+  "ROADMAP": {
+    "TITLE": "Peta jalan node Bitcoin 2050",
+    "TEXT": "Setiap tahap memiliki kriteria terukur yang ditulis sebelum pekerjaan dan uji dari lima keluarga.",
+    "CARD": "Setiap tahap, dan posisinya.",
+    "STEPS_TITLE": "Menuju mainnet, tahap demi tahap",
+    "STATE_REACHED": "Tercapai",
+    "STATE_IN_PROGRESS": "Sedang dikerjakan",
+    "STATE_PLANNED": "Direncanakan",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Sinkronisasi sendiri",
+        "TEXT": "Menyinkronkan dari peer nyata, berakhir pada set UTXO yang tepat, berlanjut setelah penghentian paksa, dan mengikuti ujung."
+      },
+      "N1": {
+        "TITLE": "mainnet di bawah 10 GB",
+        "TEXT": "Mulai dari snapshot mainnet, memvalidasi ulang riwayat di latar belakang dari peer yang sama, mengikuti ujung, memangkas secara bawaan, dan dijalankan dengan satu perintah."
+      },
+      "N2": {
+        "TITLE": "Berguna bagi penambang",
+        "TEXT": "Mempool dan relai, blok ringkas dua arah, templat blok, dan penambangan di mainnet."
+      },
+      "N3": {
+        "TITLE": "Interpreter kami sendiri",
+        "TEXT": "Setiap skrip dijalankan oleh interpreter kami sendiri, dengan isolasi proses."
+      },
+      "G5": {
+        "TITLE": "Direkomendasikan untuk produksi",
+        "TEXT": "Setelah setiap tahap di atas tercapai, dengan build yang dapat direproduksi siapa pun."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Pertanyaan tentang node Bitcoin 2050",
+    "TEXT": "Jawaban singkat atas pertanyaan yang paling awal diajukan.",
+    "WHAT": {
+      "QUESTION": "Apa itu Bitcoin 2050?",
+      "ANSWER": "Node Bitcoin penuh, ditulis dalam Rust. Dari snapshot ia mencapai ujung mainnet lebih awal, dan menjaga node penuh di bawah 10 GB disk."
+    },
+    "DISK": {
+      "QUESTION": "Berapa banyak disk yang dibutuhkan?",
+      "ANSWER": "Di bawah 10 GB pada profil bawaannya, yang memangkas blok lama. Setel prune ke nol dan node menyimpan seluruh rantai."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Di mana saya bisa mengunduhnya?",
+      "ANSWER": "Di halaman unduhan. Rilis pertama akan diterbitkan di sana, beserta file untuk setiap platform dan checksum SHA-256-nya, dan halaman itu menjelaskan cara menjalankan node."
+    },
+    "FIGURES": {
+      "QUESTION": "Dari mana angka-angkanya?",
+      "ANSWER": "Dari pengukuran proyek sendiri, di Apple M4 Max."
+    },
+    "QUANTUM": {
+      "QUESTION": "Bisakah saya memakai alamat pascakuantum hari ini?",
+      "ANSWER": "Tidak. Jenis alamat yang diusulkan memerlukan soft fork yang diterima oleh komunitas Bitcoin, dan belum ada yang aktif di Bitcoin. Kami akan menerbitkan implementasi kami beserta buktinya; keputusannya ada di tangan komunitas."
+    },
+    "LICENCE": {
+      "QUESTION": "Di bawah lisensi apa?",
+      "ANSWER": "Kode node akan diterbitkan dengan AGPL-3.0 atau versi apa pun yang lebih baru, dan pustaka pascakuantum untuk komunitas dengan MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Unduh node Bitcoin 2050",
+    "TEXT": "Rilis pertama akan diterbitkan di halaman ini, berisi node dan alat-alatnya untuk setiap platform, dengan checksum SHA-256 setiap file.",
+    "RELEASES_TITLE": "Rilis",
+    "RELEASED_ON": "Dirilis pada {{date}}",
+    "PLATFORM": "Platform",
+    "FILE": "File",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "Isi sebuah rilis",
+    "PROGRAMS_TEXT": "Node, baris perintahnya, alat dompet, alat transaksi, dan satu perintah untuk menjalankan semuanya, dengan sintaks bitcoin.conf yang biasa.",
+    "PROGRAMS": {
+      "DAEMON": "Node: menyinkronkan, memvalidasi setiap blok, dan melayani JSON-RPC.",
+      "CLI": "Mengirim perintah ke node yang berjalan dan menampilkan jawabannya.",
+      "WALLET": "Bekerja secara luring pada file dompet: informasi, pembuatan, dan ekspor.",
+      "TX": "Membuat atau mengubah transaksi mentah.",
+      "WRAPPER": "Satu perintah yang menjalankan empat lainnya."
+    },
+    "VERIFY_TITLE": "Periksa file sebelum menjalankannya",
+    "VERIFY_TEXT": "Hitung checksum SHA-256 file yang Anda unduh dan bandingkan dengan yang tercantum pada rilisnya: keduanya harus sama persis.",
+    "START_TITLE": "Menjalankan node",
+    "START_TEXT": "Node membaca bitcoin.conf di direktori datanya, dengan sintaks yang biasa.",
+    "START": {
+      "RUN": "Menjalankan node di mainnet, dipangkas secara bawaan.",
+      "FULL": "Sebaliknya, menyimpan semua blok.",
+      "INFO": "Menunjukkan posisi node saat ini.",
+      "STOP": "Menghentikan node.",
+      "HELP": "Menampilkan semua opsi."
+    },
+    "DATA_DIRECTORY": "Direktori data"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Angka per {{date}}, diukur di Apple M4 Max."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} dtk",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}} kali",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "Mulai dari snapshot mainnet",
+      "HEADLINE": "{{ratio}} lebih cepat",
+      "DETAIL": "Snapshot dimuat dan diverifikasi dalam {{ours}}."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, dari snapshot ke ujung",
+      "HEADLINE": "{{ratio}} lebih cepat",
+      "DETAIL": "Dari snapshot ke ujung jaringan dalam {{ours}}, dari peer nyata."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Profil terpangkas",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "State UTXO, blok terbaru yang diminta BIP159, data undo, dan indeks: {{stress}} di bawah tekanan."
+    },
+    "UTXO_STATE": {
+      "TITLE": "State UTXO di mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Seluruh set UTXO mainnet, {{reduction}} lebih kecil."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Di mainnet, hari ini",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Ruang yang dipakai node pada blok {{height}}, diukur dengan du: {{state}} state dan {{blocks}} blok terpangkas."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr pada P-521, buatan kami",
+      "HEADLINE": "{{low}} hingga {{high}}",
+      "DETAIL": "Per verifikasi di Apple M4, {{openssl}} kecepatan OpenSSL. Tepat pada vektor draf dan terhadap OpenSSL dua arah, diuji fuzzing."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, buatan kami",
+      "HEADLINE": "{{cases}} kasus",
+      "DETAIL": "Kasus diferensial terhadap referensi BIP-363, tanpa satu pun ketidaksesuaian; {{signatures}} tanda tangan referensi diterima."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Node Bitcoin 2050: AGPL-3.0 atau lebih baru. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Proyek independen."
+  }
+}

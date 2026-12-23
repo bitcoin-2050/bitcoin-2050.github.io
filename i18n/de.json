@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Deutsch",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: ein schnellerer Bitcoin-Node",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: ein schnellerer Bitcoin-Node",
+      "DESCRIPTION": "Bitcoin 2050 ist ein schnellerer Bitcoin-Node in Rust: Vom Snapshot aus erreicht er die Spitze des mainnet früher und bleibt als voller Node unter 10 GB."
+    },
+    "SPEED": {
+      "TITLE": "Schnelle Bitcoin-Node-Synchronisation | Bitcoin 2050",
+      "DESCRIPTION": "Wie schnell der Node Bitcoin 2050 im mainnet ist: vom Snapshot bis zur Spitze des Netzes und das Laden des Snapshots, jede Messung auf denselben Daten."
+    },
+    "DISK": {
+      "TITLE": "Vollständiger Bitcoin-Node unter 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 hält einen vollständigen Bitcoin-Node unter 10 GB Speicher: ein kompakter UTXO-Zustand, Pruning ab Werk und die ganze Kette, wenn Sie wollen."
+    },
+    "MINERS": {
+      "TITLE": "Bitcoin-Node für Miner | Bitcoin 2050",
+      "DESCRIPTION": "Ein Bitcoin-Node für Miner: getblocktemplate und submitblock, wie Mining-Software es erwartet, Pools mit Stratum V1, Stratum V2 und ZMQ-Meldungen."
+    },
+    "WALLET": {
+      "TITLE": "Eine Bitcoin-Wallet im Node | Bitcoin 2050",
+      "DESCRIPTION": "Der Node Bitcoin 2050 hat seine eigene Wallet: Standard-Deskriptoren, die vier Standard-Adresstypen und das Lesen alter Wallet-Dateien."
+    },
+    "QUANTUM": {
+      "TITLE": "Post-Quanten-Adressen für Bitcoin | Bitcoin 2050",
+      "DESCRIPTION": "Die von Waystone für Bitcoin vorgeschlagenen Post-Quanten-Adressen (BIP-360, BIP-363): unser Schnorr auf P-521 und SHRINCS, künftig unter MIT."
+    },
+    "OPEN": {
+      "TITLE": "Quellcode des Nodes Bitcoin 2050, in Rust",
+      "DESCRIPTION": "Der Code des Nodes Bitcoin 2050, in Rust aus den Spezifikationen geschrieben, wird unter AGPL-3.0 veröffentlicht. Jede Änderung wird fünffach getestet."
+    },
+    "ROADMAP": {
+      "TITLE": "Roadmap des Nodes Bitcoin 2050",
+      "DESCRIPTION": "Die Roadmap des Nodes Bitcoin 2050, Schritt für Schritt: allein synchronisieren, das mainnet unter 10 GB, Mining im mainnet, dann ein eigener Interpreter."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Den Node Bitcoin 2050 herunterladen",
+      "DESCRIPTION": "Den Node Bitcoin 2050 herunterladen: was jedes Programm tut, wie man eine Datei mit ihrer SHA-256-Prüfsumme prüft und wie man den Node startet."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Zum Inhalt springen",
+    "HOME": "Bitcoin 2050, Startseite",
+    "LANGUAGE": "Sprache",
+    "MENU": "Menü"
+  },
+  "NAV": {
+    "HOME": "Start",
+    "SPEED": "Tempo",
+    "DISK": "Speicher",
+    "MINERS": "Mining",
+    "WALLET": "Wallet",
+    "QUANTUM": "Post-Quanten",
+    "OPEN": "Quellcode",
+    "ROADMAP": "Fahrplan",
+    "DOWNLOAD": "Download"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Herunterladen",
+    "SEE_SPEED": "Zur Geschwindigkeit",
+    "GITHUB": "Bitcoin 2050 auf GitHub"
+  },
+  "HOME": {
+    "PILL": "In Rust geschrieben",
+    "TITLE": "Ein schnellerer Bitcoin-Node.",
+    "SUB": "Er erreicht die Spitze des mainnet früher und hält einen vollständigen Node unter 10 GB Speicher.",
+    "STATS": {
+      "MAINNET": "schneller vom Snapshot zur Spitze des mainnet",
+      "SNAPSHOT": "schneller beim Laden des mainnet-Snapshots",
+      "DISK": "ein vollständiger Bitcoin-Node im mainnet",
+      "UTXO": "kleinerer UTXO-Zustand im mainnet",
+      "VERSUS": "{{ours}} gegen {{theirs}}",
+      "DISK_DETAIL": "mit Pruning ab Werk, unter 10 GB"
+    },
+    "COMPARE_LINK": "Alle Vergleiche, Messung für Messung",
+    "TOPICS_TITLE": "Mehr erfahren",
+    "TERMINAL_LABEL": "Der Node, von einem Snapshot gestartet, und die ersten Zeilen seines Logs"
+  },
+  "SPEED": {
+    "TITLE": "Ein Bitcoin-Node, der schneller synchronisiert",
+    "TEXT": "Von einem Snapshot der UTXO-Menge aus erreicht Bitcoin 2050 die Spitze des mainnet früher und validiert danach die ältere Historie im Hintergrund.",
+    "CARD": "Vom Snapshot zur Spitze des mainnet, früher.",
+    "TABLE": {
+      "TITLE": "Verglichen, Messung für Messung",
+      "TEXT": "Bitcoin 2050 neben Bitcoin Core 32.1, auf denselben Daten: Jede Zeile ist eine Messung.",
+      "MEASURE": "Messung",
+      "RESULT": "Ergebnis",
+      "FASTER": "{{value}} schneller",
+      "SMALLER": "{{value}} kleiner",
+      "SMALLER_ONLY": "kleiner"
+    }
+  },
+  "DISK": {
+    "TITLE": "Ein vollständiger Bitcoin-Node unter 10 GB",
+    "TEXT": "Ein kompakter UTXO-Zustand, eine geteilte Skript-Tabelle und Pruning ab Werk halten den Node klein. Setzen Sie prune auf null, und er behält die ganze Kette.",
+    "CARD": "Ein vollständiger Node unter 10 GB, mit Pruning ab Werk.",
+    "FIGURES_TITLE": "Auf der Platte gemessen"
+  },
+  "MINERS": {
+    "TITLE": "Ein Bitcoin-Node für Miner",
+    "TEXT": "Was Mining-Software von einem Node erwartet: Block-Templates und ihr Einreichen, Stratum-Pools und eine Meldung zu jedem neuen Block.",
+    "CARD": "Block-Templates, Stratum-Pools, ZMQ-Meldungen.",
+    "POINTS_TITLE": "Woran sich Mining-Software anschließt",
+    "TEMPLATES_TITLE": "getblocktemplate und submitblock",
+    "TEMPLATES_TEXT": "Block-Templates und das Einreichen von Blöcken antworten so, wie Mining-Software es erwartet.",
+    "STRATUM_TITLE": "Stratum-Pools",
+    "STRATUM_TEXT": "Ein Pool mit Stratum V1 mined über den Node, und Template-Anbieter für Stratum V2 verbinden sich mit seiner IPC-Schnittstelle.",
+    "ZMQ_TITLE": "ZMQ-Benachrichtigungen",
+    "ZMQ_TEXT": "Neue Blöcke und Transaktionen werden über ZMQ angekündigt."
+  },
+  "WALLET": {
+    "TITLE": "Eine Bitcoin-Wallet, im Node eingebaut",
+    "TEXT": "Der Node hat seine eigene Wallet, von Grund auf geschrieben, mit den gewohnten Wallet-Befehlen.",
+    "CARD": "Eine eigene Wallet mit Standard-Deskriptoren.",
+    "POINTS_TITLE": "Was die Wallet enthält",
+    "DESCRIPTORS_TITLE": "Standard-Deskriptoren",
+    "DESCRIPTORS_TEXT": "Jede Wallet besteht aus Standard-Output-Deskriptoren, die sie auflistet und importiert.",
+    "ADDRESSES_TITLE": "Die Standard-Adressen",
+    "ADDRESSES_TEXT": "Legacy-Adressen, verschachtelte und native SegWit-Adressen und Taproot-Adressen, jede aus ihrem Deskriptor.",
+    "LEGACY_TITLE": "Alte Wallet-Dateien",
+    "LEGACY_TEXT": "Das Wallet-Werkzeug liest alte Wallet-Dateien und exportiert sie, damit bestehende Wallets übernommen werden können."
+  },
+  "QUANTUM": {
+    "BADGE": "Vorschlag, nicht aktiv",
+    "TITLE": "Post-Quanten-Adressen für Bitcoin, rechtzeitig vorbereitet",
+    "TEXT": "Im Dezember 2026 haben Bitcoin-Entwickler Post-Quanten-Signaturen zu ihrer Priorität gemacht. Ihr Entwurf, Waystone, schlägt P2MR-Ausgaben (BIP-360) vor, deren Schlüssel Schnorr auf P-521 sein können, einer größeren elliptischen Kurve, SHRINCS, einer hashbasierten Post-Quanten-Signatur (BIP-363, Entwurf), oder beides. Ihre Adressen würden mit bc1z beginnen.",
+    "CARD": "Neue, für Bitcoin vorgeschlagene Adressen, rechtzeitig vorbereitet.",
+    "WARNING": "Diese Adresstypen brauchen einen Soft Fork, den die Bitcoin-Community annimmt. Sie sind auf Bitcoin nicht aktiv und heute nicht nutzbar. Senden Sie niemals Geld an eine Adresse, die als Post-Quanten-Adresse ausgegeben wird.",
+    "EXAMPLE_LABEL": "Vorgeschlagenes Format, nur zur Veranschaulichung. Keine Adresse.",
+    "OURS_TITLE": "Was wir beitragen",
+    "OURS_TEXT": "Unsere eigenen Implementierungen, aus den Spezifikationen geschrieben: Schnorr auf P-521 und SHRINCS, in Rust. Sie werden mit ihren Belegen für die Community veröffentlicht, unter der MIT-Lizenz.",
+    "SOURCES": "Quellen: der Vorschlag Waystone (Delving Bitcoin, Thema 3789), die Erkundung von P-521 für Bitcoin (Thema 3723) sowie die Entwürfe BIP-360 und BIP-363. Die Formate können sich noch ändern."
+  },
+  "OPEN": {
+    "TITLE": "Der Quellcode unseres Bitcoin-Nodes",
+    "TEXT": "Der Code des Nodes wird hier veröffentlicht, unter der Lizenz AGPL-3.0. Er ist in Rust aus den Spezifikationen geschrieben und von fünf Seiten getestet.",
+    "CARD": "AGPL-3.0, aus den Spezifikationen geschrieben.",
+    "POINTS_TITLE": "Wie er gebaut ist",
+    "LICENCE_TITLE": "AGPL-3.0 oder später",
+    "LICENCE_TEXT": "Der Code des Nodes wird unter der GNU Affero General Public License veröffentlicht, Version 3 oder jede spätere Version.",
+    "WRITTEN_TITLE": "Kein fremder Code kopiert",
+    "WRITTEN_TEXT": "Kein Code eines anderen Nodes wird kopiert: Wir lesen die Spezifikationen und schreiben unseren eigenen.",
+    "TESTS_TITLE": "Von fünf Seiten getestet",
+    "TESTS_TEXT": "Jede Änderung bringt Tests aus fünf Familien mit: der erwartete Weg, der abgelehnte Weg, was sich nicht ändern darf, die umgekehrte Operation und die indirekten Folgen.",
+    "MIT_TITLE": "MIT für die Community",
+    "MIT_TEXT": "Die Post-Quanten-Bibliotheken für die Community werden unter der MIT-Lizenz veröffentlicht, damit jedes Bitcoin-Projekt sie übernehmen kann."
+  },
+  "ROADMAP": {
+    "TITLE": "Die Roadmap des Nodes Bitcoin 2050",
+    "TEXT": "Jeder Schritt hat messbare Kriterien, die vor der Arbeit geschrieben werden, und Tests aus fünf Familien.",
+    "CARD": "Jeder Schritt und wo er steht.",
+    "STEPS_TITLE": "Bis zum mainnet, Schritt für Schritt",
+    "STATE_REACHED": "Erreicht",
+    "STATE_IN_PROGRESS": "In Arbeit",
+    "STATE_PLANNED": "Geplant",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Allein synchronisieren",
+        "TEXT": "Synchronisiert von echten Peers, endet auf der exakten UTXO-Menge, setzt nach einem harten Abbruch fort und folgt der Spitze."
+      },
+      "N1": {
+        "TITLE": "Das mainnet unter 10 GB",
+        "TEXT": "Startet vom mainnet-Snapshot, prüft die Historie im Hintergrund über dieselben Peers nach, folgt der Spitze, prunt standardmäßig und startet mit einem Befehl."
+      },
+      "N2": {
+        "TITLE": "Nützlich für Miner",
+        "TEXT": "Mempool und Weiterleitung, Compact Blocks in beide Richtungen, Block-Templates und Mining auf dem mainnet."
+      },
+      "N3": {
+        "TITLE": "Unser eigener Interpreter",
+        "TEXT": "Jedes Skript von unserem eigenen Interpreter ausgeführt, und Prozessisolation."
+      },
+      "G5": {
+        "TITLE": "Für die Produktion empfohlen",
+        "TEXT": "Sobald jeder Schritt oben erreicht ist, mit Builds, die jeder nachbauen kann."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Fragen zum Node Bitcoin 2050",
+    "TEXT": "Kurze Antworten auf das, was zuerst gefragt wird.",
+    "WHAT": {
+      "QUESTION": "Was ist Bitcoin 2050?",
+      "ANSWER": "Ein vollständiger Bitcoin-Node, in Rust geschrieben. Von einem Snapshot aus erreicht er die Spitze des mainnet früher und hält einen vollständigen Node unter 10 GB Speicher."
+    },
+    "DISK": {
+      "QUESTION": "Wie viel Speicher braucht er?",
+      "ANSWER": "Unter 10 GB im Standardprofil, das alte Blöcke entfernt. Setzen Sie prune auf null, und er behält die ganze Kette."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Wo kann ich ihn herunterladen?",
+      "ANSWER": "Auf der Download-Seite. Die erste Version wird dort veröffentlicht, mit ihren Dateien für jede Plattform und deren SHA-256-Prüfsummen, und die Seite erklärt, wie man den Node startet."
+    },
+    "FIGURES": {
+      "QUESTION": "Woher kommen die Zahlen?",
+      "ANSWER": "Aus den eigenen Messungen des Projekts, auf einem Apple M4 Max."
+    },
+    "QUANTUM": {
+      "QUESTION": "Kann ich heute eine Post-Quanten-Adresse nutzen?",
+      "ANSWER": "Nein. Die vorgeschlagenen Adresstypen brauchen einen Soft Fork, den die Bitcoin-Community annimmt, und keiner ist auf Bitcoin aktiv. Wir werden unsere Implementierungen und ihre Belege veröffentlichen; die Entscheidung liegt bei der Community."
+    },
+    "LICENCE": {
+      "QUESTION": "Unter welcher Lizenz?",
+      "ANSWER": "Der Code des Nodes wird unter AGPL-3.0 oder jeder späteren Version veröffentlicht, die Post-Quanten-Bibliotheken für die Community unter MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Den Node Bitcoin 2050 herunterladen",
+    "TEXT": "Die erste Version wird auf dieser Seite veröffentlicht, mit dem Node und seinen Werkzeugen für jede Plattform und der SHA-256-Prüfsumme jeder Datei.",
+    "RELEASES_TITLE": "Versionen",
+    "RELEASED_ON": "Veröffentlicht am {{date}}",
+    "PLATFORM": "Plattform",
+    "FILE": "Datei",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "Was eine Version enthält",
+    "PROGRAMS_TEXT": "Der Node, seine Kommandozeile, ein Wallet-Werkzeug, ein Transaktions-Werkzeug und ein Befehl, der alles startet, mit der gewohnten Syntax von bitcoin.conf.",
+    "PROGRAMS": {
+      "DAEMON": "Der Node: synchronisiert, validiert jeden Block und bietet JSON-RPC an.",
+      "CLI": "Sendet einen Befehl an den laufenden Node und zeigt seine Antwort.",
+      "WALLET": "Arbeitet offline mit Wallet-Dateien: Informationen, Erstellen und Export.",
+      "TX": "Erstellt oder ändert eine Rohtransaktion.",
+      "WRAPPER": "Ein Befehl, der die vier anderen startet."
+    },
+    "VERIFY_TITLE": "Eine Datei prüfen, bevor Sie sie starten",
+    "VERIFY_TEXT": "Berechnen Sie die SHA-256-Prüfsumme der heruntergeladenen Datei und vergleichen Sie sie mit der bei ihrer Version angegebenen: Beide müssen gleich sein.",
+    "START_TITLE": "Den Node starten",
+    "START_TEXT": "Der Node liest bitcoin.conf in seinem Datenverzeichnis, mit der gewohnten Syntax.",
+    "START": {
+      "RUN": "Startet den Node im mainnet, mit Pruning ab Werk.",
+      "FULL": "Behält stattdessen alle Blöcke.",
+      "INFO": "Zeigt, wo der Node steht.",
+      "STOP": "Stoppt den Node.",
+      "HELP": "Listet alle Optionen auf."
+    },
+    "DATA_DIRECTORY": "Datenverzeichnis"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Zahlen vom {{date}}, auf einem Apple M4 Max gemessen."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} s",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}}×",
+    "PERCENT": "{{value}} %"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "Vom mainnet-Snapshot starten",
+      "HEADLINE": "{{ratio}} schneller",
+      "DETAIL": "Der Snapshot in {{ours}} geladen und geprüft."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, vom Snapshot bis zur Spitze",
+      "HEADLINE": "{{ratio}} schneller",
+      "DETAIL": "Vom Snapshot bis zur Spitze des Netzes in {{ours}}, von echten Peers."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Gepruntes Profil",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "UTXO-Zustand, die jüngsten Blöcke, die BIP159 verlangt, Undo-Daten und Indizes: {{stress}} unter Last."
+    },
+    "UTXO_STATE": {
+      "TITLE": "UTXO-Zustand im mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Die gesamte UTXO-Menge des mainnet, {{reduction}} kleiner."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Im mainnet, heute",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Was der Node bei Block {{height}} belegt, gemessen mit du: {{state}} für den Zustand und {{blocks}} für die geprunten Blöcke."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr auf P-521, unser eigenes",
+      "HEADLINE": "{{low}} bis {{high}}",
+      "DETAIL": "Pro Prüfung auf einem Apple M4, {{openssl}} das Tempo von OpenSSL. Exakt auf den Vektoren des Entwurfs und gegenüber OpenSSL in beide Richtungen, gefuzzt."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, unser eigenes",
+      "HEADLINE": "{{cases}} Fälle",
+      "DETAIL": "Differenzielle Fälle gegen die Referenz von BIP-363, ohne eine einzige Abweichung; die {{signatures}} Signaturen der Referenz angenommen."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Node Bitcoin 2050: AGPL-3.0 oder später. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Ein unabhängiges Projekt."
+  }
+}

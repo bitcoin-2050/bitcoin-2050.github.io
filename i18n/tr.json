@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Türkçe",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: daha hızlı bir Bitcoin düğümü",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: daha hızlı bir Bitcoin düğümü",
+      "DESCRIPTION": "Bitcoin 2050, Rust ile yazılmış daha hızlı bir Bitcoin düğümü: anlık görüntüden mainnet ucuna daha erken ulaşır ve tam düğümü 10 GB altında tutar."
+    },
+    "SPEED": {
+      "TITLE": "Hızlı Bitcoin düğümü senkronizasyonu | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 düğümü mainnet üzerinde ne kadar hızlı: anlık görüntüden ağın ucuna ve anlık görüntünün yüklenmesi, her ölçüm aynı veriler üzerinde."
+    },
+    "DISK": {
+      "TITLE": "10 GB altında tam Bitcoin düğümü | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050, tam bir Bitcoin düğümünü 10 GB disk altında tutar: kompakt bir UTXO durumu, varsayılan budama ve istediğinizde zincirin tamamı."
+    },
+    "MINERS": {
+      "TITLE": "Madenciler için Bitcoin düğümü | Bitcoin 2050",
+      "DESCRIPTION": "Madenciler için bir Bitcoin düğümü: madencilik yazılımının beklediği gibi getblocktemplate ve submitblock, Stratum V1 havuzları, Stratum V2 ve ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Düğüme yerleşik bir Bitcoin cüzdanı | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 düğümünün kendi cüzdanı var: standart tanımlayıcılar, dört standart adres türü ve eski cüzdan dosyalarının okunması, alışılmış komutlarla."
+    },
+    "QUANTUM": {
+      "TITLE": "Kuantum sonrası Bitcoin adresleri | Bitcoin 2050",
+      "DESCRIPTION": "Waystone'un Bitcoin için önerdiği kuantum sonrası adresler (BIP-360, BIP-363): MIT lisansıyla yayımlanacak P-521 üzerinde Schnorr ve SHRINCS kodumuz."
+    },
+    "OPEN": {
+      "TITLE": "Bitcoin 2050 düğümünün Rust kaynak kodu",
+      "DESCRIPTION": "Bitcoin 2050 düğümünün spesifikasyonlardan Rust ile yazılan kodu AGPL-3.0 lisansıyla yayımlanacak. Her değişiklik beş yönden test edilir."
+    },
+    "ROADMAP": {
+      "TITLE": "Bitcoin 2050 düğümünün yol haritası",
+      "DESCRIPTION": "Bitcoin 2050 düğümünün yol haritası, adım adım: kendi başına senkronizasyon, 10 GB altında mainnet, mainnet üzerinde madencilik ve kendi yorumlayıcımız."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Bitcoin 2050 düğümünü indirin",
+      "DESCRIPTION": "Bitcoin 2050 düğümünü indirin: her programın ne yaptığı, bir dosyanın SHA-256 özetiyle nasıl doğrulanacağı ve düğümün nasıl başlatılacağı."
+    }
+  },
+  "HEADER": {
+    "SKIP": "İçeriğe geç",
+    "HOME": "Bitcoin 2050, ana sayfa",
+    "LANGUAGE": "Dil",
+    "MENU": "Menü"
+  },
+  "NAV": {
+    "HOME": "Ana sayfa",
+    "SPEED": "Hız",
+    "DISK": "Disk",
+    "MINERS": "Madencilik",
+    "WALLET": "Cüzdan",
+    "QUANTUM": "Kuantum sonrası",
+    "OPEN": "Kaynak kodu",
+    "ROADMAP": "Yol haritası",
+    "DOWNLOAD": "İndir"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "İndir",
+    "SEE_SPEED": "Hızı görün",
+    "GITHUB": "GitHub'da Bitcoin 2050"
+  },
+  "HOME": {
+    "PILL": "Rust ile yazıldı",
+    "TITLE": "Daha hızlı bir Bitcoin düğümü.",
+    "SUB": "Bu düğüm mainnet ucuna daha erken ulaşır ve tam bir düğümü 10 GB disk altında tutar.",
+    "STATS": {
+      "MAINNET": "anlık görüntüden mainnet ucuna daha hızlı",
+      "SNAPSHOT": "mainnet anlık görüntüsünü yüklemede daha hızlı",
+      "DISK": "mainnet üzerinde tam bir Bitcoin düğümü",
+      "UTXO": "mainnet üzerinde daha küçük UTXO durumu",
+      "VERSUS": "{{theirs}} karşısında {{ours}}",
+      "DISK_DETAIL": "varsayılan olarak budanmış, 10 GB altında"
+    },
+    "COMPARE_LINK": "Tüm karşılaştırmalar, ölçüm ölçüm",
+    "TOPICS_TITLE": "Daha fazlası",
+    "TERMINAL_LABEL": "Anlık görüntüden başlatılan düğüm ve günlüğünün ilk satırları"
+  },
+  "SPEED": {
+    "TITLE": "Daha hızlı senkronize olan bir Bitcoin düğümü",
+    "TEXT": "UTXO kümesinin bir anlık görüntüsünden başlayan Bitcoin 2050, mainnet ucuna daha erken ulaşır, ardından önceki geçmişi arka planda doğrular.",
+    "CARD": "Anlık görüntüden mainnet ucuna, daha erken.",
+    "TABLE": {
+      "TITLE": "Ölçüm ölçüm karşılaştırma",
+      "TEXT": "Aynı veriler üzerinde Bitcoin Core 32.1 karşısında Bitcoin 2050: her satır bir ölçüm.",
+      "MEASURE": "Ölçüm",
+      "RESULT": "Sonuç",
+      "FASTER": "{{value}} daha hızlı",
+      "SMALLER": "{{value}} daha küçük",
+      "SMALLER_ONLY": "daha küçük"
+    }
+  },
+  "DISK": {
+    "TITLE": "10 GB altında tam bir Bitcoin düğümü",
+    "TEXT": "Kompakt bir UTXO durumu, paylaşılan bir betik tablosu ve varsayılan budama düğümü küçük tutar. prune değerini sıfır yapın, tüm zinciri saklasın.",
+    "CARD": "10 GB altında tam bir düğüm, varsayılan olarak budanmış.",
+    "FIGURES_TITLE": "Diskte ölçülenler"
+  },
+  "MINERS": {
+    "TITLE": "Madenciler için bir Bitcoin düğümü",
+    "TEXT": "Madencilik yazılımının bir düğümden beklediği: blok şablonları ve gönderimi, Stratum havuzları ve her yeni bloğun duyurusu.",
+    "CARD": "Blok şablonları, Stratum havuzları, ZMQ bildirimleri.",
+    "POINTS_TITLE": "Madencilik yazılımının bağlandıkları",
+    "TEMPLATES_TITLE": "getblocktemplate ve submitblock",
+    "TEMPLATES_TEXT": "Blok şablonları ve blok gönderimi, madencilik yazılımının beklediği gibi yanıt verir.",
+    "STRATUM_TITLE": "Stratum havuzları",
+    "STRATUM_TEXT": "Bir Stratum V1 havuzu düğüm üzerinden madencilik yapar, Stratum V2 şablon sağlayıcıları da onun IPC arayüzüne bağlanır.",
+    "ZMQ_TITLE": "ZMQ bildirimleri",
+    "ZMQ_TEXT": "Yeni bloklar ve işlemler ZMQ üzerinden duyurulur."
+  },
+  "WALLET": {
+    "TITLE": "Düğüme yerleşik bir Bitcoin cüzdanı",
+    "TEXT": "Düğümün sıfırdan yazılmış, alışılmış cüzdan komutlarına sahip kendi cüzdanı vardır.",
+    "CARD": "Standart tanımlayıcılarla kendi cüzdanı.",
+    "POINTS_TITLE": "Cüzdanın içerdikleri",
+    "DESCRIPTORS_TITLE": "Standart tanımlayıcılar",
+    "DESCRIPTORS_TEXT": "Her cüzdan, listelediği ve içe aktardığı standart çıktı tanımlayıcılarından oluşur.",
+    "ADDRESSES_TITLE": "Standart adresler",
+    "ADDRESSES_TEXT": "Eski tip, iç içe SegWit, yerel SegWit ve Taproot adresleri, her biri kendi tanımlayıcısından.",
+    "LEGACY_TITLE": "Eski cüzdan dosyaları",
+    "LEGACY_TEXT": "Cüzdan aracı eski cüzdan dosyalarını okur ve dışa aktarır; böylece mevcut cüzdanlar taşınabilir."
+  },
+  "QUANTUM": {
+    "BADGE": "Öneri, etkin değil",
+    "TITLE": "Kuantum sonrası Bitcoin adresleri, önceden hazırlandı",
+    "TEXT": "Aralık 2026'da Bitcoin geliştiricileri kuantum sonrası imzaları öncelikleri yaptı. Tasarımları Waystone, anahtarları P-521 üzerinde Schnorr (daha büyük bir eliptik eğri), SHRINCS (hash tabanlı kuantum sonrası bir imza, BIP-363, taslak) ya da ikisi birden olabilen P2MR çıktıları (BIP-360) öneriyor. Adresleri bc1z ile başlayacak.",
+    "CARD": "Bitcoin için önerilen yeni adresler, önceden hazırlandı.",
+    "WARNING": "Bu adres türleri, Bitcoin topluluğunun kabul ettiği bir soft fork gerektirir. Bitcoin'de etkin değiller ve bugün kullanılamazlar. Kuantum sonrası diye sunulan bir adrese asla fon göndermeyin.",
+    "EXAMPLE_LABEL": "Önerilen biçim, yalnızca örnek amaçlı. Bu bir adres değil.",
+    "OURS_TITLE": "Katkımız",
+    "OURS_TEXT": "Spesifikasyonlardan yazılan kendi uygulamalarımız: P-521 üzerinde Schnorr ve SHRINCS, Rust ile. Topluluk için kanıtlarıyla birlikte, MIT lisansıyla yayımlanacaklar.",
+    "SOURCES": "Kaynaklar: Waystone önerisi (Delving Bitcoin, konu 3789), Bitcoin için P-521 incelemesi (konu 3723) ve BIP-360 ile BIP-363 taslakları. Biçimler hâlâ değişebilir."
+  },
+  "OPEN": {
+    "TITLE": "Bitcoin düğümümüzün kaynak kodu",
+    "TEXT": "Düğümün kodu burada, AGPL-3.0 lisansıyla yayımlanacak. Spesifikasyonlardan Rust ile yazıldı ve beş yönden test edildi.",
+    "CARD": "AGPL-3.0, spesifikasyonlardan yazıldı.",
+    "POINTS_TITLE": "Nasıl yapıldığı",
+    "LICENCE_TITLE": "AGPL-3.0 veya sonrası",
+    "LICENCE_TEXT": "Düğümün kodu, GNU Affero General Public License sürüm 3 veya sonraki herhangi bir sürüm altında yayımlanacak.",
+    "WRITTEN_TITLE": "Kimsenin kodu kopyalanmadı",
+    "WRITTEN_TEXT": "Başka hiçbir düğümün kodu kopyalanmaz: spesifikasyonları okur, kendi kodumuzu yazarız.",
+    "TESTS_TITLE": "Beş yönden test edildi",
+    "TESTS_TEXT": "Her değişiklik beş aileden testlerle gelir: beklenen yol, reddedilen yol, değişmemesi gereken şey, ters işlem ve dolaylı sonuçlar.",
+    "MIT_TITLE": "Topluluk için MIT",
+    "MIT_TEXT": "Topluluk için hazırladığımız kuantum sonrası kitaplıklar MIT lisansıyla yayımlanacak; böylece her Bitcoin projesi onları benimseyebilir."
+  },
+  "ROADMAP": {
+    "TITLE": "Bitcoin 2050 düğümünün yol haritası",
+    "TEXT": "Her adımın işten önce yazılmış ölçülebilir ölçütleri ve beş aileden testleri vardır.",
+    "CARD": "Her adım ve nerede olduğu.",
+    "STEPS_TITLE": "Adım adım mainnet'e",
+    "STATE_REACHED": "Ulaşıldı",
+    "STATE_IN_PROGRESS": "Sürüyor",
+    "STATE_PLANNED": "Planlandı",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Tek başına senkronize olmak",
+        "TEXT": "Gerçek eşlerden senkronize olur, tam UTXO kümesinde biter, sert bir durdurmanın ardından devam eder ve ucu izler."
+      },
+      "N1": {
+        "TITLE": "10 GB altında mainnet",
+        "TEXT": "mainnet anlık görüntüsünden başlar, geçmişi arka planda aynı eşlerden yeniden doğrular, ucu izler, varsayılan olarak budar ve tek komutla başlar."
+      },
+      "N2": {
+        "TITLE": "Madencilere yararlı",
+        "TEXT": "Mempool ve aktarım, iki yönde kompakt bloklar, blok şablonları ve mainnet'te madencilik."
+      },
+      "N3": {
+        "TITLE": "Kendi yorumlayıcımız",
+        "TEXT": "Her betik kendi yorumlayıcımızla çalışır, süreçler de birbirinden yalıtılır."
+      },
+      "G5": {
+        "TITLE": "Üretim için önerilir",
+        "TEXT": "Yukarıdaki her adıma ulaşıldığında, herkesin yeniden üretebileceği derlemelerle."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Bitcoin 2050 düğümü hakkında sorular",
+    "TEXT": "İlk sorulan sorulara kısa yanıtlar.",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050 nedir?",
+      "ANSWER": "Rust ile yazılmış tam bir Bitcoin düğümü. Anlık görüntüden mainnet ucuna daha erken ulaşır ve tam bir düğümü 10 GB disk altında tutar."
+    },
+    "DISK": {
+      "QUESTION": "Ne kadar disk gerekir?",
+      "ANSWER": "Eski blokları budayan varsayılan profilde 10 GB'tan az. prune değerini sıfır yapın, tüm zinciri saklasın."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Nereden indirebilirim?",
+      "ANSWER": "İndirme sayfasından. İlk sürüm, her platform için dosyaları ve SHA-256 özetleriyle orada yayımlanacak; sayfa düğümün nasıl başlatılacağını da anlatır."
+    },
+    "FIGURES": {
+      "QUESTION": "Sayılar nereden geliyor?",
+      "ANSWER": "Projenin kendi ölçümlerinden, bir Apple M4 Max üzerinde."
+    },
+    "QUANTUM": {
+      "QUESTION": "Bugün kuantum sonrası bir adres kullanabilir miyim?",
+      "ANSWER": "Hayır. Önerilen adres türleri Bitcoin topluluğunun kabul ettiği bir soft fork gerektirir ve hiçbiri Bitcoin'de etkin değil. Uygulamalarımızı ve kanıtlarını yayımlayacağız; karar topluluğundur."
+    },
+    "LICENCE": {
+      "QUESTION": "Hangi lisansla?",
+      "ANSWER": "Düğümün kodu AGPL-3.0 veya sonraki herhangi bir sürümle, topluluk için hazırladığımız kuantum sonrası kitaplıklar ise MIT ile yayımlanacak."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Bitcoin 2050 düğümünü indirin",
+    "TEXT": "İlk sürüm bu sayfada yayımlanacak: her platform için düğüm ve araçları, her dosyanın SHA-256 özetiyle birlikte.",
+    "RELEASES_TITLE": "Sürümler",
+    "RELEASED_ON": "Yayın tarihi: {{date}}",
+    "PLATFORM": "Platform",
+    "FILE": "Dosya",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "Bir sürümün içeriği",
+    "PROGRAMS_TEXT": "Düğüm, komut satırı, bir cüzdan aracı, bir işlem aracı ve hepsini başlatan tek bir komut; bitcoin.conf'un bilinen sözdizimiyle.",
+    "PROGRAMS": {
+      "DAEMON": "Düğüm: senkronize olur, her bloğu doğrular ve JSON-RPC sunar.",
+      "CLI": "Çalışan düğüme bir komut gönderir ve yanıtını yazdırır.",
+      "WALLET": "Cüzdan dosyalarıyla çevrimdışı çalışır: bilgi, oluşturma ve dışa aktarma.",
+      "TX": "Ham bir işlem oluşturur veya değiştirir.",
+      "WRAPPER": "Diğer dördünü başlatan tek bir komut."
+    },
+    "VERIFY_TITLE": "Bir dosyayı çalıştırmadan önce doğrulayın",
+    "VERIFY_TEXT": "İndirdiğiniz dosyanın SHA-256 özetini hesaplayın ve sürümüyle birlikte verilen özetle karşılaştırın: ikisi aynı olmalıdır.",
+    "START_TITLE": "Düğümü başlatın",
+    "START_TEXT": "Düğüm, veri dizinindeki bitcoin.conf dosyasını bilinen sözdizimiyle okur.",
+    "START": {
+      "RUN": "Düğümü mainnet üzerinde, varsayılan olarak budanmış başlatır.",
+      "FULL": "Bunun yerine tüm blokları saklar.",
+      "INFO": "Düğümün ne durumda olduğunu gösterir.",
+      "STOP": "Düğümü durdurur.",
+      "HELP": "Tüm seçenekleri listeler."
+    },
+    "DATA_DIRECTORY": "Veri dizini"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "{{date}} tarihli sayılar, bir Apple M4 Max üzerinde ölçüldü."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} sn",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}} kat",
+    "PERCENT": "%{{value}}"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "mainnet anlık görüntüsünden başlamak",
+      "HEADLINE": "{{ratio}} daha hızlı",
+      "DETAIL": "Anlık görüntü {{ours}} içinde yüklendi ve doğrulandı."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, anlık görüntüden uca",
+      "HEADLINE": "{{ratio}} daha hızlı",
+      "DETAIL": "Anlık görüntüden ağın ucuna {{ours}} içinde, gerçek eşlerden."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Budanmış profil",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "UTXO durumu, BIP159'un istediği son bloklar, geri alma verileri ve dizinler: yük altında {{stress}}."
+    },
+    "UTXO_STATE": {
+      "TITLE": "mainnet'te UTXO durumu",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Tüm mainnet UTXO kümesi, {{reduction}} daha küçük."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Bugün mainnet'te",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Düğümün {{height}}. blokta kapladığı alan, du ile ölçüldü: {{state}} durum ve {{blocks}} budanmış blok."
+    },
+    "P521_VERIFY": {
+      "TITLE": "P-521 üzerinde Schnorr, bizimki",
+      "HEADLINE": "{{low}} ile {{high}} arası",
+      "DETAIL": "Apple M4 üzerinde doğrulama başına; OpenSSL'in {{openssl}} hızı. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir doğru, fuzzing ile."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, bizimki",
+      "HEADLINE": "{{cases}} durum",
+      "DETAIL": "BIP-363 referansına karşı farksal durumlar, tek bir uyuşmazlık olmadan; referansın {{signatures}} imzası kabul edildi."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Bitcoin 2050 düğümü: AGPL-3.0 veya sonrası. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Bağımsız bir proje."
+  }
+}

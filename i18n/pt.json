@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Português",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: um nó Bitcoin mais rápido",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: um nó Bitcoin mais rápido",
+      "DESCRIPTION": "Bitcoin 2050 é um nó Bitcoin mais rápido em Rust: a partir de um snapshot chega antes à ponta da mainnet e mantém um nó completo com menos de 10 GB."
+    },
+    "SPEED": {
+      "TITLE": "Sincronização rápida de um nó Bitcoin | Bitcoin 2050",
+      "DESCRIPTION": "A velocidade do nó Bitcoin 2050 na mainnet: do snapshot até a ponta da rede, e o snapshot carregado, cada medida tomada com os mesmos dados."
+    },
+    "DISK": {
+      "TITLE": "Nó Bitcoin completo com menos de 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 mantém um nó Bitcoin completo com menos de 10 GB de disco: um estado UTXO compacto, poda por padrão e a cadeia inteira quando você quiser."
+    },
+    "MINERS": {
+      "TITLE": "Nó Bitcoin para mineradores | Bitcoin 2050",
+      "DESCRIPTION": "Um nó Bitcoin para mineradores: getblocktemplate e submitblock como o software de mineração espera, pools Stratum V1, Stratum V2 e avisos ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Uma carteira Bitcoin dentro do nó | Bitcoin 2050",
+      "DESCRIPTION": "O nó Bitcoin 2050 tem sua própria carteira: descritores padrão, os quatro tipos de endereço padrão e leitura de arquivos de carteira antigos."
+    },
+    "QUANTUM": {
+      "TITLE": "Endereços Bitcoin pós-quânticos | Bitcoin 2050",
+      "DESCRIPTION": "Os endereços pós-quânticos propostos para o Bitcoin pelo Waystone (BIP-360, BIP-363): nosso Schnorr sobre P-521 e SHRINCS, a publicar sob licença MIT."
+    },
+    "OPEN": {
+      "TITLE": "Código-fonte do nó Bitcoin 2050, em Rust",
+      "DESCRIPTION": "O código do nó Bitcoin 2050, escrito em Rust a partir das especificações, será publicado sob a AGPL-3.0. Cada mudança é testada por cinco lados."
+    },
+    "ROADMAP": {
+      "TITLE": "Roteiro do nó Bitcoin 2050",
+      "DESCRIPTION": "O roteiro do nó Bitcoin 2050, etapa por etapa: sincronizar sozinho, a mainnet com menos de 10 GB, mineração na mainnet e depois nosso interpretador."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Baixar o nó Bitcoin 2050",
+      "DESCRIPTION": "Baixe o nó Bitcoin 2050: o que cada programa faz, como verificar um arquivo com seu hash SHA-256, como iniciar o nó e onde ele guarda seus dados."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Ir para o conteúdo",
+    "HOME": "Bitcoin 2050, página inicial",
+    "LANGUAGE": "Idioma",
+    "MENU": "Menu"
+  },
+  "NAV": {
+    "HOME": "Início",
+    "SPEED": "Velocidade",
+    "DISK": "Disco",
+    "MINERS": "Mineração",
+    "WALLET": "Carteira",
+    "QUANTUM": "Pós-quântico",
+    "OPEN": "Código-fonte",
+    "ROADMAP": "Roteiro",
+    "DOWNLOAD": "Baixar"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Baixar",
+    "SEE_SPEED": "Ver a velocidade",
+    "GITHUB": "Bitcoin 2050 no GitHub"
+  },
+  "HOME": {
+    "PILL": "Escrito em Rust",
+    "TITLE": "Um nó Bitcoin mais rápido.",
+    "SUB": "Chega antes à ponta da mainnet e mantém um nó completo com menos de 10 GB de disco.",
+    "STATS": {
+      "MAINNET": "mais rápido do snapshot até a ponta da mainnet",
+      "SNAPSHOT": "mais rápido ao carregar o snapshot da mainnet",
+      "DISK": "um nó Bitcoin completo na mainnet",
+      "UTXO": "estado UTXO menor na mainnet",
+      "VERSUS": "{{ours}} contra {{theirs}}",
+      "DISK_DETAIL": "podado por padrão, menos de 10 GB"
+    },
+    "COMPARE_LINK": "Todas as comparações, medida por medida",
+    "TOPICS_TITLE": "Saiba mais",
+    "TERMINAL_LABEL": "O nó iniciado a partir de um snapshot e as primeiras linhas do seu log"
+  },
+  "SPEED": {
+    "TITLE": "Um nó Bitcoin que sincroniza mais rápido",
+    "TEXT": "A partir de um snapshot do conjunto UTXO, o Bitcoin 2050 chega antes à ponta da mainnet e depois valida em segundo plano o histórico anterior.",
+    "CARD": "Do snapshot até a ponta da mainnet, antes.",
+    "TABLE": {
+      "TITLE": "Comparado, medida por medida",
+      "TEXT": "Bitcoin 2050 ao lado do Bitcoin Core 32.1, com os mesmos dados: cada linha é uma medida.",
+      "MEASURE": "Medida",
+      "RESULT": "Resultado",
+      "FASTER": "{{value}} mais rápido",
+      "SMALLER": "{{value}} menor",
+      "SMALLER_ONLY": "menor"
+    }
+  },
+  "DISK": {
+    "TITLE": "Um nó Bitcoin completo com menos de 10 GB",
+    "TEXT": "Um estado UTXO compacto, uma tabela de scripts compartilhada e a poda por padrão mantêm o nó pequeno. Defina prune como zero e ele guarda a cadeia inteira.",
+    "CARD": "Um nó completo com menos de 10 GB, podado por padrão.",
+    "FIGURES_TITLE": "Medido em disco"
+  },
+  "MINERS": {
+    "TITLE": "Um nó Bitcoin para mineradores",
+    "TEXT": "O que o software de mineração espera de um nó: modelos de bloco e seu envio, pools Stratum e o aviso de cada bloco novo.",
+    "CARD": "Modelos de bloco, pools Stratum, avisos ZMQ.",
+    "POINTS_TITLE": "Ao que o software de mineração se conecta",
+    "TEMPLATES_TITLE": "getblocktemplate e submitblock",
+    "TEMPLATES_TEXT": "Os modelos de bloco e o envio de blocos respondem como o software de mineração espera.",
+    "STRATUM_TITLE": "Pools Stratum",
+    "STRATUM_TEXT": "Um pool Stratum V1 minera através do nó, e os provedores de modelos Stratum V2 se conectam à sua interface IPC.",
+    "ZMQ_TITLE": "Notificações ZMQ",
+    "ZMQ_TEXT": "Os novos blocos e as novas transações são anunciados por ZMQ."
+  },
+  "WALLET": {
+    "TITLE": "Uma carteira Bitcoin integrada ao nó",
+    "TEXT": "O nó tem sua própria carteira, escrita do zero, com os comandos de carteira habituais.",
+    "CARD": "Sua própria carteira, com descritores padrão.",
+    "POINTS_TITLE": "O que a carteira contém",
+    "DESCRIPTORS_TITLE": "Descritores padrão",
+    "DESCRIPTORS_TEXT": "Cada carteira é feita de descritores de saída padrão, que ela lista e importa.",
+    "ADDRESSES_TITLE": "Os endereços padrão",
+    "ADDRESSES_TEXT": "Endereços legados, SegWit aninhados, SegWit nativos e Taproot, cada um a partir do seu descritor.",
+    "LEGACY_TITLE": "Arquivos de carteira antigos",
+    "LEGACY_TEXT": "A ferramenta de carteira lê os arquivos de carteira antigos e os exporta, para trazer as carteiras existentes."
+  },
+  "QUANTUM": {
+    "BADGE": "Proposta, não ativa",
+    "TITLE": "Endereços Bitcoin pós-quânticos, preparados com antecedência",
+    "TEXT": "Em dezembro de 2026, desenvolvedores do Bitcoin fizeram das assinaturas pós-quânticas sua prioridade. O desenho deles, Waystone, propõe saídas P2MR (BIP-360) cujas chaves podem ser Schnorr sobre P-521, uma curva elíptica maior, SHRINCS, uma assinatura pós-quântica baseada em hash (BIP-363, rascunho), ou ambas. Seus endereços começariam por bc1z.",
+    "CARD": "Novos endereços propostos para o Bitcoin, preparados com antecedência.",
+    "WARNING": "Esses tipos de endereço exigem um soft fork aceito pela comunidade Bitcoin. Eles não estão ativos no Bitcoin e não podem ser usados hoje. Nunca envie fundos para um endereço apresentado como pós-quântico.",
+    "EXAMPLE_LABEL": "Formato proposto, apenas como ilustração. Não é um endereço.",
+    "OURS_TITLE": "O que trazemos",
+    "OURS_TEXT": "Nossas próprias implementações, escritas a partir das especificações: Schnorr sobre P-521 e SHRINCS, em Rust. Elas serão publicadas para a comunidade com suas provas, sob a licença MIT.",
+    "SOURCES": "Fontes: a proposta Waystone (Delving Bitcoin, tópico 3789), a exploração de P-521 para o Bitcoin (tópico 3723) e os rascunhos BIP-360 e BIP-363. Os formatos ainda podem mudar."
+  },
+  "OPEN": {
+    "TITLE": "O código-fonte do nosso nó Bitcoin",
+    "TEXT": "O código do nó será publicado aqui, sob a licença AGPL-3.0. Ele é escrito em Rust a partir das especificações e testado por cinco lados.",
+    "CARD": "AGPL-3.0, escrito a partir das especificações.",
+    "POINTS_TITLE": "Como ele é feito",
+    "LICENCE_TITLE": "AGPL-3.0 ou posterior",
+    "LICENCE_TEXT": "O código do nó será publicado sob a GNU Affero General Public License, versão 3 ou qualquer versão posterior.",
+    "WRITTEN_TITLE": "Código de ninguém copiado",
+    "WRITTEN_TEXT": "O código de nenhum outro nó é copiado: lemos as especificações e escrevemos o nosso.",
+    "TESTS_TITLE": "Testado por cinco lados",
+    "TESTS_TEXT": "Cada mudança traz testes de cinco famílias: o caminho esperado, o caminho recusado, o que não deve mudar, a operação inversa e as consequências indiretas.",
+    "MIT_TITLE": "MIT para a comunidade",
+    "MIT_TEXT": "As bibliotecas pós-quânticas destinadas à comunidade serão publicadas sob a licença MIT, para que qualquer projeto Bitcoin possa adotá-las."
+  },
+  "ROADMAP": {
+    "TITLE": "O roteiro do nó Bitcoin 2050",
+    "TEXT": "Cada etapa tem critérios mensuráveis escritos antes do trabalho e testes de cinco famílias.",
+    "CARD": "Cada etapa, e onde ela está.",
+    "STEPS_TITLE": "Até a mainnet, uma etapa de cada vez",
+    "STATE_REACHED": "Alcançado",
+    "STATE_IN_PROGRESS": "Em andamento",
+    "STATE_PLANNED": "Previsto",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Sincronizar sozinho",
+        "TEXT": "Sincroniza a partir de pares reais, termina no conjunto UTXO exato, retoma após uma parada brusca e acompanha a ponta."
+      },
+      "N1": {
+        "TITLE": "Mainnet com menos de 10 GB",
+        "TEXT": "Parte do snapshot da mainnet, revalida o histórico em segundo plano com os mesmos pares, acompanha a ponta, poda por padrão e inicia com um único comando."
+      },
+      "N2": {
+        "TITLE": "Útil para mineradores",
+        "TEXT": "Mempool e retransmissão, blocos compactos nos dois sentidos, modelos de bloco e mineração na mainnet."
+      },
+      "N3": {
+        "TITLE": "Nosso próprio interpretador",
+        "TEXT": "Cada script executado pelo nosso próprio interpretador, e isolamento de processos."
+      },
+      "G5": {
+        "TITLE": "Recomendado para produção",
+        "TEXT": "Quando todas as etapas acima forem alcançadas, com builds que qualquer pessoa pode reproduzir."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Perguntas sobre o nó Bitcoin 2050",
+    "TEXT": "Respostas curtas ao que mais se pergunta primeiro.",
+    "WHAT": {
+      "QUESTION": "O que é o Bitcoin 2050?",
+      "ANSWER": "Um nó Bitcoin completo, escrito em Rust. A partir de um snapshot chega antes à ponta da mainnet, e mantém um nó completo com menos de 10 GB de disco."
+    },
+    "DISK": {
+      "QUESTION": "Quanto disco ele precisa?",
+      "ANSWER": "Menos de 10 GB no perfil padrão, que poda os blocos antigos. Defina prune como zero e ele guarda a cadeia inteira."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Onde posso baixá-lo?",
+      "ANSWER": "Na página de download. A primeira versão será publicada lá, com seus arquivos para cada plataforma e seus hashes SHA-256, e a página explica como iniciar o nó."
+    },
+    "FIGURES": {
+      "QUESTION": "De onde vêm os números?",
+      "ANSWER": "Das próprias medições do projeto, em um Apple M4 Max."
+    },
+    "QUANTUM": {
+      "QUESTION": "Posso usar um endereço pós-quântico hoje?",
+      "ANSWER": "Não. Os tipos de endereço propostos exigem um soft fork aceito pela comunidade Bitcoin, e nenhum está ativo no Bitcoin. Publicaremos nossas implementações e suas provas; a decisão cabe à comunidade."
+    },
+    "LICENCE": {
+      "QUESTION": "Sob qual licença?",
+      "ANSWER": "O código do nó será publicado sob a AGPL-3.0 ou qualquer versão posterior, e as bibliotecas pós-quânticas destinadas à comunidade, sob a MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Baixar o nó Bitcoin 2050",
+    "TEXT": "A primeira versão será publicada nesta página, com o nó e suas ferramentas para cada plataforma e o hash SHA-256 de cada arquivo.",
+    "RELEASES_TITLE": "Versões",
+    "RELEASED_ON": "Publicada em {{date}}",
+    "PLATFORM": "Plataforma",
+    "FILE": "Arquivo",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "O que uma versão contém",
+    "PROGRAMS_TEXT": "O nó, sua linha de comando, uma ferramenta de carteira, uma de transações e um comando para iniciar tudo, com a sintaxe habitual do bitcoin.conf.",
+    "PROGRAMS": {
+      "DAEMON": "O nó: sincroniza, valida cada bloco e serve JSON-RPC.",
+      "CLI": "Envia um comando ao nó em execução e mostra a resposta.",
+      "WALLET": "Trabalha offline com arquivos de carteira: informações, criação e exportação.",
+      "TX": "Cria ou altera uma transação bruta.",
+      "WRAPPER": "Um comando que inicia os outros quatro."
+    },
+    "VERIFY_TITLE": "Verifique um arquivo antes de executá-lo",
+    "VERIFY_TEXT": "Calcule o hash SHA-256 do arquivo baixado e compare com o indicado junto à sua versão: eles devem ser idênticos.",
+    "START_TITLE": "Iniciar o nó",
+    "START_TEXT": "O nó lê o bitcoin.conf no seu diretório de dados, com a sintaxe habitual.",
+    "START": {
+      "RUN": "Inicia o nó na mainnet, podado por padrão.",
+      "FULL": "Guarda todos os blocos em vez disso.",
+      "INFO": "Mostra em que ponto o nó está.",
+      "STOP": "Para o nó.",
+      "HELP": "Lista todas as opções."
+    },
+    "DATA_DIRECTORY": "Diretório de dados"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Números de {{date}}, medidos em um Apple M4 Max."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} s",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}} vezes",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "Iniciar a partir do snapshot da mainnet",
+      "HEADLINE": "{{ratio}} mais rápido",
+      "DETAIL": "O snapshot carregado e verificado em {{ours}}."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, do snapshot até a ponta",
+      "HEADLINE": "{{ratio}} mais rápido",
+      "DETAIL": "Do snapshot até a ponta da rede em {{ours}}, a partir de pares reais."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Perfil podado",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Estado UTXO, os blocos recentes que o BIP159 pede, dados de desfazer e índices: {{stress}} sob estresse."
+    },
+    "UTXO_STATE": {
+      "TITLE": "Estado UTXO da mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Todo o conjunto UTXO da mainnet, {{reduction}} menor."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Na mainnet, hoje",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "O que o nó ocupa no bloco {{height}}, medido com du: {{state}} de estado e {{blocks}} de blocos podados."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr sobre P-521, o nosso",
+      "HEADLINE": "De {{low}} a {{high}}",
+      "DETAIL": "Por verificação em um Apple M4, {{openssl}} a velocidade do OpenSSL. Exato nos vetores do rascunho e contra o OpenSSL nos dois sentidos, com fuzzing."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, o nosso",
+      "HEADLINE": "{{cases}} casos",
+      "DETAIL": "Casos diferenciais contra a referência da BIP-363, sem nenhuma divergência; as {{signatures}} assinaturas da referência aceitas."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Nó Bitcoin 2050: AGPL-3.0 ou posterior. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Um projeto independente."
+  }
+}

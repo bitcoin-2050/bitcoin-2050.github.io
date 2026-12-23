@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "日本語",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050：より速いビットコインノード",
+    "HOME": {
+      "TITLE": "Bitcoin 2050：より速いビットコインノード",
+      "DESCRIPTION": "Bitcoin 2050はRustで書かれた、より速いビットコインノードです。スナップショットからmainnetの最新ブロックに早く追いつき、10GB未満で完全なノードを保ちます。"
+    },
+    "SPEED": {
+      "TITLE": "ビットコインノードの高速同期 | Bitcoin 2050",
+      "DESCRIPTION": "mainnetでのBitcoin 2050ノードの速度：スナップショットからネットワークの最新ブロックまで、そしてスナップショットの読み込み。各項目を同じデータで計測。"
+    },
+    "DISK": {
+      "TITLE": "10GB未満の完全なビットコインノード | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050は完全なビットコインノードを10GB未満のディスクで動かします。コンパクトなUTXO状態と標準の剪定、必要ならチェーン全体も保持。"
+    },
+    "MINERS": {
+      "TITLE": "マイナーのためのビットコインノード | Bitcoin 2050",
+      "DESCRIPTION": "マイナーのためのビットコインノード：マイニングソフトウェアが期待するgetblocktemplateとsubmitblock、Stratum V1のプール、Stratum V2、ZMQ通知。"
+    },
+    "WALLET": {
+      "TITLE": "ノードに組み込まれたビットコインウォレット | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050ノードは独自のウォレットを持ちます。標準ディスクリプタ、四つの標準アドレス形式、古いウォレットファイルの読み込みに対応。"
+    },
+    "QUANTUM": {
+      "TITLE": "ビットコインの耐量子アドレス | Bitcoin 2050",
+      "DESCRIPTION": "Waystoneがビットコインに提案する耐量子アドレス（BIP-360、BIP-363）：P-521上のSchnorrとSHRINCSの独自実装は、MITライセンスで公開されます。"
+    },
+    "OPEN": {
+      "TITLE": "Bitcoin 2050ノードのソースコード（Rust）",
+      "DESCRIPTION": "仕様からRustで書かれたBitcoin 2050ノードのコードは、AGPL-3.0ライセンスで公開されます。すべての変更を五つの側面からテストしています。"
+    },
+    "ROADMAP": {
+      "TITLE": "Bitcoin 2050ノードのロードマップ",
+      "DESCRIPTION": "Bitcoin 2050ノードのロードマップを段階ごとに：単独での同期、10GB未満のmainnet、mainnetでのマイニング、そして独自のインタプリタへ。"
+    },
+    "DOWNLOAD": {
+      "TITLE": "Bitcoin 2050ノードをダウンロード",
+      "DESCRIPTION": "Bitcoin 2050ノードをダウンロード：各プログラムの役割、SHA-256でのファイルの確認方法、ノードの起動方法、データの保存場所をまとめています。"
+    }
+  },
+  "HEADER": {
+    "SKIP": "本文へ移動",
+    "HOME": "Bitcoin 2050、ホームページ",
+    "LANGUAGE": "言語",
+    "MENU": "メニュー"
+  },
+  "NAV": {
+    "HOME": "ホーム",
+    "SPEED": "速度",
+    "DISK": "ディスク",
+    "MINERS": "マイニング",
+    "WALLET": "ウォレット",
+    "QUANTUM": "耐量子",
+    "OPEN": "ソースコード",
+    "ROADMAP": "ロードマップ",
+    "DOWNLOAD": "ダウンロード"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "ダウンロード",
+    "SEE_SPEED": "速度を見る",
+    "GITHUB": "GitHubのBitcoin 2050"
+  },
+  "HOME": {
+    "PILL": "Rustで書かれています",
+    "TITLE": "より速いビットコインノード。",
+    "SUB": "mainnetの最新ブロックにより早く追いつき、10GB未満のディスクで完全なノードを保ちます。",
+    "STATS": {
+      "MAINNET": "スナップショットからmainnetの最新ブロックまで高速",
+      "SNAPSHOT": "mainnetスナップショットの読み込みが高速",
+      "DISK": "mainnet上の完全なビットコインノード",
+      "UTXO": "mainnetのUTXO状態が小さく",
+      "VERSUS": "{{ours}}対{{theirs}}",
+      "DISK_DETAIL": "標準で剪定、10GB未満"
+    },
+    "COMPARE_LINK": "すべての比較を項目ごとに見る",
+    "TOPICS_TITLE": "詳しく見る",
+    "TERMINAL_LABEL": "スナップショットから起動したノードと、そのログの最初の行"
+  },
+  "SPEED": {
+    "TITLE": "より速く同期するビットコインノード",
+    "TEXT": "UTXOセットのスナップショットから始めて、Bitcoin 2050はmainnetの最新ブロックにより早く追いつき、その前の履歴をバックグラウンドで検証します。",
+    "CARD": "スナップショットからmainnetの最新ブロックまで、より早く。",
+    "TABLE": {
+      "TITLE": "項目ごとの比較",
+      "TEXT": "同じデータで、Bitcoin 2050とBitcoin Core 32.1を並べました。一行が一つの計測です。",
+      "MEASURE": "計測項目",
+      "RESULT": "結果",
+      "FASTER": "{{value}}高速",
+      "SMALLER": "{{value}}小さい",
+      "SMALLER_ONLY": "より小さい"
+    }
+  },
+  "DISK": {
+    "TITLE": "10GB未満で動く完全なビットコインノード",
+    "TEXT": "コンパクトなUTXO状態、共有スクリプトテーブル、標準の剪定でノードを小さく保ちます。pruneを0にすればチェーン全体を保持します。",
+    "CARD": "10GB未満の完全なノード、標準で剪定。",
+    "FIGURES_TITLE": "ディスクでの計測"
+  },
+  "MINERS": {
+    "TITLE": "マイナーのためのビットコインノード",
+    "TEXT": "マイニングソフトウェアがノードに期待するもの：ブロックテンプレートとその提出、Stratumプール、そして新しいブロックごとの通知。",
+    "CARD": "ブロックテンプレート、Stratumプール、ZMQ通知。",
+    "POINTS_TITLE": "マイニングソフトウェアの接続先",
+    "TEMPLATES_TITLE": "getblocktemplateとsubmitblock",
+    "TEMPLATES_TEXT": "ブロックテンプレートとブロックの提出は、マイニングソフトウェアが期待するとおりに応答します。",
+    "STRATUM_TITLE": "Stratumプール",
+    "STRATUM_TEXT": "Stratum V1のプールがノードを通じて採掘し、Stratum V2のテンプレート提供者はそのIPCインターフェースに接続します。",
+    "ZMQ_TITLE": "ZMQ通知",
+    "ZMQ_TEXT": "新しいブロックとトランザクションをZMQで通知します。"
+  },
+  "WALLET": {
+    "TITLE": "ノードに組み込まれたビットコインウォレット",
+    "TEXT": "ノードはゼロから書いた独自のウォレットを持ち、いつものウォレットコマンドが使えます。",
+    "CARD": "標準ディスクリプタによる独自のウォレット。",
+    "POINTS_TITLE": "ウォレットの中身",
+    "DESCRIPTORS_TITLE": "標準のディスクリプタ",
+    "DESCRIPTORS_TEXT": "各ウォレットは標準の出力ディスクリプタでできており、その一覧表示と取り込みができます。",
+    "ADDRESSES_TITLE": "標準のアドレス",
+    "ADDRESSES_TEXT": "レガシー、ネストされたSegWit、ネイティブSegWit、Taprootの各アドレスを、それぞれのディスクリプタから。",
+    "LEGACY_TITLE": "古いウォレットファイル",
+    "LEGACY_TEXT": "ウォレットツールは古いウォレットファイルを読み込んで書き出し、既存のウォレットを移せるようにします。"
+  },
+  "QUANTUM": {
+    "BADGE": "提案、未有効",
+    "TITLE": "前もって準備した、ビットコインの耐量子アドレス",
+    "TEXT": "2026年12月、Bitcoinの開発者たちは耐量子署名を最優先課題にしました。彼らの設計Waystoneは、P2MR出力（BIP-360）を提案しています。その鍵は、より大きな楕円曲線であるP-521上のSchnorr、ハッシュベースの耐量子署名SHRINCS（BIP-363、草案）、またはその両方です。そのアドレスはbc1zで始まる予定です。",
+    "CARD": "ビットコインに提案された新しいアドレスを、前もって準備。",
+    "WARNING": "これらのアドレス形式には、Bitcoinコミュニティが受け入れるソフトフォークが必要です。Bitcoinではまだ有効ではなく、現在は使用できません。耐量子とうたうアドレスに資金を送らないでください。",
+    "EXAMPLE_LABEL": "提案されている形式で、説明のための例です。アドレスではありません。",
+    "OURS_TITLE": "私たちの貢献",
+    "OURS_TEXT": "仕様から書いた独自の実装です。RustによるP-521上のSchnorrとSHRINCS。証明とともに、MITライセンスでコミュニティに公開されます。",
+    "SOURCES": "出典：Waystone提案（Delving Bitcoin、トピック3789）、BitcoinのためのP-521の検討（トピック3723）、BIP-360とBIP-363の草案。形式はまだ変わる可能性があります。"
+  },
+  "OPEN": {
+    "TITLE": "私たちのビットコインノードのソースコード",
+    "TEXT": "ノードのコードはAGPL-3.0ライセンスでここに公開されます。仕様からRustで書かれ、五つの側面からテストされています。",
+    "CARD": "AGPL-3.0、仕様から書かれています。",
+    "POINTS_TITLE": "どのように作られているか",
+    "LICENCE_TITLE": "AGPL-3.0以降",
+    "LICENCE_TEXT": "ノードのコードは、GNU Affero General Public Licenseのバージョン3またはそれ以降のバージョンで公開されます。",
+    "WRITTEN_TITLE": "誰のコードもコピーしない",
+    "WRITTEN_TEXT": "ほかのノードのコードは一切コピーしていません。仕様を読み、自分たちで書いています。",
+    "TESTS_TITLE": "五つの側面からテスト",
+    "TESTS_TEXT": "どの変更にも五つの系統のテストが付きます。期待される経路、拒否される経路、変わってはならないこと、逆の操作、そして間接的な結果です。",
+    "MIT_TITLE": "コミュニティにはMIT",
+    "MIT_TEXT": "コミュニティ向けの耐量子ライブラリはMITライセンスで公開され、どのBitcoinプロジェクトでも取り込めるようになります。"
+  },
+  "ROADMAP": {
+    "TITLE": "Bitcoin 2050ノードのロードマップ",
+    "TEXT": "各段階には、作業前に書かれた測定可能な基準と、五つの系統のテストがあります。",
+    "CARD": "各段階と、その現在地。",
+    "STEPS_TITLE": "mainnetへ、一段ずつ",
+    "STATE_REACHED": "達成",
+    "STATE_IN_PROGRESS": "進行中",
+    "STATE_PLANNED": "予定",
+    "STEPS": {
+      "N0": {
+        "TITLE": "単独で同期する",
+        "TEXT": "実際のピアから同期し、正確なUTXOセットで終わり、強制停止後に再開し、最新ブロックを追跡します。"
+      },
+      "N1": {
+        "TITLE": "10 GB未満のmainnet",
+        "TEXT": "mainnetのスナップショットから始め、同じピアから履歴をバックグラウンドで再検証し、最新ブロックを追跡し、標準で剪定し、一つのコマンドで起動します。"
+      },
+      "N2": {
+        "TITLE": "マイナーに役立つ",
+        "TEXT": "mempoolと中継、双方向のコンパクトブロック、ブロックテンプレート、そしてmainnetでのマイニング。"
+      },
+      "N3": {
+        "TITLE": "独自のインタプリタ",
+        "TEXT": "すべてのスクリプトを独自のインタプリタで実行し、プロセスを分離します。"
+      },
+      "G5": {
+        "TITLE": "本番利用に推奨",
+        "TEXT": "上のすべての段階に到達し、誰もが再現できるビルドがそろったとき。"
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Bitcoin 2050ノードについての質問",
+    "TEXT": "最初によく聞かれることへの短い答え。",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050とは？",
+      "ANSWER": "Rustで書かれた完全なビットコインノードです。スナップショットからmainnetの最新ブロックにより早く追いつき、10GB未満のディスクで完全なノードを保ちます。"
+    },
+    "DISK": {
+      "QUESTION": "ディスクはどれくらい必要ですか？",
+      "ANSWER": "古いブロックを剪定する標準の設定で10GB未満です。pruneをゼロにすればチェーン全体を保持します。"
+    },
+    "DOWNLOAD": {
+      "QUESTION": "どこでダウンロードできますか？",
+      "ANSWER": "ダウンロードページです。最初のリリースは、各プラットフォーム向けのファイルとそのSHA-256とともにそこで公開されます。ノードの起動方法も載っています。"
+    },
+    "FIGURES": {
+      "QUESTION": "数値はどこから来ていますか？",
+      "ANSWER": "プロジェクト自身の計測です。Apple M4 Max上で計測しました。"
+    },
+    "QUANTUM": {
+      "QUESTION": "耐量子アドレスは今使えますか？",
+      "ANSWER": "いいえ。提案されているアドレス形式にはBitcoinコミュニティが受け入れるソフトフォークが必要で、Bitcoinで有効なものはまだありません。私たちは実装とその証明を公開します。決定はコミュニティが行います。"
+    },
+    "LICENCE": {
+      "QUESTION": "ライセンスは？",
+      "ANSWER": "ノードのコードはAGPL-3.0またはそれ以降のバージョンで、コミュニティ向けの耐量子ライブラリはMITで公開されます。"
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Bitcoin 2050ノードをダウンロード",
+    "TEXT": "最初のリリースはこのページで公開されます。各プラットフォーム向けのノードとツール、そして各ファイルのSHA-256が含まれます。",
+    "RELEASES_TITLE": "リリース",
+    "RELEASED_ON": "{{date}}リリース",
+    "PLATFORM": "プラットフォーム",
+    "FILE": "ファイル",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "リリースに含まれるもの",
+    "PROGRAMS_TEXT": "ノード、そのコマンドライン、ウォレットツール、トランザクションツール、そしてすべてを起動する一つのコマンド。bitcoin.confはいつもの書式です。",
+    "PROGRAMS": {
+      "DAEMON": "ノード本体：同期し、すべてのブロックを検証し、JSON-RPCを提供します。",
+      "CLI": "動作中のノードにコマンドを送り、その応答を表示します。",
+      "WALLET": "ウォレットファイルをオフラインで扱います：情報、作成、書き出し。",
+      "TX": "生のトランザクションを作成・変更します。",
+      "WRAPPER": "ほかの四つを起動する一つのコマンド。"
+    },
+    "VERIFY_TITLE": "実行する前にファイルを確認する",
+    "VERIFY_TEXT": "ダウンロードしたファイルのSHA-256を計算し、リリースに記載された値と比べてください。両者は一致しなければなりません。",
+    "START_TITLE": "ノードを起動する",
+    "START_TEXT": "ノードはデータディレクトリのbitcoin.confを、いつもの書式で読み込みます。",
+    "START": {
+      "RUN": "mainnetでノードを起動します。標準で剪定します。",
+      "FULL": "代わりにすべてのブロックを保持します。",
+      "INFO": "ノードの現在の状態を表示します。",
+      "STOP": "ノードを停止します。",
+      "HELP": "すべてのオプションを表示します。"
+    },
+    "DATA_DIRECTORY": "データディレクトリ"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "{{date}}時点の数値。Apple M4 Max上で計測。"
+  },
+  "UNITS": {
+    "SECONDS": "{{value}}秒",
+    "MICROSECONDS": "{{value}}マイクロ秒",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}}倍",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "mainnetスナップショットから起動",
+      "HEADLINE": "{{ratio}}の速さ",
+      "DETAIL": "スナップショットを{{ours}}で読み込んで検証。"
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet、スナップショットから最新ブロックまで",
+      "HEADLINE": "{{ratio}}の速さ",
+      "DETAIL": "スナップショットからネットワークの最新ブロックまで{{ours}}、実際のピアから。"
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "剪定プロファイル",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "UTXO状態、BIP159が求める最近のブロック、取り消しデータとインデックス：負荷時に{{stress}}。"
+    },
+    "UTXO_STATE": {
+      "TITLE": "mainnetのUTXO状態",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "mainnetのUTXOセット全体を{{reduction}}小さく。"
+    },
+    "MAINNET_DISK": {
+      "TITLE": "現在のmainnetで",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "ブロック{{height}}時点のノードの使用量、duで計測：状態が{{state}}、剪定済みブロックが{{blocks}}。"
+    },
+    "P521_VERIFY": {
+      "TITLE": "P-521上のSchnorr、独自実装",
+      "HEADLINE": "{{low}}〜{{high}}",
+      "DETAIL": "Apple M4での検証一回あたり。OpenSSLの{{openssl}}の速さ。草案のベクタとOpenSSLとの双方向比較で正確、ファジング済み。"
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS、独自実装",
+      "HEADLINE": "{{cases}}ケース",
+      "DETAIL": "BIP-363の参照実装に対する差分ケースで、不一致は一つもありません。参照の署名{{signatures}}件をすべて受理。"
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "独立したプロジェクトです。"
+  }
+}

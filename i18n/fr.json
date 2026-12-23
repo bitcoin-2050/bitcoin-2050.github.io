@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Français",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050 : un nœud Bitcoin plus rapide",
+    "HOME": {
+      "TITLE": "Bitcoin 2050 : un nœud Bitcoin plus rapide",
+      "DESCRIPTION": "Bitcoin 2050, un nœud Bitcoin plus rapide en Rust : depuis un instantané, il atteint plus tôt la pointe du mainnet et tient un nœud complet sous 10 Go."
+    },
+    "SPEED": {
+      "TITLE": "Synchronisation rapide d'un nœud Bitcoin | Bitcoin 2050",
+      "DESCRIPTION": "La vitesse du nœud Bitcoin 2050 sur le mainnet : de l'instantané à la pointe du réseau, et l'instantané chargé, chaque mesure prise sur les mêmes données."
+    },
+    "DISK": {
+      "TITLE": "Nœud Bitcoin complet sous 10 Go | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 tient un nœud Bitcoin complet sous 10 Go de disque : un état UTXO compact, l'élagage par défaut, et toute la chaîne quand vous la voulez."
+    },
+    "MINERS": {
+      "TITLE": "Nœud Bitcoin pour les mineurs | Bitcoin 2050",
+      "DESCRIPTION": "Un nœud Bitcoin pour les mineurs : getblocktemplate et submitblock comme les logiciels de minage l'attendent, pools Stratum V1, Stratum V2 et ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Un portefeuille Bitcoin dans le nœud | Bitcoin 2050",
+      "DESCRIPTION": "Le nœud Bitcoin 2050 a son propre portefeuille : descripteurs standard, les quatre types d'adresses standard et les anciens fichiers de portefeuille lus."
+    },
+    "QUANTUM": {
+      "TITLE": "Adresses Bitcoin post-quantiques | Bitcoin 2050",
+      "DESCRIPTION": "Les adresses post-quantiques proposées pour Bitcoin par Waystone (BIP-360, BIP-363) : notre Schnorr sur P-521 et SHRINCS, qui seront publiés sous MIT."
+    },
+    "OPEN": {
+      "TITLE": "Code source du nœud Bitcoin 2050, en Rust",
+      "DESCRIPTION": "Le code du nœud Bitcoin 2050, écrit en Rust depuis les spécifications, sera publié sous licence AGPL-3.0. Chaque changement est testé sous cinq angles."
+    },
+    "ROADMAP": {
+      "TITLE": "Feuille de route du nœud Bitcoin 2050",
+      "DESCRIPTION": "La feuille de route du nœud Bitcoin 2050, étape par étape : se synchroniser seul, le mainnet sous 10 Go, le minage sur le mainnet, puis notre interpréteur."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Télécharger le nœud Bitcoin 2050",
+      "DESCRIPTION": "Télécharger le nœud Bitcoin 2050 : ce que fait chaque programme, comment vérifier un fichier par son empreinte SHA-256 et comment lancer le nœud."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Aller au contenu",
+    "HOME": "Bitcoin 2050, page d'accueil",
+    "LANGUAGE": "Langue",
+    "MENU": "Menu"
+  },
+  "NAV": {
+    "HOME": "Accueil",
+    "SPEED": "Vitesse",
+    "DISK": "Disque",
+    "MINERS": "Minage",
+    "WALLET": "Portefeuille",
+    "QUANTUM": "Post-quantique",
+    "OPEN": "Code source",
+    "ROADMAP": "Feuille de route",
+    "DOWNLOAD": "Télécharger"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Télécharger",
+    "SEE_SPEED": "Voir la vitesse",
+    "GITHUB": "Bitcoin 2050 sur GitHub"
+  },
+  "HOME": {
+    "PILL": "Écrit en Rust",
+    "TITLE": "Un nœud Bitcoin plus rapide.",
+    "SUB": "Il atteint plus tôt la pointe du mainnet et tient un nœud complet sous 10 Go de disque.",
+    "STATS": {
+      "MAINNET": "plus vite de l'instantané à la pointe du mainnet",
+      "SNAPSHOT": "plus vite pour charger l'instantané du mainnet",
+      "DISK": "un nœud Bitcoin complet sur le mainnet",
+      "UTXO": "état UTXO plus petit sur le mainnet",
+      "VERSUS": "{{ours}} contre {{theirs}}",
+      "DISK_DETAIL": "élagué par défaut, sous 10 Go"
+    },
+    "COMPARE_LINK": "Toutes les comparaisons, mesure par mesure",
+    "TOPICS_TITLE": "En savoir plus",
+    "TERMINAL_LABEL": "Le nœud lancé depuis un instantané, et les premières lignes de son journal"
+  },
+  "SPEED": {
+    "TITLE": "Un nœud Bitcoin qui se synchronise plus vite",
+    "TEXT": "Depuis un instantané de l'ensemble UTXO, Bitcoin 2050 atteint plus tôt la pointe du mainnet, puis valide en arrière-plan l'historique qui le précède.",
+    "CARD": "De l'instantané à la pointe du mainnet, plus tôt.",
+    "TABLE": {
+      "TITLE": "Comparé, mesure par mesure",
+      "TEXT": "Bitcoin 2050 face à Bitcoin Core 32.1, sur les mêmes données : chaque ligne est une mesure.",
+      "MEASURE": "Mesure",
+      "RESULT": "Résultat",
+      "FASTER": "{{value}} plus vite",
+      "SMALLER": "{{value}} plus petit",
+      "SMALLER_ONLY": "plus petit"
+    }
+  },
+  "DISK": {
+    "TITLE": "Un nœud Bitcoin complet sous 10 Go",
+    "TEXT": "Un état UTXO compact, une table de scripts partagée et l'élagage par défaut gardent le nœud petit. Mettez prune à zéro et il garde toute la chaîne.",
+    "CARD": "Un nœud complet sous 10 Go, élagué par défaut.",
+    "FIGURES_TITLE": "Mesuré sur le disque"
+  },
+  "MINERS": {
+    "TITLE": "Un nœud Bitcoin pour les mineurs",
+    "TEXT": "Ce que les logiciels de minage attendent d'un nœud : les modèles de bloc et leur soumission, les pools Stratum et l'annonce de chaque nouveau bloc.",
+    "CARD": "Modèles de bloc, pools Stratum, notifications ZMQ.",
+    "POINTS_TITLE": "Ce que les logiciels de minage branchent",
+    "TEMPLATES_TITLE": "getblocktemplate et submitblock",
+    "TEMPLATES_TEXT": "Les modèles de bloc et la soumission des blocs répondent comme les logiciels de minage l'attendent.",
+    "STRATUM_TITLE": "Pools Stratum",
+    "STRATUM_TEXT": "Un pool Stratum V1 mine à travers le nœud, et les fournisseurs de modèles Stratum V2 se branchent sur son interface IPC.",
+    "ZMQ_TITLE": "Notifications ZMQ",
+    "ZMQ_TEXT": "Les nouveaux blocs et les nouvelles transactions sont annoncés par ZMQ."
+  },
+  "WALLET": {
+    "TITLE": "Un portefeuille Bitcoin intégré au nœud",
+    "TEXT": "Le nœud a son propre portefeuille, écrit de zéro, avec les commandes de portefeuille habituelles.",
+    "CARD": "Son propre portefeuille, à descripteurs standard.",
+    "POINTS_TITLE": "Ce que contient le portefeuille",
+    "DESCRIPTORS_TITLE": "Descripteurs standard",
+    "DESCRIPTORS_TEXT": "Chaque portefeuille est fait de descripteurs de sortie standard, qu'il liste et qu'il importe.",
+    "ADDRESSES_TITLE": "Les adresses standard",
+    "ADDRESSES_TEXT": "Adresses historiques, SegWit imbriquées, SegWit natives et Taproot, chacune tirée de son descripteur.",
+    "LEGACY_TITLE": "Anciens fichiers de portefeuille",
+    "LEGACY_TEXT": "L'outil de portefeuille lit les anciens fichiers de portefeuille et les exporte, pour reprendre les portefeuilles existants."
+  },
+  "QUANTUM": {
+    "BADGE": "Proposition, non active",
+    "TITLE": "Des adresses Bitcoin post-quantiques, préparées en avance",
+    "TEXT": "En décembre 2026, des développeurs de Bitcoin ont fait des signatures post-quantiques leur priorité. Leur conception, Waystone, propose des sorties P2MR (BIP-360) dont les clés peuvent être un Schnorr sur P-521, une courbe elliptique plus grande, SHRINCS, une signature post-quantique à base de hachage (BIP-363, brouillon), ou les deux. Ses adresses commenceraient par bc1z.",
+    "CARD": "De nouvelles adresses proposées pour Bitcoin, préparées en avance.",
+    "WARNING": "Ces types d'adresses demandent un soft fork accepté par la communauté Bitcoin. Ils ne sont pas actifs sur Bitcoin et ne peuvent pas être utilisés aujourd'hui. N'envoyez jamais de fonds à une adresse présentée comme post-quantique.",
+    "EXAMPLE_LABEL": "Format proposé, à titre d'illustration seulement. Ce n'est pas une adresse.",
+    "OURS_TITLE": "Ce que nous apportons",
+    "OURS_TEXT": "Nos propres implémentations, écrites depuis les spécifications : Schnorr sur P-521 et SHRINCS, en Rust. Elles seront publiées pour la communauté avec leurs preuves, sous licence MIT.",
+    "SOURCES": "Sources : la proposition Waystone (Delving Bitcoin, sujet 3789), l'exploration de P-521 pour Bitcoin (sujet 3723), et les brouillons BIP-360 et BIP-363. Les formats peuvent encore changer."
+  },
+  "OPEN": {
+    "TITLE": "Le code source de notre nœud Bitcoin",
+    "TEXT": "Le code du nœud sera publié ici, sous licence AGPL-3.0. Il est écrit en Rust depuis les spécifications et testé sous cinq angles.",
+    "CARD": "AGPL-3.0, écrit depuis les spécifications.",
+    "POINTS_TITLE": "Comment il est fait",
+    "LICENCE_TITLE": "AGPL-3.0 ou ultérieure",
+    "LICENCE_TEXT": "Le code du nœud sera publié sous la GNU Affero General Public License, version 3 ou toute version ultérieure.",
+    "WRITTEN_TITLE": "Le code de personne",
+    "WRITTEN_TEXT": "Le code d'aucun autre nœud n'est copié : nous lisons les spécifications et écrivons le nôtre.",
+    "TESTS_TITLE": "Testé sous cinq angles",
+    "TESTS_TEXT": "Chaque changement porte des tests de cinq familles : le chemin attendu, le chemin refusé, ce qui ne doit pas changer, l'opération inverse et les conséquences indirectes.",
+    "MIT_TITLE": "MIT pour la communauté",
+    "MIT_TEXT": "Les bibliothèques post-quantiques destinées à la communauté seront publiées sous licence MIT, pour que tout projet Bitcoin puisse les reprendre."
+  },
+  "ROADMAP": {
+    "TITLE": "La feuille de route du nœud Bitcoin 2050",
+    "TEXT": "Chaque étape a des critères mesurables écrits avant le travail et des tests de cinq familles.",
+    "CARD": "Chaque étape, et où elle en est.",
+    "STEPS_TITLE": "Jusqu'au mainnet, une étape à la fois",
+    "STATE_REACHED": "Atteint",
+    "STATE_IN_PROGRESS": "En cours",
+    "STATE_PLANNED": "Prévu",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Se synchroniser seul",
+        "TEXT": "Se synchronise depuis de vrais pairs, finit sur l'ensemble UTXO exact, reprend après un arrêt brutal et suit la pointe."
+      },
+      "N1": {
+        "TITLE": "Le mainnet sous 10 Go",
+        "TEXT": "Part de l'instantané du mainnet, revalide l'historique en arrière-plan avec les mêmes pairs, suit la pointe, élague par défaut et se lance en une commande."
+      },
+      "N2": {
+        "TITLE": "Utile aux mineurs",
+        "TEXT": "Mempool et relais, blocs compacts dans les deux sens, modèles de bloc et minage sur le mainnet."
+      },
+      "N3": {
+        "TITLE": "Notre propre interpréteur",
+        "TEXT": "Chaque script exécuté par notre propre interpréteur, et l'isolation des processus."
+      },
+      "G5": {
+        "TITLE": "Recommandé en production",
+        "TEXT": "Une fois chaque étape ci-dessus atteinte, avec des builds que chacun peut reproduire."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Questions sur le nœud Bitcoin 2050",
+    "TEXT": "Des réponses courtes à ce qu'on nous demande d'abord.",
+    "WHAT": {
+      "QUESTION": "Qu'est-ce que Bitcoin 2050 ?",
+      "ANSWER": "Un nœud Bitcoin complet, écrit en Rust. Depuis un instantané, il atteint plus tôt la pointe du mainnet, et il tient un nœud complet sous 10 Go de disque."
+    },
+    "DISK": {
+      "QUESTION": "Combien de disque faut-il ?",
+      "ANSWER": "Moins de 10 Go dans son profil par défaut, qui élague les anciens blocs. Mettez prune à zéro et il garde toute la chaîne."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Où le télécharger ?",
+      "ANSWER": "Sur la page de téléchargement. La première version y sera publiée, avec ses fichiers pour chaque plateforme et leurs empreintes SHA-256, et la page explique comment lancer le nœud."
+    },
+    "FIGURES": {
+      "QUESTION": "D'où viennent les chiffres ?",
+      "ANSWER": "Des mesures du projet lui-même, sur un Apple M4 Max."
+    },
+    "QUANTUM": {
+      "QUESTION": "Puis-je utiliser une adresse post-quantique aujourd'hui ?",
+      "ANSWER": "Non. Les types d'adresses proposés demandent un soft fork accepté par la communauté Bitcoin, et aucun n'est actif sur Bitcoin. Nous publierons nos implémentations et leurs preuves ; la décision appartient à la communauté."
+    },
+    "LICENCE": {
+      "QUESTION": "Sous quelle licence ?",
+      "ANSWER": "Le code du nœud sera publié sous AGPL-3.0 ou toute version ultérieure, et les bibliothèques post-quantiques destinées à la communauté sous MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Télécharger le nœud Bitcoin 2050",
+    "TEXT": "La première version sera publiée sur cette page, avec le nœud et ses outils pour chaque plateforme et l'empreinte SHA-256 de chaque fichier.",
+    "RELEASES_TITLE": "Versions",
+    "RELEASED_ON": "Publiée le {{date}}",
+    "PLATFORM": "Plateforme",
+    "FILE": "Fichier",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "Ce que contient une version",
+    "PROGRAMS_TEXT": "Le nœud, sa ligne de commande, un outil de portefeuille, un outil de transactions et une commande pour tout lancer, avec la syntaxe habituelle de bitcoin.conf.",
+    "PROGRAMS": {
+      "DAEMON": "Le nœud : il se synchronise, valide chaque bloc et sert JSON-RPC.",
+      "CLI": "Envoie une commande au nœud en marche et affiche sa réponse.",
+      "WALLET": "Travaille hors ligne sur les fichiers de portefeuille : informations, création et export.",
+      "TX": "Crée ou modifie une transaction brute.",
+      "WRAPPER": "Une commande qui lance les quatre autres."
+    },
+    "VERIFY_TITLE": "Vérifier un fichier avant de le lancer",
+    "VERIFY_TEXT": "Calculez l'empreinte SHA-256 du fichier téléchargé et comparez-la à celle indiquée avec sa version : elles doivent être identiques.",
+    "START_TITLE": "Lancer le nœud",
+    "START_TEXT": "Le nœud lit bitcoin.conf dans son dossier de données, avec la syntaxe habituelle.",
+    "START": {
+      "RUN": "Lance le nœud sur le mainnet, élagué par défaut.",
+      "FULL": "Garde plutôt tous les blocs.",
+      "INFO": "Montre où en est le nœud.",
+      "STOP": "Arrête le nœud.",
+      "HELP": "Liste toutes les options."
+    },
+    "DATA_DIRECTORY": "Dossier de données"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Chiffres du {{date}}, mesurés sur un Apple M4 Max."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} s",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} Go",
+    "GIBIBYTES": "{{value}} Gio",
+    "MEBIBYTES": "{{value}} Mio",
+    "TIMES": "{{value}} fois",
+    "PERCENT": "{{value}} %"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "Démarrer depuis l'instantané du mainnet",
+      "HEADLINE": "{{ratio}} plus vite",
+      "DETAIL": "L'instantané chargé et vérifié en {{ours}}."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, de l'instantané à la pointe",
+      "HEADLINE": "{{ratio}} plus vite",
+      "DETAIL": "De l'instantané à la pointe du réseau en {{ours}}, depuis de vrais pairs."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Profil élagué",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "État UTXO, blocs récents demandés par BIP159, données d'annulation et index : {{stress}} sous stress."
+    },
+    "UTXO_STATE": {
+      "TITLE": "L'état UTXO du mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Tout l'ensemble UTXO du mainnet, {{reduction}} plus petit."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Sur le mainnet, aujourd'hui",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Ce que le nœud occupe au bloc {{height}}, mesuré avec du : {{state}} d'état et {{blocks}} de blocs élagués."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr sur P-521, le nôtre",
+      "HEADLINE": "De {{low}} à {{high}}",
+      "DETAIL": "Par vérification sur un Apple M4, {{openssl}} la vitesse d'OpenSSL. Exact sur les vecteurs du brouillon et face à OpenSSL dans les deux sens, fuzzé."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, le nôtre",
+      "HEADLINE": "{{cases}} cas",
+      "DETAIL": "Cas différentiels face à la référence de la BIP-363, sans un seul désaccord ; les {{signatures}} signatures de la référence acceptées."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Nœud Bitcoin 2050 : AGPL-3.0 ou ultérieure. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Un projet indépendant."
+  }
+}

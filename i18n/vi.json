@@ -1,0 +1,291 @@
+{
+  "LANG_NAME": "Tiếng Việt",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: một nút Bitcoin nhanh hơn",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: một nút Bitcoin nhanh hơn",
+      "DESCRIPTION": "Bitcoin 2050 là một nút Bitcoin nhanh hơn viết bằng Rust: từ một ảnh chụp, nó tới đỉnh của mainnet sớm hơn và giữ nút đầy đủ dưới 10 GB đĩa."
+    },
+    "SPEED": {
+      "TITLE": "Đồng bộ nút Bitcoin nhanh | Bitcoin 2050",
+      "DESCRIPTION": "Nút Bitcoin 2050 nhanh thế nào trên mainnet: từ ảnh chụp tới đỉnh của mạng, và chính ảnh chụp được tải, mỗi phép đo trên cùng dữ liệu."
+    },
+    "DISK": {
+      "TITLE": "Nút Bitcoin đầy đủ dưới 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 giữ một nút Bitcoin đầy đủ dưới 10 GB đĩa: trạng thái UTXO gọn, mặc định cắt tỉa, và toàn bộ chuỗi bất cứ khi nào bạn cần."
+    },
+    "MINERS": {
+      "TITLE": "Nút Bitcoin cho thợ đào | Bitcoin 2050",
+      "DESCRIPTION": "Một nút Bitcoin cho thợ đào: getblocktemplate và submitblock đúng như phần mềm đào mong đợi, pool Stratum V1, Stratum V2 và thông báo ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Ví Bitcoin tích hợp trong nút | Bitcoin 2050",
+      "DESCRIPTION": "Nút Bitcoin 2050 có ví riêng: descriptor chuẩn, bốn loại địa chỉ chuẩn và đọc được các tệp ví cũ, với những lệnh ví quen thuộc."
+    },
+    "QUANTUM": {
+      "TITLE": "Địa chỉ Bitcoin hậu lượng tử | Bitcoin 2050",
+      "DESCRIPTION": "Các địa chỉ hậu lượng tử mà Waystone đề xuất cho Bitcoin (BIP-360, BIP-363): Schnorr trên P-521 và SHRINCS của chúng tôi, sẽ công bố theo MIT."
+    },
+    "OPEN": {
+      "TITLE": "Mã nguồn của nút Bitcoin 2050, viết bằng Rust",
+      "DESCRIPTION": "Mã của nút Bitcoin 2050, viết bằng Rust từ các đặc tả, sẽ được công bố theo giấy phép AGPL-3.0. Mỗi thay đổi đều được kiểm thử từ năm phía."
+    },
+    "ROADMAP": {
+      "TITLE": "Lộ trình của nút Bitcoin 2050",
+      "DESCRIPTION": "Lộ trình của nút Bitcoin 2050, từng bước: tự đồng bộ, mainnet dưới 10 GB, đào trên mainnet, rồi trình thông dịch script của riêng chúng tôi."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Tải nút Bitcoin 2050",
+      "DESCRIPTION": "Tải nút Bitcoin 2050: công dụng của từng chương trình, cách kiểm tra tệp bằng mã băm SHA-256, cách khởi động nút và nơi nút lưu dữ liệu của mình."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Chuyển đến nội dung",
+    "HOME": "Bitcoin 2050, trang chủ",
+    "LANGUAGE": "Ngôn ngữ",
+    "MENU": "Menu"
+  },
+  "NAV": {
+    "HOME": "Trang chủ",
+    "SPEED": "Tốc độ",
+    "DISK": "Ổ đĩa",
+    "MINERS": "Đào",
+    "WALLET": "Ví",
+    "QUANTUM": "Hậu lượng tử",
+    "OPEN": "Mã nguồn",
+    "ROADMAP": "Lộ trình",
+    "DOWNLOAD": "Tải về"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Tải về",
+    "SEE_SPEED": "Xem tốc độ",
+    "GITHUB": "Bitcoin 2050 trên GitHub"
+  },
+  "HOME": {
+    "PILL": "Viết bằng Rust",
+    "TITLE": "Một nút Bitcoin nhanh hơn.",
+    "SUB": "Tới đỉnh của mainnet sớm hơn và giữ nút đầy đủ dưới 10 GB đĩa.",
+    "STATS": {
+      "MAINNET": "nhanh hơn từ ảnh chụp tới đỉnh của mainnet",
+      "SNAPSHOT": "tải ảnh chụp mainnet nhanh hơn",
+      "DISK": "một nút Bitcoin đầy đủ trên mainnet",
+      "UTXO": "trạng thái UTXO nhỏ hơn trên mainnet",
+      "VERSUS": "{{ours}} so với {{theirs}}",
+      "DISK_DETAIL": "mặc định cắt tỉa, dưới 10 GB"
+    },
+    "COMPARE_LINK": "Mọi so sánh, từng phép đo một",
+    "TOPICS_TITLE": "Tìm hiểu thêm",
+    "TERMINAL_LABEL": "Nút khởi động từ một ảnh chụp, và những dòng đầu tiên trong nhật ký của nó"
+  },
+  "SPEED": {
+    "TITLE": "Một nút Bitcoin đồng bộ nhanh hơn",
+    "TEXT": "Từ một ảnh chụp tập UTXO, Bitcoin 2050 tới đỉnh của mainnet sớm hơn, rồi xác minh phần lịch sử trước đó ở chế độ nền.",
+    "CARD": "Từ ảnh chụp tới đỉnh của mainnet, sớm hơn.",
+    "TABLE": {
+      "TITLE": "So sánh, từng phép đo một",
+      "TEXT": "Bitcoin 2050 bên cạnh Bitcoin Core 32.1, trên cùng dữ liệu: mỗi dòng là một phép đo.",
+      "MEASURE": "Phép đo",
+      "RESULT": "Kết quả",
+      "FASTER": "nhanh hơn {{value}}",
+      "SMALLER": "nhỏ hơn {{value}}",
+      "SMALLER_ONLY": "nhỏ hơn"
+    }
+  },
+  "DISK": {
+    "TITLE": "Một nút Bitcoin đầy đủ dưới 10 GB",
+    "TEXT": "Một trạng thái UTXO gọn, một bảng script dùng chung và mặc định cắt tỉa giữ cho nút nhỏ gọn. Đặt prune bằng không và nút giữ toàn bộ chuỗi.",
+    "CARD": "Một nút đầy đủ dưới 10 GB, mặc định cắt tỉa.",
+    "FIGURES_TITLE": "Đo trên đĩa"
+  },
+  "MINERS": {
+    "TITLE": "Một nút Bitcoin cho thợ đào",
+    "TEXT": "Điều phần mềm đào mong đợi ở một nút: mẫu khối và việc gửi khối, pool Stratum, và thông báo cho mỗi khối mới.",
+    "CARD": "Mẫu khối, pool Stratum, thông báo ZMQ.",
+    "POINTS_TITLE": "Phần mềm đào kết nối với những gì",
+    "TEMPLATES_TITLE": "getblocktemplate và submitblock",
+    "TEMPLATES_TEXT": "Mẫu khối và việc gửi khối trả lời đúng như phần mềm đào mong đợi.",
+    "STRATUM_TITLE": "Pool Stratum",
+    "STRATUM_TEXT": "Một pool Stratum V1 đào qua nút, và các nhà cung cấp mẫu Stratum V2 kết nối vào giao diện IPC của nó.",
+    "ZMQ_TITLE": "Thông báo ZMQ",
+    "ZMQ_TEXT": "Khối và giao dịch mới được thông báo qua ZMQ."
+  },
+  "WALLET": {
+    "TITLE": "Một ví Bitcoin tích hợp trong nút",
+    "TEXT": "Nút có ví riêng, viết từ đầu, với những lệnh ví quen thuộc.",
+    "CARD": "Ví riêng, với descriptor chuẩn.",
+    "POINTS_TITLE": "Ví chứa những gì",
+    "DESCRIPTORS_TITLE": "Descriptor chuẩn",
+    "DESCRIPTORS_TEXT": "Mỗi ví được tạo từ các descriptor đầu ra chuẩn, mà nó liệt kê và nhập vào.",
+    "ADDRESSES_TITLE": "Các địa chỉ chuẩn",
+    "ADDRESSES_TEXT": "Địa chỉ kiểu cũ, SegWit lồng, SegWit gốc và Taproot, mỗi loại từ descriptor của nó.",
+    "LEGACY_TITLE": "Tệp ví cũ",
+    "LEGACY_TEXT": "Công cụ ví đọc các tệp ví cũ và xuất chúng ra, để chuyển các ví hiện có sang."
+  },
+  "QUANTUM": {
+    "BADGE": "Đề xuất, chưa kích hoạt",
+    "TITLE": "Địa chỉ Bitcoin hậu lượng tử, chuẩn bị từ trước",
+    "TEXT": "Vào tháng Mười Hai năm 2026, các nhà phát triển Bitcoin đã đặt chữ ký hậu lượng tử làm ưu tiên. Thiết kế của họ, Waystone, đề xuất các đầu ra P2MR (BIP-360) với khóa có thể là Schnorr trên P-521, một đường cong elliptic lớn hơn, SHRINCS, một chữ ký hậu lượng tử dựa trên hàm băm (BIP-363, bản nháp), hoặc cả hai. Địa chỉ của nó sẽ bắt đầu bằng bc1z.",
+    "CARD": "Địa chỉ mới được đề xuất cho Bitcoin, chuẩn bị từ trước.",
+    "WARNING": "Các loại địa chỉ này cần một soft fork được cộng đồng Bitcoin chấp nhận. Chúng chưa được kích hoạt trên Bitcoin và không thể dùng hôm nay. Đừng bao giờ gửi tiền đến một địa chỉ được giới thiệu là hậu lượng tử.",
+    "EXAMPLE_LABEL": "Định dạng đề xuất, chỉ để minh họa. Đây không phải là địa chỉ.",
+    "OURS_TITLE": "Đóng góp của chúng tôi",
+    "OURS_TEXT": "Các bản triển khai của riêng chúng tôi, viết từ các đặc tả: Schnorr trên P-521 và SHRINCS, bằng Rust. Chúng sẽ được công bố cho cộng đồng kèm bằng chứng, theo giấy phép MIT.",
+    "SOURCES": "Nguồn: đề xuất Waystone (Delving Bitcoin, chủ đề 3789), nghiên cứu P-521 cho Bitcoin (chủ đề 3723), và các bản nháp BIP-360 và BIP-363. Các định dạng vẫn có thể thay đổi."
+  },
+  "OPEN": {
+    "TITLE": "Mã nguồn nút Bitcoin của chúng tôi",
+    "TEXT": "Mã của nút sẽ được công bố tại đây, theo giấy phép AGPL-3.0. Mã được viết bằng Rust từ các đặc tả và được kiểm thử từ năm phía.",
+    "CARD": "AGPL-3.0, viết từ các đặc tả.",
+    "POINTS_TITLE": "Cách nó được làm ra",
+    "LICENCE_TITLE": "AGPL-3.0 hoặc mới hơn",
+    "LICENCE_TEXT": "Mã của nút sẽ được công bố theo GNU Affero General Public License, phiên bản 3 hoặc bất kỳ phiên bản nào mới hơn.",
+    "WRITTEN_TITLE": "Không sao chép mã của ai",
+    "WRITTEN_TEXT": "Không sao chép mã của bất kỳ nút nào khác: chúng tôi đọc đặc tả và tự viết mã của mình.",
+    "TESTS_TITLE": "Kiểm thử từ năm phía",
+    "TESTS_TEXT": "Mỗi thay đổi đi kèm kiểm thử thuộc năm nhóm: đường đi mong đợi, đường đi bị từ chối, những gì không được thay đổi, thao tác ngược và các hệ quả gián tiếp.",
+    "MIT_TITLE": "MIT cho cộng đồng",
+    "MIT_TEXT": "Các thư viện hậu lượng tử dành cho cộng đồng sẽ được công bố theo giấy phép MIT, để bất kỳ dự án Bitcoin nào cũng có thể sử dụng."
+  },
+  "ROADMAP": {
+    "TITLE": "Lộ trình của nút Bitcoin 2050",
+    "TEXT": "Mỗi bước có tiêu chí đo được viết trước khi làm và kiểm thử thuộc năm nhóm.",
+    "CARD": "Từng bước, và đang ở đâu.",
+    "STEPS_TITLE": "Tới mainnet, từng bước một",
+    "STATE_REACHED": "Đã đạt",
+    "STATE_IN_PROGRESS": "Đang làm",
+    "STATE_PLANNED": "Dự kiến",
+    "STEPS": {
+      "N0": {
+        "TITLE": "Tự đồng bộ",
+        "TEXT": "Đồng bộ từ các peer thật, kết thúc ở tập UTXO chính xác, tiếp tục sau khi dừng đột ngột và theo đỉnh."
+      },
+      "N1": {
+        "TITLE": "mainnet dưới 10 GB",
+        "TEXT": "Khởi động từ ảnh chụp mainnet, xác thực lại lịch sử ở chế độ nền từ cùng các peer, theo đỉnh, mặc định cắt tỉa và chạy bằng một lệnh."
+      },
+      "N2": {
+        "TITLE": "Hữu ích cho thợ đào",
+        "TEXT": "Mempool và chuyển tiếp, khối nén hai chiều, mẫu khối và khai thác trên mainnet."
+      },
+      "N3": {
+        "TITLE": "Trình thông dịch của riêng chúng tôi",
+        "TEXT": "Mọi script chạy bằng trình thông dịch của riêng chúng tôi, cùng việc cô lập tiến trình."
+      },
+      "G5": {
+        "TITLE": "Khuyến nghị cho môi trường thật",
+        "TEXT": "Khi mọi bước ở trên đã đạt, với các bản dựng mà ai cũng có thể tái tạo."
+      }
+    }
+  },
+  "FAQ": {
+    "TITLE": "Câu hỏi về nút Bitcoin 2050",
+    "TEXT": "Câu trả lời ngắn cho những điều được hỏi đầu tiên.",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050 là gì?",
+      "ANSWER": "Một nút Bitcoin đầy đủ, viết bằng Rust. Từ một ảnh chụp, nó tới đỉnh của mainnet sớm hơn, và giữ nút đầy đủ dưới 10 GB đĩa."
+    },
+    "DISK": {
+      "QUESTION": "Cần bao nhiêu dung lượng đĩa?",
+      "ANSWER": "Dưới 10 GB với cấu hình mặc định, vốn cắt tỉa các khối cũ. Đặt prune bằng không và nút giữ toàn bộ chuỗi."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Tôi có thể tải nó ở đâu?",
+      "ANSWER": "Trên trang tải về. Bản phát hành đầu tiên sẽ được đăng ở đó, với các tệp cho từng nền tảng và mã băm SHA-256 của chúng; trang này cũng hướng dẫn cách khởi động nút."
+    },
+    "FIGURES": {
+      "QUESTION": "Các con số đến từ đâu?",
+      "ANSWER": "Từ các phép đo của chính dự án, trên một Apple M4 Max."
+    },
+    "QUANTUM": {
+      "QUESTION": "Hôm nay tôi có dùng được địa chỉ hậu lượng tử không?",
+      "ANSWER": "Không. Các loại địa chỉ được đề xuất cần một soft fork được cộng đồng Bitcoin chấp nhận, và chưa loại nào được kích hoạt trên Bitcoin. Chúng tôi sẽ công bố các bản triển khai kèm bằng chứng; quyết định thuộc về cộng đồng."
+    },
+    "LICENCE": {
+      "QUESTION": "Theo giấy phép nào?",
+      "ANSWER": "Mã của nút sẽ được công bố theo AGPL-3.0 hoặc bất kỳ phiên bản nào mới hơn, còn các thư viện hậu lượng tử dành cho cộng đồng theo MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Tải nút Bitcoin 2050",
+    "TEXT": "Bản phát hành đầu tiên sẽ được đăng trên trang này, gồm nút và các công cụ của nó cho từng nền tảng, kèm mã băm SHA-256 của từng tệp.",
+    "RELEASES_TITLE": "Các bản phát hành",
+    "RELEASED_ON": "Phát hành ngày {{date}}",
+    "PLATFORM": "Nền tảng",
+    "FILE": "Tệp",
+    "CHECKSUM": "SHA-256",
+    "PROGRAMS_TITLE": "Một bản phát hành gồm những gì",
+    "PROGRAMS_TEXT": "Nút, dòng lệnh của nó, một công cụ ví, một công cụ giao dịch và một lệnh để khởi động tất cả, với cú pháp bitcoin.conf quen thuộc.",
+    "PROGRAMS": {
+      "DAEMON": "Nút: đồng bộ, xác minh từng khối và phục vụ JSON-RPC.",
+      "CLI": "Gửi một lệnh tới nút đang chạy và in câu trả lời.",
+      "WALLET": "Làm việc ngoại tuyến với tệp ví: thông tin, tạo mới và xuất ra.",
+      "TX": "Tạo hoặc sửa một giao dịch thô.",
+      "WRAPPER": "Một lệnh khởi động bốn chương trình còn lại."
+    },
+    "VERIFY_TITLE": "Kiểm tra tệp trước khi chạy",
+    "VERIFY_TEXT": "Tính mã băm SHA-256 của tệp bạn đã tải và so với mã ghi kèm bản phát hành của nó: hai mã phải giống hệt nhau.",
+    "START_TITLE": "Khởi động nút",
+    "START_TEXT": "Nút đọc bitcoin.conf trong thư mục dữ liệu của nó, với cú pháp quen thuộc.",
+    "START": {
+      "RUN": "Khởi động nút trên mainnet, mặc định cắt tỉa.",
+      "FULL": "Thay vào đó giữ mọi khối.",
+      "INFO": "Cho biết nút đang ở đâu.",
+      "STOP": "Dừng nút.",
+      "HELP": "Liệt kê mọi tùy chọn."
+    },
+    "DATA_DIRECTORY": "Thư mục dữ liệu"
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Số liệu ngày {{date}}, đo trên một Apple M4 Max."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} giây",
+    "MICROSECONDS": "{{value}} µs",
+    "GIGABYTES": "{{value}} GB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}} lần",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "SNAPSHOT_START": {
+      "TITLE": "Khởi động từ ảnh chụp mainnet",
+      "HEADLINE": "Nhanh hơn {{ratio}}",
+      "DETAIL": "Ảnh chụp được tải và xác minh trong {{ours}}."
+    },
+    "MAINNET_TIP": {
+      "TITLE": "mainnet, từ ảnh chụp đến đỉnh",
+      "HEADLINE": "Nhanh hơn {{ratio}}",
+      "DETAIL": "Từ ảnh chụp đến đỉnh của mạng trong {{ours}}, từ các peer thật."
+    },
+    "PRUNED_PROFILE": {
+      "TITLE": "Cấu hình cắt tỉa",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Trạng thái UTXO, các khối gần đây mà BIP159 yêu cầu, dữ liệu hoàn tác và chỉ mục: {{stress}} khi chịu tải."
+    },
+    "UTXO_STATE": {
+      "TITLE": "Trạng thái UTXO trên mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Toàn bộ tập UTXO của mainnet, nhỏ hơn {{reduction}}."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Trên mainnet, hôm nay",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Dung lượng nút chiếm ở khối {{height}}, đo bằng du: {{state}} trạng thái và {{blocks}} khối đã cắt tỉa."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr trên P-521, của chúng tôi",
+      "HEADLINE": "{{low}} đến {{high}}",
+      "DETAIL": "Mỗi lần xác minh trên Apple M4, nhanh gấp {{openssl}} OpenSSL. Chính xác trên các vectơ của bản nháp và so với OpenSSL theo hai chiều, đã fuzz."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS, của chúng tôi",
+      "HEADLINE": "{{cases}} trường hợp",
+      "DETAIL": "Các trường hợp vi sai so với bản tham chiếu của BIP-363, không một bất đồng nào; {{signatures}} chữ ký tham chiếu được chấp nhận."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Nút Bitcoin 2050: AGPL-3.0 hoặc mới hơn. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Một dự án độc lập."
+  }
+}
