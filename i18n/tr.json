@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Bitcoin 2050 düğümü: AGPL-3.0 veya sonrası. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "Bağımsız bir proje."
+  },
+  "CONSENT": {
+    "TEXT": "Bu sitenin ziyaretlerini Google Analytics ile saymasını kabul ediyor musunuz? Çerez yerleştirir ve verileri Google'a gönderir. Kararınızı her sayfanın altından değiştirebilirsiniz.",
+    "ACCEPT": "Kabul et",
+    "REFUSE": "Reddet",
+    "CHANGE": "Çerez tercihi"
   }
 }

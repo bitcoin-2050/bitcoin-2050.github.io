@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Узел Bitcoin 2050: AGPL-3.0 или более поздняя. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "Независимый проект."
+  },
+  "CONSENT": {
+    "TEXT": "Разрешаете сайту считать посещения с помощью Google Analytics? Он сохраняет cookie и отправляет данные в Google. Изменить решение можно внизу любой страницы.",
+    "ACCEPT": "Принять",
+    "REFUSE": "Отклонить",
+    "CHANGE": "Выбор cookie"
   }
 }

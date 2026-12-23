@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "צומת Bitcoin 2050: AGPL-3.0 ומעלה. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "פרויקט עצמאי."
+  },
+  "CONSENT": {
+    "TEXT": "האם אתם מסכימים שהאתר הזה יספור ביקורים באמצעות Google Analytics? הוא שומר עוגיות ושולח את הנתונים ל־Google. אפשר לשנות את הבחירה בתחתית כל עמוד.",
+    "ACCEPT": "אישור",
+    "REFUSE": "סירוב",
+    "CHANGE": "בחירת עוגיות"
   }
 }

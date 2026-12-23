@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "一个独立项目。"
+  },
+  "CONSENT": {
+    "TEXT": "是否同意本网站使用 Google Analytics 统计访问量？它会设置 Cookie，并将数据发送给 Google。你可以在每个页面底部更改选择。",
+    "ACCEPT": "同意",
+    "REFUSE": "拒绝",
+    "CHANGE": "Cookie 选择"
   }
 }

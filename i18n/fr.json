@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Nœud Bitcoin 2050 : AGPL-3.0 ou ultérieure. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "Un projet indépendant."
+  },
+  "CONSENT": {
+    "TEXT": "Acceptez-vous que ce site compte ses visites avec Google Analytics ? Il dépose des cookies et envoie les données à Google. Vous pouvez changer d'avis en bas de chaque page.",
+    "ACCEPT": "Accepter",
+    "REFUSE": "Refuser",
+    "CHANGE": "Choix des cookies"
   }
 }

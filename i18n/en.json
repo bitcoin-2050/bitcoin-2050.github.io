@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Bitcoin 2050 node: AGPL-3.0 or later. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "An independent project."
+  },
+  "CONSENT": {
+    "TEXT": "Do you agree to this site counting its visits with Google Analytics? It places cookies and sends the data to Google. You can change your mind at the bottom of any page.",
+    "ACCEPT": "Accept",
+    "REFUSE": "Refuse",
+    "CHANGE": "Cookie choice"
   }
 }

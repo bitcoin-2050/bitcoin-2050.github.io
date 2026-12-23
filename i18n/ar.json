@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "عقدة Bitcoin 2050: AGPL-3.0 أو أحدث. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "مشروع مستقل."
+  },
+  "CONSENT": {
+    "TEXT": "هل توافق على أن يحصي هذا الموقع زياراته عبر Google Analytics؟ يضع ملفات تعريف الارتباط ويرسل البيانات إلى Google. يمكنك تغيير رأيك أسفل أي صفحة.",
+    "ACCEPT": "أوافق",
+    "REFUSE": "أرفض",
+    "CHANGE": "اختيار ملفات تعريف الارتباط"
   }
 }

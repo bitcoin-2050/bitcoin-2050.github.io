@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Nút Bitcoin 2050: AGPL-3.0 hoặc mới hơn. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "Một dự án độc lập."
+  },
+  "CONSENT": {
+    "TEXT": "Bạn có đồng ý để trang này đếm lượt truy cập bằng Google Analytics không? Công cụ này đặt cookie và gửi dữ liệu đến Google. Bạn có thể đổi ý ở cuối mỗi trang.",
+    "ACCEPT": "Đồng ý",
+    "REFUSE": "Từ chối",
+    "CHANGE": "Lựa chọn cookie"
   }
 }

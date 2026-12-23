@@ -287,5 +287,11 @@
   "FOOTER": {
     "LICENCE": "Nodo Bitcoin 2050: AGPL-3.0 o posterior. Copyright (C) 2026 Mounir R'Quiba.",
     "INDEPENDENT": "Un proyecto independiente."
+  },
+  "CONSENT": {
+    "TEXT": "¿Aceptas que este sitio cuente sus visitas con Google Analytics? Instala cookies y envía los datos a Google. Puedes cambiar de opinión al pie de cualquier página.",
+    "ACCEPT": "Aceptar",
+    "REFUSE": "Rechazar",
+    "CHANGE": "Elección de cookies"
   }
 }
