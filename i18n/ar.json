@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "العربية",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050: عقدة بيتكوين أسرع",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: عقدة بيتكوين أسرع وأخف",
     "HOME": {
-      "TITLE": "Bitcoin 2050: عقدة بيتكوين أسرع",
-      "DESCRIPTION": "Bitcoin 2050 عقدة بيتكوين أسرع مكتوبة بلغة Rust: من لقطة تصل إلى رأس سلسلة mainnet أبكر، وتبقى عقدة كاملة بأقل من 10 GB من القرص."
+      "TITLE": "Bitcoin 2050: عقدة بيتكوين أسرع وأخف",
+      "DESCRIPTION": "Bitcoin 2050 عقدة بيتكوين أسرع وأخف، مكتوبة بلغة Rust: تصل إلى رأس سلسلة mainnet أبكر، والعقدة الكاملة تشغل أقل من 10 GB من القرص."
     },
     "SPEED": {
       "TITLE": "مزامنة سريعة لعقدة بيتكوين | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "تنزيل",
     "SEE_SPEED": "شاهد السرعة",
-    "GITHUB": "Bitcoin 2050 على GitHub"
+    "GITHUB": "Bitcoin 2050 على GitHub",
+    "DOWNLOAD_PAGE": "إلى صفحة التنزيل",
+    "SEE_DISK": "شاهد كم تشغل من القرص",
+    "SEE_ROADMAP": "شاهد خارطة الطريق",
+    "SEE_CODE": "شاهد كيف صُنعت",
+    "FOLLOW_GITHUB": "تابع المشروع على GitHub"
   },
   "HOME": {
     "PILL": "مكتوب بلغة Rust",
-    "TITLE": "عقدة بيتكوين أسرع.",
+    "TITLE": "عقدة بيتكوين أسرع وأخف.",
     "SUB": "تصل إلى رأس سلسلة mainnet أبكر، وتبقى عقدة كاملة بأقل من 10 GB من القرص.",
     "STATS": {
       "MAINNET": "أسرع من اللقطة إلى رأس سلسلة mainnet",

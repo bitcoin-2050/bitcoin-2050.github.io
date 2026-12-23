@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "Bahasa Indonesia",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050: node Bitcoin yang lebih cepat",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: node Bitcoin yang lebih cepat dan lebih ringan",
     "HOME": {
-      "TITLE": "Bitcoin 2050: node Bitcoin yang lebih cepat",
-      "DESCRIPTION": "Bitcoin 2050 adalah node Bitcoin yang lebih cepat dalam Rust: dari snapshot ia mencapai ujung mainnet lebih awal dan menjaga node penuh di bawah 10 GB."
+      "TITLE": "Bitcoin 2050: node Bitcoin yang lebih cepat dan lebih ringan",
+      "DESCRIPTION": "Bitcoin 2050, node Bitcoin yang lebih cepat dan lebih ringan dalam Rust: mencapai ujung mainnet lebih awal, dan node penuh tetap di bawah 10 GB."
     },
     "SPEED": {
       "TITLE": "Sinkronisasi node Bitcoin yang cepat | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "Unduh",
     "SEE_SPEED": "Lihat kecepatannya",
-    "GITHUB": "Bitcoin 2050 di GitHub"
+    "GITHUB": "Bitcoin 2050 di GitHub",
+    "DOWNLOAD_PAGE": "Ke halaman unduhan",
+    "SEE_DISK": "Lihat ruang disk yang dipakai",
+    "SEE_ROADMAP": "Lihat peta jalan",
+    "SEE_CODE": "Lihat cara pembuatannya",
+    "FOLLOW_GITHUB": "Ikuti proyek di GitHub"
   },
   "HOME": {
     "PILL": "Ditulis dalam Rust",
-    "TITLE": "Node Bitcoin yang lebih cepat.",
+    "TITLE": "Node Bitcoin yang lebih cepat dan lebih ringan.",
     "SUB": "Mencapai ujung mainnet lebih awal dan menjaga node penuh di bawah 10 GB disk.",
     "STATS": {
       "MAINNET": "lebih cepat dari snapshot ke ujung mainnet",

@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "日本語",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050：より速いビットコインノード",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050：より速く、より軽いビットコインノード",
     "HOME": {
-      "TITLE": "Bitcoin 2050：より速いビットコインノード",
-      "DESCRIPTION": "Bitcoin 2050はRustで書かれた、より速いビットコインノードです。スナップショットからmainnetの最新ブロックに早く追いつき、10GB未満で完全なノードを保ちます。"
+      "TITLE": "Bitcoin 2050：より速く、より軽いビットコインノード",
+      "DESCRIPTION": "Bitcoin 2050は、Rustで書かれた、より速く、より軽いビットコインノードです。mainnetの最新ブロックに早く追いつき、完全なノードが10GB未満に収まります。"
     },
     "SPEED": {
       "TITLE": "ビットコインノードの高速同期 | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "ダウンロード",
     "SEE_SPEED": "速度を見る",
-    "GITHUB": "GitHubのBitcoin 2050"
+    "GITHUB": "GitHubのBitcoin 2050",
+    "DOWNLOAD_PAGE": "ダウンロードページへ",
+    "SEE_DISK": "ディスク使用量を見る",
+    "SEE_ROADMAP": "ロードマップを見る",
+    "SEE_CODE": "作り方を見る",
+    "FOLLOW_GITHUB": "GitHubでプロジェクトを追う"
   },
   "HOME": {
     "PILL": "Rustで書かれています",
-    "TITLE": "より速いビットコインノード。",
+    "TITLE": "より速く、より軽いビットコインノード。",
     "SUB": "mainnetの最新ブロックにより早く追いつき、10GB未満のディスクで完全なノードを保ちます。",
     "STATS": {
       "MAINNET": "スナップショットからmainnetの最新ブロックまで高速",

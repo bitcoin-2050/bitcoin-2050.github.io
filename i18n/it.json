@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "Italiano",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050: un nodo Bitcoin più veloce",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: un nodo Bitcoin più veloce e più leggero",
     "HOME": {
-      "TITLE": "Bitcoin 2050: un nodo Bitcoin più veloce",
-      "DESCRIPTION": "Bitcoin 2050 è un nodo Bitcoin più veloce in Rust: da uno snapshot arriva prima alla punta della mainnet e tiene un nodo completo sotto i 10 GB di disco."
+      "TITLE": "Bitcoin 2050: un nodo Bitcoin più veloce e più leggero",
+      "DESCRIPTION": "Bitcoin 2050, un nodo Bitcoin più veloce e più leggero, in Rust: arriva prima alla punta della mainnet, e il nodo completo sta sotto i 10 GB di disco."
     },
     "SPEED": {
       "TITLE": "Sincronizzazione veloce di un nodo Bitcoin | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "Scarica",
     "SEE_SPEED": "Vedi la velocità",
-    "GITHUB": "Bitcoin 2050 su GitHub"
+    "GITHUB": "Bitcoin 2050 su GitHub",
+    "DOWNLOAD_PAGE": "Vai alla pagina di download",
+    "SEE_DISK": "Vedi quanto disco occupa",
+    "SEE_ROADMAP": "Vedi la roadmap",
+    "SEE_CODE": "Vedi come è fatto",
+    "FOLLOW_GITHUB": "Segui il progetto su GitHub"
   },
   "HOME": {
     "PILL": "Scritto in Rust",
-    "TITLE": "Un nodo Bitcoin più veloce.",
+    "TITLE": "Un nodo Bitcoin più veloce e più leggero.",
     "SUB": "Arriva prima alla punta della mainnet e tiene un nodo completo sotto i 10 GB di disco.",
     "STATS": {
       "MAINNET": "più veloce dallo snapshot alla punta della mainnet",

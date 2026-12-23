@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "Français",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050 : un nœud Bitcoin plus rapide",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050 : un nœud Bitcoin plus rapide et plus léger",
     "HOME": {
-      "TITLE": "Bitcoin 2050 : un nœud Bitcoin plus rapide",
-      "DESCRIPTION": "Bitcoin 2050, un nœud Bitcoin plus rapide en Rust : depuis un instantané, il atteint plus tôt la pointe du mainnet et tient un nœud complet sous 10 Go."
+      "TITLE": "Bitcoin 2050 : un nœud Bitcoin plus rapide et plus léger",
+      "DESCRIPTION": "Bitcoin 2050, un nœud Bitcoin plus rapide et plus léger, en Rust : il atteint plus tôt la pointe du mainnet, et le nœud complet tient sous 10 Go."
     },
     "SPEED": {
       "TITLE": "Synchronisation rapide d'un nœud Bitcoin | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "Télécharger",
     "SEE_SPEED": "Voir la vitesse",
-    "GITHUB": "Bitcoin 2050 sur GitHub"
+    "GITHUB": "Bitcoin 2050 sur GitHub",
+    "DOWNLOAD_PAGE": "Aller à la page de téléchargement",
+    "SEE_DISK": "Voir la place sur le disque",
+    "SEE_ROADMAP": "Voir la feuille de route",
+    "SEE_CODE": "Voir comment il est fait",
+    "FOLLOW_GITHUB": "Suivre le projet sur GitHub"
   },
   "HOME": {
     "PILL": "Écrit en Rust",
-    "TITLE": "Un nœud Bitcoin plus rapide.",
+    "TITLE": "Un nœud Bitcoin plus rapide et plus léger.",
     "SUB": "Il atteint plus tôt la pointe du mainnet et tient un nœud complet sous 10 Go de disque.",
     "STATS": {
       "MAINNET": "plus vite de l'instantané à la pointe du mainnet",

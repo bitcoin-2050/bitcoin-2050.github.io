@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "Türkçe",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050: daha hızlı bir Bitcoin düğümü",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: daha hızlı, daha hafif bir Bitcoin düğümü",
     "HOME": {
-      "TITLE": "Bitcoin 2050: daha hızlı bir Bitcoin düğümü",
-      "DESCRIPTION": "Bitcoin 2050, Rust ile yazılmış daha hızlı bir Bitcoin düğümü: anlık görüntüden mainnet ucuna daha erken ulaşır ve tam düğümü 10 GB altında tutar."
+      "TITLE": "Bitcoin 2050: daha hızlı, daha hafif bir Bitcoin düğümü",
+      "DESCRIPTION": "Bitcoin 2050, Rust ile yazılmış daha hızlı, daha hafif bir Bitcoin düğümü: mainnet ucuna daha erken ulaşır, tam düğüm 10 GB altında kalır."
     },
     "SPEED": {
       "TITLE": "Hızlı Bitcoin düğümü senkronizasyonu | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "İndir",
     "SEE_SPEED": "Hızı görün",
-    "GITHUB": "GitHub'da Bitcoin 2050"
+    "GITHUB": "GitHub'da Bitcoin 2050",
+    "DOWNLOAD_PAGE": "İndirme sayfasına gidin",
+    "SEE_DISK": "Diskte ne kadar yer tuttuğunu görün",
+    "SEE_ROADMAP": "Yol haritasını görün",
+    "SEE_CODE": "Nasıl yapıldığını görün",
+    "FOLLOW_GITHUB": "Projeyi GitHub'da takip edin"
   },
   "HOME": {
     "PILL": "Rust ile yazıldı",
-    "TITLE": "Daha hızlı bir Bitcoin düğümü.",
+    "TITLE": "Daha hızlı, daha hafif bir Bitcoin düğümü.",
     "SUB": "Bu düğüm mainnet ucuna daha erken ulaşır ve tam bir düğümü 10 GB disk altında tutar.",
     "STATS": {
       "MAINNET": "anlık görüntüden mainnet ucuna daha hızlı",

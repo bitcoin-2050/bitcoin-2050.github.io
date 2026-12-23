@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "中文",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050：更快的比特币节点",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050：更快、更轻巧的比特币节点",
     "HOME": {
-      "TITLE": "Bitcoin 2050：更快的比特币节点",
-      "DESCRIPTION": "Bitcoin 2050 是用 Rust 编写的更快的比特币节点：从快照出发更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘，并在后台验证此前的历史。"
+      "TITLE": "Bitcoin 2050：更快、更轻巧的比特币节点",
+      "DESCRIPTION": "Bitcoin 2050 是用 Rust 编写的更快、更轻巧的比特币节点：从快照出发更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘，并验证每个区块。"
     },
     "SPEED": {
       "TITLE": "快速同步的比特币节点 | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "下载",
     "SEE_SPEED": "查看速度",
-    "GITHUB": "GitHub 上的 Bitcoin 2050"
+    "GITHUB": "GitHub 上的 Bitcoin 2050",
+    "DOWNLOAD_PAGE": "前往下载页面",
+    "SEE_DISK": "查看磁盘占用",
+    "SEE_ROADMAP": "查看路线图",
+    "SEE_CODE": "查看它是如何做成的",
+    "FOLLOW_GITHUB": "在 GitHub 上关注项目"
   },
   "HOME": {
     "PILL": "用 Rust 编写",
-    "TITLE": "更快的比特币节点。",
+    "TITLE": "更快、更轻巧的比特币节点。",
     "SUB": "更早到达 mainnet 链尖，完整节点占用不到 10 GB 磁盘。",
     "STATS": {
       "MAINNET": "从快照到 mainnet 链尖更快",

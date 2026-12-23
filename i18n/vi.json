@@ -1,10 +1,10 @@
 {
   "LANG_NAME": "Tiếng Việt",
   "META": {
-    "SHARE_IMAGE_ALT": "Bitcoin 2050: một nút Bitcoin nhanh hơn",
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: một nút Bitcoin nhanh hơn và nhẹ hơn",
     "HOME": {
-      "TITLE": "Bitcoin 2050: một nút Bitcoin nhanh hơn",
-      "DESCRIPTION": "Bitcoin 2050 là một nút Bitcoin nhanh hơn viết bằng Rust: từ một ảnh chụp, nó tới đỉnh của mainnet sớm hơn và giữ nút đầy đủ dưới 10 GB đĩa."
+      "TITLE": "Bitcoin 2050: một nút Bitcoin nhanh hơn và nhẹ hơn",
+      "DESCRIPTION": "Bitcoin 2050, một nút Bitcoin nhanh hơn và nhẹ hơn viết bằng Rust: tới đỉnh của mainnet sớm hơn, và nút đầy đủ chỉ chiếm dưới 10 GB đĩa."
     },
     "SPEED": {
       "TITLE": "Đồng bộ nút Bitcoin nhanh | Bitcoin 2050",
@@ -59,11 +59,16 @@
   "ACTIONS": {
     "DOWNLOAD": "Tải về",
     "SEE_SPEED": "Xem tốc độ",
-    "GITHUB": "Bitcoin 2050 trên GitHub"
+    "GITHUB": "Bitcoin 2050 trên GitHub",
+    "DOWNLOAD_PAGE": "Đến trang tải về",
+    "SEE_DISK": "Xem dung lượng đĩa cần dùng",
+    "SEE_ROADMAP": "Xem lộ trình",
+    "SEE_CODE": "Xem cách nó được làm ra",
+    "FOLLOW_GITHUB": "Theo dõi dự án trên GitHub"
   },
   "HOME": {
     "PILL": "Viết bằng Rust",
-    "TITLE": "Một nút Bitcoin nhanh hơn.",
+    "TITLE": "Một nút Bitcoin nhanh hơn và nhẹ hơn.",
     "SUB": "Tới đỉnh của mainnet sớm hơn và giữ nút đầy đủ dưới 10 GB đĩa.",
     "STATS": {
       "MAINNET": "nhanh hơn từ ảnh chụp tới đỉnh của mainnet",
