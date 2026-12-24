@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "수치는 어디에서 나오나요?",
-      "ANSWER": "프로젝트 자체 측정값이며, Apple M4 Max에서 측정했습니다."
+      "ANSWER": "프로젝트 자체 측정값입니다."
     },
     "QUANTUM": {
       "QUESTION": "지금 양자 내성 주소를 쓸 수 있나요?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "{{date}} 기준 수치, Apple M4 Max에서 측정."
+    "TEXT": "{{date}} 기준 수치."
   },
   "UNITS": {
     "SECONDS": "{{value}}초",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "P-521 위의 Schnorr, 자체 구현",
       "HEADLINE": "{{low}}~{{high}}",
-      "DETAIL": "Apple M4에서 검증 한 번당. OpenSSL의 {{openssl}} 속도. 초안의 벡터와 OpenSSL 양방향 비교에서 정확하며, 퍼징을 거쳤습니다."
+      "DETAIL": "검증 한 번당. OpenSSL의 {{openssl}} 속도. 초안의 벡터와 OpenSSL 양방향 비교에서 정확하며, 퍼징을 거쳤습니다."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, 자체 구현",

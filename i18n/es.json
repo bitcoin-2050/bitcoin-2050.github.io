@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "¿De dónde salen las cifras?",
-      "ANSWER": "De las propias mediciones del proyecto, en un Apple M4 Max."
+      "ANSWER": "De las propias mediciones del proyecto."
     },
     "QUANTUM": {
       "QUESTION": "¿Puedo usar hoy una dirección poscuántica?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "Cifras del {{date}}, medidas en un Apple M4 Max."
+    "TEXT": "Cifras del {{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} s",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr sobre P-521, el nuestro",
       "HEADLINE": "De {{low}} a {{high}}",
-      "DETAIL": "Por verificación en un Apple M4, {{openssl}} la velocidad de OpenSSL. Exacto con los vectores del borrador y frente a OpenSSL en ambos sentidos, con fuzzing."
+      "DETAIL": "Por verificación, {{openssl}} la velocidad de OpenSSL. Exacto con los vectores del borrador y frente a OpenSSL en ambos sentidos, con fuzzing."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, el nuestro",

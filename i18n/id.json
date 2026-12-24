@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "Dari mana angka-angkanya?",
-      "ANSWER": "Dari pengukuran proyek sendiri, di Apple M4 Max."
+      "ANSWER": "Dari pengukuran proyek sendiri."
     },
     "QUANTUM": {
       "QUESTION": "Bisakah saya memakai alamat pascakuantum hari ini?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "Angka per {{date}}, diukur di Apple M4 Max."
+    "TEXT": "Angka per {{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} dtk",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr pada P-521, buatan kami",
       "HEADLINE": "{{low}} hingga {{high}}",
-      "DETAIL": "Per verifikasi di Apple M4, {{openssl}} kecepatan OpenSSL. Tepat pada vektor draf dan terhadap OpenSSL dua arah, diuji fuzzing."
+      "DETAIL": "Per verifikasi, {{openssl}} kecepatan OpenSSL. Tepat pada vektor draf dan terhadap OpenSSL dua arah, diuji fuzzing."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, buatan kami",

@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "Các con số đến từ đâu?",
-      "ANSWER": "Từ các phép đo của chính dự án, trên một Apple M4 Max."
+      "ANSWER": "Từ các phép đo của chính dự án."
     },
     "QUANTUM": {
       "QUESTION": "Hôm nay tôi có dùng được địa chỉ hậu lượng tử không?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "Số liệu ngày {{date}}, đo trên một Apple M4 Max."
+    "TEXT": "Số liệu ngày {{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} giây",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr trên P-521, của chúng tôi",
       "HEADLINE": "{{low}} đến {{high}}",
-      "DETAIL": "Mỗi lần xác minh trên Apple M4, nhanh gấp {{openssl}} OpenSSL. Chính xác trên các vectơ của bản nháp và so với OpenSSL theo hai chiều, đã fuzz."
+      "DETAIL": "Mỗi lần xác minh, nhanh gấp {{openssl}} OpenSSL. Chính xác trên các vectơ của bản nháp và so với OpenSSL theo hai chiều, đã fuzz."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, của chúng tôi",

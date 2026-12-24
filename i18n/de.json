@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "Woher kommen die Zahlen?",
-      "ANSWER": "Aus den eigenen Messungen des Projekts, auf einem Apple M4 Max."
+      "ANSWER": "Aus den eigenen Messungen des Projekts."
     },
     "QUANTUM": {
       "QUESTION": "Kann ich heute eine Post-Quanten-Adresse nutzen?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "Zahlen vom {{date}}, auf einem Apple M4 Max gemessen."
+    "TEXT": "Zahlen vom {{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} s",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr auf P-521, unser eigenes",
       "HEADLINE": "{{low}} bis {{high}}",
-      "DETAIL": "Pro Prüfung auf einem Apple M4, {{openssl}} das Tempo von OpenSSL. Exakt auf den Vektoren des Entwurfs und gegenüber OpenSSL in beide Richtungen, gefuzzt."
+      "DETAIL": "Pro Prüfung, {{openssl}} das Tempo von OpenSSL. Exakt auf den Vektoren des Entwurfs und gegenüber OpenSSL in beide Richtungen, gefuzzt."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, unser eigenes",

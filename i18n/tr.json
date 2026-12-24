@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "Sayılar nereden geliyor?",
-      "ANSWER": "Projenin kendi ölçümlerinden, bir Apple M4 Max üzerinde."
+      "ANSWER": "Projenin kendi ölçümlerinden."
     },
     "QUANTUM": {
       "QUESTION": "Bugün kuantum sonrası bir adres kullanabilir miyim?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "{{date}} tarihli sayılar, bir Apple M4 Max üzerinde ölçüldü."
+    "TEXT": "{{date}} tarihli sayılar."
   },
   "UNITS": {
     "SECONDS": "{{value}} sn",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "P-521 üzerinde Schnorr, bizimki",
       "HEADLINE": "{{low}} ile {{high}} arası",
-      "DETAIL": "Apple M4 üzerinde doğrulama başına; OpenSSL'in {{openssl}} hızı. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir doğru, fuzzing ile."
+      "DETAIL": "Doğrulama başına; OpenSSL'in {{openssl}} hızı. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir doğru, fuzzing ile."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, bizimki",

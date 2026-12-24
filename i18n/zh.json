@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "数字从哪里来？",
-      "ANSWER": "来自项目自己的测量，在 Apple M4 Max 上测得。"
+      "ANSWER": "来自项目自己的测量。"
     },
     "QUANTUM": {
       "QUESTION": "今天可以使用抗量子地址吗？",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "{{date}} 的数字，在 Apple M4 Max 上测得。"
+    "TEXT": "{{date}} 的数字。"
   },
   "UNITS": {
     "SECONDS": "{{value}} 秒",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "P-521 上的 Schnorr，自主实现",
       "HEADLINE": "{{low}} 至 {{high}}",
-      "DETAIL": "在 Apple M4 上每次验证的耗时，速度为 OpenSSL 的 {{openssl}}。在草案向量上以及与 OpenSSL 的双向比较中完全准确，并经过模糊测试。"
+      "DETAIL": "每次验证的耗时，速度为 OpenSSL 的 {{openssl}}。在草案向量上以及与 OpenSSL 的双向比较中完全准确，并经过模糊测试。"
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS，自主实现",

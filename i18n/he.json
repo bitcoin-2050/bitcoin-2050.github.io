@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "מאיפה המספרים?",
-      "ANSWER": "מהמדידות של הפרויקט עצמו, על Apple M4 Max."
+      "ANSWER": "מהמדידות של הפרויקט עצמו."
     },
     "QUANTUM": {
       "QUESTION": "אפשר להשתמש היום בכתובת פוסט־קוונטית?",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "מספרים מ־{{date}}, שנמדדו על Apple M4 Max."
+    "TEXT": "מספרים מ־{{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} שניות",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr על P-521, משלנו",
       "HEADLINE": "{{low}} עד {{high}}",
-      "DETAIL": "לכל אימות על Apple M4, מהירות של {{openssl}} מזו של OpenSSL. מדויק על הווקטורים של הטיוטה ומול OpenSSL בשני הכיוונים, עם fuzzing."
+      "DETAIL": "לכל אימות, מהירות של {{openssl}} מזו של OpenSSL. מדויק על הווקטורים של הטיוטה ומול OpenSSL בשני הכיוונים, עם fuzzing."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, משלנו",

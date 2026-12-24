@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "数値はどこから来ていますか？",
-      "ANSWER": "プロジェクト自身の計測です。Apple M4 Max上で計測しました。"
+      "ANSWER": "プロジェクト自身の計測です。"
     },
     "QUANTUM": {
       "QUESTION": "耐量子アドレスは今使えますか？",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "{{date}}時点の数値。Apple M4 Max上で計測。"
+    "TEXT": "{{date}}時点の数値。"
   },
   "UNITS": {
     "SECONDS": "{{value}}秒",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "P-521上のSchnorr、独自実装",
       "HEADLINE": "{{low}}〜{{high}}",
-      "DETAIL": "Apple M4での検証一回あたり。OpenSSLの{{openssl}}の速さ。草案のベクタとOpenSSLとの双方向比較で正確、ファジング済み。"
+      "DETAIL": "検証一回あたり。OpenSSLの{{openssl}}の速さ。草案のベクタとOpenSSLとの双方向比較で正確、ファジング済み。"
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS、独自実装",

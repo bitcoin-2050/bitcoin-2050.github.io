@@ -406,7 +406,7 @@
     },
     "FIGURES": {
       "QUESTION": "من أين تأتي الأرقام؟",
-      "ANSWER": "من قياسات المشروع نفسه، على Apple M4 Max."
+      "ANSWER": "من قياسات المشروع نفسه."
     },
     "QUANTUM": {
       "QUESTION": "هل يمكنني استخدام عنوان لما بعد الكم اليوم؟",
@@ -480,7 +480,7 @@
     }
   },
   "FIGURES_NOTE": {
-    "TEXT": "أرقام بتاريخ {{date}}، قيست على Apple M4 Max."
+    "TEXT": "أرقام بتاريخ {{date}}."
   },
   "UNITS": {
     "SECONDS": "{{value}} ثانية",
@@ -520,7 +520,7 @@
     "P521_VERIFY": {
       "TITLE": "Schnorr على P-521، من صنعنا",
       "HEADLINE": "من {{low}} إلى {{high}}",
-      "DETAIL": "لكل عملية تحقق على Apple M4، بسرعة تبلغ {{openssl}} سرعة OpenSSL. دقيق على متجهات المسودة ومقابل OpenSSL في الاتجاهين، ومختبر بالتشويش."
+      "DETAIL": "لكل عملية تحقق، بسرعة تبلغ {{openssl}} سرعة OpenSSL. دقيق على متجهات المسودة ومقابل OpenSSL في الاتجاهين، ومختبر بالتشويش."
     },
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS، من صنعنا",
