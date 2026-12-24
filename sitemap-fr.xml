@@ -37,6 +37,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/"/>
   </url>
   <url>
@@ -55,6 +58,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/block-codec/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/block-codec/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/block-codec/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/block-codec/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/block-codec/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/block-codec/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/block-codec/"/>
   </url>
   <url>
@@ -73,6 +79,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/block-files/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/block-files/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/block-files/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/block-files/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/block-files/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/block-files/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/block-files/"/>
   </url>
   <url>
@@ -91,6 +100,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/block-template/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/block-template/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/block-template/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/block-template/"/>
   </url>
   <url>
@@ -109,6 +121,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/compact-encoding/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/compact-encoding/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/compact-encoding/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/compact-encoding/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/compact-encoding/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/compact-encoding/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/compact-encoding/"/>
   </url>
   <url>
@@ -127,6 +142,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/consensus/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/consensus/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/consensus/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/consensus/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/consensus/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/consensus/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/consensus/"/>
   </url>
   <url>
@@ -145,6 +163,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/ipc/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/ipc/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/ipc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/ipc/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/ipc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/ipc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/ipc/"/>
   </url>
   <url>
@@ -163,6 +184,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/mempool-cluster/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/mempool-cluster/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/mempool-cluster/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/mempool-cluster/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/mempool-cluster/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/mempool-cluster/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/mempool-cluster/"/>
   </url>
   <url>
@@ -181,6 +205,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/obfuscation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/obfuscation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/obfuscation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/obfuscation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/obfuscation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/obfuscation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/obfuscation/"/>
   </url>
   <url>
@@ -199,6 +226,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/p2p/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/p2p/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/p2p/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/p2p/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/p2p/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/p2p/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/p2p/"/>
   </url>
   <url>
@@ -217,6 +247,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/p521-schnorr/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/p521-schnorr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/p521-schnorr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/p521-schnorr/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/p521-schnorr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/p521-schnorr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/p521-schnorr/"/>
   </url>
   <url>
@@ -235,6 +268,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/p521-schnorr-rs/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/p521-schnorr-rs/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/p521-schnorr-rs/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/p521-schnorr-rs/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/p521-schnorr-rs/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/p521-schnorr-rs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/p521-schnorr-rs/"/>
   </url>
   <url>
@@ -253,6 +289,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/partial-archives/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/partial-archives/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/partial-archives/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/partial-archives/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/partial-archives/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/partial-archives/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/partial-archives/"/>
   </url>
   <url>
@@ -271,6 +310,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/primitives/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/primitives/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/primitives/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/primitives/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/primitives/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/primitives/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/primitives/"/>
   </url>
   <url>
@@ -289,6 +331,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/script/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/script/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/script/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/script/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/script/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/script/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/script/"/>
   </url>
   <url>
@@ -307,6 +352,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/shrincs/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/shrincs/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/shrincs/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/shrincs/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/shrincs/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/shrincs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/shrincs/"/>
   </url>
   <url>
@@ -325,6 +373,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/shrincs-rs/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/shrincs-rs/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/shrincs-rs/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/shrincs-rs/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/shrincs-rs/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/shrincs-rs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/shrincs-rs/"/>
   </url>
   <url>
@@ -343,6 +394,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/snapshot/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/snapshot/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/snapshot/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/snapshot/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/snapshot/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/snapshot/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/snapshot/"/>
   </url>
   <url>
@@ -361,6 +415,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/swiftsync/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/swiftsync/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/swiftsync/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/swiftsync/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/swiftsync/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/swiftsync/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/swiftsync/"/>
   </url>
   <url>
@@ -379,6 +436,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/utxo-store/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/utxo-store/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/utxo-store/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/utxo-store/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/utxo-store/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/utxo-store/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/utxo-store/"/>
   </url>
   <url>
@@ -397,6 +457,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/validation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/validation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/validation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/validation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/validation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/validation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/validation/"/>
   </url>
   <url>
@@ -415,6 +478,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/zmtp/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/zmtp/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/zmtp/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/zmtp/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/zmtp/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/zmtp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/zmtp/"/>
   </url>
   <url>
@@ -433,6 +499,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/crates/zstd/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/crates/zstd/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/crates/zstd/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/crates/zstd/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/crates/zstd/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/crates/zstd/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/crates/zstd/"/>
   </url>
   <url>
@@ -493,6 +562,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/"/>
   </url>
   <url>
@@ -511,6 +583,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/21-million/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/21-million/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/21-million/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/21-million/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/21-million/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/21-million/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/21-million/"/>
   </url>
   <url>
@@ -529,6 +604,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/51-percent-attack/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/51-percent-attack/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/51-percent-attack/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/51-percent-attack/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/51-percent-attack/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/51-percent-attack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/51-percent-attack/"/>
   </url>
   <url>
@@ -547,6 +625,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/address/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/address/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/address/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/address/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/address/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/address/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/address/"/>
   </url>
   <url>
@@ -565,6 +646,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/address-reuse/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/address-reuse/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/address-reuse/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/address-reuse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/address-reuse/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/address-reuse/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/address-reuse/"/>
   </url>
   <url>
@@ -583,6 +667,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/address-types/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/address-types/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/address-types/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/address-types/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/address-types/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/address-types/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/address-types/"/>
   </url>
   <url>
@@ -601,6 +688,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/airdrop/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/airdrop/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/airdrop/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/airdrop/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/airdrop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/airdrop/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/airdrop/"/>
   </url>
   <url>
@@ -619,6 +709,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/asic/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/asic/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/asic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/asic/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/asic/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/asic/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/asic/"/>
   </url>
   <url>
@@ -637,6 +730,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/assumeutxo/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/assumeutxo/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/assumeutxo/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/assumeutxo/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/assumeutxo/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/assumeutxo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/assumeutxo/"/>
   </url>
   <url>
@@ -655,6 +751,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/atomic-swap/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/atomic-swap/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/atomic-swap/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/atomic-swap/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/atomic-swap/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/atomic-swap/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/atomic-swap/"/>
   </url>
   <url>
@@ -673,6 +772,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/bip/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/bip/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/bip/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/bip/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/bip/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/bip/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/bip/"/>
   </url>
   <url>
@@ -691,6 +793,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/bitcoin/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/bitcoin/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/bitcoin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/bitcoin/"/>
   </url>
   <url>
@@ -709,6 +814,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block/"/>
   </url>
   <url>
@@ -727,6 +835,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-explorer/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-explorer/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-explorer/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-explorer/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-explorer/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-explorer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-explorer/"/>
   </url>
   <url>
@@ -745,6 +856,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-filters/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-filters/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-filters/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-filters/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-filters/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-filters/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-filters/"/>
   </url>
   <url>
@@ -763,6 +877,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-header/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-header/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-header/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-header/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-header/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-header/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-header/"/>
   </url>
   <url>
@@ -781,6 +898,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-height/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-height/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-height/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-height/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-height/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-height/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-height/"/>
   </url>
   <url>
@@ -799,6 +919,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-reward/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-reward/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-reward/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-reward/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-reward/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-reward/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-reward/"/>
   </url>
   <url>
@@ -817,6 +940,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-size/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-size/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-size/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-size/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-size/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-size/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-size/"/>
   </url>
   <url>
@@ -835,6 +961,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-template/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-template/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-template/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-template/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-template/"/>
   </url>
   <url>
@@ -853,6 +982,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/block-time/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/block-time/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/block-time/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/block-time/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/block-time/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/block-time/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/block-time/"/>
   </url>
   <url>
@@ -871,6 +1003,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/blockchain/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/blockchain/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/blockchain/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/blockchain/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/blockchain/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/blockchain/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/blockchain/"/>
   </url>
   <url>
@@ -889,6 +1024,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/cbdc/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/cbdc/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/cbdc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/cbdc/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/cbdc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/cbdc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/cbdc/"/>
   </url>
   <url>
@@ -907,6 +1045,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/censorship-resistance/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/censorship-resistance/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/censorship-resistance/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/censorship-resistance/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/censorship-resistance/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/censorship-resistance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/censorship-resistance/"/>
   </url>
   <url>
@@ -925,6 +1066,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/chain-reorganisation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/chain-reorganisation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/chain-reorganisation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/chain-reorganisation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/chain-reorganisation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/chain-reorganisation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/chain-reorganisation/"/>
   </url>
   <url>
@@ -943,6 +1087,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/change-output/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/change-output/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/change-output/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/change-output/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/change-output/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/change-output/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/change-output/"/>
   </url>
   <url>
@@ -961,6 +1108,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/child-pays-for-parent/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/child-pays-for-parent/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/child-pays-for-parent/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/child-pays-for-parent/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/child-pays-for-parent/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/child-pays-for-parent/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/child-pays-for-parent/"/>
   </url>
   <url>
@@ -979,6 +1129,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/coin-selection/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/coin-selection/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/coin-selection/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/coin-selection/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/coin-selection/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/coin-selection/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/coin-selection/"/>
   </url>
   <url>
@@ -997,6 +1150,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/coinbase-transaction/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/coinbase-transaction/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/coinbase-transaction/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/coinbase-transaction/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/coinbase-transaction/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/coinbase-transaction/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/coinbase-transaction/"/>
   </url>
   <url>
@@ -1015,6 +1171,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/coinjoin/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/coinjoin/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/coinjoin/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/coinjoin/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/coinjoin/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/coinjoin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/coinjoin/"/>
   </url>
   <url>
@@ -1033,6 +1192,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/cold-storage/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/cold-storage/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/cold-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/cold-storage/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/cold-storage/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/cold-storage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/cold-storage/"/>
   </url>
   <url>
@@ -1051,6 +1213,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/compact-blocks/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/compact-blocks/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/compact-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/compact-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/compact-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/compact-blocks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/compact-blocks/"/>
   </url>
   <url>
@@ -1069,6 +1234,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/confirmation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/confirmation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/confirmation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/confirmation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/confirmation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/confirmation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/confirmation/"/>
   </url>
   <url>
@@ -1087,6 +1255,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/consensus-rules/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/consensus-rules/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/consensus-rules/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/consensus-rules/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/consensus-rules/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/consensus-rules/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/consensus-rules/"/>
   </url>
   <url>
@@ -1105,6 +1276,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/covenants/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/covenants/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/covenants/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/covenants/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/covenants/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/covenants/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/covenants/"/>
   </url>
   <url>
@@ -1123,6 +1297,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/cryptocurrency/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/cryptocurrency/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/cryptocurrency/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/cryptocurrency/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/cryptocurrency/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/cryptocurrency/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/cryptocurrency/"/>
   </url>
   <url>
@@ -1141,6 +1318,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/custodial-wallet/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/custodial-wallet/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/custodial-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/custodial-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/custodial-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/custodial-wallet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/custodial-wallet/"/>
   </url>
   <url>
@@ -1159,6 +1339,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/decentralisation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/decentralisation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/decentralisation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/decentralisation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/decentralisation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/decentralisation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/decentralisation/"/>
   </url>
   <url>
@@ -1177,6 +1360,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/defi/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/defi/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/defi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/defi/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/defi/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/defi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/defi/"/>
   </url>
   <url>
@@ -1195,6 +1381,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/derivation-path/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/derivation-path/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/derivation-path/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/derivation-path/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/derivation-path/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/derivation-path/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/derivation-path/"/>
   </url>
   <url>
@@ -1213,6 +1402,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/descriptor/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/descriptor/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/descriptor/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/descriptor/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/descriptor/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/descriptor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/descriptor/"/>
   </url>
   <url>
@@ -1231,6 +1423,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/difficulty/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/difficulty/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/difficulty/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/difficulty/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/difficulty/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/difficulty/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/difficulty/"/>
   </url>
   <url>
@@ -1249,6 +1444,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/digital-signature/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/digital-signature/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/digital-signature/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/digital-signature/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/digital-signature/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/digital-signature/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/digital-signature/"/>
   </url>
   <url>
@@ -1267,6 +1465,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/double-spend/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/double-spend/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/double-spend/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/double-spend/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/double-spend/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/double-spend/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/double-spend/"/>
   </url>
   <url>
@@ -1285,6 +1486,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/dust/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/dust/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/dust/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/dust/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/dust/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/dust/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/dust/"/>
   </url>
   <url>
@@ -1303,6 +1507,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/ecdsa/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/ecdsa/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/ecdsa/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/ecdsa/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/ecdsa/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/ecdsa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/ecdsa/"/>
   </url>
   <url>
@@ -1321,6 +1528,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/elliptic-curve/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/elliptic-curve/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/elliptic-curve/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/elliptic-curve/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/elliptic-curve/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/elliptic-curve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/elliptic-curve/"/>
   </url>
   <url>
@@ -1339,6 +1549,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/encryption/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/encryption/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/encryption/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/encryption/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/encryption/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/encryption/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/encryption/"/>
   </url>
   <url>
@@ -1357,6 +1570,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/entropy/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/entropy/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/entropy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/entropy/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/entropy/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/entropy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/entropy/"/>
   </url>
   <url>
@@ -1375,6 +1591,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/ethereum/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/ethereum/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/ethereum/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/ethereum/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/ethereum/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/ethereum/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/ethereum/"/>
   </url>
   <url>
@@ -1393,6 +1612,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/exchange/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/exchange/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/exchange/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/exchange/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/exchange/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/exchange/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/exchange/"/>
   </url>
   <url>
@@ -1411,6 +1633,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/extended-public-key/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/extended-public-key/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/extended-public-key/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/extended-public-key/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/extended-public-key/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/extended-public-key/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/extended-public-key/"/>
   </url>
   <url>
@@ -1429,6 +1654,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/fee-rate/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/fee-rate/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/fee-rate/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/fee-rate/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/fee-rate/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/fee-rate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/fee-rate/"/>
   </url>
   <url>
@@ -1447,6 +1675,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/fork/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/fork/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/fork/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/fork/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/fork/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/fork/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/fork/"/>
   </url>
   <url>
@@ -1465,6 +1696,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/full-node/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/full-node/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/full-node/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/full-node/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/full-node/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/full-node/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/full-node/"/>
   </url>
   <url>
@@ -1483,6 +1717,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/gas/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/gas/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/gas/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/gas/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/gas/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/gas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/gas/"/>
   </url>
   <url>
@@ -1501,6 +1738,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/genesis-block/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/genesis-block/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/genesis-block/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/genesis-block/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/genesis-block/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/genesis-block/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/genesis-block/"/>
   </url>
   <url>
@@ -1519,6 +1759,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/gossip/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/gossip/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/gossip/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/gossip/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/gossip/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/gossip/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/gossip/"/>
   </url>
   <url>
@@ -1537,6 +1780,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/halving/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/halving/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/halving/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/halving/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/halving/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/halving/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/halving/"/>
   </url>
   <url>
@@ -1555,6 +1801,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/hard-fork/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/hard-fork/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/hard-fork/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/hard-fork/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/hard-fork/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/hard-fork/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/hard-fork/"/>
   </url>
   <url>
@@ -1573,6 +1822,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/hardware-wallet/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/hardware-wallet/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/hardware-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/hardware-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/hardware-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/hardware-wallet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/hardware-wallet/"/>
   </url>
   <url>
@@ -1591,6 +1843,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/hash/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/hash/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/hash/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/hash/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/hash/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/hash/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/hash/"/>
   </url>
   <url>
@@ -1609,6 +1864,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/hash-rate/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/hash-rate/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/hash-rate/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/hash-rate/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/hash-rate/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/hash-rate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/hash-rate/"/>
   </url>
   <url>
@@ -1627,6 +1885,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/hd-wallet/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/hd-wallet/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/hd-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/hd-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/hd-wallet/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/hd-wallet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/hd-wallet/"/>
   </url>
   <url>
@@ -1645,6 +1906,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/htlc/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/htlc/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/htlc/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/htlc/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/htlc/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/htlc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/htlc/"/>
   </url>
   <url>
@@ -1663,6 +1927,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/inflation/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/inflation/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/inflation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/inflation/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/inflation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/inflation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/inflation/"/>
   </url>
   <url>
@@ -1681,6 +1948,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/initial-block-download/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/initial-block-download/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/initial-block-download/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/initial-block-download/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/initial-block-download/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/initial-block-download/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/initial-block-download/"/>
   </url>
   <url>
@@ -1699,6 +1969,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/input-and-output/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/input-and-output/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/input-and-output/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/input-and-output/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/input-and-output/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/input-and-output/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/input-and-output/"/>
   </url>
   <url>
@@ -1717,6 +1990,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/inscriptions/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/inscriptions/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/inscriptions/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/inscriptions/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/inscriptions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/inscriptions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/inscriptions/"/>
   </url>
   <url>
@@ -1735,6 +2011,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/layer-2/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/layer-2/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/layer-2/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/layer-2/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/layer-2/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/layer-2/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/layer-2/"/>
   </url>
   <url>
@@ -1753,6 +2032,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/light-client/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/light-client/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/light-client/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/light-client/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/light-client/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/light-client/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/light-client/"/>
   </url>
   <url>
@@ -1771,6 +2053,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/lightning-invoice/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/lightning-invoice/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/lightning-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/lightning-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/lightning-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/lightning-invoice/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/lightning-invoice/"/>
   </url>
   <url>
@@ -1789,6 +2074,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/lightning-network/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/lightning-network/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/lightning-network/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/lightning-network/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/lightning-network/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/lightning-network/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/lightning-network/"/>
   </url>
   <url>
@@ -1807,6 +2095,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/longest-chain/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/longest-chain/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/longest-chain/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/longest-chain/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/longest-chain/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/longest-chain/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/longest-chain/"/>
   </url>
   <url>
@@ -1825,6 +2116,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/lost-coins/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/lost-coins/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/lost-coins/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/lost-coins/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/lost-coins/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/lost-coins/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/lost-coins/"/>
   </url>
   <url>
@@ -1843,6 +2137,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/mempool/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/mempool/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/mempool/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/mempool/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/mempool/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/mempool/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/mempool/"/>
   </url>
   <url>
@@ -1861,6 +2158,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/merkle-tree/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/merkle-tree/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/merkle-tree/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/merkle-tree/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/merkle-tree/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/merkle-tree/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/merkle-tree/"/>
   </url>
   <url>
@@ -1879,6 +2179,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/miner/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/miner/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/miner/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/miner/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/miner/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/miner/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/miner/"/>
   </url>
   <url>
@@ -1897,6 +2200,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/mining/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/mining/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/mining/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/mining/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/mining/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/mining/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/mining/"/>
   </url>
   <url>
@@ -1915,6 +2221,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/mining-pool/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/mining-pool/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/mining-pool/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/mining-pool/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/mining-pool/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/mining-pool/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/mining-pool/"/>
   </url>
   <url>
@@ -1933,6 +2242,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/multisig/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/multisig/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/multisig/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/multisig/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/multisig/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/multisig/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/multisig/"/>
   </url>
   <url>
@@ -1951,6 +2263,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/nft/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/nft/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/nft/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/nft/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/nft/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/nft/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/nft/"/>
   </url>
   <url>
@@ -1969,6 +2284,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/nonce/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/nonce/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/nonce/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/nonce/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/nonce/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/nonce/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/nonce/"/>
   </url>
   <url>
@@ -1987,6 +2305,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/op-return/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/op-return/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/op-return/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/op-return/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/op-return/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/op-return/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/op-return/"/>
   </url>
   <url>
@@ -2005,6 +2326,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/orphan-block/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/orphan-block/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/orphan-block/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/orphan-block/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/orphan-block/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/orphan-block/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/orphan-block/"/>
   </url>
   <url>
@@ -2023,6 +2347,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/passphrase/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/passphrase/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/passphrase/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/passphrase/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/passphrase/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/passphrase/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/passphrase/"/>
   </url>
   <url>
@@ -2041,6 +2368,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/payment-channel/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/payment-channel/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/payment-channel/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/payment-channel/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/payment-channel/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/payment-channel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/payment-channel/"/>
   </url>
   <url>
@@ -2059,6 +2389,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/peer-to-peer-network/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/peer-to-peer-network/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/peer-to-peer-network/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/peer-to-peer-network/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/peer-to-peer-network/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/peer-to-peer-network/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/peer-to-peer-network/"/>
   </url>
   <url>
@@ -2077,6 +2410,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/pool-payouts/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/pool-payouts/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/pool-payouts/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/pool-payouts/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/pool-payouts/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/pool-payouts/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/pool-payouts/"/>
   </url>
   <url>
@@ -2095,6 +2431,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/post-quantum-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/post-quantum-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/post-quantum-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/post-quantum-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/post-quantum-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/post-quantum-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/post-quantum-cryptography/"/>
   </url>
   <url>
@@ -2113,6 +2452,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/private-key/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/private-key/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/private-key/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/private-key/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/private-key/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/private-key/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/private-key/"/>
   </url>
   <url>
@@ -2131,6 +2473,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/proof-of-stake/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/proof-of-stake/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/proof-of-stake/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/proof-of-stake/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/proof-of-stake/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/proof-of-stake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/proof-of-stake/"/>
   </url>
   <url>
@@ -2149,6 +2494,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/proof-of-work/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/proof-of-work/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/proof-of-work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/proof-of-work/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/proof-of-work/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/proof-of-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/proof-of-work/"/>
   </url>
   <url>
@@ -2167,6 +2515,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/pruned-node/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/pruned-node/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/pruned-node/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/pruned-node/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/pruned-node/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/pruned-node/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/pruned-node/"/>
   </url>
   <url>
@@ -2185,6 +2536,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/psbt/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/psbt/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/psbt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/psbt/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/psbt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/psbt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/psbt/"/>
   </url>
   <url>
@@ -2203,6 +2557,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/public-key/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/public-key/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/public-key/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/public-key/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/public-key/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/public-key/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/public-key/"/>
   </url>
   <url>
@@ -2221,6 +2578,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/public-key-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/public-key-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/public-key-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/public-key-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/public-key-cryptography/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/public-key-cryptography/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/public-key-cryptography/"/>
   </url>
   <url>
@@ -2239,6 +2599,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/quantum-computer/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/quantum-computer/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/quantum-computer/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/quantum-computer/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/quantum-computer/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/quantum-computer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/quantum-computer/"/>
   </url>
   <url>
@@ -2257,6 +2620,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/relay-policy/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/relay-policy/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/relay-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/relay-policy/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/relay-policy/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/relay-policy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/relay-policy/"/>
   </url>
   <url>
@@ -2275,6 +2641,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/replace-by-fee/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/replace-by-fee/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/replace-by-fee/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/replace-by-fee/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/replace-by-fee/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/replace-by-fee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/replace-by-fee/"/>
   </url>
   <url>
@@ -2293,6 +2662,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/satoshi/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/satoshi/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/satoshi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/satoshi/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/satoshi/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/satoshi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/satoshi/"/>
   </url>
   <url>
@@ -2311,6 +2683,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/satoshi-nakamoto/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/satoshi-nakamoto/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/satoshi-nakamoto/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/satoshi-nakamoto/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/satoshi-nakamoto/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/satoshi-nakamoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/satoshi-nakamoto/"/>
   </url>
   <url>
@@ -2329,6 +2704,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/scams/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/scams/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/scams/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/scams/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/scams/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/scams/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/scams/"/>
   </url>
   <url>
@@ -2347,6 +2725,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/schnorr-signature/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/schnorr-signature/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/schnorr-signature/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/schnorr-signature/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/schnorr-signature/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/schnorr-signature/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/schnorr-signature/"/>
   </url>
   <url>
@@ -2365,6 +2746,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/script/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/script/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/script/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/script/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/script/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/script/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/script/"/>
   </url>
   <url>
@@ -2383,6 +2767,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/seed-phrase/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/seed-phrase/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/seed-phrase/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/seed-phrase/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/seed-phrase/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/seed-phrase/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/seed-phrase/"/>
   </url>
   <url>
@@ -2401,6 +2788,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/segwit/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/segwit/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/segwit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/segwit/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/segwit/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/segwit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/segwit/"/>
   </url>
   <url>
@@ -2419,6 +2809,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/sha-256/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/sha-256/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/sha-256/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/sha-256/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/sha-256/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/sha-256/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/sha-256/"/>
   </url>
   <url>
@@ -2437,6 +2830,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/sidechain/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/sidechain/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/sidechain/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/sidechain/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/sidechain/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/sidechain/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/sidechain/"/>
   </url>
   <url>
@@ -2455,6 +2851,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/silent-payments/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/silent-payments/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/silent-payments/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/silent-payments/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/silent-payments/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/silent-payments/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/silent-payments/"/>
   </url>
   <url>
@@ -2473,6 +2872,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/smart-contract/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/smart-contract/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/smart-contract/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/smart-contract/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/smart-contract/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/smart-contract/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/smart-contract/"/>
   </url>
   <url>
@@ -2491,6 +2893,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/soft-fork/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/soft-fork/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/soft-fork/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/soft-fork/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/soft-fork/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/soft-fork/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/soft-fork/"/>
   </url>
   <url>
@@ -2509,6 +2914,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/solo-mining/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/solo-mining/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/solo-mining/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/solo-mining/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/solo-mining/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/solo-mining/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/solo-mining/"/>
   </url>
   <url>
@@ -2527,6 +2935,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/stablecoin/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/stablecoin/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/stablecoin/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/stablecoin/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/stablecoin/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/stablecoin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/stablecoin/"/>
   </url>
   <url>
@@ -2545,6 +2956,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/stratum/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/stratum/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/stratum/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/stratum/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/stratum/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/stratum/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/stratum/"/>
   </url>
   <url>
@@ -2563,6 +2977,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/sybil-attack/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/sybil-attack/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/sybil-attack/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/sybil-attack/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/sybil-attack/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/sybil-attack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/sybil-attack/"/>
   </url>
   <url>
@@ -2581,6 +2998,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/taproot/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/taproot/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/taproot/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/taproot/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/taproot/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/taproot/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/taproot/"/>
   </url>
   <url>
@@ -2599,6 +3019,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/testnet/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/testnet/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/testnet/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/testnet/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/testnet/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/testnet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/testnet/"/>
   </url>
   <url>
@@ -2617,6 +3040,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/timelock/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/timelock/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/timelock/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/timelock/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/timelock/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/timelock/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/timelock/"/>
   </url>
   <url>
@@ -2635,6 +3061,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/token/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/token/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/token/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/token/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/token/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/token/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/token/"/>
   </url>
   <url>
@@ -2653,6 +3082,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/tor/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/tor/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/tor/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/tor/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/tor/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/tor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/tor/"/>
   </url>
   <url>
@@ -2671,6 +3103,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/transaction/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/transaction/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/transaction/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/transaction/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/transaction/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/transaction/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/transaction/"/>
   </url>
   <url>
@@ -2689,6 +3124,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/transaction-batching/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/transaction-batching/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/transaction-batching/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/transaction-batching/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/transaction-batching/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/transaction-batching/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/transaction-batching/"/>
   </url>
   <url>
@@ -2707,6 +3145,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/transaction-fee/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/transaction-fee/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/transaction-fee/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/transaction-fee/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/transaction-fee/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/transaction-fee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/transaction-fee/"/>
   </url>
   <url>
@@ -2725,6 +3166,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/transaction-id/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/transaction-id/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/transaction-id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/transaction-id/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/transaction-id/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/transaction-id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/transaction-id/"/>
   </url>
   <url>
@@ -2743,6 +3187,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/trustless/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/trustless/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/trustless/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/trustless/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/trustless/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/trustless/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/trustless/"/>
   </url>
   <url>
@@ -2761,6 +3208,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/utxo/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/utxo/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/utxo/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/utxo/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/utxo/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/utxo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/utxo/"/>
   </url>
   <url>
@@ -2779,6 +3229,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/utxo-set/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/utxo-set/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/utxo-set/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/utxo-set/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/utxo-set/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/utxo-set/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/utxo-set/"/>
   </url>
   <url>
@@ -2797,6 +3250,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/virtual-byte/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/virtual-byte/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/virtual-byte/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/virtual-byte/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/virtual-byte/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/virtual-byte/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/virtual-byte/"/>
   </url>
   <url>
@@ -2815,6 +3271,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/wallet/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/wallet/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/wallet/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/wallet/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/wallet/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/wallet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/wallet/"/>
   </url>
   <url>
@@ -2833,6 +3292,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/glossary/zero-knowledge-proof/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/glossary/zero-knowledge-proof/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/glossary/zero-knowledge-proof/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/glossary/zero-knowledge-proof/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/glossary/zero-knowledge-proof/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/glossary/zero-knowledge-proof/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/glossary/zero-knowledge-proof/"/>
   </url>
   <url>
