@@ -4,15 +4,15 @@
     "SHARE_IMAGE_ALT": "Bitcoin 2050: un nodo Bitcoin más rápido y más ligero",
     "HOME": {
       "TITLE": "Bitcoin 2050: un nodo Bitcoin más rápido y más ligero",
-      "DESCRIPTION": "Bitcoin 2050, un nodo Bitcoin más rápido y más ligero, en Rust: llega antes a la punta de mainnet y el nodo completo ocupa menos de 10 GB de disco."
+      "DESCRIPTION": "Bitcoin 2050, un nodo Bitcoin más rápido y más ligero, en Rust: llega antes a la punta de mainnet y el nodo completo ocupa menos de 10 GB de disco."
     },
     "SPEED": {
       "TITLE": "Sincronización rápida de un nodo Bitcoin | Bitcoin 2050",
       "DESCRIPTION": "La velocidad del nodo Bitcoin 2050 en mainnet: de la instantánea a la punta de la red, y la instantánea cargada, cada medida tomada con los mismos datos."
     },
     "DISK": {
-      "TITLE": "Nodo Bitcoin completo en menos de 10 GB | Bitcoin 2050",
-      "DESCRIPTION": "Bitcoin 2050 mantiene un nodo Bitcoin completo en menos de 10 GB de disco: un estado UTXO compacto, poda por defecto y toda la cadena cuando la pidas."
+      "TITLE": "Nodo Bitcoin completo en menos de 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 mantiene un nodo Bitcoin completo en menos de 10 GB de disco: un estado UTXO compacto, poda por defecto y toda la cadena cuando la pidas."
     },
     "MINERS": {
       "TITLE": "Nodo Bitcoin para mineros | Bitcoin 2050",
@@ -20,7 +20,7 @@
     },
     "WALLET": {
       "TITLE": "Un monedero Bitcoin en el nodo | Bitcoin 2050",
-      "DESCRIPTION": "El nodo Bitcoin 2050 tiene su propio monedero: descriptores estándar, los cuatro tipos de direcciones estándar y lectura de ficheros de monedero antiguos."
+      "DESCRIPTION": "El nodo Bitcoin 2050 tiene su propio monedero: descriptores estándar, los cuatro tipos de direcciones estándar y lectura de archivos de monedero antiguos."
     },
     "QUANTUM": {
       "TITLE": "Direcciones Bitcoin poscuánticas | Bitcoin 2050",
@@ -28,15 +28,15 @@
     },
     "OPEN": {
       "TITLE": "Código fuente del nodo Bitcoin 2050, en Rust",
-      "DESCRIPTION": "El código del nodo Bitcoin 2050, escrito en Rust a partir de las especificaciones, se publicará bajo AGPL-3.0. Cada cambio se prueba en cinco familias."
+      "DESCRIPTION": "El código del nodo Bitcoin 2050, escrito en Rust a partir de las especificaciones, se publicará bajo AGPL-3.0. Cada cambio lleva cinco familias de pruebas."
     },
     "ROADMAP": {
       "TITLE": "Hoja de ruta del nodo Bitcoin 2050",
-      "DESCRIPTION": "La hoja de ruta del nodo Bitcoin 2050, paso a paso: sincronizarse solo, mainnet en menos de 10 GB, minería en mainnet y después nuestro intérprete."
+      "DESCRIPTION": "La hoja de ruta del nodo Bitcoin 2050, paso a paso: sincronizarse solo, mainnet en menos de 10 GB, minería en mainnet y después nuestro intérprete."
     },
     "DOWNLOAD": {
       "TITLE": "Descargar el nodo Bitcoin 2050",
-      "DESCRIPTION": "Descarga el nodo Bitcoin 2050: qué hace cada programa, cómo comprobar un fichero con su suma SHA-256, cómo arrancar el nodo y dónde guarda sus datos."
+      "DESCRIPTION": "Descarga el nodo Bitcoin 2050: qué hace cada programa, cómo comprobar un archivo con su suma SHA-256, cómo arrancar el nodo y dónde guarda sus datos."
     }
   },
   "HEADER": {
@@ -71,14 +71,14 @@
   "HOME": {
     "PILL": "Escrito en Rust",
     "TITLE": "Un nodo Bitcoin más rápido y más ligero.",
-    "SUB": "Llega antes a la punta de mainnet y mantiene un nodo completo en menos de 10 GB de disco.",
+    "SUB": "Llega antes a la punta de mainnet y mantiene un nodo completo en menos de 10 GB de disco.",
     "STATS": {
       "MAINNET": "más rápido de la instantánea a la punta de mainnet",
       "SNAPSHOT": "más rápido al cargar la instantánea de mainnet",
       "DISK": "un nodo Bitcoin completo en mainnet",
-      "UTXO": "estado UTXO más pequeño en mainnet",
+      "UTXO": "menos espacio para el estado UTXO de mainnet",
       "VERSUS": "{{ours}} frente a {{theirs}}",
-      "DISK_DETAIL": "podado por defecto, menos de 10 GB"
+      "DISK_DETAIL": "podado por defecto, menos de 10 GB"
     },
     "COMPARE_LINK": "Todas las comparaciones, medida a medida",
     "TOPICS_TITLE": "Saber más",
@@ -98,80 +98,80 @@
       "SMALLER_ONLY": "más pequeño"
     },
     "WHY": {
-      "TITLE": "Por qué un nodo nuevo tarda",
-      "P1": "Un nodo nuevo no se fía de nadie. Encuentra otros nodos, recibe la cadena y comprueba cada pago desde el primer bloque. Casi todo ese tiempo no se va en la red. Se va en las firmas, y en encontrar, para cada pago, la moneda que gasta."
+      "TITLE": "El trabajo de un nodo nuevo",
+      "P1": "Un nodo nuevo encuentra otros nodos, recibe la cadena y comprueba cada pago desde el primer bloque. La red ocupa una parte pequeña de ese tiempo. La mayor parte se va en las firmas y en encontrar la moneda que gasta cada pago."
     },
     "SNAPSHOT": {
-      "TITLE": "Qué cambia una instantánea",
-      "P1": "Una instantánea es un archivo con todas las monedas que existen en un bloque. El nodo la lee, calcula su huella y la compara con la que está escrita en el programa. Si una sola moneda difiere, el archivo se rechaza: por eso no importa quién te lo dio.",
-      "P2": "Después el nodo sigue la red y comprueba el pasado que hay detrás, desde el primer bloque. Cuando termina, ha calculado por sí mismo las mismas monedas y ya no le debe nada al archivo."
+      "TITLE": "Arranque desde una instantánea",
+      "P1": "Una instantánea es un archivo con todas las monedas que existen en un bloque. El nodo la lee, calcula su huella y la compara con la que está escrita en el programa. Si una sola moneda difiere, el archivo se rechaza, así que puede venir de cualquier parte.",
+      "P2": "Después el nodo sigue la red y comprueba en segundo plano los bloques anteriores, desde el primero. Al final ha calculado por sí mismo las mismas monedas."
     },
     "SAVED": {
-      "TITLE": "Dónde se gana el tiempo",
-      "CORES_TITLE": "Todos los núcleos trabajan",
+      "TITLE": "El origen de la velocidad",
+      "CORES_TITLE": "Comprobaciones en paralelo",
       "CORES_TEXT": "Los bloques se comprueban en paralelo. Solo las monedas esperan su turno, porque un bloque gasta lo que creó el anterior.",
-      "AHEAD_TITLE": "El disco se lee por adelantado",
+      "AHEAD_TITLE": "Lecturas por adelantado",
       "AHEAD_TEXT": "El nodo conoce los bloques siguientes antes de necesitarlos. Va a buscar sus monedas mientras trabaja en el actual.",
       "WRITES_TITLE": "Menos escrituras",
       "WRITES_TEXT": "La mayoría de las monedas se gastan poco después de crearse. Mientras tanto se quedan en memoria, y muchas nunca llegan al disco.",
-      "SCRIPTS_TITLE": "Un atajo para los pagos habituales",
-      "SCRIPTS_TEXT": "Casi todos los pagos tienen una de unas pocas formas. Esas se comprueban directamente, y el resto pasa por el intérprete."
+      "SCRIPTS_TITLE": "Comprobación directa de los pagos habituales",
+      "SCRIPTS_TEXT": "Casi todos los pagos siguen unas pocas formas. Esas se comprueban directamente, y el resto pasa por el intérprete."
     },
     "MEASURED": {
-      "TITLE": "Cómo se mide",
-      "P1": "Los dos programas funcionan en la misma máquina, a partir del mismo archivo, y se detienen en el último bloque de mainnet. Los bloques vienen de pares reales. La tabla dice lo que dijo el reloj, y nada más.",
-      "P2": "Tu máquina dará otras cifras. Lo que más cuenta es el disco, luego el número de núcleos y luego tu conexión. Con un viejo disco de platos, cualquier nodo es lento."
+      "TITLE": "Método de medida",
+      "P1": "Los dos programas funcionan en una misma máquina, a partir del mismo archivo, y se detienen en el último bloque de mainnet. Los bloques vienen de pares reales. La tabla da el tiempo transcurrido.",
+      "P2": "Las cifras cambian de una máquina a otra. Lo que más cuenta es el disco, después el número de núcleos y después la conexión. Un viejo disco mecánico hace lento cualquier nodo."
     }
   },
   "DISK": {
-    "TITLE": "Un nodo Bitcoin completo en menos de 10 GB",
-    "TEXT": "Un estado UTXO compacto, una tabla de scripts compartida y la poda por defecto mantienen el nodo pequeño. Pon prune a cero y guarda toda la cadena.",
-    "CARD": "Un nodo completo en menos de 10 GB, podado por defecto.",
+    "TITLE": "Un nodo Bitcoin completo en menos de 10 GB",
+    "TEXT": "Un estado UTXO compacto, una tabla de scripts compartida y la poda por defecto mantienen el nodo pequeño. Con prune a cero, guarda toda la cadena.",
+    "CARD": "Un nodo completo en menos de 10 GB, podado por defecto.",
     "FIGURES_TITLE": "Medido en disco",
     "KEEPS": {
-      "TITLE": "Qué guarda un nodo",
-      "P1": "Todo está en una sola carpeta, el directorio de datos. Cuatro cosas ocupan sitio en ella:",
+      "TITLE": "Contenido del directorio de datos",
+      "P1": "Todo está en una sola carpeta, el directorio de datos, que contiene:",
       "COINS_TITLE": "Las monedas",
-      "COINS_TEXT": "Todas las monedas que existen y que nadie ha gastado todavía. Es lo que el nodo necesita para juzgar un pago nuevo, y es la parte más grande.",
+      "COINS_TEXT": "Todas las monedas que existen y que nadie ha gastado todavía. El nodo las necesita para comprobar un pago nuevo, y son la parte más grande.",
       "BLOCKS_TITLE": "Los bloques recientes",
-      "BLOCKS_TEXT": "Para los nodos que van un poco atrasados, y para el tuyo, si la cadena cambia de opinión sobre los últimos.",
-      "UNDO_TITLE": "Lo que deshace un bloque",
-      "UNDO_TEXT": "Cuando dos mineros encuentran un bloque a la vez, uno de los dos se abandona. El nodo tiene que poder volver atrás.",
+      "BLOCKS_TEXT": "Sirven a los nodos que van un poco atrasados, y al tuyo cuando se sustituyen los últimos bloques de la cadena.",
+      "UNDO_TITLE": "Datos para deshacer",
+      "UNDO_TEXT": "Cuando dos mineros encuentran un bloque a la vez, uno de los dos se abandona, y el nodo tiene que deshacerlo.",
       "WALLETS_TITLE": "Tus monederos",
-      "WALLETS_TEXT": "Son pequeños, y son lo único que merece una copia. Lo demás se puede descargar otra vez."
+      "WALLETS_TEXT": "Son pequeños. Haz una copia, porque todo lo demás se puede descargar otra vez."
     },
     "PRUNING": {
-      "TITLE": "Qué es la poda",
-      "P1": "Para comprobar un bloque nuevo, un nodo necesita las monedas que existen hoy, no los bloques viejos. Así que comprueba cada bloque, toma lo que necesita y lo borra más tarde. Eso es la poda, y un nodo podado lo comprueba todo.",
-      "P2": "Lo que no puede hacer es darte un bloque viejo, ni encontrar un pago antiguo por su huella. Y un bloque borrado no vuelve solo."
+      "TITLE": "Poda",
+      "P1": "Para comprobar un bloque nuevo, un nodo solo necesita las monedas que existen hoy. Comprueba cada bloque, actualiza su lista de monedas y más tarde borra el bloque. Un nodo podado hace las mismas comprobaciones que cualquier otro nodo completo.",
+      "P2": "Un nodo podado no puede darte un bloque antiguo ni encontrar un pago antiguo por su huella. Para recuperar los bloques borrados tiene que descargar otra vez la cadena."
     },
     "CHOOSE": {
       "TITLE": "Elige cuánto guardar",
-      "P1": "Una sola opción decide. Con un número, el nodo guarda esa cantidad de MiB de bloques.",
-      "DEFAULT": "Solo los bloques recientes: lo predeterminado.",
+      "P1": "Lo fija la opción prune. Con un número, el nodo guarda esa cantidad de MiB de bloques.",
+      "DEFAULT": "Solo los bloques recientes, el valor por defecto.",
       "MORE": "Varias semanas más de bloques.",
       "ALL": "Todos los bloques desde el primero.",
       "INDEX": "Todos los bloques, y un índice para encontrar cualquier pago."
     },
     "SMALL": {
-      "TITLE": "Cómo se reducen las monedas",
-      "SCRIPTS_TITLE": "Los scripts pierden lo que se repite",
-      "SCRIPTS_TEXT": "Casi todas las monedas están bloqueadas de una de unas pocas maneras. Solo se escribe la parte que cambia.",
-      "SHARED_TITLE": "Lo que comparten muchas monedas se escribe una vez",
-      "SHARED_TEXT": "Un script que vuelve una y otra vez va a una tabla común.",
-      "YOUNG_TITLE": "Las monedas jóvenes esperan en memoria",
-      "YOUNG_TEXT": "Muchas se gastan antes de que hubiera que escribirlas."
+      "TITLE": "Almacenamiento de las monedas",
+      "SCRIPTS_TITLE": "Scripts cortos",
+      "SCRIPTS_TEXT": "Casi todas las monedas se cierran de unas pocas maneras. Solo se escribe la parte que cambia.",
+      "SHARED_TITLE": "Una tabla común",
+      "SHARED_TEXT": "Un script que se usa una y otra vez va a una tabla común.",
+      "YOUNG_TITLE": "Monedas recientes en memoria",
+      "YOUNG_TEXT": "Muchas se gastan antes de que haya que escribirlas."
     },
     "ROOM": {
-      "TITLE": "El sitio que pide el primer arranque",
-      "P1": "Tras arrancar desde una instantánea, el nodo comprueba el pasado en segundo plano. Mientras tanto hay dos conjuntos de monedas en el disco: el de hoy y el del pasado, que crece. Deja sitio para los dos. El segundo desaparece cuando termina la comprobación, y el archivo de la instantánea puede irse en cuanto se ha cargado."
+      "TITLE": "Espacio para el primer arranque",
+      "P1": "Tras arrancar desde una instantánea, el nodo comprueba en segundo plano los bloques anteriores. Durante esa comprobación hay en el disco dos conjuntos de monedas, el actual y el que se está reconstruyendo. Deja sitio para los dos. El segundo se borra al final, y puedes borrar el archivo de la instantánea en cuanto se haya cargado."
     }
   },
   "MINERS": {
     "TITLE": "Un nodo Bitcoin para mineros",
     "TEXT": "Lo que el software de minería espera de un nodo: plantillas de bloque y su envío, pools Stratum y el aviso de cada bloque nuevo.",
     "CARD": "Plantillas de bloque, pools Stratum, avisos ZMQ.",
-    "POINTS_TITLE": "A qué se conecta el software de minería",
+    "POINTS_TITLE": "Interfaces para el software de minería",
     "TEMPLATES_TITLE": "getblocktemplate y submitblock",
     "TEMPLATES_TEXT": "Las plantillas de bloque y el envío de bloques responden como espera el software de minería.",
     "STRATUM_TITLE": "Pools Stratum",
@@ -180,35 +180,35 @@
     "ZMQ_TEXT": "Los bloques y las transacciones nuevas se anuncian por ZMQ.",
     "WAY": {
       "TITLE": "Del nodo a las máquinas",
-      "STEP1": "El nodo elige los pagos que más pagan y construye un bloque a su alrededor.",
+      "STEP1": "El nodo elige los pagos con las comisiones más altas y construye un bloque con ellos.",
       "STEP2": "Tu software de pool lo toma, añade el pago que te recompensa y reparte el trabajo entre las máquinas.",
       "STEP3": "Una máquina encuentra el número correcto, y el software devuelve el bloque.",
       "STEP4": "El nodo lo comprueba y lo anuncia a la red al instante."
     },
     "TIME": {
-      "TITLE": "Lo que un minero compra es tiempo",
-      "P1": "Cuando otro encuentra un bloque, tus máquinas trabajan para nada hasta que tienen trabajo nuevo. Una parte de ese retraso es la red, y otra es el nodo que prepara el bloque siguiente. El nuestro mantiene en todo momento los pagos en su mejor orden, así que queda poco por hacer cuando llega un bloque.",
-      "P2": "Por el socket IPC, tu software puede pedir primero un bloque vacío, para mantener ocupadas las máquinas, y el completo justo después. También se le avisa cuando las comisiones han crecido lo bastante para que merezca la pena cambiar, sin preguntar una y otra vez."
+      "TITLE": "El tiempo entre dos bloques",
+      "P1": "Cuando otro encuentra un bloque, tus máquinas trabajan en vano hasta que reciben trabajo nuevo. Una parte de ese retraso viene de la red, y otra del nodo que prepara el bloque siguiente. El nuestro mantiene en todo momento los pagos en su mejor orden, así que queda poco por hacer cuando llega un bloque.",
+      "P2": "Por el socket IPC, tu software puede pedir primero un bloque vacío, para mantener ocupadas las máquinas, y el completo justo después. El nodo también le avisa cuando las comisiones han crecido lo bastante para justificar un bloque nuevo."
     },
     "PAYMENTS": {
-      "TITLE": "Qué pagos entran",
-      "P1": "Los que más pagan por el sitio que ocupan, junto con aquellos de los que dependen. Un pago que paga poco puede merecer la pena, porque otro que lo gasta paga por los dos. El nodo los mira como un grupo."
+      "TITLE": "Elección de los pagos",
+      "P1": "El nodo elige los pagos con la comisión más alta para el espacio que ocupan, junto con aquellos de los que dependen. Un pago con una comisión baja se incluye cuando otro que lo gasta paga lo suficiente por los dos."
     },
     "COMMANDS": {
-      "TITLE": "Pruébalo",
-      "P1": "Los comandos habituales responden, tanto en la línea de comandos como desde tus programas.",
-      "INFO": "Muestra dónde está el nodo.",
+      "TITLE": "Comandos",
+      "P1": "Los comandos habituales funcionan en la línea de comandos y desde tus programas.",
+      "INFO": "Muestra en qué punto está el nodo.",
       "TEMPLATE": "Pide un bloque en el que trabajar.",
       "SOCKET": "Abre el socket para el software de minería.",
       "NEWS": "Anuncia cada bloque nuevo."
     },
     "BEFORE": {
       "TITLE": "Antes de minar",
-      "TIP_TITLE": "Deja que el nodo llegue",
-      "TIP_TEXT": "Mientras va atrasado, o sin ningún par, se niega a dar trabajo: un bloque puesto sobre uno viejo no vale nada.",
+      "TIP_TITLE": "Espera a la sincronización",
+      "TIP_TEXT": "Mientras el nodo va atrasado, o no tiene ningún par, se niega a dar trabajo, porque un bloque construido sobre uno viejo sería rechazado.",
       "ADDRESS_TITLE": "Comprueba tu dirección",
-      "ADDRESS_TEXT": "El nodo no la conoce. Es tu software quien la escribe en el bloque: mírala allí.",
-      "WAIT_TITLE": "Ten paciencia con la recompensa",
+      "ADDRESS_TEXT": "Tu software escribe en el bloque la dirección de cobro, y el nodo no la comprueba. Verifícala en tu software.",
+      "WAIT_TITLE": "Plazo antes de gastar la recompensa",
       "WAIT_TEXT": "La red solo te deja gastarla después de cien bloques más."
     }
   },
@@ -216,129 +216,129 @@
     "TITLE": "Un monedero Bitcoin integrado en el nodo",
     "TEXT": "El nodo tiene su propio monedero, escrito desde cero, con los comandos de monedero habituales.",
     "CARD": "Su propio monedero, con descriptores estándar.",
-    "POINTS_TITLE": "Qué contiene el monedero",
+    "POINTS_TITLE": "Funciones del monedero",
     "DESCRIPTORS_TITLE": "Descriptores estándar",
     "DESCRIPTORS_TEXT": "Cada monedero está hecho de descriptores de salida estándar, que lista e importa.",
     "ADDRESSES_TITLE": "Las direcciones estándar",
     "ADDRESSES_TEXT": "Direcciones heredadas, SegWit anidadas, SegWit nativas y Taproot, cada una desde su descriptor.",
-    "LEGACY_TITLE": "Ficheros de monedero antiguos",
-    "LEGACY_TEXT": "La herramienta de monedero lee los ficheros de monedero antiguos y los exporta, para traer los monederos existentes.",
+    "LEGACY_TITLE": "Archivos de monedero antiguos",
+    "LEGACY_TEXT": "La herramienta de monedero lee los archivos de monedero antiguos y los exporta, para traer los monederos existentes.",
     "FIRST": {
-      "TITLE": "Crearlo, recibir, enviar",
+      "TITLE": "Crear, recibir, enviar",
       "P1": "Cuatro comandos cubren la vida normal de un monedero.",
       "CREATE": "Crea un monedero llamado savings.",
-      "ADDRESS": "Da una dirección nueva: toma una para cada pago que esperes.",
+      "ADDRESS": "Da una dirección nueva: usa una distinta para cada pago que esperes.",
       "BALANCE": "Dice lo que tienes y lo que está en camino.",
       "SEND": "Paga, a la tasa de comisión que elijas."
     },
     "SAFE": {
-      "TITLE": "Mantenlo a salvo",
+      "TITLE": "Copia de seguridad y contraseña",
       "COPY_TITLE": "Haz una copia",
-      "COPY_TEXT": "Las claves están en un solo archivo, en tu disco y en ningún otro sitio. Nadie puede devolvértelas. Guarda una copia en otro lugar que no sea este ordenador.",
+      "COPY_TEXT": "Las claves están en un solo archivo de tu disco, y nadie puede devolvértelas. Guarda una copia en otro aparato.",
       "PASSWORD_TITLE": "Ponle una contraseña",
-      "PASSWORD_TEXT": "Las claves quedan entonces cifradas en el disco, y el monedero solo se abre durante el tiempo que pidas. Si olvidas la contraseña, las monedas se pierden.",
+      "PASSWORD_TEXT": "Las claves quedan cifradas en el disco, y el monedero solo se abre durante el tiempo que pidas. Si olvidas la contraseña, las monedas se pierden.",
       "RECENT_TITLE": "Cópialo a menudo en un nodo podado",
-      "RECENT_TEXT": "El monedero busca sus pagos en los bloques que quedan. Una copia demasiado vieja pide bloques que el nodo ya ha borrado."
+      "RECENT_TEXT": "El monedero busca sus pagos en los bloques que quedan. Una copia demasiado vieja necesita bloques que el nodo ya ha borrado."
     },
     "OWN": {
-      "TITLE": "Por qué usar tu propio nodo",
-      "P1": "Un monedero que pregunta al servidor de otro le dice qué direcciones son tuyas, y se cree lo que responde. Aquí tu nodo ha comprobado cada bloque por sí mismo. Sabe lo que has recibido, y nadie más tiene por qué saberlo."
+      "TITLE": "Privacidad con tu propio nodo",
+      "P1": "Un monedero que depende del servidor de otro le dice qué direcciones son tuyas y tiene que creer lo que responde. Con tu propio nodo, el saldo sale de bloques que el nodo ha comprobado por sí mismo, y tus direcciones se quedan en tu ordenador."
     },
     "LIMITS": {
-      "TITLE": "Lo que deja fuera",
-      "P1": "No hay ventana en la que hacer clic: todo pasa por la línea de comandos o por tus propios programas. No firma con un monedero físico, ni sube la comisión de un pago ya enviado. Elige bien la comisión, o espera."
+      "TITLE": "Límites",
+      "P1": "El monedero no tiene interfaz gráfica: se usa desde la línea de comandos o desde tus propios programas. No admite monederos físicos y no puede subir la comisión de un pago ya enviado."
     }
   },
   "QUANTUM": {
     "BADGE": "Propuesta, no activa",
     "TITLE": "Direcciones Bitcoin poscuánticas, preparadas con antelación",
-    "TEXT": "En diciembre de 2026, desarrolladores de Bitcoin hicieron de las firmas poscuánticas su prioridad. Su diseño, Waystone, propone salidas P2MR (BIP-360) cuyas claves pueden ser Schnorr sobre P-521, una curva elíptica más grande, SHRINCS, una firma poscuántica basada en hash (BIP-363, borrador), o ambas. Sus direcciones empezarían por bc1z.",
+    "TEXT": "En diciembre de 2026, desarrolladores de Bitcoin dieron prioridad a las firmas poscuánticas. Su diseño, Waystone, propone salidas P2MR (BIP-360) cuyas claves pueden ser Schnorr sobre P-521, una curva elíptica más grande, SHRINCS, una firma poscuántica basada en hash (BIP-363, borrador), o ambas. Sus direcciones empezarían por bc1z.",
     "CARD": "Nuevas direcciones propuestas para Bitcoin, preparadas con antelación.",
     "WARNING": "Estos tipos de dirección necesitan un soft fork aceptado por la comunidad Bitcoin. No están activos en Bitcoin y no se pueden usar hoy. Nunca envíes fondos a una dirección presentada como poscuántica.",
-    "EXAMPLE_LABEL": "Formato propuesto, solo como ilustración. No es una dirección.",
-    "OURS_TITLE": "Lo que aportamos",
-    "OURS_TEXT": "Nuestras propias implementaciones, escritas a partir de las especificaciones: Schnorr sobre P-521 y SHRINCS, en Rust. Se publicarán para la comunidad con sus pruebas, bajo licencia MIT.",
+    "EXAMPLE_LABEL": "Formato propuesto, solo como ilustración. No es una dirección utilizable.",
+    "OURS_TITLE": "Nuestras implementaciones",
+    "OURS_TEXT": "Nuestras propias implementaciones, escritas a partir de las especificaciones: Schnorr sobre P-521 y SHRINCS, cada una en C y en Rust. Se publicarán para la comunidad con sus demostraciones, bajo licencia MIT.",
     "SOURCES": "Fuentes: la propuesta Waystone (Delving Bitcoin, tema 3789), la exploración de P-521 para Bitcoin (tema 3723) y los borradores BIP-360 y BIP-363. Los formatos aún pueden cambiar.",
     "WHY": {
-      "TITLE": "Qué cambiaría un ordenador cuántico",
-      "P1": "Un bitcoin pertenece a quien puede firmar por él. Las firmas de hoy se apoyan en una curva elíptica, y un ordenador cuántico lo bastante grande podría calcular una clave privada a partir de la pública. Hoy no existe ninguna máquina así. Pero cambiar las firmas de toda una red lleva mucho tiempo, y por eso el trabajo empieza antes de que haga falta."
+      "TITLE": "El riesgo de un ordenador cuántico",
+      "P1": "Las firmas de Bitcoin se apoyan en una curva elíptica, y un ordenador cuántico lo bastante grande podría deducir una clave privada de la pública. Hoy no existe ninguna máquina así. Cambiar las firmas de toda una red lleva años, así que el trabajo empieza ahora."
     },
     "CONCERNED": {
-      "TITLE": "Qué monedas están afectadas",
-      "P1": "Una clave solo se puede atacar cuando es visible:",
-      "SEEN_TITLE": "Ya visibles",
-      "SEEN_TEXT": "Monedas muy antiguas pagadas a una clave pública desnuda, monedas Taproot y cualquier dirección desde la que ya se haya gastado.",
-      "HIDDEN_TITLE": "Ocultas hasta que se gastan",
+      "TITLE": "Monedas en riesgo",
+      "P1": "El riesgo depende de si la clave pública es visible en la cadena de bloques.",
+      "SEEN_TITLE": "Claves visibles",
+      "SEEN_TEXT": "Monedas muy antiguas pagadas directamente a una clave pública, monedas Taproot y cualquier dirección desde la que ya se haya gastado.",
+      "HIDDEN_TITLE": "Claves ocultas",
       "HIDDEN_TEXT": "Las demás direcciones solo muestran una huella de la clave. La clave aparece cuando gastas, mientras el pago espera un bloque.",
-      "HABIT_TITLE": "Una buena costumbre hoy",
-      "HABIT_TEXT": "Usa una dirección nueva para cada pago. No cuesta nada, y mantiene ocultas tus claves."
+      "HABIT_TITLE": "Precaución",
+      "HABIT_TEXT": "Usa una dirección nueva para cada pago: así tus claves siguen ocultas hasta que gastas."
     },
     "TWO": {
-      "TITLE": "Dos claves, dos ideas",
-      "SHRINCS_TITLE": "SHRINCS, poscuántico",
-      "SHRINCS_TEXT": "Hecho solo de funciones hash. Sus firmas cortas necesitan memoria: quien firma no debe usar nunca dos veces la misma parte de la clave. Las más largas no necesitan ninguna.",
-      "CURVE_TITLE": "P-521, no poscuántico",
-      "CURVE_TEXT": "Una curva más grande, con un margen más amplio frente a los ordenadores corrientes. Un gran ordenador cuántico también la rompe."
+      "TITLE": "Los dos tipos de clave",
+      "SHRINCS_TITLE": "SHRINCS",
+      "SHRINCS_TEXT": "Una firma poscuántica hecha de hashes. Para sus firmas cortas, quien firma debe anotar qué partes de la clave se han usado y no usar ninguna dos veces. Las más largas no necesitan ese registro.",
+      "CURVE_TITLE": "P-521",
+      "CURVE_TEXT": "Una curva elíptica más grande, con un margen más amplio frente a los ordenadores corrientes. No es poscuántica, porque un gran ordenador cuántico también la rompería."
     },
     "PROVED": {
-      "TITLE": "Qué está demostrado y qué no",
-      "P1": "Algunas funciones de nuestras bibliotecas tienen una demostración verificada por máquina: la aritmética bajo P-521, y las que cortan una huella en los números de una firma SHRINCS. Ninguna demostración cubre la creación ni la verificación de una firma entera. El resto se prueba, frente a las referencias y con fallos puestos a propósito.",
-      "P2": "Nadie ajeno al proyecto ha revisado este código. Está hecho para ser estudiado, no para proteger dinero."
+      "TITLE": "Demostraciones",
+      "P1": "Algunas funciones de nuestras bibliotecas tienen una demostración verificada por una máquina: la aritmética en la que se apoya P-521, la función SHA-256 en la que se basa SHRINCS y las que cortan una huella en los números de una firma. Ninguna demostración cubre la creación ni la verificación de una firma entera. El resto está cubierto por pruebas, frente a las referencias y con fallos puestos a propósito.",
+      "P2": "Estos borradores todavía pueden cambiar, y una versión posterior puede rechazar las claves y las firmas de hoy."
     }
   },
   "OPEN": {
     "TITLE": "El código fuente de nuestro nodo Bitcoin",
-    "TEXT": "El código del nodo se publicará aquí, bajo licencia AGPL-3.0. Está escrito en Rust a partir de las especificaciones y probado desde cinco ángulos.",
+    "TEXT": "El código del nodo se publicará aquí, bajo licencia AGPL-3.0. Está escrito en Rust a partir de las especificaciones, con cinco familias de pruebas.",
     "CARD": "AGPL-3.0, escrito a partir de las especificaciones.",
-    "POINTS_TITLE": "Cómo está hecho",
+    "POINTS_TITLE": "Licencia y método",
     "LICENCE_TITLE": "AGPL-3.0 o posterior",
     "LICENCE_TEXT": "El código del nodo se publicará bajo la GNU Affero General Public License, versión 3 o cualquier versión posterior.",
-    "WRITTEN_TITLE": "Sin copiar código de nadie",
-    "WRITTEN_TEXT": "No se copia el código de ningún otro nodo: leemos las especificaciones y escribimos el nuestro.",
-    "TESTS_TITLE": "Probado desde cinco ángulos",
+    "WRITTEN_TITLE": "Código original",
+    "WRITTEN_TEXT": "El código se escribe a partir de las especificaciones, sin copiar el de ningún otro nodo.",
+    "TESTS_TITLE": "Cinco familias de pruebas",
     "TESTS_TEXT": "Cada cambio lleva pruebas de cinco familias: el camino esperado, el camino rechazado, lo que no debe cambiar, la operación inversa y las consecuencias indirectas.",
     "MIT_TITLE": "MIT para la comunidad",
     "MIT_TEXT": "Las bibliotecas poscuánticas destinadas a la comunidad se publicarán bajo licencia MIT, para que cualquier proyecto Bitcoin pueda adoptarlas.",
     "LIBRARIES": {
-      "TITLE": "Bibliotecas que puedes tomar por separado",
-      "P1": "El nodo está cortado en bibliotecas que funcionan sin él: una lee los bloques, otra juzga los scripts, otra guarda las monedas, otra comprime. Cada una tiene su página, con lo que hace, lo que no hace y sus medidas."
+      "TITLE": "Bibliotecas",
+      "P1": "El nodo está hecho de bibliotecas que también se pueden usar por separado, para leer bloques, ejecutar scripts, guardar monedas o comprimir datos. Cada una tiene una página con sus ejemplos, sus medidas y sus límites."
     },
     "FAULTS": {
-      "TITLE": "Cómo buscamos nuestros propios fallos",
-      "REAL_TITLE": "En la cadena real",
+      "TITLE": "Pruebas",
+      "REAL_TITLE": "La historia de mainnet",
       "REAL_TEXT": "El nodo comprueba toda la historia de mainnet, bloque tras bloque, y debe terminar con exactamente las monedas correctas.",
-      "NONSENSE_TITLE": "Con disparates",
-      "NONSENSE_TEXT": "Unos programas lanzan datos dañados y absurdos contra todo lo que lee del exterior. Un error está bien, una caída no.",
-      "PLANTED_TITLE": "Con fallos nuestros",
+      "NONSENSE_TITLE": "Fuzzing",
+      "NONSENSE_TEXT": "Unos programas envían datos dañados y arbitrarios a cada parte que lee datos del exterior. El código debe devolver un error y seguir funcionando.",
+      "PLANTED_TITLE": "Fallos provocados",
       "PLANTED_TEXT": "Ponemos un fallo a propósito y lanzamos las pruebas. Si ninguna falla, falta una.",
-      "CRASH_TITLE": "Con un corte de luz",
+      "CRASH_TITLE": "Paradas bruscas",
       "CRASH_TEXT": "El nodo se detiene a la fuerza mientras escribe y luego se abre otra vez. Debe volver a un estado que ya había comprobado."
     },
     "LICENCES": {
-      "TITLE": "Qué te pide cada licencia",
-      "NODE_TITLE": "AGPL-3.0, para el nodo y su corazón",
+      "TITLE": "Obligaciones de cada licencia",
+      "NODE_TITLE": "AGPL-3.0: el nodo y sus bibliotecas principales",
       "NODE_TEXT": "Si das a otros un programa hecho con él, o les dejas usarlo a través de una red, les debes su código fuente.",
-      "GENERAL_TITLE": "Apache-2.0, para las bibliotecas generales",
+      "GENERAL_TITLE": "Apache-2.0: las bibliotecas generales",
       "GENERAL_TEXT": "Conserva la licencia y el aviso junto al código. Puedes usarlas en un programa cerrado.",
-      "SIGNATURES_TITLE": "MIT, para las firmas",
-      "SIGNATURES_TEXT": "Conserva la licencia junto al código. Nada más."
+      "SIGNATURES_TITLE": "MIT: las bibliotecas de firma",
+      "SIGNATURES_TEXT": "Conserva la licencia junto al código."
     },
     "READ": {
-      "TITLE": "Por dónde empezar a leer",
-      "P1": "Por lo que viene de desconocidos: los mensajes de los pares, los bloques, los scripts. Ahí es donde un fallo costaría más, y ese código está escrito para que lo lea alguien que nunca lo ha visto."
+      "TITLE": "Lectura del código",
+      "P1": "Empieza por las partes que leen datos del exterior: los mensajes de los pares, los bloques y los scripts. Un fallo ahí tendría las peores consecuencias, y ese código está escrito para quien lo lee por primera vez."
     }
   },
   "CRATES": {
-    "CARD": "Las bibliotecas del nodo, una página cada una, entre ellas zstd en Rust puro."
+    "CARD": "Las bibliotecas del nodo, una página para cada una, entre ellas zstd en Rust puro."
   },
   "GLOSSARY": {
-    "CARD": "Las palabras de Bitcoin, explicadas de forma sencilla, con dibujos."
+    "CARD": "Las palabras de Bitcoin, con dibujos y ejemplos."
   },
   "ROADMAP": {
     "TITLE": "La hoja de ruta del nodo Bitcoin 2050",
     "TEXT": "Cada paso tiene criterios medibles escritos antes del trabajo y pruebas de cinco familias.",
     "CARD": "Cada paso, y en qué punto está.",
-    "STEPS_TITLE": "Hasta mainnet, paso a paso",
+    "STEPS_TITLE": "Pasos",
     "STATE_REACHED": "Alcanzado",
     "STATE_IN_PROGRESS": "En curso",
     "STATE_PLANNED": "Previsto",
@@ -348,7 +348,7 @@
         "TEXT": "Se sincroniza desde pares reales, termina en el conjunto UTXO exacto, se reanuda tras una parada brusca y sigue la punta."
       },
       "N1": {
-        "TITLE": "Mainnet en menos de 10 GB",
+        "TITLE": "Mainnet en menos de 10 GB",
         "TEXT": "Parte de la instantánea de mainnet, revalida el historial en segundo plano con los mismos pares, sigue la punta, poda por defecto y arranca con un solo comando."
       },
       "N2": {
@@ -365,52 +365,52 @@
       }
     },
     "REACHED": {
-      "TITLE": "Cómo sabemos que se ha alcanzado una etapa",
-      "RESUME_TITLE": "Se sincroniza solo",
-      "RESUME_TEXT": "Detenido a la fuerza en cualquier momento, el nodo se vuelve a abrir en un bloque que ya había comprobado, y sigue desde ahí hasta el último.",
-      "SMALL_TITLE": "Sigue siendo pequeño",
-      "SMALL_TEXT": "El disco se mide en mainnet, con toda la historia comprobada, no en una muestra.",
-      "MINERS_TITLE": "Es útil para los mineros",
-      "MINERS_TEXT": "Los bloques que construye se juzgan antes de que nadie trabaje en ellos, y el software de minería le habla sin ningún cambio.",
-      "SCRIPTS_TITLE": "Juzga cada script",
+      "TITLE": "Criterios",
+      "RESUME_TITLE": "Sincronización",
+      "RESUME_TEXT": "Detenido a la fuerza en cualquier momento, el nodo se vuelve a abrir en un bloque que ya había comprobado y sigue desde ahí hasta el último.",
+      "SMALL_TITLE": "Espacio en disco",
+      "SMALL_TEXT": "El disco se mide en mainnet, con toda la historia comprobada.",
+      "MINERS_TITLE": "Minería",
+      "MINERS_TEXT": "Los bloques que construye se comprueban antes de que nadie trabaje en ellos, y el software de minería lo usa sin ningún cambio.",
+      "SCRIPTS_TITLE": "Scripts",
       "SCRIPTS_TEXT": "Cada veredicto se compara con el que dio la red, en todos los tipos de script."
     },
     "DATES": {
-      "TITLE": "Por qué no hay fecha",
-      "P1": "Una etapa se alcanza cuando se cumplen sus criterios, no cuando llega un día. Los criterios se escriben antes de empezar, para que nadie pueda rebajarlos después. Una etapa que no los cumple sigue abierta."
+      "TITLE": "Fechas",
+      "P1": "Un paso se alcanza cuando cumple sus criterios, que se escriben antes de empezar el trabajo y no se rebajan después. Por eso ningún paso tiene fecha."
     },
     "BESIDE": {
-      "TITLE": "Lo que crece junto al nodo",
-      "LIBRARIES_TITLE": "Sus bibliotecas",
+      "TITLE": "Trabajos relacionados",
+      "LIBRARIES_TITLE": "Bibliotecas",
       "LIBRARIES_TEXT": "Cada parte del nodo es una biblioteca que otros pueden usar, con su propia página.",
       "QUANTUM_TITLE": "Firmas poscuánticas",
-      "QUANTUM_TEXT": "Escritas con antelación, para el día en que la comunidad elija. Hasta entonces no cambian nada en Bitcoin.",
-      "HISTORY_TITLE": "Los bloques viejos",
-      "HISTORY_TEXT": "Una forma de que los nodos se los repartan, cada uno con una parte, para que nodos pequeños guarden juntos toda la historia."
+      "QUANTUM_TEXT": "Están listas para que la comunidad las estudie. Usarlas en Bitcoin exigiría un cambio de las reglas.",
+      "HISTORY_TITLE": "Almacenamiento de los bloques antiguos",
+      "HISTORY_TEXT": "Los nodos pueden repartirse los bloques antiguos, cada uno con una parte, para guardar entre todos la historia entera."
     }
   },
   "FAQ": {
     "TITLE": "Preguntas sobre el nodo Bitcoin 2050",
-    "TEXT": "Respuestas cortas a lo que más se pregunta primero.",
+    "TEXT": "Las preguntas más frecuentes.",
     "WHAT": {
       "QUESTION": "¿Qué es Bitcoin 2050?",
-      "ANSWER": "Un nodo Bitcoin completo, escrito en Rust. Desde una instantánea llega antes a la punta de mainnet y mantiene un nodo completo en menos de 10 GB de disco."
+      "ANSWER": "Un nodo Bitcoin completo, escrito en Rust. Desde una instantánea llega antes a la punta de mainnet y mantiene un nodo completo en menos de 10 GB de disco."
     },
     "DISK": {
       "QUESTION": "¿Cuánto disco necesita?",
-      "ANSWER": "Menos de 10 GB en su perfil por defecto, que poda los bloques antiguos. Pon prune a cero y guarda toda la cadena."
+      "ANSWER": "Menos de 10 GB en su perfil por defecto, que poda los bloques antiguos. Con prune a cero, guarda toda la cadena."
     },
     "DOWNLOAD": {
       "QUESTION": "¿Dónde puedo descargarlo?",
-      "ANSWER": "En la página de descarga. La primera versión se publicará allí, con sus ficheros para cada plataforma y sus sumas SHA-256, y la página explica cómo arrancar el nodo."
+      "ANSWER": "En la página de descarga. La primera versión se publicará allí, con sus archivos para cada plataforma y sus sumas SHA-256, y la página explica cómo arrancar el nodo."
     },
     "FIGURES": {
       "QUESTION": "¿De dónde salen las cifras?",
-      "ANSWER": "De las propias mediciones del proyecto."
+      "ANSWER": "De las medidas del propio proyecto."
     },
     "QUANTUM": {
       "QUESTION": "¿Puedo usar hoy una dirección poscuántica?",
-      "ANSWER": "No. Los tipos de dirección propuestos necesitan un soft fork aceptado por la comunidad Bitcoin, y ninguno está activo en Bitcoin. Publicaremos nuestras implementaciones y sus pruebas; la decisión corresponde a la comunidad."
+      "ANSWER": "No. Los tipos de dirección propuestos necesitan un soft fork aceptado por la comunidad Bitcoin, y ninguno está activo en Bitcoin. Publicaremos nuestras implementaciones y sus demostraciones; la decisión corresponde a la comunidad."
     },
     "LICENCE": {
       "QUESTION": "¿Con qué licencia?",
@@ -419,64 +419,64 @@
   },
   "DOWNLOAD": {
     "TITLE": "Descargar el nodo Bitcoin 2050",
-    "TEXT": "La primera versión se publicará en esta página, con el nodo y sus herramientas para cada plataforma y la suma SHA-256 de cada fichero.",
+    "TEXT": "La primera versión se publicará en esta página, con el nodo y sus herramientas para cada plataforma y la suma SHA-256 de cada archivo.",
     "RELEASES_TITLE": "Versiones",
     "RELEASED_ON": "Publicada el {{date}}",
     "PLATFORM": "Plataforma",
-    "FILE": "Fichero",
+    "FILE": "Archivo",
     "CHECKSUM": "SHA-256",
-    "PROGRAMS_TITLE": "Qué contiene una versión",
+    "PROGRAMS_TITLE": "Contenido de una versión",
     "PROGRAMS_TEXT": "El nodo, su línea de comandos, una herramienta de monedero, una de transacciones y un comando para arrancarlo todo, con la sintaxis habitual de bitcoin.conf.",
     "PROGRAMS": {
       "DAEMON": "El nodo: se sincroniza, valida cada bloque y sirve JSON-RPC.",
       "CLI": "Envía un comando al nodo en marcha y muestra su respuesta.",
-      "WALLET": "Trabaja sin conexión con los ficheros de monedero: información, creación y exportación.",
+      "WALLET": "Trabaja sin conexión con los archivos de monedero: información, creación y exportación.",
       "TX": "Crea o modifica una transacción en bruto.",
       "WRAPPER": "Un comando que arranca los otros cuatro."
     },
-    "VERIFY_TITLE": "Comprueba un fichero antes de ejecutarlo",
-    "VERIFY_TEXT": "Calcula la suma SHA-256 del fichero descargado y compárala con la indicada junto a su versión: deben ser idénticas.",
+    "VERIFY_TITLE": "Comprueba un archivo antes de ejecutarlo",
+    "VERIFY_TEXT": "Calcula la suma SHA-256 del archivo descargado y compárala con la indicada junto a su versión: deben ser idénticas.",
     "START_TITLE": "Arrancar el nodo",
     "START_TEXT": "El nodo lee bitcoin.conf en su directorio de datos, con la sintaxis habitual.",
     "START": {
       "RUN": "Arranca el nodo en mainnet, podado por defecto.",
-      "FULL": "Guarda en cambio todos los bloques.",
+      "FULL": "Guarda todos los bloques, en lugar de podarlos.",
       "INFO": "Muestra en qué punto está el nodo.",
       "STOP": "Detiene el nodo.",
       "HELP": "Lista todas las opciones."
     },
     "DATA_DIRECTORY": "Directorio de datos",
     "NEED": {
-      "TITLE": "Qué necesitas",
+      "TITLE": "Requisitos",
       "SYSTEM_TITLE": "macOS o Linux",
-      "SYSTEM_TEXT": "No hay versión para Windows, ni ventana en la que hacer clic: el nodo vive en una terminal.",
+      "SYSTEM_TEXT": "El nodo funciona en una terminal. Todavía no existen una versión para Windows ni una interfaz gráfica.",
       "DISK_TITLE": "Un disco SSD",
-      "DISK_TEXT": "El nodo busca monedas en él todo el día. Deja sitio libre para el primer arranque, que ocupa más que el resto.",
-      "LINE_TITLE": "Una conexión",
-      "LINE_TEXT": "Toda la cadena pasa por ella una vez, si empiezas desde el primer bloque."
+      "DISK_TEXT": "El nodo lee monedas en él todo el tiempo. El primer arranque ocupa más espacio que el uso normal.",
+      "LINE_TITLE": "Una conexión a internet",
+      "LINE_TEXT": "Un arranque desde el primer bloque descarga una vez toda la cadena."
     },
     "FIRST": {
       "TITLE": "El primer arranque",
-      "P1": "Tienes dos caminos. Desde el primer bloque, el nodo no necesita nada: encuentra otros nodos, recibe cada bloque y los comprueba en orden. Desde una instantánea, está listo mucho antes y después comprueba el pasado en segundo plano.",
+      "P1": "Desde el primer bloque, el nodo encuentra otros nodos, recibe todos los bloques y los comprueba en orden. Desde una instantánea está listo mucho antes, y después comprueba en segundo plano los bloques anteriores.",
       "GENESIS": "Desde el primer bloque.",
       "SNAPSHOT": "Desde una instantánea.",
       "PROGRESS": "Muestra por dónde va.",
       "P2": "El nodo está listo cuando el último bloque que ha comprobado es el último que conoce. Detenlo cuando quieras: seguirá desde ahí la próxima vez."
     },
     "SETTINGS": {
-      "TITLE": "Ajustes que conviene conocer",
-      "P1": "El nodo funciona sin ninguno. Para conservar uno, escríbelo en bitcoin.conf, uno por línea.",
+      "TITLE": "Ajustes",
+      "P1": "Los ajustes por defecto bastan para que el nodo funcione. Para cambiar uno, escríbelo en bitcoin.conf, uno por línea.",
       "PRUNE": "Guarda todos los bloques.",
       "LISTEN": "No es accesible desde fuera.",
       "CONNECTIONS": "Habla con menos nodos.",
       "WALLET": "Abre tu monedero en cada arranque."
     },
     "HABITS": {
-      "TITLE": "Dos costumbres",
+      "TITLE": "Parada y copia de seguridad",
       "STOP_TITLE": "Detenlo antes de apagar el ordenador",
       "STOP_TEXT": "Escribe su estado al detenerse. Tras un corte de luz, retrocede un poco y vuelve a pedir los bloques que faltan.",
       "SAVE_TITLE": "Copia tus monederos",
-      "SAVE_TEXT": "Su carpeta es la única que no se puede descargar otra vez."
+      "SAVE_TEXT": "La carpeta de los monederos es la única que no se puede descargar otra vez."
     }
   },
   "FIGURES_NOTE": {
@@ -518,14 +518,14 @@
       "DETAIL": "Lo que ocupa el nodo en el bloque {{height}}, medido con du: {{state}} de estado y {{blocks}} de bloques podados."
     },
     "P521_VERIFY": {
-      "TITLE": "Schnorr sobre P-521, el nuestro",
+      "TITLE": "Nuestro Schnorr sobre P-521",
       "HEADLINE": "De {{low}} a {{high}}",
-      "DETAIL": "Por verificación, {{openssl}} la velocidad de OpenSSL. Exacto con los vectores del borrador y frente a OpenSSL en ambos sentidos, con fuzzing."
+      "DETAIL": "Por verificación, {{openssl}} la velocidad de OpenSSL. Exacto con los vectores del borrador y frente a OpenSSL en los dos sentidos, con fuzzing."
     },
     "SHRINCS_EXACT": {
-      "TITLE": "SHRINCS, el nuestro",
+      "TITLE": "Nuestro SHRINCS",
       "HEADLINE": "{{cases}} casos",
-      "DETAIL": "Casos diferenciales frente a la referencia de BIP-363, sin un solo desacuerdo; aceptadas las {{signatures}} firmas de la referencia."
+      "DETAIL": "Casos diferenciales frente a la referencia de BIP-363, todos con el mismo resultado; se aceptan las {{signatures}} firmas de la referencia."
     }
   },
   "FOOTER": {
@@ -536,10 +536,10 @@
     "TEXT": "¿Aceptas que este sitio cuente sus visitas con Google Analytics? Instala cookies y envía los datos a Google. Puedes cambiar de opinión al pie de cualquier página.",
     "ACCEPT": "Aceptar",
     "REFUSE": "Rechazar",
-    "CHANGE": "Elección de cookies"
+    "CHANGE": "Preferencias de cookies"
   },
   "PAGE_LINKS": {
-    "LIBRARIES": "Las bibliotecas detrás de esta página (en inglés)",
-    "GLOSSARY": "¿Una palabra que no conoces? El glosario la explica, en inglés."
+    "LIBRARIES": "Bibliotecas relacionadas con esta página",
+    "GLOSSARY": "El glosario explica las palabras de esta página."
   }
 }

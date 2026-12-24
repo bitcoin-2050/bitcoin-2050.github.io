@@ -257,7 +257,7 @@
     "WARNING": "Ces types d'adresses demandent un soft fork accepté par la communauté Bitcoin. Ils ne sont pas actifs sur Bitcoin et ne peuvent pas être utilisés aujourd'hui. N'envoyez jamais de fonds à une adresse présentée comme post-quantique.",
     "EXAMPLE_LABEL": "Format proposé, à titre d'illustration seulement. Cette adresse n'est pas utilisable.",
     "OURS_TITLE": "Nos implémentations",
-    "OURS_TEXT": "Nos propres implémentations, écrites depuis les spécifications : Schnorr sur P-521 et SHRINCS, en Rust. Elles seront publiées pour la communauté avec leurs preuves, sous licence MIT.",
+    "OURS_TEXT": "Nos propres implémentations, écrites depuis les spécifications : Schnorr sur P-521 et SHRINCS, chacun en C et en Rust. Elles seront publiées pour la communauté avec leurs preuves, sous licence MIT.",
     "SOURCES": "Sources : la proposition Waystone (Delving Bitcoin, sujet 3789), l'exploration de P-521 pour Bitcoin (sujet 3723), et les brouillons BIP-360 et BIP-363. Les formats peuvent encore changer.",
     "WHY": {
       "TITLE": "Le risque d'un ordinateur quantique",
@@ -282,8 +282,8 @@
     },
     "PROVED": {
       "TITLE": "Preuves",
-      "P1": "Certaines fonctions de nos bibliothèques ont une preuve vérifiée par machine : l'arithmétique sous P-521, et celles qui découpent une empreinte en nombres de signature SHRINCS. Aucune preuve ne couvre la création ni la vérification d'une signature entière. Le reste est testé, face aux références et avec des fautes plantées exprès.",
-      "P2": "Personne hors du projet n'a relu ce code. Il est destiné à l'étude, et ne doit pas protéger d'argent."
+      "P1": "Certaines fonctions de nos bibliothèques ont une preuve vérifiée par machine : l'arithmétique sous P-521, la fonction SHA-256 sur laquelle repose SHRINCS, et celles qui découpent une empreinte en nombres de signature. Aucune preuve ne couvre la création ni la vérification d'une signature entière. Le reste est testé, face aux références et avec des fautes plantées exprès.",
+      "P2": "Ces brouillons peuvent encore changer, et une version suivante peut refuser les clés et les signatures d'aujourd'hui."
     }
   },
   "OPEN": {

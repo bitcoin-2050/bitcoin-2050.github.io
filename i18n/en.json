@@ -257,7 +257,7 @@
     "WARNING": "These address types need a soft fork accepted by the Bitcoin community. They are not active on Bitcoin and cannot be used today. Never send funds to an address presented as post-quantum.",
     "EXAMPLE_LABEL": "Proposed format, for illustration only. It is not a usable address.",
     "OURS_TITLE": "Our implementations",
-    "OURS_TEXT": "Our own implementations, written from the specifications: Schnorr on P-521 and SHRINCS, in Rust. They will be published for the community with their proofs, under the MIT licence.",
+    "OURS_TEXT": "Our own implementations, written from the specifications: Schnorr on P-521 and SHRINCS, each in C and in Rust. They will be published for the community with their proofs, under the MIT licence.",
     "SOURCES": "Sources: the Waystone proposal (Delving Bitcoin, topic 3789), the exploration of P-521 for Bitcoin (topic 3723), and the BIP-360 and BIP-363 drafts. The formats may still change.",
     "WHY": {
       "TITLE": "Risk of a quantum computer",
@@ -282,8 +282,8 @@
     },
     "PROVED": {
       "TITLE": "Proofs",
-      "P1": "Some functions of our libraries have a proof checked by a machine: the arithmetic under P-521, and the ones that cut a hash into the numbers of a SHRINCS signature. No proof covers the making or the checking of a whole signature. The rest is tested, against the references and with faults planted on purpose.",
-      "P2": "Nobody outside the project has reviewed this code. It is intended for study, and must not protect money."
+      "P1": "Some functions of our libraries have a proof checked by a machine: the arithmetic under P-521, the SHA-256 on which SHRINCS rests, and the ones that cut a hash into the numbers of a signature. No proof covers the making or the checking of a whole signature. The rest is tested, against the references and with faults planted on purpose.",
+      "P2": "These drafts can still change, and a later version may refuse the keys and the signatures of today."
     }
   },
   "OPEN": {

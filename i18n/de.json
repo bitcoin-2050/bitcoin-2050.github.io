@@ -4,15 +4,15 @@
     "SHARE_IMAGE_ALT": "Bitcoin 2050: ein schnellerer, schlankerer Bitcoin-Node",
     "HOME": {
       "TITLE": "Bitcoin 2050: ein schnellerer, schlankerer Bitcoin-Node",
-      "DESCRIPTION": "Bitcoin 2050 ist ein schnellerer, schlankerer Bitcoin-Node in Rust: Er erreicht die Spitze des mainnet früher, und der volle Node braucht unter 10 GB."
+      "DESCRIPTION": "Bitcoin 2050 ist ein schnellerer, schlankerer Bitcoin-Node in Rust: Er erreicht die Spitze des mainnet früher und kommt mit weniger als 10 GB aus."
     },
     "SPEED": {
       "TITLE": "Schnelle Bitcoin-Node-Synchronisation | Bitcoin 2050",
-      "DESCRIPTION": "Wie schnell der Node Bitcoin 2050 im mainnet ist: vom Snapshot bis zur Spitze des Netzes und das Laden des Snapshots, jede Messung auf denselben Daten."
+      "DESCRIPTION": "Wie schnell der Node Bitcoin 2050 im mainnet ist: beim Laden des Snapshots und von dort bis zur Spitze des Netzes, jede Messung auf denselben Daten."
     },
     "DISK": {
-      "TITLE": "Vollständiger Bitcoin-Node unter 10 GB | Bitcoin 2050",
-      "DESCRIPTION": "Bitcoin 2050 hält einen vollständigen Bitcoin-Node unter 10 GB Speicher: ein kompakter UTXO-Zustand, Pruning ab Werk und die ganze Kette, wenn Sie wollen."
+      "TITLE": "Vollständiger Bitcoin-Node unter 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 hält einen vollständigen Bitcoin-Node unter 10 GB Speicher: ein kompakter UTXO-Zustand, Pruning ab Werk und die ganze Kette, wenn Sie wollen."
     },
     "MINERS": {
       "TITLE": "Bitcoin-Node für Miner | Bitcoin 2050",
@@ -20,7 +20,7 @@
     },
     "WALLET": {
       "TITLE": "Eine Bitcoin-Wallet im Node | Bitcoin 2050",
-      "DESCRIPTION": "Der Node Bitcoin 2050 hat seine eigene Wallet: Standard-Deskriptoren, die vier Standard-Adresstypen und das Lesen alter Wallet-Dateien."
+      "DESCRIPTION": "Der Node Bitcoin 2050 hat seine eigene Wallet: Standard-Deskriptoren, die vier üblichen Adresstypen und das Lesen alter Wallet-Dateien."
     },
     "QUANTUM": {
       "TITLE": "Post-Quanten-Adressen für Bitcoin | Bitcoin 2050",
@@ -28,11 +28,11 @@
     },
     "OPEN": {
       "TITLE": "Quellcode des Nodes Bitcoin 2050, in Rust",
-      "DESCRIPTION": "Der Code des Nodes Bitcoin 2050, in Rust aus den Spezifikationen geschrieben, wird unter AGPL-3.0 veröffentlicht. Jede Änderung wird fünffach getestet."
+      "DESCRIPTION": "Der Code des Nodes Bitcoin 2050, in Rust aus den Spezifikationen geschrieben, wird unter AGPL-3.0 veröffentlicht, mit Tests aus fünf Familien zu jeder Änderung."
     },
     "ROADMAP": {
       "TITLE": "Roadmap des Nodes Bitcoin 2050",
-      "DESCRIPTION": "Die Roadmap des Nodes Bitcoin 2050, Schritt für Schritt: allein synchronisieren, das mainnet unter 10 GB, Mining im mainnet, dann ein eigener Interpreter."
+      "DESCRIPTION": "Die Roadmap des Nodes Bitcoin 2050, Schritt für Schritt: allein synchronisieren, das mainnet unter 10 GB, Mining im mainnet, dann ein eigener Interpreter."
     },
     "DOWNLOAD": {
       "TITLE": "Den Node Bitcoin 2050 herunterladen",
@@ -55,7 +55,7 @@
     "OPEN": "Quellcode",
     "CRATES": "Rust-Crates",
     "GLOSSARY": "Glossar",
-    "ROADMAP": "Fahrplan",
+    "ROADMAP": "Roadmap",
     "DOWNLOAD": "Download"
   },
   "ACTIONS": {
@@ -71,14 +71,14 @@
   "HOME": {
     "PILL": "In Rust geschrieben",
     "TITLE": "Ein schnellerer, schlankerer Bitcoin-Node.",
-    "SUB": "Er erreicht die Spitze des mainnet früher und hält einen vollständigen Node unter 10 GB Speicher.",
+    "SUB": "Er erreicht die Spitze des mainnet früher und kommt als vollständiger Node mit weniger als 10 GB Speicher aus.",
     "STATS": {
       "MAINNET": "schneller vom Snapshot zur Spitze des mainnet",
       "SNAPSHOT": "schneller beim Laden des mainnet-Snapshots",
       "DISK": "ein vollständiger Bitcoin-Node im mainnet",
       "UTXO": "kleinerer UTXO-Zustand im mainnet",
       "VERSUS": "{{ours}} gegen {{theirs}}",
-      "DISK_DETAIL": "mit Pruning ab Werk, unter 10 GB"
+      "DISK_DETAIL": "mit Pruning ab Werk, unter 10 GB"
     },
     "COMPARE_LINK": "Alle Vergleiche, Messung für Messung",
     "TOPICS_TITLE": "Mehr erfahren",
@@ -98,84 +98,84 @@
       "SMALLER_ONLY": "kleiner"
     },
     "WHY": {
-      "TITLE": "Warum ein neuer Node Zeit braucht",
-      "P1": "Ein neuer Node glaubt niemandem. Er findet andere Nodes, empfängt die Kette und prüft jede Zahlung seit dem ersten Block. Der größte Teil dieser Zeit geht nicht ins Netz. Er geht in die Signaturen und in die Suche nach der Münze, die jede Zahlung ausgibt."
+      "TITLE": "Arbeit eines neuen Nodes",
+      "P1": "Ein neuer Node findet andere Nodes, empfängt die Kette und prüft jede Zahlung seit dem ersten Block. Auf das Netz entfällt davon nur ein kleiner Teil der Zeit, der größte auf die Signaturen und auf die Suche nach der Münze, die jede Zahlung ausgibt."
     },
     "SNAPSHOT": {
-      "TITLE": "Was ein Snapshot ändert",
-      "P1": "Ein Snapshot ist eine Datei mit allen Münzen, die bei einem bestimmten Block existieren. Der Node liest sie, berechnet ihren Hash und vergleicht ihn mit dem, der im Programm steht. Weicht eine einzige Münze ab, wird die Datei abgelehnt. Darum ist es egal, wer sie Ihnen gegeben hat.",
-      "P2": "Danach folgt der Node dem Netz und prüft die Vergangenheit dahinter, vom ersten Block an. Ist das getan, hat er dieselben Münzen selbst berechnet und schuldet der Datei nichts mehr."
+      "TITLE": "Start mit einem Snapshot",
+      "P1": "Ein Snapshot ist eine Datei mit allen Münzen, die bei einem bestimmten Block existieren. Der Node liest sie, berechnet ihren Hash und vergleicht ihn mit dem, der im Programm steht. Weicht eine einzige Münze ab, wird die Datei abgelehnt. Sie darf also aus jeder Quelle stammen.",
+      "P2": "Danach folgt der Node dem Netz und prüft die älteren Blöcke im Hintergrund, vom ersten an. Am Ende hat er dieselben Münzen selbst berechnet."
     },
     "SAVED": {
-      "TITLE": "Wo die Zeit gespart wird",
-      "CORES_TITLE": "Jeder Kern arbeitet",
+      "TITLE": "Quellen der Geschwindigkeit",
+      "CORES_TITLE": "Parallele Prüfungen",
       "CORES_TEXT": "Blöcke werden nebeneinander geprüft. Nur die Münzen warten, bis sie an der Reihe sind, denn ein Block gibt aus, was der vorige geschaffen hat.",
-      "AHEAD_TITLE": "Die Platte wird im Voraus gelesen",
+      "AHEAD_TITLE": "Lesen im Voraus",
       "AHEAD_TEXT": "Der Node kennt die nächsten Blöcke, bevor er sie braucht. Er holt ihre Münzen, während er am aktuellen arbeitet.",
       "WRITES_TITLE": "Weniger Schreibvorgänge",
       "WRITES_TEXT": "Die meisten Münzen werden kurz nach ihrer Entstehung ausgegeben. Bis dahin bleiben sie im Speicher, und viele erreichen die Platte nie.",
-      "SCRIPTS_TITLE": "Ein kurzer Weg für übliche Zahlungen",
+      "SCRIPTS_TITLE": "Direkte Prüfung üblicher Zahlungen",
       "SCRIPTS_TEXT": "Fast jede Zahlung hat eine von wenigen Formen. Diese werden direkt geprüft, der Rest geht durch den Interpreter."
     },
     "MEASURED": {
-      "TITLE": "Wie gemessen wird",
-      "P1": "Beide Programme laufen auf einer Maschine, starten mit derselben Datei und halten beim letzten Block des mainnet. Die Blöcke kommen von echten Peers. Die Tabelle sagt, was die Uhr gesagt hat, und sonst nichts.",
-      "P2": "Ihre Maschine wird andere Zahlen liefern. Am meisten zählt die Platte, dann die Zahl der Kerne, dann Ihre Verbindung. Auf einer alten Festplatte mit Scheiben ist jeder Node langsam."
+      "TITLE": "Messmethode",
+      "P1": "Beide Programme laufen auf einer Maschine, starten mit derselben Datei und enden beim letzten Block des mainnet. Die Blöcke kommen von echten Peers. Die Tabelle nennt die verstrichene Zeit.",
+      "P2": "Die Zahlen unterscheiden sich von Maschine zu Maschine. Am meisten zählt die Platte, dann die Zahl der Kerne, dann die Verbindung. Eine herkömmliche Magnetfestplatte macht jeden Node langsam."
     }
   },
   "DISK": {
-    "TITLE": "Ein vollständiger Bitcoin-Node unter 10 GB",
-    "TEXT": "Ein kompakter UTXO-Zustand, eine geteilte Skript-Tabelle und Pruning ab Werk halten den Node klein. Setzen Sie prune auf null, und er behält die ganze Kette.",
-    "CARD": "Ein vollständiger Node unter 10 GB, mit Pruning ab Werk.",
+    "TITLE": "Ein vollständiger Bitcoin-Node unter 10 GB",
+    "TEXT": "Ein kompakter UTXO-Zustand, eine gemeinsame Skript-Tabelle und Pruning ab Werk halten den Node klein. Setzen Sie prune auf null, und er behält die ganze Kette.",
+    "CARD": "Ein vollständiger Node unter 10 GB, mit Pruning ab Werk.",
     "FIGURES_TITLE": "Auf der Platte gemessen",
     "KEEPS": {
-      "TITLE": "Was ein Node aufbewahrt",
-      "P1": "Alles liegt in einem Ordner, dem Datenverzeichnis. Vier Dinge brauchen dort Platz:",
+      "TITLE": "Inhalt des Datenverzeichnisses",
+      "P1": "Alles liegt in einem Ordner, dem Datenverzeichnis. Es enthält:",
       "COINS_TITLE": "Die Münzen",
-      "COINS_TEXT": "Alle Münzen, die es gibt und die noch niemand ausgegeben hat. Sie braucht der Node, um eine neue Zahlung zu beurteilen, und sie sind der größte Teil.",
+      "COINS_TEXT": "Alle Münzen, die es gibt und die noch niemand ausgegeben hat. Der Node braucht sie, um eine neue Zahlung zu prüfen, und sie machen den größten Teil aus.",
       "BLOCKS_TITLE": "Die letzten Blöcke",
-      "BLOCKS_TEXT": "Für Nodes, die etwas zurückliegen, und für Ihren eigenen, falls die Kette es sich bei den letzten anders überlegt.",
-      "UNDO_TITLE": "Was einen Block rückgängig macht",
-      "UNDO_TEXT": "Finden zwei Miner gleichzeitig einen Block, wird einer davon verworfen. Der Node muss zurückgehen können.",
+      "BLOCKS_TEXT": "Sie dienen Nodes, die etwas zurückliegen, und Ihrem eigenen, wenn die letzten Blöcke der Kette ersetzt werden.",
+      "UNDO_TITLE": "Undo-Daten",
+      "UNDO_TEXT": "Finden zwei Miner gleichzeitig einen Block, wird einer davon verworfen, und der Node muss ihn rückgängig machen.",
       "WALLETS_TITLE": "Ihre Wallets",
-      "WALLETS_TEXT": "Sie sind klein, und sie sind das Einzige, was eine Kopie verdient. Der Rest lässt sich neu herunterladen."
+      "WALLETS_TEXT": "Sie sind klein. Kopieren Sie sie, denn alles andere lässt sich neu herunterladen."
     },
     "PRUNING": {
-      "TITLE": "Was Pruning ist",
-      "P1": "Um einen neuen Block zu prüfen, braucht ein Node die Münzen von heute, nicht die alten Blöcke. Also prüft er jeden Block, nimmt sich, was er braucht, und löscht ihn später. Das ist Pruning, und ein Node mit Pruning prüft alles.",
-      "P2": "Was er nicht kann: Ihnen einen alten Block geben oder eine alte Zahlung über ihren Hash finden. Und ein gelöschter Block kommt nicht von selbst zurück."
+      "TITLE": "Pruning",
+      "P1": "Um einen neuen Block zu prüfen, braucht ein Node nur die heute vorhandenen Münzen. Er prüft jeden Block, aktualisiert seine Liste der Münzen und löscht den Block später. Ein Node mit Pruning nimmt dieselben Prüfungen vor wie jeder andere vollständige Node.",
+      "P2": "Ein Node mit Pruning kann Ihnen keinen alten Block geben und keine alte Zahlung über ihren Hash finden. Um gelöschte Blöcke zurückzubekommen, muss er die Kette noch einmal herunterladen."
     },
     "CHOOSE": {
       "TITLE": "Wählen Sie, wie viel bleibt",
-      "P1": "Eine einzige Option entscheidet. Mit einer Zahl behält der Node so viele MiB an Blöcken.",
+      "P1": "Das legt die Option prune fest. Mit einer Zahl behält der Node so viele MiB an Blöcken.",
       "DEFAULT": "Nur die letzten Blöcke: die Vorgabe.",
       "MORE": "Mehrere Wochen an Blöcken zusätzlich.",
       "ALL": "Jeder Block seit dem ersten.",
       "INDEX": "Jeder Block, und ein Index, um jede Zahlung zu finden."
     },
     "SMALL": {
-      "TITLE": "Wie die Münzen kleiner werden",
-      "SCRIPTS_TITLE": "Skripte verlieren, was sich wiederholt",
+      "TITLE": "Speicherung der Münzen",
+      "SCRIPTS_TITLE": "Kurze Skripte",
       "SCRIPTS_TEXT": "Fast jede Münze ist auf eine von wenigen Arten gesperrt. Nur der Teil, der sich ändert, wird geschrieben.",
-      "SHARED_TITLE": "Was viele Münzen teilen, steht nur einmal da",
-      "SHARED_TEXT": "Ein Skript, das immer wieder vorkommt, kommt in eine gemeinsame Tabelle.",
-      "YOUNG_TITLE": "Junge Münzen warten im Speicher",
+      "SHARED_TITLE": "Eine gemeinsame Tabelle",
+      "SHARED_TEXT": "Ein Skript, das immer wieder vorkommt, steht nur dort.",
+      "YOUNG_TITLE": "Junge Münzen im Arbeitsspeicher",
       "YOUNG_TEXT": "Viele werden ausgegeben, bevor man sie hätte schreiben müssen."
     },
     "ROOM": {
-      "TITLE": "Der Platz, den der erste Start braucht",
-      "P1": "Nach einem Start mit einem Snapshot prüft der Node die Vergangenheit im Hintergrund. In dieser Zeit liegen zwei Mengen von Münzen auf der Platte: die von heute und die der Vergangenheit, die wächst. Halten Sie Platz für beide frei. Die zweite verschwindet, sobald die Prüfung fertig ist, und die Snapshot-Datei kann weg, sobald sie geladen ist."
+      "TITLE": "Platz für den ersten Start",
+      "P1": "Nach einem Start mit einem Snapshot prüft der Node die älteren Blöcke im Hintergrund. Währenddessen liegen zwei Mengen von Münzen auf der Platte, die aktuelle und die, die neu aufgebaut wird. Halten Sie Platz für beide frei. Die zweite wird am Ende gelöscht, und die Snapshot-Datei können Sie löschen, sobald sie geladen ist."
     }
   },
   "MINERS": {
     "TITLE": "Ein Bitcoin-Node für Miner",
-    "TEXT": "Was Mining-Software von einem Node erwartet: Block-Templates und ihr Einreichen, Stratum-Pools und eine Meldung zu jedem neuen Block.",
+    "TEXT": "Was Mining-Software von einem Node erwartet: Block-Templates, das Einreichen von Blöcken, Stratum-Pools und eine Meldung zu jedem neuen Block.",
     "CARD": "Block-Templates, Stratum-Pools, ZMQ-Meldungen.",
-    "POINTS_TITLE": "Woran sich Mining-Software anschließt",
+    "POINTS_TITLE": "Schnittstellen für Mining-Software",
     "TEMPLATES_TITLE": "getblocktemplate und submitblock",
-    "TEMPLATES_TEXT": "Block-Templates und das Einreichen von Blöcken antworten so, wie Mining-Software es erwartet.",
+    "TEMPLATES_TEXT": "Die Befehle für Block-Templates und das Einreichen von Blöcken antworten so, wie Mining-Software es erwartet.",
     "STRATUM_TITLE": "Stratum-Pools",
-    "STRATUM_TEXT": "Ein Pool mit Stratum V1 mined über den Node, und Template-Anbieter für Stratum V2 verbinden sich mit seiner IPC-Schnittstelle.",
+    "STRATUM_TEXT": "Ein Pool mit Stratum V1 arbeitet über den Node, und Template-Anbieter für Stratum V2 verbinden sich mit seiner IPC-Schnittstelle.",
     "ZMQ_TITLE": "ZMQ-Benachrichtigungen",
     "ZMQ_TEXT": "Neue Blöcke und Transaktionen werden über ZMQ angekündigt.",
     "WAY": {
@@ -186,29 +186,29 @@
       "STEP4": "Der Node prüft ihn und meldet ihn sofort dem Netz."
     },
     "TIME": {
-      "TITLE": "Was ein Miner kauft, ist Zeit",
-      "P1": "Findet jemand anderes einen Block, arbeiten Ihre Maschinen umsonst, bis sie neue Arbeit haben. Ein Teil dieser Verzögerung ist das Netz, ein anderer der Node, der den nächsten Block vorbereitet. Unserer hält die Zahlungen jederzeit in ihrer besten Reihenfolge, sodass wenig zu tun bleibt, wenn ein Block eintrifft.",
-      "P2": "Über den IPC-Socket kann Ihre Software zuerst einen leeren Block verlangen, damit die Maschinen beschäftigt sind, und gleich danach den vollen. Sie erfährt auch, wann die Gebühren so weit gestiegen sind, dass sich ein Wechsel lohnt, ohne ständig nachzufragen."
+      "TITLE": "Zeit zwischen zwei Blöcken",
+      "P1": "Findet jemand anderes einen Block, arbeiten Ihre Maschinen umsonst, bis sie neue Arbeit haben. Ein Teil dieser Verzögerung kommt vom Netz, ein anderer vom Node, der den nächsten Block vorbereitet. Unserer hält die Zahlungen jederzeit in ihrer besten Reihenfolge, sodass wenig zu tun bleibt, wenn ein Block eintrifft.",
+      "P2": "Über den IPC-Socket kann Ihre Software zuerst einen leeren Block verlangen, damit die Maschinen beschäftigt sind, und gleich danach den vollen. Der Node sagt ihr auch, wann die Gebühren so weit gestiegen sind, dass sich ein neuer Block lohnt."
     },
     "PAYMENTS": {
-      "TITLE": "Welche Zahlungen hineinkommen",
-      "P1": "Die, die für ihren Platz am meisten zahlen, zusammen mit denen, von denen sie abhängen. Eine Zahlung, die wenig einbringt, kann sich lohnen, weil eine andere, die sie ausgibt, für beide zahlt. Der Node betrachtet sie als Gruppe."
+      "TITLE": "Auswahl der Zahlungen",
+      "P1": "Der Node nimmt die Zahlungen, die für ihren Platz am meisten zahlen, zusammen mit denen, von denen sie abhängen. Eine Zahlung, die wenig einbringt, kommt hinein, wenn eine andere, die sie ausgibt, genug für beide zahlt."
     },
     "COMMANDS": {
-      "TITLE": "Probieren Sie es",
-      "P1": "Die gewohnten Befehle antworten, auf der Kommandozeile wie aus Ihren Programmen.",
+      "TITLE": "Befehle",
+      "P1": "Die gewohnten Befehle funktionieren auf der Kommandozeile und aus Ihren Programmen.",
       "INFO": "Zeigt, wo der Node steht.",
-      "TEMPLATE": "Verlangt einen Block, an dem gearbeitet wird.",
+      "TEMPLATE": "Fordert einen Block an, an dem die Maschinen arbeiten können.",
       "SOCKET": "Öffnet den Socket für Mining-Software.",
       "NEWS": "Meldet jeden neuen Block."
     },
     "BEFORE": {
       "TITLE": "Bevor Sie minen",
-      "TIP_TITLE": "Lassen Sie den Node ankommen",
-      "TIP_TEXT": "Solange er zurückliegt oder keinen Peer hat, gibt er keine Arbeit aus: Ein Block auf einem alten Block ist nichts wert.",
+      "TIP_TITLE": "Warten Sie die Synchronisation ab",
+      "TIP_TEXT": "Solange der Node zurückliegt oder keinen Peer hat, gibt er keine Arbeit aus, denn ein Block auf einem alten Block würde abgelehnt.",
       "ADDRESS_TITLE": "Prüfen Sie Ihre Adresse",
-      "ADDRESS_TEXT": "Der Node kennt sie nicht. Ihre Software schreibt sie in den Block: Sehen Sie dort nach.",
-      "WAIT_TITLE": "Haben Sie Geduld mit der Belohnung",
+      "ADDRESS_TEXT": "Ihre Software schreibt die Auszahlungsadresse in den Block, und der Node prüft sie nicht. Kontrollieren Sie sie in Ihrer Software.",
+      "WAIT_TITLE": "Wartezeit für die Belohnung",
       "WAIT_TEXT": "Das Netz lässt Sie sie erst nach hundert weiteren Blöcken ausgeben."
     }
   },
@@ -216,9 +216,9 @@
     "TITLE": "Eine Bitcoin-Wallet, im Node eingebaut",
     "TEXT": "Der Node hat seine eigene Wallet, von Grund auf geschrieben, mit den gewohnten Wallet-Befehlen.",
     "CARD": "Eine eigene Wallet mit Standard-Deskriptoren.",
-    "POINTS_TITLE": "Was die Wallet enthält",
+    "POINTS_TITLE": "Funktionen der Wallet",
     "DESCRIPTORS_TITLE": "Standard-Deskriptoren",
-    "DESCRIPTORS_TEXT": "Jede Wallet besteht aus Standard-Output-Deskriptoren, die sie auflistet und importiert.",
+    "DESCRIPTORS_TEXT": "Jede Wallet besteht aus Standard-Output-Deskriptoren, die sich auflisten und importieren lassen.",
     "ADDRESSES_TITLE": "Die Standard-Adressen",
     "ADDRESSES_TEXT": "Legacy-Adressen, verschachtelte und native SegWit-Adressen und Taproot-Adressen, jede aus ihrem Deskriptor.",
     "LEGACY_TITLE": "Alte Wallet-Dateien",
@@ -232,132 +232,132 @@
       "SEND": "Zahlt, zum Gebührensatz Ihrer Wahl."
     },
     "SAFE": {
-      "TITLE": "Halten Sie sie sicher",
+      "TITLE": "Backup und Passwort",
       "COPY_TITLE": "Machen Sie eine Kopie",
-      "COPY_TEXT": "Die Schlüssel liegen in einer Datei, auf Ihrer Platte und nirgendwo sonst. Niemand kann sie Ihnen zurückgeben. Bewahren Sie eine Kopie woanders auf als auf diesem Computer.",
+      "COPY_TEXT": "Die Schlüssel liegen in einer Datei auf Ihrer Platte, und niemand kann sie Ihnen zurückgeben. Bewahren Sie eine Kopie auf einem anderen Gerät auf.",
       "PASSWORD_TITLE": "Geben Sie ihr ein Passwort",
-      "PASSWORD_TEXT": "Dann sind die Schlüssel auf der Platte verschlüsselt, und die Wallet öffnet sich nur für die Zeit, die Sie verlangen. Wer das Passwort vergisst, verliert die Münzen.",
-      "RECENT_TITLE": "Kopieren Sie sie oft auf einem Node mit Pruning",
-      "RECENT_TEXT": "Die Wallet sucht ihre Zahlungen in den Blöcken, die noch da sind. Eine zu alte Kopie verlangt Blöcke, die der Node gelöscht hat."
+      "PASSWORD_TEXT": "Dann sind die Schlüssel auf der Platte verschlüsselt, und die Wallet öffnet sich nur für die Zeit, die Sie angeben. Wer das Passwort vergisst, verliert die Münzen.",
+      "RECENT_TITLE": "Kopieren Sie sie öfter, wenn Ihr Node Pruning nutzt",
+      "RECENT_TEXT": "Die Wallet sucht ihre Zahlungen in den Blöcken, die noch da sind. Eine zu alte Kopie bräuchte Blöcke, die der Node schon gelöscht hat."
     },
     "OWN": {
-      "TITLE": "Warum der eigene Node",
-      "P1": "Eine Wallet, die einen fremden Server fragt, verrät ihm, welche Adressen Ihnen gehören, und glaubt seiner Antwort. Hier hat Ihr Node jeden Block selbst geprüft. Er weiß, was Sie erhalten haben, und sonst muss es niemand wissen."
+      "TITLE": "Privatsphäre mit dem eigenen Node",
+      "P1": "Eine Wallet, die sich auf einen fremden Server verlässt, verrät ihm, welche Adressen Ihnen gehören, und muss seinen Antworten glauben. Mit Ihrem eigenen Node stammt das Guthaben aus Blöcken, die er selbst geprüft hat, und Ihre Adressen bleiben auf Ihrem Computer."
     },
     "LIMITS": {
-      "TITLE": "Was sie weglässt",
-      "P1": "Es gibt kein Fenster zum Klicken: Alles läuft über die Kommandozeile oder über Ihre eigenen Programme. Sie signiert nicht mit einer Hardware-Wallet und erhöht nicht die Gebühr einer schon gesendeten Zahlung. Wählen Sie die Gebühr gut, oder warten Sie."
+      "TITLE": "Grenzen",
+      "P1": "Die Wallet hat keine grafische Oberfläche und wird über die Kommandozeile oder Ihre eigenen Programme bedient. Sie unterstützt keine Hardware-Wallets und kann die Gebühr einer schon gesendeten Zahlung nicht erhöhen."
     }
   },
   "QUANTUM": {
     "BADGE": "Vorschlag, nicht aktiv",
     "TITLE": "Post-Quanten-Adressen für Bitcoin, rechtzeitig vorbereitet",
-    "TEXT": "Im Dezember 2026 haben Bitcoin-Entwickler Post-Quanten-Signaturen zu ihrer Priorität gemacht. Ihr Entwurf, Waystone, schlägt P2MR-Ausgaben (BIP-360) vor, deren Schlüssel Schnorr auf P-521 sein können, einer größeren elliptischen Kurve, SHRINCS, einer hashbasierten Post-Quanten-Signatur (BIP-363, Entwurf), oder beides. Ihre Adressen würden mit bc1z beginnen.",
+    "TEXT": "Im Dezember 2026 haben Bitcoin-Entwickler Post-Quanten-Signaturen zu ihrer Priorität gemacht. Ihr Entwurf, Waystone, schlägt P2MR-Outputs (BIP-360) vor. Deren Schlüssel gelten für Schnorr auf P-521, einer größeren elliptischen Kurve, für SHRINCS, eine hashbasierte Post-Quanten-Signatur (BIP-363, Entwurf), oder für beides. Ihre Adressen würden mit bc1z beginnen.",
     "CARD": "Neue, für Bitcoin vorgeschlagene Adressen, rechtzeitig vorbereitet.",
     "WARNING": "Diese Adresstypen brauchen einen Soft Fork, den die Bitcoin-Community annimmt. Sie sind auf Bitcoin nicht aktiv und heute nicht nutzbar. Senden Sie niemals Geld an eine Adresse, die als Post-Quanten-Adresse ausgegeben wird.",
-    "EXAMPLE_LABEL": "Vorgeschlagenes Format, nur zur Veranschaulichung. Keine Adresse.",
-    "OURS_TITLE": "Was wir beitragen",
-    "OURS_TEXT": "Unsere eigenen Implementierungen, aus den Spezifikationen geschrieben: Schnorr auf P-521 und SHRINCS, in Rust. Sie werden mit ihren Belegen für die Community veröffentlicht, unter der MIT-Lizenz.",
+    "EXAMPLE_LABEL": "Vorgeschlagenes Format, nur zur Veranschaulichung. Als Adresse ist es nicht verwendbar.",
+    "OURS_TITLE": "Unsere Implementierungen",
+    "OURS_TEXT": "Unsere eigenen Implementierungen, aus den Spezifikationen geschrieben: Schnorr auf P-521 und SHRINCS, jeweils in C und in Rust. Sie werden mit ihren Beweisen für die Community veröffentlicht, unter der MIT-Lizenz.",
     "SOURCES": "Quellen: der Vorschlag Waystone (Delving Bitcoin, Thema 3789), die Erkundung von P-521 für Bitcoin (Thema 3723) sowie die Entwürfe BIP-360 und BIP-363. Die Formate können sich noch ändern.",
     "WHY": {
-      "TITLE": "Was ein Quantencomputer ändern würde",
-      "P1": "Ein Bitcoin gehört dem, der dafür signieren kann. Die heutigen Signaturen beruhen auf einer elliptischen Kurve, und ein genügend großer Quantencomputer könnte aus einem öffentlichen Schlüssel den privaten berechnen. Eine solche Maschine gibt es heute nicht. Aber die Signaturen eines ganzen Netzes zu ändern dauert lange, darum beginnt die Arbeit vor dem Bedarf."
+      "TITLE": "Risiko durch einen Quantencomputer",
+      "P1": "Die Signaturen von Bitcoin beruhen auf einer elliptischen Kurve, und ein genügend großer Quantencomputer könnte aus einem öffentlichen Schlüssel den privaten berechnen. Eine solche Maschine gibt es heute nicht. Die Signaturen eines ganzen Netzes zu ändern dauert Jahre, daher beginnt die Arbeit jetzt."
     },
     "CONCERNED": {
-      "TITLE": "Welche Münzen betroffen sind",
-      "P1": "Ein Schlüssel lässt sich erst angreifen, wenn er sichtbar ist:",
-      "SEEN_TITLE": "Schon sichtbar",
+      "TITLE": "Gefährdete Münzen",
+      "P1": "Das Risiko hängt davon ab, ob der öffentliche Schlüssel in der Blockchain sichtbar ist.",
+      "SEEN_TITLE": "Sichtbare Schlüssel",
       "SEEN_TEXT": "Sehr alte Münzen, die an einen bloßen öffentlichen Schlüssel gezahlt wurden, Taproot-Münzen und jede Adresse, von der schon ausgegeben wurde.",
-      "HIDDEN_TITLE": "Bis zum Ausgeben verborgen",
+      "HIDDEN_TITLE": "Verborgene Schlüssel",
       "HIDDEN_TEXT": "Die anderen Adressen zeigen nur einen Hash des Schlüssels. Der Schlüssel erscheint, wenn Sie ausgeben, solange die Zahlung auf einen Block wartet.",
-      "HABIT_TITLE": "Eine gute Gewohnheit schon heute",
-      "HABIT_TEXT": "Nehmen Sie für jede Zahlung eine neue Adresse. Das kostet nichts und hält Ihre Schlüssel verborgen."
+      "HABIT_TITLE": "Vorsichtsmaßnahme",
+      "HABIT_TEXT": "Nehmen Sie für jede Zahlung eine neue Adresse. So bleiben Ihre Schlüssel verborgen, bis Sie ausgeben."
     },
     "TWO": {
-      "TITLE": "Zwei Schlüssel, zwei Ideen",
-      "SHRINCS_TITLE": "SHRINCS, post-quanten",
-      "SHRINCS_TEXT": "Besteht nur aus Hashes. Seine kurzen Signaturen brauchen ein Gedächtnis: Wer signiert, darf denselben Teil des Schlüssels nie zweimal verwenden. Die längeren brauchen keines.",
-      "CURVE_TITLE": "P-521, nicht post-quanten",
-      "CURVE_TEXT": "Eine größere Kurve mit mehr Abstand gegenüber gewöhnlichen Computern. Ein großer Quantencomputer bricht auch sie."
+      "TITLE": "Die zwei Arten von Schlüsseln",
+      "SHRINCS_TITLE": "SHRINCS",
+      "SHRINCS_TEXT": "Eine Post-Quanten-Signatur aus Hashes. Bei den kurzen Signaturen muss der Unterzeichner festhalten, welche Teile des Schlüssels schon verwendet wurden, und darf keinen zweimal verwenden. Die längeren kommen ohne diese Aufzeichnung aus.",
+      "CURVE_TITLE": "P-521",
+      "CURVE_TEXT": "Eine größere elliptische Kurve mit mehr Abstand gegenüber gewöhnlichen Computern. Sie ist kein Post-Quanten-Verfahren, denn ein großer Quantencomputer würde auch sie brechen."
     },
     "PROVED": {
-      "TITLE": "Was bewiesen ist und was nicht",
-      "P1": "Einige Funktionen unserer Bibliotheken haben einen maschinell geprüften Beweis: die Arithmetik unter P-521 und die Funktionen, die einen Hash in die Zahlen einer SHRINCS-Signatur zerlegen. Kein Beweis deckt das Erzeugen oder das Prüfen einer ganzen Signatur ab. Der Rest wird getestet, gegen die Referenzen und mit absichtlich eingebauten Fehlern.",
-      "P2": "Niemand außerhalb des Projekts hat diesen Code durchgesehen. Er ist zum Studieren da, nicht um Geld zu schützen."
+      "TITLE": "Beweise",
+      "P1": "Einige Funktionen unserer Bibliotheken haben einen maschinell geprüften Beweis: die Arithmetik von P-521, die Hashfunktion SHA-256, auf der SHRINCS beruht, und die Funktionen, die einen Hash in die Zahlen einer Signatur zerlegen. Kein Beweis deckt das Erzeugen oder das Prüfen einer ganzen Signatur ab. Der Rest wird getestet, gegen die Referenzen und mit absichtlich eingebauten Fehlern.",
+      "P2": "Die Entwürfe können sich noch ändern, und eine spätere Fassung kann die Schlüssel und Signaturen von heute ablehnen."
     }
   },
   "OPEN": {
     "TITLE": "Der Quellcode unseres Bitcoin-Nodes",
-    "TEXT": "Der Code des Nodes wird hier veröffentlicht, unter der Lizenz AGPL-3.0. Er ist in Rust aus den Spezifikationen geschrieben und von fünf Seiten getestet.",
+    "TEXT": "Der Code des Nodes wird hier veröffentlicht, unter der Lizenz AGPL-3.0. Er ist in Rust aus den Spezifikationen geschrieben, mit Tests aus fünf Familien.",
     "CARD": "AGPL-3.0, aus den Spezifikationen geschrieben.",
-    "POINTS_TITLE": "Wie er gebaut ist",
+    "POINTS_TITLE": "Lizenz und Methode",
     "LICENCE_TITLE": "AGPL-3.0 oder später",
     "LICENCE_TEXT": "Der Code des Nodes wird unter der GNU Affero General Public License veröffentlicht, Version 3 oder jede spätere Version.",
-    "WRITTEN_TITLE": "Kein fremder Code kopiert",
-    "WRITTEN_TEXT": "Kein Code eines anderen Nodes wird kopiert: Wir lesen die Spezifikationen und schreiben unseren eigenen.",
-    "TESTS_TITLE": "Von fünf Seiten getestet",
+    "WRITTEN_TITLE": "Eigener Code",
+    "WRITTEN_TEXT": "Der Code ist aus den Spezifikationen geschrieben, ohne den Code eines anderen Nodes zu kopieren.",
+    "TESTS_TITLE": "Fünf Familien von Tests",
     "TESTS_TEXT": "Jede Änderung bringt Tests aus fünf Familien mit: der erwartete Weg, der abgelehnte Weg, was sich nicht ändern darf, die umgekehrte Operation und die indirekten Folgen.",
     "MIT_TITLE": "MIT für die Community",
     "MIT_TEXT": "Die Post-Quanten-Bibliotheken für die Community werden unter der MIT-Lizenz veröffentlicht, damit jedes Bitcoin-Projekt sie übernehmen kann.",
     "LIBRARIES": {
-      "TITLE": "Bibliotheken, die Sie einzeln nehmen können",
-      "P1": "Der Node ist in Bibliotheken zerlegt, die ohne ihn funktionieren: Eine liest Blöcke, eine beurteilt Skripte, eine bewahrt die Münzen auf, eine komprimiert. Jede hat ihre Seite mit dem, was sie kann, was sie nicht kann, und ihren Messwerten."
+      "TITLE": "Bibliotheken",
+      "P1": "Der Node besteht aus Bibliotheken, die sich auch einzeln verwenden lassen, um Blöcke zu lesen, Skripte auszuführen, Münzen zu speichern oder Daten zu komprimieren. Jede hat eine Seite mit Beispielen, Messwerten und Grenzen."
     },
     "FAULTS": {
-      "TITLE": "Wie wir unsere eigenen Fehler suchen",
-      "REAL_TITLE": "Auf der echten Kette",
+      "TITLE": "Tests",
+      "REAL_TITLE": "Geschichte des mainnet",
       "REAL_TEXT": "Der Node prüft die ganze Geschichte des mainnet, Block für Block, und muss mit genau den richtigen Münzen enden.",
-      "NONSENSE_TITLE": "Mit Unsinn",
-      "NONSENSE_TEXT": "Programme werfen beschädigte und absurde Daten auf alles, was von außen liest. Ein Fehler ist in Ordnung, ein Absturz nicht.",
-      "PLANTED_TITLE": "Mit eigenen Fehlern",
+      "NONSENSE_TITLE": "Fuzzing",
+      "NONSENSE_TEXT": "Programme schicken beschädigte und beliebige Daten an jeden Teil, der von außen liest. Der Code muss einen Fehler melden und weiterlaufen.",
+      "PLANTED_TITLE": "Eingebaute Fehler",
       "PLANTED_TEXT": "Wir bauen absichtlich einen Fehler ein und starten die Tests. Schlägt keiner fehl, fehlt einer.",
-      "CRASH_TITLE": "Mit gekapptem Strom",
+      "CRASH_TITLE": "Harte Abbrüche",
       "CRASH_TEXT": "Der Node wird beim Schreiben hart gestoppt und dann wieder geöffnet. Er muss zu einem Zustand zurückkehren, den er geprüft hatte."
     },
     "LICENCES": {
-      "TITLE": "Was jede Lizenz von Ihnen verlangt",
-      "NODE_TITLE": "AGPL-3.0, für den Node und seinen Kern",
+      "TITLE": "Pflichten aus jeder Lizenz",
+      "NODE_TITLE": "AGPL-3.0: der Node und seine wichtigsten Bibliotheken",
       "NODE_TEXT": "Wenn Sie anderen ein damit gebautes Programm geben oder es sie über ein Netz nutzen lassen, schulden Sie ihnen den Quellcode.",
-      "GENERAL_TITLE": "Apache-2.0, für die allgemeinen Bibliotheken",
-      "GENERAL_TEXT": "Behalten Sie Lizenz und Hinweis beim Code. Sie dürfen sie in einem geschlossenen Programm verwenden.",
-      "SIGNATURES_TITLE": "MIT, für die Signaturen",
-      "SIGNATURES_TEXT": "Behalten Sie die Lizenz beim Code. Mehr nicht."
+      "GENERAL_TITLE": "Apache-2.0: die allgemeinen Bibliotheken",
+      "GENERAL_TEXT": "Lizenz und Hinweis müssen beim Code bleiben. Sie dürfen ihn in einem geschlossenen Programm verwenden.",
+      "SIGNATURES_TITLE": "MIT: die Signaturbibliotheken",
+      "SIGNATURES_TEXT": "Die Lizenz muss beim Code bleiben."
     },
     "READ": {
-      "TITLE": "Wo man mit dem Lesen beginnt",
-      "P1": "Bei dem, was von Fremden kommt: den Nachrichten der Peers, den Blöcken, den Skripten. Dort würde ein Fehler am meisten kosten, und der Code dort ist für jemanden geschrieben, der ihn noch nie gesehen hat."
+      "TITLE": "Den Code lesen",
+      "P1": "Beginnen Sie mit den Teilen, die Daten von außen lesen: den Nachrichten der Peers, den Blöcken und den Skripten. Ein Fehler hätte dort die schlimmsten Folgen, und dieser Code ist für Leser geschrieben, die ihn zum ersten Mal sehen."
     }
   },
   "CRATES": {
     "CARD": "Die Bibliotheken des Nodes, jede mit eigener Seite, darunter zstd in reinem Rust."
   },
   "GLOSSARY": {
-    "CARD": "Die Wörter von Bitcoin, einfach erklärt, mit Zeichnungen."
+    "CARD": "Die Wörter von Bitcoin, mit Zeichnungen und Beispielen."
   },
   "ROADMAP": {
     "TITLE": "Die Roadmap des Nodes Bitcoin 2050",
-    "TEXT": "Jeder Schritt hat messbare Kriterien, die vor der Arbeit geschrieben werden, und Tests aus fünf Familien.",
+    "TEXT": "Jeder Schritt hat messbare Kriterien, die vor der Arbeit festgelegt werden, und Tests aus fünf Familien.",
     "CARD": "Jeder Schritt und wo er steht.",
-    "STEPS_TITLE": "Bis zum mainnet, Schritt für Schritt",
+    "STEPS_TITLE": "Schritte",
     "STATE_REACHED": "Erreicht",
     "STATE_IN_PROGRESS": "In Arbeit",
     "STATE_PLANNED": "Geplant",
     "STEPS": {
       "N0": {
         "TITLE": "Allein synchronisieren",
-        "TEXT": "Synchronisiert von echten Peers, endet auf der exakten UTXO-Menge, setzt nach einem harten Abbruch fort und folgt der Spitze."
+        "TEXT": "Synchronisiert von echten Peers, endet mit der exakten UTXO-Menge, setzt nach einem harten Abbruch fort und folgt der Spitze."
       },
       "N1": {
-        "TITLE": "Das mainnet unter 10 GB",
-        "TEXT": "Startet vom mainnet-Snapshot, prüft die Historie im Hintergrund über dieselben Peers nach, folgt der Spitze, prunt standardmäßig und startet mit einem Befehl."
+        "TITLE": "Das mainnet unter 10 GB",
+        "TEXT": "Startet vom mainnet-Snapshot, prüft die Historie im Hintergrund über dieselben Peers nach, folgt der Spitze, löscht alte Blöcke ab Werk und startet mit einem Befehl."
       },
       "N2": {
         "TITLE": "Nützlich für Miner",
-        "TEXT": "Mempool und Weiterleitung, Compact Blocks in beide Richtungen, Block-Templates und Mining auf dem mainnet."
+        "TEXT": "Mempool und Weiterleitung, Compact Blocks in beide Richtungen, Block-Templates und Mining im mainnet."
       },
       "N3": {
         "TITLE": "Unser eigener Interpreter",
-        "TEXT": "Jedes Skript von unserem eigenen Interpreter ausgeführt, und Prozessisolation."
+        "TEXT": "Unser eigener Interpreter führt jedes Skript aus, und die Prozesse sind voneinander isoliert."
       },
       "G5": {
         "TITLE": "Für die Produktion empfohlen",
@@ -365,40 +365,40 @@
       }
     },
     "REACHED": {
-      "TITLE": "Woran wir erkennen, dass ein Schritt erreicht ist",
-      "RESUME_TITLE": "Er synchronisiert allein",
+      "TITLE": "Kriterien",
+      "RESUME_TITLE": "Synchronisation",
       "RESUME_TEXT": "Zu einem beliebigen Zeitpunkt hart gestoppt, öffnet der Node wieder bei einem Block, den er geprüft hatte, und macht von dort bis zum letzten weiter.",
-      "SMALL_TITLE": "Er bleibt klein",
-      "SMALL_TEXT": "Die Platte wird auf dem mainnet gemessen, mit der ganzen geprüften Geschichte, nicht an einer Stichprobe.",
-      "MINERS_TITLE": "Er nützt Minern",
-      "MINERS_TEXT": "Die Blöcke, die er baut, werden beurteilt, bevor jemand daran arbeitet, und Mining-Software spricht ohne Änderung mit ihm.",
-      "SCRIPTS_TITLE": "Er beurteilt jedes Skript",
+      "SMALL_TITLE": "Speicherplatz",
+      "SMALL_TEXT": "Der Platz auf der Platte wird im mainnet gemessen, mit der ganzen geprüften Geschichte.",
+      "MINERS_TITLE": "Mining",
+      "MINERS_TEXT": "Die Blöcke, die der Node baut, werden geprüft, bevor jemand daran arbeitet, und Mining-Software verwendet ihn ohne jede Änderung.",
+      "SCRIPTS_TITLE": "Skripte",
       "SCRIPTS_TEXT": "Jedes Urteil wird mit dem des Netzes verglichen, bei jeder Art von Skript."
     },
     "DATES": {
-      "TITLE": "Warum es kein Datum gibt",
-      "P1": "Ein Schritt ist erreicht, wenn seine Kriterien erfüllt sind, nicht wenn ein Tag kommt. Die Kriterien stehen fest, bevor die Arbeit beginnt, damit sie danach niemand senken kann. Ein Schritt, der sie verfehlt, bleibt offen."
+      "TITLE": "Termine",
+      "P1": "Ein Schritt ist erreicht, wenn er seine Kriterien erfüllt. Sie werden vor Beginn der Arbeit festgelegt und danach nicht gelockert. Die Schritte haben daher kein Datum."
     },
     "BESIDE": {
-      "TITLE": "Was neben dem Node wächst",
-      "LIBRARIES_TITLE": "Seine Bibliotheken",
+      "TITLE": "Weitere Arbeiten",
+      "LIBRARIES_TITLE": "Bibliotheken",
       "LIBRARIES_TEXT": "Jeder Teil des Nodes ist eine Bibliothek, die andere nutzen können, mit einer eigenen Seite.",
       "QUANTUM_TITLE": "Post-Quanten-Signaturen",
-      "QUANTUM_TEXT": "Im Voraus geschrieben, für den Tag, an dem die Community entscheidet. Bis dahin ändern sie nichts an Bitcoin.",
-      "HISTORY_TITLE": "Die alten Blöcke",
-      "HISTORY_TEXT": "Ein Weg, sie unter Nodes aufzuteilen, jeder mit einem Teil, damit kleine Nodes gemeinsam die ganze Geschichte halten."
+      "QUANTUM_TEXT": "Die Community kann sie schon studieren. Um sie auf Bitcoin zu verwenden, bräuchte es eine Änderung der Regeln.",
+      "HISTORY_TITLE": "Aufbewahrung der alten Blöcke",
+      "HISTORY_TEXT": "Nodes können die alten Blöcke untereinander aufteilen. Jeder behält einen Teil, und gemeinsam haben sie die ganze Geschichte."
     }
   },
   "FAQ": {
     "TITLE": "Fragen zum Node Bitcoin 2050",
-    "TEXT": "Kurze Antworten auf das, was zuerst gefragt wird.",
+    "TEXT": "Die häufigsten Fragen.",
     "WHAT": {
       "QUESTION": "Was ist Bitcoin 2050?",
-      "ANSWER": "Ein vollständiger Bitcoin-Node, in Rust geschrieben. Von einem Snapshot aus erreicht er die Spitze des mainnet früher und hält einen vollständigen Node unter 10 GB Speicher."
+      "ANSWER": "Ein vollständiger Bitcoin-Node, in Rust geschrieben. Von einem Snapshot aus erreicht er die Spitze des mainnet früher, und er kommt mit weniger als 10 GB Speicher aus."
     },
     "DISK": {
       "QUESTION": "Wie viel Speicher braucht er?",
-      "ANSWER": "Unter 10 GB im Standardprofil, das alte Blöcke entfernt. Setzen Sie prune auf null, und er behält die ganze Kette."
+      "ANSWER": "Unter 10 GB im Standardprofil, das alte Blöcke entfernt. Setzen Sie prune auf null, und er behält die ganze Kette."
     },
     "DOWNLOAD": {
       "QUESTION": "Wo kann ich ihn herunterladen?",
@@ -410,7 +410,7 @@
     },
     "QUANTUM": {
       "QUESTION": "Kann ich heute eine Post-Quanten-Adresse nutzen?",
-      "ANSWER": "Nein. Die vorgeschlagenen Adresstypen brauchen einen Soft Fork, den die Bitcoin-Community annimmt, und keiner ist auf Bitcoin aktiv. Wir werden unsere Implementierungen und ihre Belege veröffentlichen; die Entscheidung liegt bei der Community."
+      "ANSWER": "Nein. Die vorgeschlagenen Adresstypen brauchen einen Soft Fork, den die Bitcoin-Community annimmt, und keiner ist auf Bitcoin aktiv. Wir werden unsere Implementierungen und ihre Beweise veröffentlichen; die Entscheidung liegt bei der Community."
     },
     "LICENCE": {
       "QUESTION": "Unter welcher Lizenz?",
@@ -425,7 +425,7 @@
     "PLATFORM": "Plattform",
     "FILE": "Datei",
     "CHECKSUM": "SHA-256",
-    "PROGRAMS_TITLE": "Was eine Version enthält",
+    "PROGRAMS_TITLE": "Inhalt einer Version",
     "PROGRAMS_TEXT": "Der Node, seine Kommandozeile, ein Wallet-Werkzeug, ein Transaktions-Werkzeug und ein Befehl, der alles startet, mit der gewohnten Syntax von bitcoin.conf.",
     "PROGRAMS": {
       "DAEMON": "Der Node: synchronisiert, validiert jeden Block und bietet JSON-RPC an.",
@@ -447,36 +447,36 @@
     },
     "DATA_DIRECTORY": "Datenverzeichnis",
     "NEED": {
-      "TITLE": "Was Sie brauchen",
+      "TITLE": "Voraussetzungen",
       "SYSTEM_TITLE": "macOS oder Linux",
-      "SYSTEM_TEXT": "Es gibt keine Version für Windows und kein Fenster zum Klicken: Der Node lebt in einem Terminal.",
+      "SYSTEM_TEXT": "Der Node läuft in einem Terminal. Eine Version für Windows und eine grafische Oberfläche gibt es noch nicht.",
       "DISK_TITLE": "Eine SSD",
-      "DISK_TEXT": "Der Node sucht dort den ganzen Tag nach Münzen. Lassen Sie Platz für den ersten Start, der mehr braucht als alles danach.",
-      "LINE_TITLE": "Eine Verbindung",
-      "LINE_TEXT": "Die ganze Kette geht einmal hindurch, wenn Sie beim ersten Block beginnen."
+      "DISK_TEXT": "Der Node liest ständig Münzen davon. Der erste Start braucht mehr Platz als der normale Betrieb.",
+      "LINE_TITLE": "Eine Internetverbindung",
+      "LINE_TEXT": "Ein Start vom ersten Block an lädt die ganze Kette einmal herunter."
     },
     "FIRST": {
       "TITLE": "Der erste Start",
-      "P1": "Es gibt zwei Wege. Vom ersten Block an braucht der Node nichts: Er findet andere Nodes, empfängt jeden Block und prüft sie der Reihe nach. Mit einem Snapshot ist er viel früher bereit und prüft die Vergangenheit dann im Hintergrund.",
+      "P1": "Vom ersten Block an findet der Node andere Nodes, empfängt jeden Block und prüft sie der Reihe nach. Mit einem Snapshot ist er viel früher bereit und prüft die älteren Blöcke dann im Hintergrund.",
       "GENESIS": "Vom ersten Block an.",
       "SNAPSHOT": "Mit einem Snapshot.",
       "PROGRESS": "Zeigt, wie weit er ist.",
       "P2": "Der Node ist bereit, wenn der letzte geprüfte Block der letzte bekannte ist. Stoppen Sie ihn, wann Sie wollen: Beim nächsten Mal macht er dort weiter."
     },
     "SETTINGS": {
-      "TITLE": "Nützliche Einstellungen",
-      "P1": "Der Node läuft ohne jede Einstellung. Um eine zu behalten, schreiben Sie sie in bitcoin.conf, eine pro Zeile.",
+      "TITLE": "Einstellungen",
+      "P1": "Die Standardeinstellungen genügen, um den Node zu betreiben. Um eine zu ändern, schreiben Sie sie in bitcoin.conf, eine pro Zeile.",
       "PRUNE": "Behält jeden Block.",
       "LISTEN": "Ist von außen nicht erreichbar.",
       "CONNECTIONS": "Spricht mit weniger Nodes.",
       "WALLET": "Öffnet Ihre Wallet bei jedem Start."
     },
     "HABITS": {
-      "TITLE": "Zwei Gewohnheiten",
+      "TITLE": "Stoppen und sichern",
       "STOP_TITLE": "Stoppen Sie ihn, bevor Sie den Computer ausschalten",
       "STOP_TEXT": "Beim Stoppen schreibt er seinen Zustand. Nach einem Stromausfall geht er ein Stück zurück und fragt die fehlenden Blöcke neu ab.",
       "SAVE_TITLE": "Kopieren Sie Ihre Wallets",
-      "SAVE_TEXT": "Nur ihr Ordner lässt sich nicht neu herunterladen."
+      "SAVE_TEXT": "Der Wallet-Ordner ist der einzige, der sich nicht neu herunterladen lässt."
     }
   },
   "FIGURES_NOTE": {
@@ -503,7 +503,7 @@
       "DETAIL": "Vom Snapshot bis zur Spitze des Netzes in {{ours}}, von echten Peers."
     },
     "PRUNED_PROFILE": {
-      "TITLE": "Gepruntes Profil",
+      "TITLE": "Profil mit Pruning",
       "HEADLINE": "{{ours}}",
       "DETAIL": "UTXO-Zustand, die jüngsten Blöcke, die BIP159 verlangt, Undo-Daten und Indizes: {{stress}} unter Last."
     },
@@ -515,17 +515,17 @@
     "MAINNET_DISK": {
       "TITLE": "Im mainnet, heute",
       "HEADLINE": "{{total}}",
-      "DETAIL": "Was der Node bei Block {{height}} belegt, gemessen mit du: {{state}} für den Zustand und {{blocks}} für die geprunten Blöcke."
+      "DETAIL": "Was der Node bei Block {{height}} belegt, gemessen mit du: {{state}} für den Zustand und {{blocks}} für die Blöcke, die nach dem Pruning bleiben."
     },
     "P521_VERIFY": {
-      "TITLE": "Schnorr auf P-521, unser eigenes",
+      "TITLE": "Unser Schnorr auf P-521",
       "HEADLINE": "{{low}} bis {{high}}",
-      "DETAIL": "Pro Prüfung, {{openssl}} das Tempo von OpenSSL. Exakt auf den Vektoren des Entwurfs und gegenüber OpenSSL in beide Richtungen, gefuzzt."
+      "DETAIL": "Pro Prüfung, {{openssl}} das Tempo von OpenSSL. Stimmt mit den Testvektoren des Entwurfs und in beide Richtungen mit OpenSSL überein, auch unter Fuzzing."
     },
     "SHRINCS_EXACT": {
-      "TITLE": "SHRINCS, unser eigenes",
+      "TITLE": "Unser SHRINCS",
       "HEADLINE": "{{cases}} Fälle",
-      "DETAIL": "Differenzielle Fälle gegen die Referenz von BIP-363, ohne eine einzige Abweichung; die {{signatures}} Signaturen der Referenz angenommen."
+      "DETAIL": "Mit der Referenz von BIP-363 verglichen, alle stimmen überein. Die {{signatures}} Signaturen der Referenz werden angenommen."
     }
   },
   "FOOTER": {
@@ -539,7 +539,7 @@
     "CHANGE": "Cookie-Auswahl"
   },
   "PAGE_LINKS": {
-    "LIBRARIES": "Die Bibliotheken hinter dieser Seite (auf Englisch)",
-    "GLOSSARY": "Ein Wort, das Sie nicht kennen? Das Glossar erklärt es, auf Englisch."
+    "LIBRARIES": "Die Bibliotheken hinter dieser Seite",
+    "GLOSSARY": "Das Glossar erklärt die Wörter dieser Seite."
   }
 }

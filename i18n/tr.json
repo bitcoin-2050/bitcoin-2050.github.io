@@ -28,7 +28,7 @@
     },
     "OPEN": {
       "TITLE": "Bitcoin 2050 düğümünün Rust kaynak kodu",
-      "DESCRIPTION": "Bitcoin 2050 düğümünün spesifikasyonlardan Rust ile yazılan kodu AGPL-3.0 lisansıyla yayımlanacak. Her değişiklik beş yönden test edilir."
+      "DESCRIPTION": "Bitcoin 2050 düğümünün spesifikasyonlardan Rust ile yazılan kodu AGPL-3.0 lisansıyla yayımlanacak. Her değişiklik beş aileden testlerle gelir."
     },
     "ROADMAP": {
       "TITLE": "Bitcoin 2050 düğümünün yol haritası",
@@ -98,29 +98,29 @@
       "SMALLER_ONLY": "daha küçük"
     },
     "WHY": {
-      "TITLE": "Yeni bir düğüm neden zaman alır",
-      "P1": "Yeni bir düğüm kimseye inanmaz. Başka düğümler bulur, zinciri alır ve ilk bloktan beri yapılan her ödemeyi denetler. Bu zamanın çoğu ağa gitmez. İmzalara ve her ödemenin harcadığı coini bulmaya gider."
+      "TITLE": "Yeni bir düğümün işi",
+      "P1": "Yeni bir düğüm başka düğümler bulur, zinciri alır ve ilk bloktan beri yapılan her ödemeyi denetler. Bu sürenin küçük bir kısmını ağ alır. Çoğu, imzalara ve her ödemenin harcadığı coini bulmaya gider."
     },
     "SNAPSHOT": {
-      "TITLE": "Anlık görüntü neyi değiştirir",
-      "P1": "Anlık görüntü, belirli bir blokta var olan tüm coinleri içeren bir dosyadır. Düğüm onu okur, özetini hesaplar ve programda yazılı olanla karşılaştırır. Tek bir coin bile farklıysa dosya reddedilir, bu yüzden onu size kimin verdiği önemli değildir.",
-      "P2": "Düğüm sonra ağı izler ve ardındaki geçmişi ilk bloktan başlayarak denetler. Bu bitince aynı coinleri kendisi hesaplamış olur ve dosyaya hiçbir borcu kalmaz."
+      "TITLE": "Anlık görüntüden başlamak",
+      "P1": "Anlık görüntü, belirli bir blokta var olan bütün coinleri tutan bir dosyadır. Düğüm onu okur, özetini hesaplar ve programda yazılı olanla karşılaştırır. Tek bir coin bile farklıysa dosya reddedilir, bu yüzden dosya herhangi bir kaynaktan gelebilir.",
+      "P2": "Düğüm sonra ağı izler ve eski blokları ilkinden başlayarak arka planda denetler. Sonunda aynı coinleri kendisi hesaplamış olur."
     },
     "SAVED": {
-      "TITLE": "Zaman nerede kazanılır",
-      "CORES_TITLE": "Her çekirdek çalışır",
-      "CORES_TEXT": "Bloklar yan yana denetlenir. Yalnızca coinler sıra bekler, çünkü bir blok öncekinin oluşturduğunu harcar.",
-      "AHEAD_TITLE": "Disk önceden okunur",
-      "AHEAD_TEXT": "Düğüm, sonraki blokları onlara ihtiyaç duymadan önce bilir. Şimdiki blok üzerinde çalışırken onların coinlerini getirir.",
+      "TITLE": "Hızın kaynakları",
+      "CORES_TITLE": "Yan yana denetim",
+      "CORES_TEXT": "Bloklar yan yana denetlenir. Yalnızca coinler sıra bekler, çünkü bir blok öncekinin oluşturduklarını harcar.",
+      "AHEAD_TITLE": "Önceden okuma",
+      "AHEAD_TEXT": "Düğüm sonraki blokları onlara ihtiyaç duymadan önce bilir. Şimdiki blok üzerinde çalışırken onların coinlerini getirir.",
       "WRITES_TITLE": "Daha az yazma",
       "WRITES_TEXT": "Coinlerin çoğu oluşturulduktan kısa süre sonra harcanır. Bu arada bellekte kalırlar ve birçoğu diske hiç ulaşmaz.",
-      "SCRIPTS_TITLE": "Olağan ödemeler için kestirme yol",
-      "SCRIPTS_TEXT": "Neredeyse her ödeme birkaç biçimden birine sahiptir. Bunlar doğrudan denetlenir, gerisi yorumlayıcıdan geçer."
+      "SCRIPTS_TITLE": "Olağan ödemelerde doğrudan denetim",
+      "SCRIPTS_TEXT": "Neredeyse her ödeme birkaç biçimden birindedir. Bunlar doğrudan denetlenir, gerisi yorumlayıcıdan geçer."
     },
     "MEASURED": {
-      "TITLE": "Nasıl ölçülür",
-      "P1": "İki program da aynı makinede çalışır, aynı dosyadan başlar ve mainnet üzerindeki son blokta durur. Bloklar gerçek eşlerden gelir. Tablo saatin söylediğini söyler, başka bir şey değil.",
-      "P2": "Sizin makineniz başka sayılar verir. En çok disk önemlidir, sonra çekirdek sayısı, sonra bağlantınız. Eski bir döner diskte her düğüm yavaştır."
+      "TITLE": "Ölçüm yöntemi",
+      "P1": "İki program da tek bir makinede çalışır, aynı dosyadan başlar ve mainnet'in son bloğunda durur. Bloklar gerçek eşlerden gelir. Tablo geçen süreyi verir.",
+      "P2": "Sayılar makineden makineye değişir. En çok disk etkiler, sonra çekirdek sayısı, sonra bağlantı. Eski bir döner diskte her düğüm yavaştır."
     }
   },
   "DISK": {
@@ -129,49 +129,49 @@
     "CARD": "10 GB altında tam bir düğüm, varsayılan olarak budanmış.",
     "FIGURES_TITLE": "Diskte ölçülenler",
     "KEEPS": {
-      "TITLE": "Bir düğüm neyi saklar",
-      "P1": "Her şey tek bir klasörde, veri dizinindedir. Orada dört şey yer kaplar:",
+      "TITLE": "Veri dizininin içeriği",
+      "P1": "Her şey tek bir klasörde, veri dizinindedir. İçinde şunlar bulunur:",
       "COINS_TITLE": "Coinler",
-      "COINS_TEXT": "Var olan ve henüz kimsenin harcamadığı tüm coinler. Düğümün yeni bir ödemeyi yargılamak için ihtiyaç duyduğu şey budur ve en büyük kısımdır.",
+      "COINS_TEXT": "Var olan ve henüz kimsenin harcamadığı bütün coinler. Düğümün yeni bir ödemeyi denetlemek için onlara ihtiyacı vardır ve en büyük kısmı oluştururlar.",
       "BLOCKS_TITLE": "Son bloklar",
-      "BLOCKS_TEXT": "Biraz geride kalan düğümler için ve zincir son bloklar hakkında fikir değiştirirse sizinki için.",
-      "UNDO_TITLE": "Bir bloğu geri alan veriler",
-      "UNDO_TEXT": "İki madenci aynı anda blok bulursa ikisinden biri bırakılır. Düğüm geri dönebilmelidir.",
+      "BLOCKS_TEXT": "Biraz geride kalan düğümlere yarar, zincirin son blokları değiştiğinde sizinkine de.",
+      "UNDO_TITLE": "Geri alma verileri",
+      "UNDO_TEXT": "İki madenci aynı anda blok bulduğunda ikisinden biri düşer ve düğümün onu geri alması gerekir.",
       "WALLETS_TITLE": "Cüzdanlarınız",
-      "WALLETS_TEXT": "Küçüktürler ve kopyalanmaya değer tek şey onlardır. Gerisi yeniden indirilebilir."
+      "WALLETS_TEXT": "Küçüktürler. Onları kopyalayın, çünkü geri kalan her şey yeniden indirilebilir."
     },
     "PRUNING": {
-      "TITLE": "Budama nedir",
-      "P1": "Yeni bir bloğu denetlemek için düğümün eski bloklara değil, bugün var olan coinlere ihtiyacı vardır. Bu yüzden her bloğu denetler, gerekeni alır ve bloğu sonra siler. Budama budur ve budanmış bir düğüm her şeyi denetler.",
-      "P2": "Yapamadığı şey size eski bir blok vermek ya da eski bir ödemeyi özetiyle bulmaktır. Silinen bir blok da kendiliğinden geri gelmez."
+      "TITLE": "Budama",
+      "P1": "Yeni bir bloğu denetlemek için düğüme yalnızca bugün var olan coinler gerekir. Her bloğu denetler, coin listesini günceller ve bloğu sonradan siler. Budanmış düğüm, öteki tam düğümlerle aynı denetimleri yapar.",
+      "P2": "Budanmış düğüm size eski bir blok veremez, eski bir ödemeyi özetiyle bulamaz. Silinen blokları geri almak için zinciri yeniden indirmesi gerekir."
     },
     "CHOOSE": {
       "TITLE": "Ne kadar saklanacağını seçin",
-      "P1": "Tek bir seçenek karar verir. Bir sayı verirseniz düğüm o kadar MiB blok saklar.",
+      "P1": "Bunu prune seçeneği belirler. Bir sayı verirseniz düğüm o kadar MiB blok saklar.",
       "DEFAULT": "Yalnızca son bloklar: varsayılan.",
       "MORE": "Birkaç haftalık blok daha.",
       "ALL": "İlkinden beri tüm bloklar.",
       "INDEX": "Tüm bloklar ve her ödemeyi bulan bir dizin."
     },
     "SMALL": {
-      "TITLE": "Coinler nasıl küçültülür",
-      "SCRIPTS_TITLE": "Betikler tekrar edeni bırakır",
+      "TITLE": "Coinlerin saklanması",
+      "SCRIPTS_TITLE": "Kısa betikler",
       "SCRIPTS_TEXT": "Neredeyse her coin birkaç yoldan biriyle kilitlidir. Yalnızca değişen kısım yazılır.",
-      "SHARED_TITLE": "Birçok coinin paylaştığı bir kez yazılır",
+      "SHARED_TITLE": "Ortak bir tablo",
       "SHARED_TEXT": "Tekrar tekrar kullanılan bir betik ortak bir tabloya girer.",
-      "YOUNG_TITLE": "Genç coinler bellekte bekler",
-      "YOUNG_TEXT": "Birçoğu yazılmaları gerekmeden harcanır."
+      "YOUNG_TITLE": "Yeni coinler bellekte",
+      "YOUNG_TEXT": "Birçoğu, yazılma sırası gelmeden harcanır."
     },
     "ROOM": {
-      "TITLE": "İlk başlatmanın istediği yer",
-      "P1": "Bir anlık görüntüden başladıktan sonra düğüm geçmişi arka planda denetler. Bu sırada diskte iki coin kümesi bulunur: bugünkü ve büyüyen geçmişinki. İkisi için de yer ayırın. Denetim bitince ikincisi gider, anlık görüntü dosyası da yüklenir yüklenmez silinebilir."
+      "TITLE": "İlk başlatma için yer",
+      "P1": "Anlık görüntüden başladıktan sonra düğüm eski blokları arka planda denetler. Bu denetim sırasında diskte iki coin kümesi bulunur: güncel olan ve yeniden kurulan. İkisi için de yer ayırın. İkincisi sonunda silinir, anlık görüntü dosyasını da yüklenir yüklenmez silebilirsiniz."
     }
   },
   "MINERS": {
     "TITLE": "Madenciler için bir Bitcoin düğümü",
     "TEXT": "Madencilik yazılımının bir düğümden beklediği: blok şablonları ve gönderimi, Stratum havuzları ve her yeni bloğun duyurusu.",
     "CARD": "Blok şablonları, Stratum havuzları, ZMQ bildirimleri.",
-    "POINTS_TITLE": "Madencilik yazılımının bağlandıkları",
+    "POINTS_TITLE": "Madencilik yazılımı için arayüzler",
     "TEMPLATES_TITLE": "getblocktemplate ve submitblock",
     "TEMPLATES_TEXT": "Blok şablonları ve blok gönderimi, madencilik yazılımının beklediği gibi yanıt verir.",
     "STRATUM_TITLE": "Stratum havuzları",
@@ -186,166 +186,166 @@
       "STEP4": "Düğüm onu denetler ve hemen ağa duyurur."
     },
     "TIME": {
-      "TITLE": "Bir madencinin satın aldığı şey zamandır",
-      "P1": "Başkası bir blok bulduğunda makineleriniz yeni iş alana kadar boşuna çalışır. Bu gecikmenin bir kısmı ağdan, bir kısmı sonraki bloğu hazırlayan düğümden gelir. Bizimki ödemeleri her an en iyi sırada tutar, böylece bir blok geldiğinde yapılacak az iş kalır.",
-      "P2": "IPC soketi üzerinden yazılımınız makineleri meşgul tutmak için önce boş bir blok, hemen ardından da dolu olanı isteyebilir. Ücretler değişikliğe değecek kadar arttığında da haber alır, tekrar tekrar sormaz."
+      "TITLE": "İki blok arasındaki süre",
+      "P1": "Başkası bir blok bulduğunda makineleriniz yeni iş alana kadar boşuna çalışır. Bu gecikmenin bir kısmı ağdan, bir kısmı sonraki bloğu hazırlayan düğümden gelir. Bizimki ödemeleri her an en iyi sırasında tutar, böylece bir blok geldiğinde yapılacak az iş kalır.",
+      "P2": "Yazılımınız IPC soketi üzerinden, makineleri meşgul tutmak için önce boş bir blok, hemen ardından da dolu olanı isteyebilir. Ücretler yeni bir bloğa değecek kadar arttığında düğüm bunu da ona bildirir."
     },
     "PAYMENTS": {
-      "TITLE": "Hangi ödemeler girer",
-      "P1": "Kapladıkları yer için en çok ödeyenler, bağlı olduklarıyla birlikte. Az ödeyen bir ödeme alınmaya değebilir, çünkü onu harcayan bir başkası ikisi için de öder. Düğüm onlara bir grup olarak bakar."
+      "TITLE": "Ödemelerin seçimi",
+      "P1": "Düğüm, kapladıkları yer için en çok ödeyen ödemeleri, bağlı olduklarıyla birlikte alır. Az ödeyen bir ödeme, onu harcayan bir başkası ikisine de yetecek kadar ödüyorsa bloğa girer."
     },
     "COMMANDS": {
-      "TITLE": "Deneyin",
-      "P1": "Alışılmış komutlar hem komut satırından hem de programlarınızdan yanıt verir.",
-      "INFO": "Düğümün nerede olduğunu gösterir.",
+      "TITLE": "Komutlar",
+      "P1": "Alışılmış komutlar hem komut satırından hem de programlarınızdan çalışır.",
+      "INFO": "Düğümün ne durumda olduğunu gösterir.",
       "TEMPLATE": "Üzerinde çalışılacak bir blok ister.",
       "SOCKET": "Madencilik yazılımı için soketi açar.",
       "NEWS": "Her yeni bloğu duyurur."
     },
     "BEFORE": {
       "TITLE": "Madenciliğe başlamadan önce",
-      "TIP_TITLE": "Düğümün yetişmesini bekleyin",
-      "TIP_TEXT": "Gerideyken ya da hiç eşi yokken iş vermeyi reddeder: eski bir bloğun üstündeki blok hiçbir şey etmez.",
+      "TIP_TITLE": "Senkronizasyonu bekleyin",
+      "TIP_TEXT": "Düğüm gerideyken ya da hiç eşi yokken iş vermeyi reddeder, çünkü eski bir bloğun üstüne kurulan blok reddedilirdi.",
       "ADDRESS_TITLE": "Adresinizi kontrol edin",
-      "ADDRESS_TEXT": "Düğüm onu bilmez. Bloğa yazan sizin yazılımınızdır: oradan bakın.",
-      "WAIT_TITLE": "Ödül için sabırlı olun",
-      "WAIT_TEXT": "Ağ onu ancak yüz blok daha geçtikten sonra harcamanıza izin verir."
+      "ADDRESS_TEXT": "Ödeme adresini bloğa yazılımınız yazar, düğüm onu denetlemez. Adresi yazılımınızda kontrol edin.",
+      "WAIT_TITLE": "Ödülü harcamadan önceki süre",
+      "WAIT_TEXT": "Ağ, onu ancak yüz blok daha geçtikten sonra harcamanıza izin verir."
     }
   },
   "WALLET": {
     "TITLE": "Düğüme yerleşik bir Bitcoin cüzdanı",
     "TEXT": "Düğümün sıfırdan yazılmış, alışılmış cüzdan komutlarına sahip kendi cüzdanı vardır.",
     "CARD": "Standart tanımlayıcılarla kendi cüzdanı.",
-    "POINTS_TITLE": "Cüzdanın içerdikleri",
+    "POINTS_TITLE": "Cüzdanın özellikleri",
     "DESCRIPTORS_TITLE": "Standart tanımlayıcılar",
-    "DESCRIPTORS_TEXT": "Her cüzdan, listelediği ve içe aktardığı standart çıktı tanımlayıcılarından oluşur.",
+    "DESCRIPTORS_TEXT": "Her cüzdan standart çıktı tanımlayıcılarından oluşur; cüzdan onları listeler ve içe aktarır.",
     "ADDRESSES_TITLE": "Standart adresler",
     "ADDRESSES_TEXT": "Eski tip, iç içe SegWit, yerel SegWit ve Taproot adresleri, her biri kendi tanımlayıcısından.",
     "LEGACY_TITLE": "Eski cüzdan dosyaları",
-    "LEGACY_TEXT": "Cüzdan aracı eski cüzdan dosyalarını okur ve dışa aktarır; böylece mevcut cüzdanlar taşınabilir.",
+    "LEGACY_TEXT": "Cüzdan aracı eski cüzdan dosyalarını okur ve dökümünü alır; böylece eski cüzdanlar taşınabilir.",
     "FIRST": {
-      "TITLE": "Oluşturun, alın, gönderin",
-      "P1": "Dört komut bir cüzdanın olağan hayatını karşılar.",
+      "TITLE": "Oluşturmak, almak, göndermek",
+      "P1": "Bir cüzdanın günlük kullanımına dört komut yeter.",
       "CREATE": "savings adlı bir cüzdan oluşturur.",
       "ADDRESS": "Yeni bir adres verir: beklediğiniz her ödeme için bir tane alın.",
       "BALANCE": "Neyiniz olduğunu ve neyin yolda olduğunu söyler.",
       "SEND": "Seçtiğiniz ücret oranıyla öder."
     },
     "SAFE": {
-      "TITLE": "Güvende tutun",
+      "TITLE": "Yedek ve parola",
       "COPY_TITLE": "Bir kopya alın",
-      "COPY_TEXT": "Anahtarlar tek bir dosyada, diskinizde ve başka hiçbir yerde değil. Kimse onları size geri veremez. Kopyayı bu bilgisayardan başka bir yerde saklayın.",
+      "COPY_TEXT": "Anahtarlar diskinizde tek bir dosyadadır ve kimse onları size geri veremez. Bir kopyasını başka bir cihazda saklayın.",
       "PASSWORD_TITLE": "Bir parola koyun",
       "PASSWORD_TEXT": "O zaman anahtarlar diskte şifrelenir ve cüzdan yalnızca istediğiniz süre boyunca açılır. Parolayı unutursanız coinler kaybolur.",
       "RECENT_TITLE": "Budanmış bir düğümde sık kopyalayın",
       "RECENT_TEXT": "Cüzdan ödemelerini kalan bloklarda arar. Fazla eski bir kopya, düğümün sildiği blokları ister."
     },
     "OWN": {
-      "TITLE": "Neden kendi düğümünüz",
-      "P1": "Başkasının sunucusuna soran bir cüzdan ona hangi adreslerin sizin olduğunu söyler ve verdiği yanıta inanır. Burada düğümünüz her bloğu kendisi denetledi. Ne aldığınızı bilir ve başka kimsenin bilmesi gerekmez."
+      "TITLE": "Kendi düğümünüzle gizlilik",
+      "P1": "Başkasının sunucusuna dayanan bir cüzdan ona hangi adreslerin sizin olduğunu söyler ve yanıtlarına inanmak zorundadır. Kendi düğümünüzde bakiye, düğümün kendisinin denetlediği bloklardan gelir ve adresleriniz bilgisayarınızda kalır."
     },
     "LIMITS": {
-      "TITLE": "Dışarıda bıraktıkları",
-      "P1": "Tıklanacak bir pencere yoktur: her şey komut satırından ya da kendi programlarınızdan geçer. Donanım cüzdanıyla imzalamaz ve gönderilmiş bir ödemenin ücretini artırmaz. Ücreti iyi seçin ya da bekleyin."
+      "TITLE": "Sınırlar",
+      "P1": "Cüzdanın grafik arayüzü yoktur; komut satırından ya da kendi programlarınızdan kullanılır. Donanım cüzdanlarını desteklemez ve gönderilmiş bir ödemenin ücretini artıramaz."
     }
   },
   "QUANTUM": {
     "BADGE": "Öneri, etkin değil",
     "TITLE": "Kuantum sonrası Bitcoin adresleri, önceden hazırlandı",
-    "TEXT": "Aralık 2026'da Bitcoin geliştiricileri kuantum sonrası imzaları öncelikleri yaptı. Tasarımları Waystone, anahtarları P-521 üzerinde Schnorr (daha büyük bir eliptik eğri), SHRINCS (hash tabanlı kuantum sonrası bir imza, BIP-363, taslak) ya da ikisi birden olabilen P2MR çıktıları (BIP-360) öneriyor. Adresleri bc1z ile başlayacak.",
+    "TEXT": "Aralık 2026'da Bitcoin geliştiricileri kuantum sonrası imzaları öncelik haline getirdi. Tasarımları Waystone, anahtarları P-521 üzerinde Schnorr (daha büyük bir eliptik eğri), SHRINCS (hash tabanlı kuantum sonrası bir imza, BIP-363, taslak) ya da ikisi birden olabilen P2MR çıktıları (BIP-360) öneriyor. Adreslerinin bc1z ile başlaması öngörülüyor.",
     "CARD": "Bitcoin için önerilen yeni adresler, önceden hazırlandı.",
-    "WARNING": "Bu adres türleri, Bitcoin topluluğunun kabul ettiği bir soft fork gerektirir. Bitcoin'de etkin değiller ve bugün kullanılamazlar. Kuantum sonrası diye sunulan bir adrese asla fon göndermeyin.",
-    "EXAMPLE_LABEL": "Önerilen biçim, yalnızca örnek amaçlı. Bu bir adres değil.",
-    "OURS_TITLE": "Katkımız",
-    "OURS_TEXT": "Spesifikasyonlardan yazılan kendi uygulamalarımız: P-521 üzerinde Schnorr ve SHRINCS, Rust ile. Topluluk için kanıtlarıyla birlikte, MIT lisansıyla yayımlanacaklar.",
+    "WARNING": "Bu adres türleri, Bitcoin topluluğunun kabul edeceği bir soft fork gerektirir. Bitcoin'de etkin değiller ve bugün kullanılamazlar. Kuantum sonrası diye sunulan bir adrese asla para göndermeyin.",
+    "EXAMPLE_LABEL": "Önerilen biçim, yalnızca örnek amaçlı. Kullanılabilir bir adres değildir.",
+    "OURS_TITLE": "Kendi kütüphanelerimiz",
+    "OURS_TEXT": "Spesifikasyonlardan kendimiz yazdık: P-521 üzerinde Schnorr ve SHRINCS, her biri hem C hem Rust ile. Topluluk için, kanıtlarıyla birlikte ve MIT lisansıyla yayımlanacaklar.",
     "SOURCES": "Kaynaklar: Waystone önerisi (Delving Bitcoin, konu 3789), Bitcoin için P-521 incelemesi (konu 3723) ve BIP-360 ile BIP-363 taslakları. Biçimler hâlâ değişebilir.",
     "WHY": {
-      "TITLE": "Kuantum bilgisayar neyi değiştirirdi",
-      "P1": "Bir bitcoin, onun için imza atabilene aittir. Bugünkü imzalar eliptik bir eğriye dayanır ve yeterince büyük bir kuantum bilgisayar açık anahtardan özel anahtarı çıkarabilir. Bugün böyle bir makine yok. Ama koca bir ağın imzalarını değiştirmek uzun sürer, bu yüzden iş ihtiyaçtan önce başlar."
+      "TITLE": "Kuantum bilgisayarın riski",
+      "P1": "Bitcoin'in imzaları bir eliptik eğriye dayanır ve yeterince büyük bir kuantum bilgisayar açık anahtardan özel anahtarı bulabilir. Bugün böyle bir makine yok. Koca bir ağın imzalarını değiştirmek yıllar aldığından iş şimdiden başlıyor."
     },
     "CONCERNED": {
-      "TITLE": "Hangi coinler ilgili",
-      "P1": "Bir anahtara ancak görünür olunca saldırılabilir:",
-      "SEEN_TITLE": "Şimdiden görünenler",
+      "TITLE": "Tehlikedeki coinler",
+      "P1": "Risk, açık anahtarın blok zincirinde görünüp görünmediğine bağlıdır.",
+      "SEEN_TITLE": "Görünür anahtarlar",
       "SEEN_TEXT": "Çıplak bir açık anahtara ödenmiş çok eski coinler, Taproot coinleri ve daha önce harcama yapılmış her adres.",
-      "HIDDEN_TITLE": "Harcanana kadar gizli olanlar",
-      "HIDDEN_TEXT": "Öteki adresler anahtarın yalnızca özetini gösterir. Anahtar siz harcadığınızda, ödeme bir blok beklerken ortaya çıkar.",
-      "HABIT_TITLE": "Bugünden iyi bir alışkanlık",
-      "HABIT_TEXT": "Her ödeme için yeni bir adres kullanın. Hiçbir maliyeti yoktur ve anahtarlarınızı gizli tutar."
+      "HIDDEN_TITLE": "Gizli kalan anahtarlar",
+      "HIDDEN_TEXT": "Öteki adresler anahtarın yalnızca özetini gösterir. Anahtar, siz harcadığınızda, ödeme bir blok beklerken ortaya çıkar.",
+      "HABIT_TITLE": "Önlem",
+      "HABIT_TEXT": "Her ödeme için yeni bir adres kullanın; anahtarlarınız böylece siz harcayana kadar gizli kalır."
     },
     "TWO": {
-      "TITLE": "İki anahtar, iki fikir",
-      "SHRINCS_TITLE": "SHRINCS, kuantum sonrası",
-      "SHRINCS_TEXT": "Yalnızca özetlerden oluşur. Kısa imzaları bellek ister: imzalayan, anahtarın aynı parçasını asla iki kez kullanmamalıdır. Uzun olanların buna ihtiyacı yoktur.",
-      "CURVE_TITLE": "P-521, kuantum sonrası değil",
-      "CURVE_TEXT": "Sıradan bilgisayarlara karşı daha geniş payı olan, daha büyük bir eğri. Büyük bir kuantum bilgisayar onu da kırar."
+      "TITLE": "İki tür anahtar",
+      "SHRINCS_TITLE": "SHRINCS",
+      "SHRINCS_TEXT": "Özetlerden yapılmış, kuantum sonrası bir imza. Kısa imzalarında imzalayan, anahtarın hangi parçalarının kullanıldığını kaydetmeli ve hiçbirini iki kez kullanmamalıdır. Uzun olanlar bu kaydı istemez.",
+      "CURVE_TITLE": "P-521",
+      "CURVE_TEXT": "Sıradan bilgisayarlara karşı daha geniş bir pay veren, daha büyük bir eliptik eğri. Kuantum sonrası değildir, çünkü büyük bir kuantum bilgisayar onu da kırar."
     },
     "PROVED": {
-      "TITLE": "Kanıtlanan ve kanıtlanmayan",
-      "P1": "Kütüphanelerimizin bazı işlevlerinin makineyle denetlenmiş bir kanıtı vardır: P-521 altındaki aritmetik ve bir özeti SHRINCS imzasının sayılarına bölen işlevler. Hiçbir kanıt bütün bir imzanın oluşturulmasını ya da doğrulanmasını kapsamaz. Gerisi, referanslara karşı ve bilerek konmuş hatalarla test edilir.",
-      "P2": "Proje dışından kimse bu kodu incelemedi. Para korumak için değil, incelenmek için yapıldı."
+      "TITLE": "Kanıtlar",
+      "P1": "Kütüphanelerimizin bazı işlevlerinin makineyle denetlenmiş bir kanıtı vardır: P-521'in altındaki aritmetik, SHRINCS'in dayandığı SHA-256 işlevi ve bir özeti bir imzanın sayılarına bölen işlevler. Hiçbir kanıt bütün bir imzanın yapılmasını ya da denetlenmesini kapsamaz. Gerisi referanslara karşı ve bilerek yerleştirilmiş hatalarla test edilir.",
+      "P2": "Bu taslaklar hâlâ değişebilir ve sonraki bir sürüm bugünün anahtarlarını ve imzalarını reddedebilir."
     }
   },
   "OPEN": {
     "TITLE": "Bitcoin düğümümüzün kaynak kodu",
-    "TEXT": "Düğümün kodu burada, AGPL-3.0 lisansıyla yayımlanacak. Spesifikasyonlardan Rust ile yazıldı ve beş yönden test edildi.",
+    "TEXT": "Düğümün kodu burada, AGPL-3.0 lisansıyla yayımlanacak. Spesifikasyonlardan Rust ile, beş aileden testlerle yazıldı.",
     "CARD": "AGPL-3.0, spesifikasyonlardan yazıldı.",
-    "POINTS_TITLE": "Nasıl yapıldığı",
+    "POINTS_TITLE": "Lisans ve yöntem",
     "LICENCE_TITLE": "AGPL-3.0 veya sonrası",
     "LICENCE_TEXT": "Düğümün kodu, GNU Affero General Public License sürüm 3 veya sonraki herhangi bir sürüm altında yayımlanacak.",
-    "WRITTEN_TITLE": "Kimsenin kodu kopyalanmadı",
-    "WRITTEN_TEXT": "Başka hiçbir düğümün kodu kopyalanmaz: spesifikasyonları okur, kendi kodumuzu yazarız.",
-    "TESTS_TITLE": "Beş yönden test edildi",
-    "TESTS_TEXT": "Her değişiklik beş aileden testlerle gelir: beklenen yol, reddedilen yol, değişmemesi gereken şey, ters işlem ve dolaylı sonuçlar.",
+    "WRITTEN_TITLE": "Özgün kod",
+    "WRITTEN_TEXT": "Kod, başka bir düğümün kodu kopyalanmadan spesifikasyonlardan yazılmıştır.",
+    "TESTS_TITLE": "Beş test ailesi",
+    "TESTS_TEXT": "Her değişiklik beş aileden testlerle gelir: beklenen yol, reddedilen yol, değişmemesi gereken, ters işlem ve dolaylı sonuçlar.",
     "MIT_TITLE": "Topluluk için MIT",
-    "MIT_TEXT": "Topluluk için hazırladığımız kuantum sonrası kitaplıklar MIT lisansıyla yayımlanacak; böylece her Bitcoin projesi onları benimseyebilir.",
+    "MIT_TEXT": "Topluluk için hazırlanan kuantum sonrası kütüphaneler MIT lisansıyla yayımlanacak; böylece her Bitcoin projesi onları benimseyebilir.",
     "LIBRARIES": {
-      "TITLE": "Tek başına alabileceğiniz kütüphaneler",
-      "P1": "Düğüm, onsuz da çalışan kütüphanelere bölünmüştür: biri blokları okur, biri betikleri yargılar, biri coinleri saklar, biri sıkıştırır. Her birinin ne yaptığını, ne yapmadığını ve ölçümlerini gösteren bir sayfası vardır."
+      "TITLE": "Kütüphaneler",
+      "P1": "Düğüm; blok okumak, betik çalıştırmak, coin saklamak ya da veri sıkıştırmak için ayrı ayrı da kullanılabilen kütüphanelerden oluşur. Her birinin örnekleri, ölçümleri ve sınırlarıyla kendi sayfası vardır."
     },
     "FAULTS": {
-      "TITLE": "Kendi hatalarımızı nasıl ararız",
-      "REAL_TITLE": "Gerçek zincirde",
+      "TITLE": "Testler",
+      "REAL_TITLE": "mainnet geçmişi",
       "REAL_TEXT": "Düğüm mainnet geçmişinin tamamını blok blok denetler ve tam olarak doğru coinlerle bitirmelidir.",
-      "NONSENSE_TITLE": "Saçmalıkla",
-      "NONSENSE_TEXT": "Programlar, dışarıdan okuyan her şeye bozuk ve anlamsız veriler atar. Hata olağandır, çökme değildir.",
-      "PLANTED_TITLE": "Kendi koyduğumuz hatalarla",
-      "PLANTED_TEXT": "Bilerek bir hata koyar ve testleri çalıştırırız. Hiçbiri başarısız olmazsa bir test eksiktir.",
-      "CRASH_TITLE": "Elektriği keserek",
-      "CRASH_TEXT": "Düğüm yazarken zorla durdurulur, sonra yeniden açılır. Denetlemiş olduğu bir duruma dönmelidir."
+      "NONSENSE_TITLE": "Fuzzing",
+      "NONSENSE_TEXT": "Programlar, dışarıdan okuyan her parçaya bozuk ve rastgele veri gönderir. Kod bir hata döndürmeli ve çalışmayı sürdürmelidir.",
+      "PLANTED_TITLE": "Yerleştirilen hatalar",
+      "PLANTED_TEXT": "Bilerek bir hata yerleştirir ve testleri çalıştırırız. Hiçbiri başarısız olmazsa bir test eksiktir.",
+      "CRASH_TITLE": "Zorla durdurma",
+      "CRASH_TEXT": "Düğüm yazarken zorla durdurulur, sonra yeniden açılır. Denetlemiş olduğu bir duruma dönmesi gerekir."
     },
     "LICENCES": {
-      "TITLE": "Her lisans sizden ne ister",
-      "NODE_TITLE": "AGPL-3.0, düğüm ve çekirdeği için",
+      "TITLE": "Her lisansın yükümlülükleri",
+      "NODE_TITLE": "AGPL-3.0: düğüm ve başlıca kütüphaneleri",
       "NODE_TEXT": "Onunla yapılmış bir programı başkalarına verir ya da ağ üzerinden kullandırırsanız, onlara kaynak kodunu borçlusunuz.",
-      "GENERAL_TITLE": "Apache-2.0, genel kütüphaneler için",
+      "GENERAL_TITLE": "Apache-2.0: genel kütüphaneler",
       "GENERAL_TEXT": "Lisansı ve bildirimi kodla birlikte tutun. Kapalı bir programda kullanabilirsiniz.",
-      "SIGNATURES_TITLE": "MIT, imzalar için",
-      "SIGNATURES_TEXT": "Lisansı kodla birlikte tutun. Hepsi bu."
+      "SIGNATURES_TITLE": "MIT: imza kütüphaneleri",
+      "SIGNATURES_TEXT": "Lisansı kodla birlikte tutun."
     },
     "READ": {
-      "TITLE": "Okumaya nereden başlamalı",
-      "P1": "Yabancılardan gelenlerden: eşlerin mesajları, bloklar, betikler. Bir hata en çok orada pahalıya gelir ve o kod, onu hiç görmemiş birinin okuması için yazılmıştır."
+      "TITLE": "Kodu okumak",
+      "P1": "Dışarıdan veri okuyan parçalardan başlayın: eşlerin mesajları, bloklar ve betikler. Bir hatanın sonuçları en çok orada ağır olurdu ve bu kod, onu ilk kez okuyan biri için yazıldı."
     }
   },
   "CRATES": {
-    "CARD": "Düğümün kütüphaneleri, her birinin kendi sayfası var; saf Rust ile yazılmış zstd de aralarında."
+    "CARD": "Düğümün kütüphaneleri, her birine bir sayfa; saf Rust ile yazılmış zstd de aralarında."
   },
   "GLOSSARY": {
-    "CARD": "Bitcoin sözcükleri, çizimlerle, yalın bir dille."
+    "CARD": "Bitcoin'in sözcükleri, çizimlerle ve örneklerle."
   },
   "ROADMAP": {
     "TITLE": "Bitcoin 2050 düğümünün yol haritası",
     "TEXT": "Her adımın işten önce yazılmış ölçülebilir ölçütleri ve beş aileden testleri vardır.",
-    "CARD": "Her adım ve nerede olduğu.",
-    "STEPS_TITLE": "Adım adım mainnet'e",
+    "CARD": "Adımlar ve her birinin durumu.",
+    "STEPS_TITLE": "Adımlar",
     "STATE_REACHED": "Ulaşıldı",
     "STATE_IN_PROGRESS": "Sürüyor",
     "STATE_PLANNED": "Planlandı",
     "STEPS": {
       "N0": {
         "TITLE": "Tek başına senkronize olmak",
-        "TEXT": "Gerçek eşlerden senkronize olur, tam UTXO kümesinde biter, sert bir durdurmanın ardından devam eder ve ucu izler."
+        "TEXT": "Gerçek eşlerden senkronize olur, birebir doğru UTXO kümesine ulaşır, zorla durdurulduktan sonra devam eder ve ucu izler."
       },
       "N1": {
         "TITLE": "10 GB altında mainnet",
@@ -353,11 +353,11 @@
       },
       "N2": {
         "TITLE": "Madencilere yararlı",
-        "TEXT": "Mempool ve aktarım, iki yönde kompakt bloklar, blok şablonları ve mainnet'te madencilik."
+        "TEXT": "Mempool ve iletim, iki yönde kompakt bloklar, blok şablonları ve mainnet'te madencilik."
       },
       "N3": {
         "TITLE": "Kendi yorumlayıcımız",
-        "TEXT": "Her betik kendi yorumlayıcımızla çalışır, süreçler de birbirinden yalıtılır."
+        "TEXT": "Her betiği kendi yorumlayıcımız çalıştırır, süreçler de birbirinden yalıtılır."
       },
       "G5": {
         "TITLE": "Üretim için önerilir",
@@ -365,33 +365,33 @@
       }
     },
     "REACHED": {
-      "TITLE": "Bir adıma ulaşıldığını nasıl biliriz",
-      "RESUME_TITLE": "Kendi başına senkronize olur",
-      "RESUME_TEXT": "Herhangi bir anda zorla durdurulan düğüm, denetlemiş olduğu bir blokta yeniden açılır ve oradan sonuncuya kadar sürdürür.",
-      "SMALL_TITLE": "Küçük kalır",
-      "SMALL_TEXT": "Disk, bir örnekte değil, mainnet üzerinde, geçmişin tamamı denetlenmiş olarak ölçülür.",
-      "MINERS_TITLE": "Madencilere yarar",
-      "MINERS_TEXT": "Kurduğu bloklar, kimse üzerinde çalışmadan önce yargılanır ve madencilik yazılımı onunla değişiklik yapmadan konuşur.",
-      "SCRIPTS_TITLE": "Her betiği yargılar",
-      "SCRIPTS_TEXT": "Her karar, her tür betikte ağın verdiğiyle karşılaştırılır."
+      "TITLE": "Ölçütler",
+      "RESUME_TITLE": "Senkronizasyon",
+      "RESUME_TEXT": "Herhangi bir anda zorla durdurulan düğüm, denetlemiş olduğu bir blokta yeniden açılır ve oradan sonuncuya kadar devam eder.",
+      "SMALL_TITLE": "Disk alanı",
+      "SMALL_TEXT": "Disk, mainnet üzerinde ve geçmişin tamamı denetlenmişken ölçülür.",
+      "MINERS_TITLE": "Madencilik",
+      "MINERS_TEXT": "Kurduğu bloklar, kimse üzerinde çalışmadan önce denetlenir ve madencilik yazılımı onu hiçbir değişiklik yapmadan kullanır.",
+      "SCRIPTS_TITLE": "Betikler",
+      "SCRIPTS_TEXT": "Her karar, her tür betikte ağın verdiği kararla karşılaştırılır."
     },
     "DATES": {
-      "TITLE": "Neden tarih yok",
-      "P1": "Bir adıma, bir gün gelince değil, ölçütleri karşılanınca ulaşılır. Ölçütler iş başlamadan yazılır ki sonradan kimse onları düşüremesin. Onları tutturamayan adım açık kalır."
+      "TITLE": "Tarihler",
+      "P1": "Bir adıma, iş başlamadan önce yazılan ve sonradan düşürülmeyen ölçütleri karşılandığında ulaşılır. Adımların bu nedenle tarihi yoktur."
     },
     "BESIDE": {
-      "TITLE": "Düğümün yanında büyüyenler",
-      "LIBRARIES_TITLE": "Kütüphaneleri",
+      "TITLE": "İlgili çalışmalar",
+      "LIBRARIES_TITLE": "Kütüphaneler",
       "LIBRARIES_TEXT": "Düğümün her parçası, başkalarının da kullanabileceği, kendi sayfası olan bir kütüphanedir.",
       "QUANTUM_TITLE": "Kuantum sonrası imzalar",
-      "QUANTUM_TEXT": "Topluluğun seçeceği gün için önceden yazıldı. O güne kadar Bitcoin üzerinde hiçbir şeyi değiştirmezler.",
-      "HISTORY_TITLE": "Eski bloklar",
-      "HISTORY_TEXT": "Düğümlerin onları paylaşması için bir yol: her biri bir parçayı tutar, küçük düğümler geçmişin tamamını birlikte saklar."
+      "QUANTUM_TEXT": "Topluluğun incelemesine hazırlar. Bitcoin'de kullanılmaları için kuralların değişmesi gerekir.",
+      "HISTORY_TITLE": "Eski blokların saklanması",
+      "HISTORY_TEXT": "Düğümler eski blokları, her biri bir parçasını saklayarak aralarında paylaşabilir; geçmişin tamamını birlikte tutarlar."
     }
   },
   "FAQ": {
     "TITLE": "Bitcoin 2050 düğümü hakkında sorular",
-    "TEXT": "İlk sorulan sorulara kısa yanıtlar.",
+    "TEXT": "En sık sorulan sorular.",
     "WHAT": {
       "QUESTION": "Bitcoin 2050 nedir?",
       "ANSWER": "Rust ile yazılmış tam bir Bitcoin düğümü. Anlık görüntüden mainnet ucuna daha erken ulaşır ve tam bir düğümü 10 GB disk altında tutar."
@@ -410,11 +410,11 @@
     },
     "QUANTUM": {
       "QUESTION": "Bugün kuantum sonrası bir adres kullanabilir miyim?",
-      "ANSWER": "Hayır. Önerilen adres türleri Bitcoin topluluğunun kabul ettiği bir soft fork gerektirir ve hiçbiri Bitcoin'de etkin değil. Uygulamalarımızı ve kanıtlarını yayımlayacağız; karar topluluğundur."
+      "ANSWER": "Hayır. Önerilen adres türleri Bitcoin topluluğunun kabul edeceği bir soft fork gerektirir ve hiçbiri Bitcoin'de etkin değil. Kütüphanelerimizi ve kanıtlarını yayımlayacağız; karar topluluğundur."
     },
     "LICENCE": {
       "QUESTION": "Hangi lisansla?",
-      "ANSWER": "Düğümün kodu AGPL-3.0 veya sonraki herhangi bir sürümle, topluluk için hazırladığımız kuantum sonrası kitaplıklar ise MIT ile yayımlanacak."
+      "ANSWER": "Düğümün kodu AGPL-3.0 veya sonraki herhangi bir sürümle, topluluk için hazırlanan kuantum sonrası kütüphaneler MIT ile yayımlanacak."
     }
   },
   "DOWNLOAD": {
@@ -430,7 +430,7 @@
     "PROGRAMS": {
       "DAEMON": "Düğüm: senkronize olur, her bloğu doğrular ve JSON-RPC sunar.",
       "CLI": "Çalışan düğüme bir komut gönderir ve yanıtını yazdırır.",
-      "WALLET": "Cüzdan dosyalarıyla çevrimdışı çalışır: bilgi, oluşturma ve dışa aktarma.",
+      "WALLET": "Cüzdan dosyalarıyla çevrimdışı çalışır: bilgi, oluşturma ve döküm.",
       "TX": "Ham bir işlem oluşturur veya değiştirir.",
       "WRAPPER": "Diğer dördünü başlatan tek bir komut."
     },
@@ -447,36 +447,36 @@
     },
     "DATA_DIRECTORY": "Veri dizini",
     "NEED": {
-      "TITLE": "Neye ihtiyacınız var",
+      "TITLE": "Gerekenler",
       "SYSTEM_TITLE": "macOS ya da Linux",
-      "SYSTEM_TEXT": "Windows sürümü yok, tıklanacak bir pencere de yok: düğüm bir terminalde yaşar.",
-      "DISK_TITLE": "Bir SSD disk",
-      "DISK_TEXT": "Düğüm bütün gün orada coin arar. İlk başlatma için boş yer bırakın, o sonrakinden daha fazla yer ister.",
-      "LINE_TITLE": "Bir bağlantı",
-      "LINE_TEXT": "İlk bloktan başlarsanız zincirin tamamı bir kez oradan geçer."
+      "SYSTEM_TEXT": "Düğüm bir terminalde çalışır. Windows sürümü ve grafik arayüzü henüz yok.",
+      "DISK_TITLE": "Bir SSD",
+      "DISK_TEXT": "Düğüm oradan sürekli coin okur. İlk başlatma, olağan kullanımdan daha çok yer ister.",
+      "LINE_TITLE": "İnternet bağlantısı",
+      "LINE_TEXT": "İlk bloktan başlamak, zincirin tamamını bir kez indirir."
     },
     "FIRST": {
       "TITLE": "İlk başlatma",
-      "P1": "İki yolunuz var. İlk bloktan başlarsa düğümün hiçbir şeye ihtiyacı yoktur: başka düğümler bulur, her bloğu alır ve sırayla denetler. Bir anlık görüntüden başlarsa çok daha erken hazır olur, sonra geçmişi arka planda denetler.",
+      "P1": "İlk bloktan başlarsa düğüm başka düğümler bulur, bütün blokları alır ve sırayla denetler. Anlık görüntüden başlarsa çok daha erken hazır olur, sonra eski blokları arka planda denetler.",
       "GENESIS": "İlk bloktan.",
       "SNAPSHOT": "Bir anlık görüntüden.",
       "PROGRESS": "Ne kadar ilerlediğini gösterir.",
-      "P2": "Denetlediği son blok bildiği son blok olduğunda düğüm hazırdır. İstediğiniz zaman durdurun: bir dahaki sefere oradan sürdürür."
+      "P2": "Denetlediği son blok, bildiği son blok olduğunda düğüm hazırdır. İstediğiniz zaman durdurun: bir dahaki sefere oradan devam eder."
     },
     "SETTINGS": {
-      "TITLE": "Bilmeye değer ayarlar",
-      "P1": "Düğüm hiçbiri olmadan çalışır. Birini korumak için onu bitcoin.conf dosyasına, her satıra bir tane olacak şekilde yazın.",
+      "TITLE": "Ayarlar",
+      "P1": "Düğümü çalıştırmaya varsayılan ayarlar yeter. Birini değiştirmek için onu bitcoin.conf dosyasına, her satıra bir ayar gelecek biçimde yazın.",
       "PRUNE": "Tüm blokları saklar.",
       "LISTEN": "Dışarıdan ulaşılamaz.",
       "CONNECTIONS": "Daha az düğümle konuşur.",
       "WALLET": "Her başlatmada cüzdanınızı açar."
     },
     "HABITS": {
-      "TITLE": "İki alışkanlık",
+      "TITLE": "Durdurma ve yedekleme",
       "STOP_TITLE": "Bilgisayarı kapatmadan önce onu durdurun",
-      "STOP_TEXT": "Dururken durumunu yazar. Bir elektrik kesintisinden sonra biraz geri gider ve eksik blokları yeniden ister.",
+      "STOP_TEXT": "Dururken durumunu yazar. Elektrik kesintisinden sonra biraz geri gider ve eksik blokları yeniden ister.",
       "SAVE_TITLE": "Cüzdanlarınızı kopyalayın",
-      "SAVE_TEXT": "Yeniden indirilemeyen tek klasör onlarınkidir."
+      "SAVE_TEXT": "Yeniden indirilemeyen tek klasör cüzdan klasörüdür."
     }
   },
   "FIGURES_NOTE": {
@@ -518,14 +518,14 @@
       "DETAIL": "Düğümün {{height}}. blokta kapladığı alan, du ile ölçüldü: {{state}} durum ve {{blocks}} budanmış blok."
     },
     "P521_VERIFY": {
-      "TITLE": "P-521 üzerinde Schnorr, bizimki",
+      "TITLE": "P-521 üzerinde Schnorr kütüphanemiz",
       "HEADLINE": "{{low}} ile {{high}} arası",
-      "DETAIL": "Doğrulama başına; OpenSSL'in {{openssl}} hızı. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir doğru, fuzzing ile."
+      "DETAIL": "Doğrulama başına; OpenSSL'in {{openssl}} hızında. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir aynı sonuç, fuzzing ile sınandı."
     },
     "SHRINCS_EXACT": {
-      "TITLE": "SHRINCS, bizimki",
+      "TITLE": "SHRINCS kütüphanemiz",
       "HEADLINE": "{{cases}} durum",
-      "DETAIL": "BIP-363 referansına karşı farksal durumlar, tek bir uyuşmazlık olmadan; referansın {{signatures}} imzası kabul edildi."
+      "DETAIL": "BIP-363 referansıyla karşılaştırılan durumlar, hepsi uyumlu; referansın {{signatures}} imzası kabul edildi."
     }
   },
   "FOOTER": {
@@ -539,7 +539,7 @@
     "CHANGE": "Çerez tercihi"
   },
   "PAGE_LINKS": {
-    "LIBRARIES": "Bu sayfanın arkasındaki kütüphaneler (İngilizce)",
-    "GLOSSARY": "Bilmediğiniz bir sözcük mü var? Sözlük onu İngilizce açıklar."
+    "LIBRARIES": "Bu sayfanın arkasındaki kütüphaneler",
+    "GLOSSARY": "Sözlük, bu sayfadaki sözcükleri açıklar."
   }
 }
