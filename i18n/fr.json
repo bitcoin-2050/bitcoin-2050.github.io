@@ -488,7 +488,7 @@
     "GIGABYTES": "{{value}} Go",
     "GIBIBYTES": "{{value}} Gio",
     "MEBIBYTES": "{{value}} Mio",
-    "TIMES": "{{value}} fois",
+    "TIMES": "{{value}}×",
     "PERCENT": "{{value}} %"
   },
   "FIGURES": {
