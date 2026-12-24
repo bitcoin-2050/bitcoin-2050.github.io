@@ -53,6 +53,8 @@
     "WALLET": "Wallet",
     "QUANTUM": "Post-quantum",
     "OPEN": "Source code",
+    "CRATES": "Rust crates",
+    "GLOSSARY": "Glossary",
     "ROADMAP": "Roadmap",
     "DOWNLOAD": "Download"
   },
@@ -94,13 +96,76 @@
       "FASTER": "{{value}} faster",
       "SMALLER": "{{value}} smaller",
       "SMALLER_ONLY": "smaller"
+    },
+    "WHY": {
+      "TITLE": "Why a new node takes time",
+      "P1": "A new node believes nobody. It finds other nodes, receives the chain, and checks every payment since the first block. Most of that time does not go into the network. It goes into signatures, and into finding, for each payment, the coin it spends."
+    },
+    "SNAPSHOT": {
+      "TITLE": "What a snapshot changes",
+      "P1": "A snapshot is a file with every coin that exists at one block. The node reads it, computes its hash and compares it with the one written in the program. If a single coin differs, the file is refused, so it does not matter who gave it to you.",
+      "P2": "The node then follows the network, and checks the past behind it, from the first block on. When that is done, it has computed the same coins by itself and owes nothing to the file."
+    },
+    "SAVED": {
+      "TITLE": "Where the time is saved",
+      "CORES_TITLE": "Every core works",
+      "CORES_TEXT": "Blocks are checked side by side. Only the coins wait for their turn, because a block spends what the one before made.",
+      "AHEAD_TITLE": "The disk is read ahead",
+      "AHEAD_TEXT": "The node knows the next blocks before it needs them. It fetches their coins while it works on the current one.",
+      "WRITES_TITLE": "Fewer writes",
+      "WRITES_TEXT": "Most coins are spent soon after they are made. They stay in memory meanwhile, and many never reach the disk.",
+      "SCRIPTS_TITLE": "A short way for usual payments",
+      "SCRIPTS_TEXT": "Nearly every payment has one of a few forms. These are checked directly, and the rest goes through the interpreter."
+    },
+    "MEASURED": {
+      "TITLE": "How it is measured",
+      "P1": "Both programs run on one machine, from the same file, and stop at the last block of the mainnet. The blocks come from real peers. The table says what the clock said, and nothing else.",
+      "P2": "Your machine will give other figures. What counts most is the disk, then the number of cores, then your connection. On an old spinning disk, any node is slow."
     }
   },
   "DISK": {
     "TITLE": "A full Bitcoin node under 10 GB",
     "TEXT": "A compact UTXO state, a shared table of scripts and pruning by default keep the node small. Set prune to zero and it keeps the whole chain.",
     "CARD": "A full node under 10 GB, pruned by default.",
-    "FIGURES_TITLE": "Measured on disk"
+    "FIGURES_TITLE": "Measured on disk",
+    "KEEPS": {
+      "TITLE": "What a node keeps",
+      "P1": "Everything is in one folder, the data directory. Four things take room in it:",
+      "COINS_TITLE": "The coins",
+      "COINS_TEXT": "Every coin that exists and that nobody has spent yet. It is what the node needs to judge a new payment, and it is the largest part.",
+      "BLOCKS_TITLE": "The recent blocks",
+      "BLOCKS_TEXT": "For the nodes that are a little late, and for yours, if the chain changes its mind about the last ones.",
+      "UNDO_TITLE": "What undoes a block",
+      "UNDO_TEXT": "When two miners find a block at once, one of the two is dropped. The node must be able to go back.",
+      "WALLETS_TITLE": "Your wallets",
+      "WALLETS_TEXT": "They are small, and they are the only thing worth a copy. The rest can be downloaded again."
+    },
+    "PRUNING": {
+      "TITLE": "What pruning is",
+      "P1": "To check a new block, a node needs the coins that exist today, not the old blocks. So it checks each block, takes what it needs from it, and deletes it later. This is pruning, and a pruned node checks everything.",
+      "P2": "What it cannot do is give you an old block, or find an old payment by its hash. And a block that was deleted does not come back by itself."
+    },
+    "CHOOSE": {
+      "TITLE": "Choose how much to keep",
+      "P1": "One option decides. With a number, the node keeps that many MiB of blocks.",
+      "DEFAULT": "The recent blocks only: the default.",
+      "MORE": "Several weeks of blocks more.",
+      "ALL": "Every block since the first.",
+      "INDEX": "Every block, and an index to find any payment."
+    },
+    "SMALL": {
+      "TITLE": "How the coins are made smaller",
+      "SCRIPTS_TITLE": "Scripts lose what repeats",
+      "SCRIPTS_TEXT": "Nearly every coin is locked in one of a few ways. Only the part that changes is written.",
+      "SHARED_TITLE": "What many coins share is written once",
+      "SHARED_TEXT": "A script used again and again goes into a common table.",
+      "YOUNG_TITLE": "Young coins wait in memory",
+      "YOUNG_TEXT": "Many are spent before they would have been written."
+    },
+    "ROOM": {
+      "TITLE": "The room the first start needs",
+      "P1": "After a start from a snapshot, the node checks the past in the background. Meanwhile there are two sets of coins on the disk: the one of today, and the one of the past, which grows. Keep room for both. The second one goes away once the check is over, and the snapshot file can go as soon as it is loaded."
+    }
   },
   "MINERS": {
     "TITLE": "A Bitcoin node for miners",
@@ -112,7 +177,40 @@
     "STRATUM_TITLE": "Stratum pools",
     "STRATUM_TEXT": "A Stratum V1 pool mines through the node, and Stratum V2 template providers connect to its IPC interface.",
     "ZMQ_TITLE": "ZMQ notifications",
-    "ZMQ_TEXT": "New blocks and transactions are announced over ZMQ."
+    "ZMQ_TEXT": "New blocks and transactions are announced over ZMQ.",
+    "WAY": {
+      "TITLE": "From the node to the machines",
+      "STEP1": "The node chooses the payments that pay the most and builds a block around them.",
+      "STEP2": "Your pool software takes it, adds the payment that rewards you, and hands the work to the machines.",
+      "STEP3": "A machine finds the right number, and the software sends the block back.",
+      "STEP4": "The node checks it and announces it to the network at once."
+    },
+    "TIME": {
+      "TITLE": "What a miner buys is time",
+      "P1": "When somebody else finds a block, your machines work for nothing until they have new work. Part of that delay is the network, and part of it is the node that prepares the next block. Ours keeps the payments in their best order at every moment, so little is left to do when a block arrives.",
+      "P2": "Through the IPC socket, your software can ask for an empty block first, to keep the machines busy, and for the full one right after. It is also told when the fees have grown enough to be worth a change, without asking again and again."
+    },
+    "PAYMENTS": {
+      "TITLE": "Which payments go in",
+      "P1": "Those that pay the most for the room they take, with the ones they depend on. A payment that pays little can be worth taking, because another one that spends it pays for both. The node looks at them as a group."
+    },
+    "COMMANDS": {
+      "TITLE": "Try it",
+      "P1": "The usual commands answer, from the command line as from your programs.",
+      "INFO": "Shows where the node stands.",
+      "TEMPLATE": "Asks for a block to work on.",
+      "SOCKET": "Opens the socket for mining software.",
+      "NEWS": "Announces each new block."
+    },
+    "BEFORE": {
+      "TITLE": "Before you mine",
+      "TIP_TITLE": "Let the node arrive",
+      "TIP_TEXT": "While it is behind, or without any peer, it refuses to give work: a block on top of an old one is worth nothing.",
+      "ADDRESS_TITLE": "Check your address",
+      "ADDRESS_TEXT": "The node does not know it. Your software writes it into the block: look at it there.",
+      "WAIT_TITLE": "Be patient with the reward",
+      "WAIT_TEXT": "The network lets you spend it only after a hundred more blocks."
+    }
   },
   "WALLET": {
     "TITLE": "A Bitcoin wallet built into the node",
@@ -124,7 +222,32 @@
     "ADDRESSES_TITLE": "The standard addresses",
     "ADDRESSES_TEXT": "Legacy, nested SegWit, native SegWit and Taproot addresses, each from its descriptor.",
     "LEGACY_TITLE": "Legacy wallet files",
-    "LEGACY_TEXT": "The wallet tool reads legacy wallet files and dumps them, so that older wallets can be brought over."
+    "LEGACY_TEXT": "The wallet tool reads legacy wallet files and dumps them, so that older wallets can be brought over.",
+    "FIRST": {
+      "TITLE": "Create it, receive, send",
+      "P1": "Four commands cover the usual life of a wallet.",
+      "CREATE": "Creates a wallet named savings.",
+      "ADDRESS": "Gives a new address: take one for each payment you expect.",
+      "BALANCE": "Says what you have, and what is on its way.",
+      "SEND": "Pays, at the fee rate you choose."
+    },
+    "SAFE": {
+      "TITLE": "Keep it safe",
+      "COPY_TITLE": "Make a copy",
+      "COPY_TEXT": "The keys are in one file, on your disk and nowhere else. Nobody can give them back to you. Keep a copy somewhere other than this computer.",
+      "PASSWORD_TITLE": "Give it a password",
+      "PASSWORD_TEXT": "The keys are then encrypted on the disk, and the wallet opens only for the time you ask. If you forget the password, the coins are lost.",
+      "RECENT_TITLE": "Copy it often on a pruned node",
+      "RECENT_TEXT": "The wallet looks for its payments in the blocks that are left. A copy that is too old asks for blocks the node has deleted."
+    },
+    "OWN": {
+      "TITLE": "Why use your own node",
+      "P1": "A wallet that asks somebody else's server tells it which addresses are yours, and believes what it answers. Here your node has checked every block itself. It knows what you received, and nobody else has to know."
+    },
+    "LIMITS": {
+      "TITLE": "What it leaves out",
+      "P1": "There is no window to click on: everything goes through the command line, or through your own programs. It does not sign with a hardware wallet, and it does not raise the fee of a payment already sent. Choose the fee well, or wait."
+    }
   },
   "QUANTUM": {
     "BADGE": "Proposal, not active",
@@ -135,7 +258,33 @@
     "EXAMPLE_LABEL": "Proposed format, for illustration only. Not an address.",
     "OURS_TITLE": "What we bring",
     "OURS_TEXT": "Our own implementations, written from the specifications: Schnorr on P-521 and SHRINCS, in Rust. They will be published for the community with their proofs, under the MIT licence.",
-    "SOURCES": "Sources: the Waystone proposal (Delving Bitcoin, topic 3789), the exploration of P-521 for Bitcoin (topic 3723), and the BIP-360 and BIP-363 drafts. The formats may still change."
+    "SOURCES": "Sources: the Waystone proposal (Delving Bitcoin, topic 3789), the exploration of P-521 for Bitcoin (topic 3723), and the BIP-360 and BIP-363 drafts. The formats may still change.",
+    "WHY": {
+      "TITLE": "What a quantum computer would change",
+      "P1": "A bitcoin belongs to whoever can sign for it. The signatures of today rest on an elliptic curve, and a large enough quantum computer could work out a private key from the public one. No such machine exists today. But changing the signatures of a whole network takes a long time, which is why the work starts before the need."
+    },
+    "CONCERNED": {
+      "TITLE": "Which coins are concerned",
+      "P1": "A key can only be attacked once it is visible:",
+      "SEEN_TITLE": "Visible already",
+      "SEEN_TEXT": "Very old coins paid to a bare public key, Taproot coins, and any address that has already been spent from.",
+      "HIDDEN_TITLE": "Hidden until spent",
+      "HIDDEN_TEXT": "The other addresses show only a hash of the key. The key appears when you spend, while the payment waits for a block.",
+      "HABIT_TITLE": "A good habit today",
+      "HABIT_TEXT": "Use a new address for each payment. It costs nothing, and it keeps your keys hidden."
+    },
+    "TWO": {
+      "TITLE": "Two keys, two ideas",
+      "SHRINCS_TITLE": "SHRINCS, post-quantum",
+      "SHRINCS_TEXT": "Made of hashes alone. Its short signatures need a memory: the signer must never use the same part of the key twice. The longer ones need none.",
+      "CURVE_TITLE": "P-521, not post-quantum",
+      "CURVE_TEXT": "A larger curve, with a wider margin against ordinary computers. A large quantum computer breaks it too."
+    },
+    "PROVED": {
+      "TITLE": "What is proved, and what is not",
+      "P1": "Some functions of our libraries have a proof checked by a machine: the arithmetic under P-521, and the ones that cut a hash into the numbers of a SHRINCS signature. No proof covers the making or the checking of a whole signature. The rest is tested, against the references and with faults planted on purpose.",
+      "P2": "Nobody outside the project has reviewed this code. It is made to be studied, not to protect money."
+    }
   },
   "OPEN": {
     "TITLE": "The source code of our Bitcoin node",
@@ -149,7 +298,41 @@
     "TESTS_TITLE": "Tested from five sides",
     "TESTS_TEXT": "Every change carries tests in five families: the expected path, the refused path, what must not change, the reverse operation and the indirect consequences.",
     "MIT_TITLE": "MIT for the community",
-    "MIT_TEXT": "The post-quantum libraries for the community will be published under the MIT licence, so that any Bitcoin project can take them up."
+    "MIT_TEXT": "The post-quantum libraries for the community will be published under the MIT licence, so that any Bitcoin project can take them up.",
+    "LIBRARIES": {
+      "TITLE": "Libraries you can take alone",
+      "P1": "The node is cut into libraries that work without it: one reads blocks, one judges scripts, one keeps the coins, one compresses. Each has its page, with what it does, what it does not do, and its measures."
+    },
+    "FAULTS": {
+      "TITLE": "How we look for our own faults",
+      "REAL_TITLE": "On the real chain",
+      "REAL_TEXT": "The node checks the whole history of the mainnet, block after block, and must end with exactly the right coins.",
+      "NONSENSE_TITLE": "With nonsense",
+      "NONSENSE_TEXT": "Programs throw damaged and absurd data at everything that reads from outside. An error is fine, a crash is not.",
+      "PLANTED_TITLE": "With faults of our own",
+      "PLANTED_TEXT": "We plant a fault on purpose and run the tests. If none of them fails, a test is missing.",
+      "CRASH_TITLE": "With the power cut",
+      "CRASH_TEXT": "The node is stopped by force while it writes, then opened again. It must come back to a state it had checked."
+    },
+    "LICENCES": {
+      "TITLE": "What each licence asks of you",
+      "NODE_TITLE": "AGPL-3.0, for the node and its heart",
+      "NODE_TEXT": "If you give others a program built with it, or let them use it over a network, you owe them its source.",
+      "GENERAL_TITLE": "Apache-2.0, for the general libraries",
+      "GENERAL_TEXT": "Keep the licence and the notice with the code. You may use them in a closed program.",
+      "SIGNATURES_TITLE": "MIT, for the signatures",
+      "SIGNATURES_TEXT": "Keep the licence with the code. Nothing more."
+    },
+    "READ": {
+      "TITLE": "Where to start reading",
+      "P1": "With what comes from strangers: the messages of peers, the blocks, the scripts. That is where a fault would cost the most, and the code there is written to be read by someone who has never seen it."
+    }
+  },
+  "CRATES": {
+    "CARD": "The libraries of the node, one page each, zstd in pure Rust among them."
+  },
+  "GLOSSARY": {
+    "CARD": "The words of Bitcoin, explained simply, with drawings."
   },
   "ROADMAP": {
     "TITLE": "The Bitcoin 2050 node roadmap",
@@ -180,6 +363,30 @@
         "TITLE": "Recommended for production",
         "TEXT": "Once every step above is reached, with builds anyone can reproduce."
       }
+    },
+    "REACHED": {
+      "TITLE": "How we know that a step is reached",
+      "RESUME_TITLE": "It syncs on its own",
+      "RESUME_TEXT": "Stopped by force at any moment, the node opens again at a block it had checked, and goes on from there to the last one.",
+      "SMALL_TITLE": "It stays small",
+      "SMALL_TEXT": "The disk is measured on the mainnet, with the whole history checked, not on a sample.",
+      "MINERS_TITLE": "It is useful to miners",
+      "MINERS_TEXT": "The blocks it builds are judged before anybody works on them, and mining software speaks to it without a change.",
+      "SCRIPTS_TITLE": "It judges every script",
+      "SCRIPTS_TEXT": "Each verdict is compared with the one the network gave, on every kind of script."
+    },
+    "DATES": {
+      "TITLE": "Why there is no date",
+      "P1": "A step is reached when its criteria are met, not when a day comes. The criteria are written before the work starts, so that nobody can lower them afterwards. A step that misses them stays open."
+    },
+    "BESIDE": {
+      "TITLE": "What grows beside the node",
+      "LIBRARIES_TITLE": "Its libraries",
+      "LIBRARIES_TEXT": "Each part of the node is a library that others can use, with a page of its own.",
+      "QUANTUM_TITLE": "Post-quantum signatures",
+      "QUANTUM_TEXT": "Written ahead of time, for the day the community chooses. Until then they change nothing on Bitcoin.",
+      "HISTORY_TITLE": "The old blocks",
+      "HISTORY_TEXT": "A way for nodes to share them, each keeping a part, so that small nodes hold the whole history together."
     }
   },
   "FAQ": {
@@ -238,7 +445,39 @@
       "STOP": "Stops the node.",
       "HELP": "Lists every option."
     },
-    "DATA_DIRECTORY": "Data directory"
+    "DATA_DIRECTORY": "Data directory",
+    "NEED": {
+      "TITLE": "What you need",
+      "SYSTEM_TITLE": "macOS or Linux",
+      "SYSTEM_TEXT": "There is no version for Windows, and no window to click on: the node lives in a terminal.",
+      "DISK_TITLE": "A solid-state drive",
+      "DISK_TEXT": "The node looks for coins on it all day long. Keep some room free for the first start, which takes more than the rest.",
+      "LINE_TITLE": "A connection",
+      "LINE_TEXT": "The whole chain comes through it once, if you start from the first block."
+    },
+    "FIRST": {
+      "TITLE": "The first start",
+      "P1": "You have two ways. From the first block, the node needs nothing: it finds other nodes, receives every block and checks them in order. From a snapshot, it is ready much sooner, then checks the past in the background.",
+      "GENESIS": "From the first block.",
+      "SNAPSHOT": "From a snapshot.",
+      "PROGRESS": "Shows how far it is.",
+      "P2": "The node is ready when the last block it checked is the last one it knows. Stop it whenever you like: it goes on from there the next time."
+    },
+    "SETTINGS": {
+      "TITLE": "Settings worth knowing",
+      "P1": "The node works without any. To keep one, write it in bitcoin.conf, one on each line.",
+      "PRUNE": "Keeps every block.",
+      "LISTEN": "Is not reached from outside.",
+      "CONNECTIONS": "Talks to fewer nodes.",
+      "WALLET": "Opens your wallet at each start."
+    },
+    "HABITS": {
+      "TITLE": "Two habits",
+      "STOP_TITLE": "Stop it before you turn the computer off",
+      "STOP_TEXT": "It writes its state when it stops. After a power cut, it goes back a little and asks for the missing blocks again.",
+      "SAVE_TITLE": "Copy your wallets",
+      "SAVE_TEXT": "Theirs is the only folder that cannot be downloaded again."
+    }
   },
   "FIGURES_NOTE": {
     "TEXT": "Figures of {{date}}, measured on an Apple M4 Max."
@@ -298,5 +537,9 @@
     "ACCEPT": "Accept",
     "REFUSE": "Refuse",
     "CHANGE": "Cookie choice"
+  },
+  "PAGE_LINKS": {
+    "LIBRARIES": "The libraries behind this page",
+    "GLOSSARY": "A word you do not know? The glossary explains it."
   }
 }

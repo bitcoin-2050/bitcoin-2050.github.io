@@ -53,6 +53,8 @@
     "WALLET": "Dompet",
     "QUANTUM": "Pascakuantum",
     "OPEN": "Kode sumber",
+    "CRATES": "Crate Rust",
+    "GLOSSARY": "Glosarium",
     "ROADMAP": "Peta jalan",
     "DOWNLOAD": "Unduh"
   },
@@ -94,13 +96,76 @@
       "FASTER": "{{value}} lebih cepat",
       "SMALLER": "{{value}} lebih kecil",
       "SMALLER_ONLY": "lebih kecil"
+    },
+    "WHY": {
+      "TITLE": "Mengapa node baru butuh waktu",
+      "P1": "Node baru tidak percaya siapa pun. Ia menemukan node lain, menerima rantai, dan memeriksa setiap pembayaran sejak blok pertama. Sebagian besar waktu itu tidak habis di jaringan. Waktu itu habis untuk tanda tangan, dan untuk mencari koin yang dibelanjakan setiap pembayaran."
+    },
+    "SNAPSHOT": {
+      "TITLE": "Apa yang diubah oleh snapshot",
+      "P1": "Snapshot adalah berkas berisi semua koin yang ada pada satu blok. Node membacanya, menghitung hash-nya, dan membandingkannya dengan yang tertulis di dalam program. Jika satu koin saja berbeda, berkas itu ditolak, jadi tidak penting siapa yang memberikannya kepada Anda.",
+      "P2": "Setelah itu node mengikuti jaringan dan memeriksa masa lalu di belakangnya, mulai dari blok pertama. Ketika selesai, ia telah menghitung sendiri koin yang sama dan tidak berutang apa pun lagi pada berkas itu."
+    },
+    "SAVED": {
+      "TITLE": "Di mana waktu dihemat",
+      "CORES_TITLE": "Setiap inti bekerja",
+      "CORES_TEXT": "Blok diperiksa berdampingan. Hanya koin yang menunggu giliran, karena sebuah blok membelanjakan apa yang dibuat blok sebelumnya.",
+      "AHEAD_TITLE": "Disk dibaca lebih awal",
+      "AHEAD_TEXT": "Node mengetahui blok berikutnya sebelum membutuhkannya. Ia mengambil koinnya sambil mengerjakan blok yang sekarang.",
+      "WRITES_TITLE": "Lebih sedikit penulisan",
+      "WRITES_TEXT": "Kebanyakan koin dibelanjakan tak lama setelah dibuat. Sementara itu koin tinggal di memori, dan banyak yang tidak pernah sampai ke disk.",
+      "SCRIPTS_TITLE": "Jalan pintas untuk pembayaran biasa",
+      "SCRIPTS_TEXT": "Hampir setiap pembayaran memiliki salah satu dari beberapa bentuk. Bentuk itu diperiksa langsung, dan sisanya melewati interpreter."
+    },
+    "MEASURED": {
+      "TITLE": "Bagaimana mengukurnya",
+      "P1": "Kedua program berjalan di satu mesin, dari berkas yang sama, dan berhenti di blok terakhir mainnet. Bloknya datang dari peer nyata. Tabel mengatakan apa yang dikatakan jam, tidak lebih.",
+      "P2": "Mesin Anda akan memberi angka lain. Yang paling menentukan adalah disk, lalu jumlah inti, lalu koneksi Anda. Di hard disk lama, node apa pun lambat."
     }
   },
   "DISK": {
     "TITLE": "Node Bitcoin penuh di bawah 10 GB",
     "TEXT": "State UTXO yang ringkas, tabel skrip bersama, dan pemangkasan bawaan membuat node tetap kecil. Setel prune ke nol dan node menyimpan seluruh rantai.",
     "CARD": "Node penuh di bawah 10 GB, dipangkas secara bawaan.",
-    "FIGURES_TITLE": "Diukur di disk"
+    "FIGURES_TITLE": "Diukur di disk",
+    "KEEPS": {
+      "TITLE": "Apa yang disimpan sebuah node",
+      "P1": "Semuanya ada di satu folder, direktori data. Empat hal memakan tempat di sana:",
+      "COINS_TITLE": "Koin",
+      "COINS_TEXT": "Semua koin yang ada dan belum dibelanjakan siapa pun. Itulah yang dibutuhkan node untuk menilai pembayaran baru, dan itu bagian terbesar.",
+      "BLOCKS_TITLE": "Blok terbaru",
+      "BLOCKS_TEXT": "Untuk node yang sedikit tertinggal, dan untuk node Anda, bila rantai berubah pikiran tentang blok terakhir.",
+      "UNDO_TITLE": "Data untuk membatalkan blok",
+      "UNDO_TEXT": "Ketika dua penambang menemukan blok bersamaan, salah satunya ditinggalkan. Node harus bisa mundur.",
+      "WALLETS_TITLE": "Dompet Anda",
+      "WALLETS_TEXT": "Dompet itu kecil, dan hanya itu yang layak disalin. Sisanya bisa diunduh lagi."
+    },
+    "PRUNING": {
+      "TITLE": "Apa itu pemangkasan",
+      "P1": "Untuk memeriksa blok baru, node membutuhkan koin yang ada hari ini, bukan blok lama. Maka ia memeriksa setiap blok, mengambil yang diperlukan, dan menghapusnya kemudian. Itulah pemangkasan, dan node yang dipangkas memeriksa semuanya.",
+      "P2": "Yang tidak bisa dilakukannya adalah memberi Anda blok lama, atau menemukan pembayaran lama lewat hash-nya. Dan blok yang dihapus tidak kembali sendiri."
+    },
+    "CHOOSE": {
+      "TITLE": "Pilih berapa banyak yang disimpan",
+      "P1": "Satu opsi menentukannya. Dengan sebuah angka, node menyimpan blok sebanyak itu dalam MiB.",
+      "DEFAULT": "Hanya blok terbaru: bawaannya.",
+      "MORE": "Tambahan blok beberapa minggu.",
+      "ALL": "Semua blok sejak yang pertama.",
+      "INDEX": "Semua blok, dan indeks untuk menemukan pembayaran mana pun."
+    },
+    "SMALL": {
+      "TITLE": "Bagaimana koin diperkecil",
+      "SCRIPTS_TITLE": "Skrip kehilangan bagian yang berulang",
+      "SCRIPTS_TEXT": "Hampir setiap koin dikunci dengan salah satu dari beberapa cara. Hanya bagian yang berubah yang ditulis.",
+      "SHARED_TITLE": "Yang dimiliki bersama ditulis sekali",
+      "SHARED_TEXT": "Skrip yang dipakai berulang-ulang masuk ke tabel bersama.",
+      "YOUNG_TITLE": "Koin muda menunggu di memori",
+      "YOUNG_TEXT": "Banyak yang dibelanjakan sebelum perlu ditulis."
+    },
+    "ROOM": {
+      "TITLE": "Ruang yang diminta saat mulai pertama",
+      "P1": "Setelah mulai dari snapshot, node memeriksa masa lalu di latar belakang. Sementara itu ada dua set koin di disk: yang hari ini, dan yang masa lalu, yang terus tumbuh. Sediakan ruang untuk keduanya. Yang kedua hilang setelah pemeriksaan selesai, dan berkas snapshot boleh dihapus begitu selesai dimuat."
+    }
   },
   "MINERS": {
     "TITLE": "Node Bitcoin untuk penambang",
@@ -112,7 +177,40 @@
     "STRATUM_TITLE": "Pool Stratum",
     "STRATUM_TEXT": "Pool Stratum V1 menambang melalui node, dan penyedia templat Stratum V2 terhubung ke antarmuka IPC-nya.",
     "ZMQ_TITLE": "Notifikasi ZMQ",
-    "ZMQ_TEXT": "Blok dan transaksi baru diumumkan melalui ZMQ."
+    "ZMQ_TEXT": "Blok dan transaksi baru diumumkan melalui ZMQ.",
+    "WAY": {
+      "TITLE": "Dari node ke mesin",
+      "STEP1": "Node memilih pembayaran yang membayar paling banyak dan menyusun blok di sekitarnya.",
+      "STEP2": "Perangkat lunak pool Anda mengambilnya, menambahkan pembayaran yang menjadi hadiah Anda, dan membagikan pekerjaan ke mesin.",
+      "STEP3": "Sebuah mesin menemukan angka yang tepat, dan perangkat lunak mengirim bloknya kembali.",
+      "STEP4": "Node memeriksanya dan langsung mengumumkannya ke jaringan."
+    },
+    "TIME": {
+      "TITLE": "Yang dibeli penambang adalah waktu",
+      "P1": "Ketika orang lain menemukan blok, mesin Anda bekerja sia-sia sampai mendapat pekerjaan baru. Sebagian penundaan itu adalah jaringan, sebagian lagi node yang menyiapkan blok berikutnya. Node kami menjaga pembayaran selalu dalam urutan terbaiknya, sehingga tinggal sedikit yang harus dikerjakan saat sebuah blok tiba.",
+      "P2": "Lewat soket IPC, perangkat lunak Anda dapat meminta blok kosong lebih dulu, agar mesin tetap sibuk, lalu blok penuh tepat setelahnya. Ia juga diberi tahu ketika biaya sudah cukup naik untuk layak berganti, tanpa bertanya terus-menerus."
+    },
+    "PAYMENTS": {
+      "TITLE": "Pembayaran mana yang masuk",
+      "P1": "Yang membayar paling banyak untuk ruang yang dipakainya, bersama pembayaran yang menjadi sandarannya. Pembayaran yang membayar sedikit bisa layak diambil, karena pembayaran lain yang membelanjakannya membayar untuk keduanya. Node melihatnya sebagai satu kelompok."
+    },
+    "COMMANDS": {
+      "TITLE": "Cobalah",
+      "P1": "Perintah yang biasa menjawab, dari baris perintah maupun dari program Anda.",
+      "INFO": "Menunjukkan posisi node.",
+      "TEMPLATE": "Meminta blok untuk dikerjakan.",
+      "SOCKET": "Membuka soket untuk perangkat lunak penambangan.",
+      "NEWS": "Mengumumkan setiap blok baru."
+    },
+    "BEFORE": {
+      "TITLE": "Sebelum Anda menambang",
+      "TIP_TITLE": "Biarkan node sampai dulu",
+      "TIP_TEXT": "Selama masih tertinggal, atau tanpa peer, ia menolak memberi pekerjaan: blok di atas blok lama tidak ada nilainya.",
+      "ADDRESS_TITLE": "Periksa alamat Anda",
+      "ADDRESS_TEXT": "Node tidak mengetahuinya. Perangkat lunak Andalah yang menulisnya ke dalam blok: lihat di sana.",
+      "WAIT_TITLE": "Bersabarlah dengan hadiahnya",
+      "WAIT_TEXT": "Jaringan baru mengizinkan Anda membelanjakannya setelah seratus blok lagi."
+    }
   },
   "WALLET": {
     "TITLE": "Dompet Bitcoin yang terpasang di node",
@@ -124,7 +222,32 @@
     "ADDRESSES_TITLE": "Alamat standar",
     "ADDRESSES_TEXT": "Alamat lama, SegWit bersarang, SegWit asli, dan Taproot, masing-masing dari deskriptornya.",
     "LEGACY_TITLE": "File dompet lama",
-    "LEGACY_TEXT": "Alat dompet membaca file dompet lama dan mengekspornya, agar dompet yang ada dapat dipindahkan."
+    "LEGACY_TEXT": "Alat dompet membaca file dompet lama dan mengekspornya, agar dompet yang ada dapat dipindahkan.",
+    "FIRST": {
+      "TITLE": "Buat, terima, kirim",
+      "P1": "Empat perintah mencakup kehidupan sehari-hari sebuah dompet.",
+      "CREATE": "Membuat dompet bernama savings.",
+      "ADDRESS": "Memberi alamat baru: ambil satu untuk setiap pembayaran yang Anda tunggu.",
+      "BALANCE": "Mengatakan apa yang Anda punya, dan apa yang sedang dalam perjalanan.",
+      "SEND": "Membayar, dengan tarif biaya pilihan Anda."
+    },
+    "SAFE": {
+      "TITLE": "Jaga keamanannya",
+      "COPY_TITLE": "Buat salinan",
+      "COPY_TEXT": "Kuncinya ada di satu berkas, di disk Anda dan tidak di tempat lain. Tidak ada yang bisa mengembalikannya kepada Anda. Simpan salinan di tempat selain komputer ini.",
+      "PASSWORD_TITLE": "Beri kata sandi",
+      "PASSWORD_TEXT": "Kuncinya lalu terenkripsi di disk, dan dompet hanya terbuka selama waktu yang Anda minta. Jika Anda lupa kata sandinya, koinnya hilang.",
+      "RECENT_TITLE": "Salin sesering mungkin di node yang dipangkas",
+      "RECENT_TEXT": "Dompet mencari pembayarannya di blok yang tersisa. Salinan yang terlalu lama meminta blok yang sudah dihapus node."
+    },
+    "OWN": {
+      "TITLE": "Mengapa memakai node sendiri",
+      "P1": "Dompet yang bertanya ke server orang lain memberi tahu alamat mana milik Anda, dan percaya pada jawabannya. Di sini node Anda telah memeriksa sendiri setiap blok. Ia tahu apa yang Anda terima, dan tidak ada orang lain yang perlu tahu."
+    },
+    "LIMITS": {
+      "TITLE": "Apa yang ditinggalkannya",
+      "P1": "Tidak ada jendela untuk diklik: semuanya lewat baris perintah, atau lewat program Anda sendiri. Ia tidak menandatangani dengan dompet perangkat keras, dan tidak menaikkan biaya pembayaran yang sudah dikirim. Pilih biayanya dengan baik, atau tunggu."
+    }
   },
   "QUANTUM": {
     "BADGE": "Usulan, belum aktif",
@@ -135,7 +258,33 @@
     "EXAMPLE_LABEL": "Format yang diusulkan, hanya sebagai ilustrasi. Ini bukan alamat.",
     "OURS_TITLE": "Kontribusi kami",
     "OURS_TEXT": "Implementasi kami sendiri, ditulis dari spesifikasi: Schnorr pada P-521 dan SHRINCS, dalam Rust. Keduanya akan diterbitkan untuk komunitas beserta buktinya, dengan lisensi MIT.",
-    "SOURCES": "Sumber: usulan Waystone (Delving Bitcoin, topik 3789), eksplorasi P-521 untuk Bitcoin (topik 3723), serta draf BIP-360 dan BIP-363. Formatnya masih dapat berubah."
+    "SOURCES": "Sumber: usulan Waystone (Delving Bitcoin, topik 3789), eksplorasi P-521 untuk Bitcoin (topik 3723), serta draf BIP-360 dan BIP-363. Formatnya masih dapat berubah.",
+    "WHY": {
+      "TITLE": "Apa yang akan diubah komputer kuantum",
+      "P1": "Bitcoin adalah milik siapa pun yang bisa menandatanganinya. Tanda tangan hari ini bertumpu pada kurva eliptik, dan komputer kuantum yang cukup besar bisa menemukan kunci privat dari kunci publiknya. Mesin seperti itu belum ada hari ini. Tetapi mengganti tanda tangan seluruh jaringan makan waktu lama, itulah sebabnya pekerjaan dimulai sebelum dibutuhkan."
+    },
+    "CONCERNED": {
+      "TITLE": "Koin mana yang terkena",
+      "P1": "Sebuah kunci hanya bisa diserang setelah terlihat:",
+      "SEEN_TITLE": "Sudah terlihat",
+      "SEEN_TEXT": "Koin sangat lama yang dibayarkan ke kunci publik telanjang, koin Taproot, dan setiap alamat yang pernah dipakai untuk membelanjakan.",
+      "HIDDEN_TITLE": "Tersembunyi sampai dibelanjakan",
+      "HIDDEN_TEXT": "Alamat lainnya hanya memperlihatkan hash dari kuncinya. Kuncinya muncul saat Anda membelanjakan, selama pembayaran menunggu blok.",
+      "HABIT_TITLE": "Kebiasaan baik mulai hari ini",
+      "HABIT_TEXT": "Pakai alamat baru untuk setiap pembayaran. Tidak ada biayanya, dan kunci Anda tetap tersembunyi."
+    },
+    "TWO": {
+      "TITLE": "Dua kunci, dua gagasan",
+      "SHRINCS_TITLE": "SHRINCS, pascakuantum",
+      "SHRINCS_TEXT": "Terbuat hanya dari hash. Tanda tangan pendeknya butuh ingatan: penanda tangan tidak boleh memakai bagian kunci yang sama dua kali. Yang lebih panjang tidak membutuhkannya.",
+      "CURVE_TITLE": "P-521, bukan pascakuantum",
+      "CURVE_TEXT": "Kurva yang lebih besar, dengan jarak aman yang lebih lebar terhadap komputer biasa. Komputer kuantum besar juga mematahkannya."
+    },
+    "PROVED": {
+      "TITLE": "Apa yang terbukti, dan apa yang tidak",
+      "P1": "Beberapa fungsi pustaka kami memiliki bukti yang diperiksa mesin: aritmetika di bawah P-521, dan fungsi yang memotong hash menjadi angka-angka tanda tangan SHRINCS. Tidak ada bukti yang mencakup pembuatan atau pemeriksaan satu tanda tangan utuh. Sisanya diuji, terhadap acuan dan dengan kesalahan yang sengaja ditanam.",
+      "P2": "Tidak ada orang di luar proyek yang telah meninjau kode ini. Kode ini dibuat untuk dipelajari, bukan untuk melindungi uang."
+    }
   },
   "OPEN": {
     "TITLE": "Kode sumber node Bitcoin kami",
@@ -149,7 +298,41 @@
     "TESTS_TITLE": "Diuji dari lima sisi",
     "TESTS_TEXT": "Setiap perubahan membawa uji dari lima keluarga: jalur yang diharapkan, jalur yang ditolak, apa yang tidak boleh berubah, operasi kebalikannya, dan akibat tidak langsung.",
     "MIT_TITLE": "MIT untuk komunitas",
-    "MIT_TEXT": "Pustaka pascakuantum untuk komunitas akan diterbitkan dengan lisensi MIT, agar proyek Bitcoin mana pun dapat mengadopsinya."
+    "MIT_TEXT": "Pustaka pascakuantum untuk komunitas akan diterbitkan dengan lisensi MIT, agar proyek Bitcoin mana pun dapat mengadopsinya.",
+    "LIBRARIES": {
+      "TITLE": "Pustaka yang bisa Anda ambil sendiri-sendiri",
+      "P1": "Node dipotong menjadi pustaka yang bekerja tanpanya: satu membaca blok, satu menilai skrip, satu menyimpan koin, satu memampatkan. Masing-masing punya halamannya, dengan apa yang dilakukannya, apa yang tidak, dan hasil ukurnya."
+    },
+    "FAULTS": {
+      "TITLE": "Bagaimana kami mencari kesalahan sendiri",
+      "REAL_TITLE": "Di rantai yang nyata",
+      "REAL_TEXT": "Node memeriksa seluruh sejarah mainnet, blok demi blok, dan harus berakhir dengan koin yang tepat benar.",
+      "NONSENSE_TITLE": "Dengan omong kosong",
+      "NONSENSE_TEXT": "Program melemparkan data rusak dan tidak masuk akal ke semua yang membaca dari luar. Galat tidak apa-apa, macet tidak boleh.",
+      "PLANTED_TITLE": "Dengan kesalahan buatan sendiri",
+      "PLANTED_TEXT": "Kami sengaja menanam kesalahan lalu menjalankan pengujian. Jika tidak satu pun gagal, ada pengujian yang kurang.",
+      "CRASH_TITLE": "Dengan listrik diputus",
+      "CRASH_TEXT": "Node dihentikan paksa saat sedang menulis, lalu dibuka lagi. Ia harus kembali ke keadaan yang sudah diperiksanya."
+    },
+    "LICENCES": {
+      "TITLE": "Apa yang diminta setiap lisensi",
+      "NODE_TITLE": "AGPL-3.0, untuk node dan intinya",
+      "NODE_TEXT": "Jika Anda memberi orang lain program yang dibuat dengannya, atau membiarkan mereka memakainya lewat jaringan, Anda berutang kode sumbernya kepada mereka.",
+      "GENERAL_TITLE": "Apache-2.0, untuk pustaka umum",
+      "GENERAL_TEXT": "Simpan lisensi dan pemberitahuannya bersama kode. Anda boleh memakainya dalam program tertutup.",
+      "SIGNATURES_TITLE": "MIT, untuk tanda tangan",
+      "SIGNATURES_TEXT": "Simpan lisensinya bersama kode. Tidak lebih."
+    },
+    "READ": {
+      "TITLE": "Mulai membaca dari mana",
+      "P1": "Dari yang datang dari orang asing: pesan peer, blok, skrip. Di situlah kesalahan paling mahal harganya, dan kode di sana ditulis untuk dibaca orang yang belum pernah melihatnya."
+    }
+  },
+  "CRATES": {
+    "CARD": "Pustaka-pustaka node, masing-masing satu halaman, termasuk zstd dalam Rust murni."
+  },
+  "GLOSSARY": {
+    "CARD": "Kata-kata Bitcoin, dijelaskan dengan sederhana, dengan gambar."
   },
   "ROADMAP": {
     "TITLE": "Peta jalan node Bitcoin 2050",
@@ -180,6 +363,30 @@
         "TITLE": "Direkomendasikan untuk produksi",
         "TEXT": "Setelah setiap tahap di atas tercapai, dengan build yang dapat direproduksi siapa pun."
       }
+    },
+    "REACHED": {
+      "TITLE": "Bagaimana kami tahu sebuah tahap tercapai",
+      "RESUME_TITLE": "Ia menyinkronkan sendiri",
+      "RESUME_TEXT": "Dihentikan paksa kapan saja, node terbuka lagi pada blok yang sudah diperiksanya, dan melanjutkan dari sana sampai yang terakhir.",
+      "SMALL_TITLE": "Ia tetap kecil",
+      "SMALL_TEXT": "Disk diukur di mainnet, dengan seluruh sejarah diperiksa, bukan pada sampel.",
+      "MINERS_TITLE": "Ia berguna bagi penambang",
+      "MINERS_TEXT": "Blok yang disusunnya dinilai sebelum ada yang mengerjakannya, dan perangkat lunak penambangan berbicara dengannya tanpa perubahan.",
+      "SCRIPTS_TITLE": "Ia menilai setiap skrip",
+      "SCRIPTS_TEXT": "Setiap putusan dibandingkan dengan putusan jaringan, pada setiap jenis skrip."
+    },
+    "DATES": {
+      "TITLE": "Mengapa tidak ada tanggal",
+      "P1": "Sebuah tahap tercapai ketika kriterianya terpenuhi, bukan ketika suatu hari tiba. Kriterianya ditulis sebelum pekerjaan dimulai, agar tidak ada yang bisa menurunkannya kemudian. Tahap yang tidak memenuhinya tetap terbuka."
+    },
+    "BESIDE": {
+      "TITLE": "Apa yang tumbuh di samping node",
+      "LIBRARIES_TITLE": "Pustaka-pustakanya",
+      "LIBRARIES_TEXT": "Setiap bagian node adalah pustaka yang bisa dipakai orang lain, dengan halamannya sendiri.",
+      "QUANTUM_TITLE": "Tanda tangan pascakuantum",
+      "QUANTUM_TEXT": "Ditulis lebih awal, untuk hari ketika komunitas memilih. Sampai saat itu, tidak ada yang berubah pada Bitcoin.",
+      "HISTORY_TITLE": "Blok lama",
+      "HISTORY_TEXT": "Cara bagi node untuk membaginya, masing-masing menyimpan sebagian, agar node-node kecil bersama-sama memegang seluruh sejarah."
     }
   },
   "FAQ": {
@@ -238,7 +445,39 @@
       "STOP": "Menghentikan node.",
       "HELP": "Menampilkan semua opsi."
     },
-    "DATA_DIRECTORY": "Direktori data"
+    "DATA_DIRECTORY": "Direktori data",
+    "NEED": {
+      "TITLE": "Apa yang Anda butuhkan",
+      "SYSTEM_TITLE": "macOS atau Linux",
+      "SYSTEM_TEXT": "Tidak ada versi untuk Windows, dan tidak ada jendela untuk diklik: node hidup di terminal.",
+      "DISK_TITLE": "Disk SSD",
+      "DISK_TEXT": "Node mencari koin di sana sepanjang hari. Sisakan ruang untuk mulai pertama, yang memakan lebih banyak daripada selanjutnya.",
+      "LINE_TITLE": "Koneksi",
+      "LINE_TEXT": "Seluruh rantai melewatinya sekali, jika Anda mulai dari blok pertama."
+    },
+    "FIRST": {
+      "TITLE": "Mulai pertama",
+      "P1": "Ada dua jalan. Dari blok pertama, node tidak membutuhkan apa-apa: ia menemukan node lain, menerima setiap blok, dan memeriksanya berurutan. Dari snapshot, ia siap jauh lebih cepat, lalu memeriksa masa lalu di latar belakang.",
+      "GENESIS": "Dari blok pertama.",
+      "SNAPSHOT": "Dari snapshot.",
+      "PROGRESS": "Menunjukkan sejauh mana ia berjalan.",
+      "P2": "Node siap ketika blok terakhir yang diperiksanya adalah blok terakhir yang diketahuinya. Hentikan kapan pun Anda mau: lain kali ia melanjutkan dari sana."
+    },
+    "SETTINGS": {
+      "TITLE": "Pengaturan yang patut diketahui",
+      "P1": "Node bekerja tanpa satu pun. Untuk mempertahankan sebuah pengaturan, tulis di bitcoin.conf, satu per baris.",
+      "PRUNE": "Menyimpan semua blok.",
+      "LISTEN": "Tidak bisa dijangkau dari luar.",
+      "CONNECTIONS": "Berbicara dengan lebih sedikit node.",
+      "WALLET": "Membuka dompet Anda setiap kali mulai."
+    },
+    "HABITS": {
+      "TITLE": "Dua kebiasaan",
+      "STOP_TITLE": "Hentikan sebelum mematikan komputer",
+      "STOP_TEXT": "Ia menulis keadaannya saat berhenti. Setelah listrik padam, ia mundur sedikit dan meminta lagi blok yang hilang.",
+      "SAVE_TITLE": "Salin dompet Anda",
+      "SAVE_TEXT": "Hanya folder itu yang tidak bisa diunduh lagi."
+    }
   },
   "FIGURES_NOTE": {
     "TEXT": "Angka per {{date}}, diukur di Apple M4 Max."
@@ -298,5 +537,9 @@
     "ACCEPT": "Setuju",
     "REFUSE": "Tolak",
     "CHANGE": "Pilihan cookie"
+  },
+  "PAGE_LINKS": {
+    "LIBRARIES": "Pustaka di balik halaman ini (dalam bahasa Inggris)",
+    "GLOSSARY": "Ada kata yang tidak Anda kenal? Glosarium menjelaskannya, dalam bahasa Inggris."
   }
 }

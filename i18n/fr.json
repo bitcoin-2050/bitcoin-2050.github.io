@@ -53,6 +53,8 @@
     "WALLET": "Portefeuille",
     "QUANTUM": "Post-quantique",
     "OPEN": "Code source",
+    "CRATES": "Crates Rust",
+    "GLOSSARY": "Glossaire",
     "ROADMAP": "Feuille de route",
     "DOWNLOAD": "Télécharger"
   },
@@ -94,13 +96,76 @@
       "FASTER": "{{value}} plus vite",
       "SMALLER": "{{value}} plus petit",
       "SMALLER_ONLY": "plus petit"
+    },
+    "WHY": {
+      "TITLE": "Pourquoi un nouveau nœud prend du temps",
+      "P1": "Un nouveau nœud ne croit personne. Il trouve d'autres nœuds, reçoit la chaîne, et contrôle chaque paiement depuis le premier bloc. L'essentiel de ce temps ne va pas dans le réseau. Il va dans les signatures, et dans la recherche, pour chaque paiement, de la pièce qu'il dépense."
+    },
+    "SNAPSHOT": {
+      "TITLE": "Ce qu'un instantané change",
+      "P1": "Un instantané est un fichier qui contient toutes les pièces existant à un bloc donné. Le nœud le lit, calcule son empreinte et la compare à celle écrite dans le programme. Si une seule pièce diffère, le fichier est refusé : peu importe donc qui vous l'a donné.",
+      "P2": "Le nœud suit ensuite le réseau, et contrôle le passé derrière lui, à partir du premier bloc. Une fois ce travail fini, il a calculé lui-même les mêmes pièces et ne doit plus rien au fichier."
+    },
+    "SAVED": {
+      "TITLE": "Où le temps est gagné",
+      "CORES_TITLE": "Tous les cœurs travaillent",
+      "CORES_TEXT": "Les blocs sont contrôlés côte à côte. Seules les pièces attendent leur tour, car un bloc dépense ce que le précédent a créé.",
+      "AHEAD_TITLE": "Le disque est lu en avance",
+      "AHEAD_TEXT": "Le nœud connaît les blocs suivants avant d'en avoir besoin. Il va chercher leurs pièces pendant qu'il travaille sur le bloc en cours.",
+      "WRITES_TITLE": "Moins d'écritures",
+      "WRITES_TEXT": "La plupart des pièces sont dépensées peu après leur création. En attendant elles restent en mémoire, et beaucoup n'arrivent jamais au disque.",
+      "SCRIPTS_TITLE": "Un raccourci pour les paiements courants",
+      "SCRIPTS_TEXT": "Presque tous les paiements ont une forme parmi quelques-unes. Celles-là sont contrôlées directement, et le reste passe par l'interpréteur."
+    },
+    "MEASURED": {
+      "TITLE": "Comment c'est mesuré",
+      "P1": "Les deux programmes tournent sur une même machine, à partir du même fichier, et s'arrêtent au dernier bloc du mainnet. Les blocs viennent de vrais pairs. Le tableau dit ce que l'horloge a dit, et rien d'autre.",
+      "P2": "Votre machine donnera d'autres chiffres. Ce qui compte le plus est le disque, puis le nombre de cœurs, puis votre connexion. Sur un vieux disque à plateaux, tout nœud est lent."
     }
   },
   "DISK": {
     "TITLE": "Un nœud Bitcoin complet sous 10 Go",
     "TEXT": "Un état UTXO compact, une table de scripts partagée et l'élagage par défaut gardent le nœud petit. Mettez prune à zéro et il garde toute la chaîne.",
     "CARD": "Un nœud complet sous 10 Go, élagué par défaut.",
-    "FIGURES_TITLE": "Mesuré sur le disque"
+    "FIGURES_TITLE": "Mesuré sur le disque",
+    "KEEPS": {
+      "TITLE": "Ce qu'un nœud garde",
+      "P1": "Tout est dans un seul dossier, le dossier de données. Quatre choses y prennent de la place :",
+      "COINS_TITLE": "Les pièces",
+      "COINS_TEXT": "Toutes les pièces qui existent et que personne n'a encore dépensées. C'est ce dont le nœud a besoin pour juger un nouveau paiement, et c'est la plus grande part.",
+      "BLOCKS_TITLE": "Les blocs récents",
+      "BLOCKS_TEXT": "Pour les nœuds un peu en retard, et pour le vôtre, si la chaîne change d'avis sur les derniers.",
+      "UNDO_TITLE": "De quoi défaire un bloc",
+      "UNDO_TEXT": "Quand deux mineurs trouvent un bloc en même temps, l'un des deux est abandonné. Le nœud doit pouvoir revenir en arrière.",
+      "WALLETS_TITLE": "Vos portefeuilles",
+      "WALLETS_TEXT": "Ils sont petits, et ils sont la seule chose qui mérite une copie. Le reste se télécharge de nouveau."
+    },
+    "PRUNING": {
+      "TITLE": "Ce qu'est l'élagage",
+      "P1": "Pour contrôler un nouveau bloc, un nœud a besoin des pièces qui existent aujourd'hui, pas des vieux blocs. Il contrôle donc chaque bloc, en prend ce qu'il lui faut, et l'efface plus tard. C'est l'élagage, et un nœud élagué contrôle tout.",
+      "P2": "Ce qu'il ne peut pas faire, c'est vous donner un vieux bloc, ou retrouver un ancien paiement par son empreinte. Et un bloc effacé ne revient pas tout seul."
+    },
+    "CHOOSE": {
+      "TITLE": "Choisir combien garder",
+      "P1": "Une seule option décide. Avec un nombre, le nœud garde autant de Mio de blocs.",
+      "DEFAULT": "Les blocs récents seulement : le choix par défaut.",
+      "MORE": "Plusieurs semaines de blocs en plus.",
+      "ALL": "Tous les blocs depuis le premier.",
+      "INDEX": "Tous les blocs, et un index pour retrouver n'importe quel paiement."
+    },
+    "SMALL": {
+      "TITLE": "Comment les pièces sont réduites",
+      "SCRIPTS_TITLE": "Les scripts perdent ce qui se répète",
+      "SCRIPTS_TEXT": "Presque toutes les pièces sont verrouillées d'une façon parmi quelques-unes. Seule la partie qui change est écrite.",
+      "SHARED_TITLE": "Ce que beaucoup de pièces partagent n'est écrit qu'une fois",
+      "SHARED_TEXT": "Un script qui revient sans cesse va dans une table commune.",
+      "YOUNG_TITLE": "Les pièces jeunes attendent en mémoire",
+      "YOUNG_TEXT": "Beaucoup sont dépensées avant d'avoir dû être écrites."
+    },
+    "ROOM": {
+      "TITLE": "La place que demande le premier démarrage",
+      "P1": "Après un départ depuis un instantané, le nœud contrôle le passé en arrière-plan. Pendant ce temps, il y a deux ensembles de pièces sur le disque : celui d'aujourd'hui, et celui du passé, qui grandit. Gardez de la place pour les deux. Le second disparaît une fois le contrôle fini, et le fichier de l'instantané peut partir dès qu'il est chargé."
+    }
   },
   "MINERS": {
     "TITLE": "Un nœud Bitcoin pour les mineurs",
@@ -112,7 +177,40 @@
     "STRATUM_TITLE": "Pools Stratum",
     "STRATUM_TEXT": "Un pool Stratum V1 mine à travers le nœud, et les fournisseurs de modèles Stratum V2 se branchent sur son interface IPC.",
     "ZMQ_TITLE": "Notifications ZMQ",
-    "ZMQ_TEXT": "Les nouveaux blocs et les nouvelles transactions sont annoncés par ZMQ."
+    "ZMQ_TEXT": "Les nouveaux blocs et les nouvelles transactions sont annoncés par ZMQ.",
+    "WAY": {
+      "TITLE": "Du nœud aux machines",
+      "STEP1": "Le nœud choisit les paiements qui rapportent le plus et construit un bloc autour.",
+      "STEP2": "Votre logiciel de pool le prend, y ajoute le paiement qui vous récompense, et distribue le travail aux machines.",
+      "STEP3": "Une machine trouve le bon nombre, et le logiciel renvoie le bloc.",
+      "STEP4": "Le nœud le contrôle et l'annonce aussitôt au réseau."
+    },
+    "TIME": {
+      "TITLE": "Ce qu'un mineur achète, c'est du temps",
+      "P1": "Quand quelqu'un d'autre trouve un bloc, vos machines travaillent pour rien jusqu'à ce qu'elles aient un nouveau travail. Une part de ce délai est le réseau, une autre est le nœud qui prépare le bloc suivant. Le nôtre garde à tout moment les paiements dans leur meilleur ordre : il reste peu à faire quand un bloc arrive.",
+      "P2": "Par le socket IPC, votre logiciel peut demander d'abord un bloc vide, pour occuper les machines, et le bloc plein juste après. Il est aussi prévenu quand les frais ont assez grandi pour valoir un changement, sans redemander sans cesse."
+    },
+    "PAYMENTS": {
+      "TITLE": "Quels paiements y entrent",
+      "P1": "Ceux qui rapportent le plus pour la place qu'ils prennent, avec ceux dont ils dépendent. Un paiement qui rapporte peu peut valoir la peine, parce qu'un autre qui le dépense paie pour les deux. Le nœud les regarde comme un groupe."
+    },
+    "COMMANDS": {
+      "TITLE": "Essayez",
+      "P1": "Les commandes habituelles répondent, en ligne de commande comme depuis vos programmes.",
+      "INFO": "Montre où en est le nœud.",
+      "TEMPLATE": "Demande un bloc sur lequel travailler.",
+      "SOCKET": "Ouvre le socket pour les logiciels de minage.",
+      "NEWS": "Annonce chaque nouveau bloc."
+    },
+    "BEFORE": {
+      "TITLE": "Avant de miner",
+      "TIP_TITLE": "Laissez le nœud arriver",
+      "TIP_TEXT": "Tant qu'il est en retard, ou sans aucun pair, il refuse de donner du travail : un bloc posé sur un ancien ne vaut rien.",
+      "ADDRESS_TITLE": "Contrôlez votre adresse",
+      "ADDRESS_TEXT": "Le nœud ne la connaît pas. C'est votre logiciel qui l'écrit dans le bloc : regardez-la à cet endroit.",
+      "WAIT_TITLE": "Soyez patient avec la récompense",
+      "WAIT_TEXT": "Le réseau ne vous laisse la dépenser qu'après cent blocs de plus."
+    }
   },
   "WALLET": {
     "TITLE": "Un portefeuille Bitcoin intégré au nœud",
@@ -124,7 +222,32 @@
     "ADDRESSES_TITLE": "Les adresses standard",
     "ADDRESSES_TEXT": "Adresses historiques, SegWit imbriquées, SegWit natives et Taproot, chacune tirée de son descripteur.",
     "LEGACY_TITLE": "Anciens fichiers de portefeuille",
-    "LEGACY_TEXT": "L'outil de portefeuille lit les anciens fichiers de portefeuille et les exporte, pour reprendre les portefeuilles existants."
+    "LEGACY_TEXT": "L'outil de portefeuille lit les anciens fichiers de portefeuille et les exporte, pour reprendre les portefeuilles existants.",
+    "FIRST": {
+      "TITLE": "Le créer, recevoir, envoyer",
+      "P1": "Quatre commandes couvrent la vie courante d'un portefeuille.",
+      "CREATE": "Crée un portefeuille nommé savings.",
+      "ADDRESS": "Donne une nouvelle adresse : prenez-en une pour chaque paiement attendu.",
+      "BALANCE": "Dit ce que vous avez, et ce qui est en route.",
+      "SEND": "Paie, au taux de frais que vous choisissez."
+    },
+    "SAFE": {
+      "TITLE": "Le garder en sûreté",
+      "COPY_TITLE": "Faites une copie",
+      "COPY_TEXT": "Les clés sont dans un seul fichier, sur votre disque et nulle part ailleurs. Personne ne peut vous les rendre. Gardez une copie ailleurs que sur cet ordinateur.",
+      "PASSWORD_TITLE": "Donnez-lui un mot de passe",
+      "PASSWORD_TEXT": "Les clés sont alors chiffrées sur le disque, et le portefeuille ne s'ouvre que le temps que vous demandez. Si vous oubliez le mot de passe, les pièces sont perdues.",
+      "RECENT_TITLE": "Copiez-le souvent sur un nœud élagué",
+      "RECENT_TEXT": "Le portefeuille cherche ses paiements dans les blocs qui restent. Une copie trop ancienne réclame des blocs que le nœud a effacés."
+    },
+    "OWN": {
+      "TITLE": "Pourquoi utiliser son propre nœud",
+      "P1": "Un portefeuille qui interroge le serveur d'un autre lui dit quelles adresses sont les vôtres, et croit ce qu'il répond. Ici, votre nœud a contrôlé chaque bloc lui-même. Il sait ce que vous avez reçu, et personne d'autre n'a besoin de le savoir."
+    },
+    "LIMITS": {
+      "TITLE": "Ce qu'il laisse de côté",
+      "P1": "Il n'y a pas de fenêtre où cliquer : tout passe par la ligne de commande, ou par vos propres programmes. Il ne signe pas avec un portefeuille matériel, et n'augmente pas les frais d'un paiement déjà envoyé. Choisissez bien les frais, ou attendez."
+    }
   },
   "QUANTUM": {
     "BADGE": "Proposition, non active",
@@ -135,7 +258,33 @@
     "EXAMPLE_LABEL": "Format proposé, à titre d'illustration seulement. Ce n'est pas une adresse.",
     "OURS_TITLE": "Ce que nous apportons",
     "OURS_TEXT": "Nos propres implémentations, écrites depuis les spécifications : Schnorr sur P-521 et SHRINCS, en Rust. Elles seront publiées pour la communauté avec leurs preuves, sous licence MIT.",
-    "SOURCES": "Sources : la proposition Waystone (Delving Bitcoin, sujet 3789), l'exploration de P-521 pour Bitcoin (sujet 3723), et les brouillons BIP-360 et BIP-363. Les formats peuvent encore changer."
+    "SOURCES": "Sources : la proposition Waystone (Delving Bitcoin, sujet 3789), l'exploration de P-521 pour Bitcoin (sujet 3723), et les brouillons BIP-360 et BIP-363. Les formats peuvent encore changer.",
+    "WHY": {
+      "TITLE": "Ce qu'un ordinateur quantique changerait",
+      "P1": "Un bitcoin appartient à qui peut signer pour lui. Les signatures d'aujourd'hui reposent sur une courbe elliptique, et un ordinateur quantique assez grand pourrait retrouver une clé privée à partir de la clé publique. Aucune machine de ce genre n'existe aujourd'hui. Mais changer les signatures de tout un réseau prend longtemps, et c'est pourquoi le travail commence avant le besoin."
+    },
+    "CONCERNED": {
+      "TITLE": "Quelles pièces sont concernées",
+      "P1": "Une clé ne peut être attaquée qu'une fois visible :",
+      "SEEN_TITLE": "Déjà visibles",
+      "SEEN_TEXT": "De très vieilles pièces payées à une clé publique nue, les pièces Taproot, et toute adresse qui a déjà servi à dépenser.",
+      "HIDDEN_TITLE": "Cachées jusqu'à la dépense",
+      "HIDDEN_TEXT": "Les autres adresses ne montrent qu'une empreinte de la clé. La clé apparaît quand vous dépensez, le temps que le paiement attende un bloc.",
+      "HABIT_TITLE": "Une bonne habitude dès maintenant",
+      "HABIT_TEXT": "Prenez une nouvelle adresse pour chaque paiement. Cela ne coûte rien, et vos clés restent cachées."
+    },
+    "TWO": {
+      "TITLE": "Deux clés, deux idées",
+      "SHRINCS_TITLE": "SHRINCS, post-quantique",
+      "SHRINCS_TEXT": "Fait de hachages seulement. Ses signatures courtes demandent une mémoire : celui qui signe ne doit jamais utiliser deux fois la même partie de la clé. Les plus longues n'en demandent aucune.",
+      "CURVE_TITLE": "P-521, pas post-quantique",
+      "CURVE_TEXT": "Une courbe plus grande, avec une marge plus large face aux ordinateurs ordinaires. Un grand ordinateur quantique la casse aussi."
+    },
+    "PROVED": {
+      "TITLE": "Ce qui est prouvé, et ce qui ne l'est pas",
+      "P1": "Certaines fonctions de nos bibliothèques ont une preuve vérifiée par machine : l'arithmétique sous P-521, et celles qui découpent une empreinte en nombres de signature SHRINCS. Aucune preuve ne couvre la création ni la vérification d'une signature entière. Le reste est testé, face aux références et avec des fautes plantées exprès.",
+      "P2": "Personne hors du projet n'a relu ce code. Il est fait pour être étudié, pas pour protéger de l'argent."
+    }
   },
   "OPEN": {
     "TITLE": "Le code source de notre nœud Bitcoin",
@@ -149,7 +298,41 @@
     "TESTS_TITLE": "Testé sous cinq angles",
     "TESTS_TEXT": "Chaque changement porte des tests de cinq familles : le chemin attendu, le chemin refusé, ce qui ne doit pas changer, l'opération inverse et les conséquences indirectes.",
     "MIT_TITLE": "MIT pour la communauté",
-    "MIT_TEXT": "Les bibliothèques post-quantiques destinées à la communauté seront publiées sous licence MIT, pour que tout projet Bitcoin puisse les reprendre."
+    "MIT_TEXT": "Les bibliothèques post-quantiques destinées à la communauté seront publiées sous licence MIT, pour que tout projet Bitcoin puisse les reprendre.",
+    "LIBRARIES": {
+      "TITLE": "Des bibliothèques à prendre seules",
+      "P1": "Le nœud est découpé en bibliothèques qui fonctionnent sans lui : l'une lit les blocs, une autre juge les scripts, une autre garde les pièces, une autre compresse. Chacune a sa page, avec ce qu'elle fait, ce qu'elle ne fait pas, et ses mesures."
+    },
+    "FAULTS": {
+      "TITLE": "Comment nous cherchons nos propres fautes",
+      "REAL_TITLE": "Sur la vraie chaîne",
+      "REAL_TEXT": "Le nœud contrôle toute l'histoire du mainnet, bloc après bloc, et doit finir avec exactement les bonnes pièces.",
+      "NONSENSE_TITLE": "Avec n'importe quoi",
+      "NONSENSE_TEXT": "Des programmes jettent des données abîmées et absurdes sur tout ce qui lit de l'extérieur. Une erreur est normale, un plantage ne l'est pas.",
+      "PLANTED_TITLE": "Avec des fautes à nous",
+      "PLANTED_TEXT": "Nous plantons une faute exprès et lançons les tests. Si aucun n'échoue, il en manque un.",
+      "CRASH_TITLE": "Avec le courant coupé",
+      "CRASH_TEXT": "Le nœud est arrêté de force pendant qu'il écrit, puis rouvert. Il doit revenir à un état qu'il avait contrôlé."
+    },
+    "LICENCES": {
+      "TITLE": "Ce que chaque licence vous demande",
+      "NODE_TITLE": "AGPL-3.0, pour le nœud et son cœur",
+      "NODE_TEXT": "Si vous donnez à d'autres un programme fait avec, ou les laissez l'utiliser à travers un réseau, vous leur devez ses sources.",
+      "GENERAL_TITLE": "Apache-2.0, pour les bibliothèques générales",
+      "GENERAL_TEXT": "Gardez la licence et la notice avec le code. Vous pouvez les utiliser dans un programme fermé.",
+      "SIGNATURES_TITLE": "MIT, pour les signatures",
+      "SIGNATURES_TEXT": "Gardez la licence avec le code. Rien de plus."
+    },
+    "READ": {
+      "TITLE": "Par où commencer la lecture",
+      "P1": "Par ce qui vient d'inconnus : les messages des pairs, les blocs, les scripts. C'est là qu'une faute coûterait le plus, et le code y est écrit pour être lu par quelqu'un qui ne l'a jamais vu."
+    }
+  },
+  "CRATES": {
+    "CARD": "Les bibliothèques du nœud, une page chacune, dont zstd en Rust pur."
+  },
+  "GLOSSARY": {
+    "CARD": "Les mots de Bitcoin, expliqués simplement, avec des schémas."
   },
   "ROADMAP": {
     "TITLE": "La feuille de route du nœud Bitcoin 2050",
@@ -180,6 +363,30 @@
         "TITLE": "Recommandé en production",
         "TEXT": "Une fois chaque étape ci-dessus atteinte, avec des builds que chacun peut reproduire."
       }
+    },
+    "REACHED": {
+      "TITLE": "Comment nous savons qu'une étape est atteinte",
+      "RESUME_TITLE": "Il se synchronise seul",
+      "RESUME_TEXT": "Arrêté de force à n'importe quel moment, le nœud se rouvre à un bloc qu'il avait contrôlé, et continue de là jusqu'au dernier.",
+      "SMALL_TITLE": "Il reste petit",
+      "SMALL_TEXT": "Le disque est mesuré sur le mainnet, avec toute l'histoire contrôlée, pas sur un échantillon.",
+      "MINERS_TITLE": "Il est utile aux mineurs",
+      "MINERS_TEXT": "Les blocs qu'il construit sont jugés avant que quiconque y travaille, et les logiciels de minage lui parlent sans changement.",
+      "SCRIPTS_TITLE": "Il juge chaque script",
+      "SCRIPTS_TEXT": "Chaque verdict est comparé à celui que le réseau a donné, sur toutes les sortes de scripts."
+    },
+    "DATES": {
+      "TITLE": "Pourquoi il n'y a pas de date",
+      "P1": "Une étape est atteinte quand ses critères sont remplis, pas quand un jour arrive. Les critères sont écrits avant de commencer, pour que personne ne puisse les baisser ensuite. Une étape qui les manque reste ouverte."
+    },
+    "BESIDE": {
+      "TITLE": "Ce qui grandit à côté du nœud",
+      "LIBRARIES_TITLE": "Ses bibliothèques",
+      "LIBRARIES_TEXT": "Chaque partie du nœud est une bibliothèque que d'autres peuvent utiliser, avec une page à elle.",
+      "QUANTUM_TITLE": "Des signatures post-quantiques",
+      "QUANTUM_TEXT": "Écrites en avance, pour le jour où la communauté choisira. D'ici là, elles ne changent rien sur Bitcoin.",
+      "HISTORY_TITLE": "Les vieux blocs",
+      "HISTORY_TEXT": "Une façon pour les nœuds de se les partager, chacun en gardant une partie, pour que de petits nœuds tiennent ensemble toute l'histoire."
     }
   },
   "FAQ": {
@@ -238,7 +445,39 @@
       "STOP": "Arrête le nœud.",
       "HELP": "Liste toutes les options."
     },
-    "DATA_DIRECTORY": "Dossier de données"
+    "DATA_DIRECTORY": "Dossier de données",
+    "NEED": {
+      "TITLE": "Ce qu'il vous faut",
+      "SYSTEM_TITLE": "macOS ou Linux",
+      "SYSTEM_TEXT": "Il n'y a pas de version pour Windows, ni de fenêtre où cliquer : le nœud vit dans un terminal.",
+      "DISK_TITLE": "Un disque SSD",
+      "DISK_TEXT": "Le nœud y cherche des pièces toute la journée. Gardez de la place pour le premier démarrage, qui en prend plus que la suite.",
+      "LINE_TITLE": "Une connexion",
+      "LINE_TEXT": "Toute la chaîne y passe une fois, si vous partez du premier bloc."
+    },
+    "FIRST": {
+      "TITLE": "Le premier démarrage",
+      "P1": "Vous avez deux chemins. Depuis le premier bloc, le nœud n'a besoin de rien : il trouve d'autres nœuds, reçoit chaque bloc et les contrôle dans l'ordre. Depuis un instantané, il est prêt bien plus tôt, puis contrôle le passé en arrière-plan.",
+      "GENESIS": "Depuis le premier bloc.",
+      "SNAPSHOT": "Depuis un instantané.",
+      "PROGRESS": "Montre où il en est.",
+      "P2": "Le nœud est prêt quand le dernier bloc qu'il a contrôlé est le dernier qu'il connaît. Arrêtez-le quand vous voulez : il reprendra de là la fois suivante."
+    },
+    "SETTINGS": {
+      "TITLE": "Les réglages utiles",
+      "P1": "Le nœud fonctionne sans aucun. Pour en garder un, écrivez-le dans bitcoin.conf, un par ligne.",
+      "PRUNE": "Garde tous les blocs.",
+      "LISTEN": "N'est pas joignable de l'extérieur.",
+      "CONNECTIONS": "Parle à moins de nœuds.",
+      "WALLET": "Ouvre votre portefeuille à chaque démarrage."
+    },
+    "HABITS": {
+      "TITLE": "Deux habitudes",
+      "STOP_TITLE": "Arrêtez-le avant d'éteindre l'ordinateur",
+      "STOP_TEXT": "Il écrit son état en s'arrêtant. Après une coupure de courant, il revient un peu en arrière et redemande les blocs manquants.",
+      "SAVE_TITLE": "Copiez vos portefeuilles",
+      "SAVE_TEXT": "Leur dossier est le seul qui ne se télécharge pas de nouveau."
+    }
   },
   "FIGURES_NOTE": {
     "TEXT": "Chiffres du {{date}}, mesurés sur un Apple M4 Max."
@@ -286,7 +525,7 @@
     "SHRINCS_EXACT": {
       "TITLE": "SHRINCS, le nôtre",
       "HEADLINE": "{{cases}} cas",
-      "DETAIL": "Cas différentiels face à la référence de la BIP-363, sans un seul désaccord ; les {{signatures}} signatures de la référence acceptées."
+      "DETAIL": "Cas différentiels face à la référence du BIP-363, sans un seul désaccord ; les {{signatures}} signatures de la référence acceptées."
     }
   },
   "FOOTER": {
@@ -298,5 +537,9 @@
     "ACCEPT": "Accepter",
     "REFUSE": "Refuser",
     "CHANGE": "Choix des cookies"
+  },
+  "PAGE_LINKS": {
+    "LIBRARIES": "Les bibliothèques derrière cette page",
+    "GLOSSARY": "Un mot que vous ne connaissez pas ? Le glossaire l'explique."
   }
 }
