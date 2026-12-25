@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "Schnorr trên P-521 của chúng tôi",
-      "HEADLINE": "{{low}} đến {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "Cho mỗi lần xác minh, tốc độ gấp {{openssl}} OpenSSL. Chính xác trên các vectơ của bản nháp và khi so với OpenSSL theo cả hai chiều, đã qua fuzzing."
     },
     "SHRINCS_EXACT": {

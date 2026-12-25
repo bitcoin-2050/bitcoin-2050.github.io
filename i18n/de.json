@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "Unser Schnorr auf P-521",
-      "HEADLINE": "{{low}} bis {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "Pro Prüfung, {{openssl}} das Tempo von OpenSSL. Stimmt mit den Testvektoren des Entwurfs und in beide Richtungen mit OpenSSL überein, auch unter Fuzzing."
     },
     "SHRINCS_EXACT": {

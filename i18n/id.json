@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "Schnorr kami pada P-521",
-      "HEADLINE": "{{low}} hingga {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "Per verifikasi, {{openssl}} kecepatan OpenSSL. Tepat pada vektor drafnya dan terhadap OpenSSL di dua arah, diuji dengan fuzzing."
     },
     "SHRINCS_EXACT": {

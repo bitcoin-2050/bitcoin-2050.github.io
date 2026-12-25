@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "P-521 üzerinde Schnorr kütüphanemiz",
-      "HEADLINE": "{{low}} ile {{high}} arası",
+      "HEADLINE": "{{time}}",
       "DETAIL": "Doğrulama başına; OpenSSL'in {{openssl}} hızında. Taslağın vektörlerinde ve OpenSSL'e karşı iki yönde birebir aynı sonuç, fuzzing ile sınandı."
     },
     "SHRINCS_EXACT": {

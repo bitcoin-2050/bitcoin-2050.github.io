@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "Schnorr על P-521, משלנו",
-      "HEADLINE": "{{low}} עד {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "לכל אימות, {{openssl}} מהמהירות של OpenSSL. מדויק על הווקטורים של הטיוטה ומול OpenSSL בשני הכיוונים, עם fuzzing."
     },
     "SHRINCS_EXACT": {

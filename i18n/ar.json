@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "تطبيقنا لـ Schnorr على P-521",
-      "HEADLINE": "من {{low}} إلى {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "لكل عملية تحقق، بسرعة تبلغ {{openssl}} سرعة OpenSSL. نتائجه مطابقة لمتجهات المسودة ولنتائج OpenSSL في الاتجاهين، وهو مختبر بالتشويش."
     },
     "SHRINCS_EXACT": {

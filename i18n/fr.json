@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "Notre Schnorr sur P-521",
-      "HEADLINE": "De {{low}} à {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "Par vérification, {{openssl}} la vitesse d'OpenSSL. Exact sur les vecteurs du brouillon et face à OpenSSL dans les deux sens, fuzzé."
     },
     "SHRINCS_EXACT": {

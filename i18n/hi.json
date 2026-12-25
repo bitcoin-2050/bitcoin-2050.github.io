@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "P-521 पर हमारा Schnorr",
-      "HEADLINE": "{{low}} से {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "हर जाँच पर, OpenSSL की रफ़्तार का {{openssl}}। मसौदे के वेक्टरों पर और OpenSSL के सामने दोनों दिशाओं में सटीक, फ़ज़िंग के साथ।"
     },
     "SHRINCS_EXACT": {

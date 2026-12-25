@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "P-521 위의 Schnorr 자체 구현",
-      "HEADLINE": "{{low}}~{{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "검증 한 번에 걸리는 시간이며 OpenSSL의 {{openssl}} 속도입니다. 초안의 테스트 벡터와 일치하고, OpenSSL과 양방향으로 비교했으며, 퍼징을 거쳤습니다."
     },
     "SHRINCS_EXACT": {

@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "我们的 P-521 Schnorr",
-      "HEADLINE": "{{low}} 至 {{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "每次验证的耗时，速度为 OpenSSL 的 {{openssl}}。在草案的测试向量上，以及与 OpenSSL 的双向比较中完全准确，并经过模糊测试。"
     },
     "SHRINCS_EXACT": {

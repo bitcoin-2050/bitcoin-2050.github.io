@@ -519,7 +519,7 @@
     },
     "P521_VERIFY": {
       "TITLE": "独自実装：P-521上のSchnorr",
-      "HEADLINE": "{{low}}〜{{high}}",
+      "HEADLINE": "{{time}}",
       "DETAIL": "検証一回あたり。OpenSSLの{{openssl}}の速さです。草案のベクタと、OpenSSLとの双方向の比較で正確なことを確かめ、ファジングも行っています。"
     },
     "SHRINCS_EXACT": {
