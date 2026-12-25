@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Bukti",
-      "P1": "Verifikasi tanda tangan SHRINCS punya bukti yang diperiksa mesin, termasuk SHA-256, dalam C dan dalam Rust, terhadap satu pernyataan BIP yang sama. Untuk P-521, buktinya mencakup aritmetika di bawah kurvanya. Sisanya diuji, terhadap implementasi acuan dan dengan kesalahan yang sengaja ditanam.",
+      "P1": "Verifikasi tanda tangan punya bukti yang diperiksa mesin, untuk SHRINCS, termasuk SHA-256, dan untuk Schnorr pada P-521. Masing-masing dibuktikan dalam C dan dalam Rust, terhadap satu pernyataan drafnya. Penandatanganan, pembuatan kunci, dan sisanya diuji, terhadap implementasi acuan dan dengan kesalahan yang sengaja ditanam.",
       "P2": "Draf-draf ini masih bisa berubah, dan versi berikutnya bisa menolak kunci dan tanda tangan hari ini."
     }
   },

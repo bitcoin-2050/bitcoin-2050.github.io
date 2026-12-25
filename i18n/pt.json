@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Provas",
-      "P1": "A verificação de uma assinatura SHRINCS tem uma prova conferida por máquina, inclusive o SHA-256, em C e em Rust, em relação ao mesmo enunciado do BIP. Em P-521, as provas cobrem a aritmética sob a curva. O resto é testado, contra as referências e com falhas plantadas de propósito.",
+      "P1": "A verificação de uma assinatura tem uma prova conferida por máquina, para SHRINCS, inclusive o SHA-256, e para Schnorr sobre P-521. Cada uma é provada em C e em Rust, em relação a um mesmo enunciado do seu rascunho. A assinatura, a criação das chaves e o resto são testados, contra as referências e com falhas plantadas de propósito.",
       "P2": "Esses rascunhos ainda podem mudar, e uma versão posterior pode recusar as chaves e as assinaturas de hoje."
     }
   },

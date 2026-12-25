@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Chứng minh",
-      "P1": "Việc xác minh một chữ ký SHRINCS có chứng minh do máy kiểm tra, kể cả SHA-256, bằng C và bằng Rust, theo cùng một phát biểu của BIP. Với P-521, các chứng minh bao trùm phần số học bên dưới đường cong. Phần còn lại được kiểm thử, so với các bản tham chiếu và với những lỗi cố ý cài vào.",
+      "P1": "Việc xác minh chữ ký có chứng minh do máy kiểm tra, cho SHRINCS, kể cả SHA-256, và cho Schnorr trên P-521. Mỗi loại được chứng minh bằng C và bằng Rust, theo cùng một phát biểu của bản nháp tương ứng. Việc ký, việc tạo khóa và phần còn lại được kiểm thử, so với các bản tham chiếu và với những lỗi cố ý cài vào.",
       "P2": "Các bản nháp này vẫn có thể thay đổi, và một phiên bản sau có thể từ chối khóa và chữ ký của hôm nay."
     }
   },

@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Kanıtlar",
-      "P1": "Bir SHRINCS imzasının doğrulanmasının, SHA-256 dahil, C'de ve Rust'ta, BIP'in aynı ifadesine karşı makineyle denetlenmiş bir kanıtı vardır. P-521 için kanıtlar eğrinin altındaki aritmetiği kapsar. Gerisi referanslara karşı ve bilerek yerleştirilmiş hatalarla test edilir.",
+      "P1": "İmza doğrulamanın, SHA-256 dahil SHRINCS için ve P-521 üzerinde Schnorr için makineyle denetlenmiş bir kanıtı vardır. Her biri C'de ve Rust'ta, kendi taslağının tek bir ifadesine karşı kanıtlanmıştır. İmzalama, anahtar yapımı ve gerisi referanslara karşı ve bilerek yerleştirilmiş hatalarla test edilir.",
       "P2": "Bu taslaklar hâlâ değişebilir ve sonraki bir sürüm bugünün anahtarlarını ve imzalarını reddedebilir."
     }
   },

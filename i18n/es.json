@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Demostraciones",
-      "P1": "La verificación de una firma SHRINCS tiene una demostración comprobada por una máquina, SHA-256 incluido, en C y en Rust, frente al mismo enunciado del BIP. En P-521, las demostraciones cubren la aritmética en la que se apoya la curva. El resto está cubierto por pruebas, frente a las referencias y con fallos puestos a propósito.",
+      "P1": "La verificación de una firma tiene una demostración comprobada por una máquina, para SHRINCS, SHA-256 incluido, y para Schnorr sobre P-521. Cada una está demostrada en C y en Rust, frente a un mismo enunciado de su borrador. Firmar, crear las claves y el resto están cubiertos por pruebas, frente a las referencias y con fallos puestos a propósito.",
       "P2": "Estos borradores todavía pueden cambiar, y una versión posterior puede rechazar las claves y las firmas de hoy."
     }
   },

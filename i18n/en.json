@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Proofs",
-      "P1": "The verification of a SHRINCS signature has a proof checked by a machine, SHA-256 included, in C and in Rust, against one statement of the BIP. For P-521, the proofs cover the arithmetic under the curve. The rest is tested, against the references and with faults planted on purpose.",
+      "P1": "The verification of a signature has a proof checked by a machine, for SHRINCS, SHA-256 included, and for Schnorr on P-521. Each is proved in C and in Rust, against one statement of its draft. Signing, the making of keys and the rest are tested, against the references and with faults planted on purpose.",
       "P2": "These drafts can still change, and a later version may refuse the keys and the signatures of today."
     }
   },
