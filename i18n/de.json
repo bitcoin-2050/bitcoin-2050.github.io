@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Beweise",
-      "P1": "Einige Funktionen unserer Bibliotheken haben einen maschinell geprüften Beweis: die Arithmetik von P-521, die Hashfunktion SHA-256, auf der SHRINCS beruht, und die Funktionen, die einen Hash in die Zahlen einer Signatur zerlegen. Kein Beweis deckt das Erzeugen oder das Prüfen einer ganzen Signatur ab. Der Rest wird getestet, gegen die Referenzen und mit absichtlich eingebauten Fehlern.",
+      "P1": "Das Prüfen einer SHRINCS-Signatur hat einen maschinell geprüften Beweis, SHA-256 eingeschlossen, in C und in Rust, gegen dieselbe Formulierung des BIP. Bei P-521 decken die Beweise die Arithmetik unter der Kurve ab. Der Rest wird getestet, gegen die Referenzen und mit absichtlich eingebauten Fehlern.",
       "P2": "Die Entwürfe können sich noch ändern, und eine spätere Fassung kann die Schlüssel und Signaturen von heute ablehnen."
     }
   },

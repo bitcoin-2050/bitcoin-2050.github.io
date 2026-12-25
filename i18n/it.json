@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Dimostrazioni",
-      "P1": "Alcune funzioni delle nostre librerie hanno una dimostrazione verificata da una macchina: l'aritmetica sotto P-521, la funzione SHA-256 su cui poggia SHRINCS, e quelle che tagliano un'impronta nei numeri di una firma. Nessuna dimostrazione copre la creazione né la verifica di una firma intera. Il resto è testato, contro i riferimenti e con errori messi apposta.",
+      "P1": "La verifica di una firma SHRINCS ha una dimostrazione controllata da una macchina, SHA-256 compreso, in C e in Rust, rispetto allo stesso enunciato del BIP. Per P-521, le dimostrazioni coprono l'aritmetica sotto la curva. Il resto è testato, contro i riferimenti e con errori messi apposta.",
       "P2": "Queste bozze possono ancora cambiare, e una versione successiva potrebbe rifiutare le chiavi e le firme di oggi."
     }
   },

@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Kanıtlar",
-      "P1": "Kütüphanelerimizin bazı işlevlerinin makineyle denetlenmiş bir kanıtı vardır: P-521'in altındaki aritmetik, SHRINCS'in dayandığı SHA-256 işlevi ve bir özeti bir imzanın sayılarına bölen işlevler. Hiçbir kanıt bütün bir imzanın yapılmasını ya da denetlenmesini kapsamaz. Gerisi referanslara karşı ve bilerek yerleştirilmiş hatalarla test edilir.",
+      "P1": "Bir SHRINCS imzasının doğrulanmasının, SHA-256 dahil, C'de ve Rust'ta, BIP'in aynı ifadesine karşı makineyle denetlenmiş bir kanıtı vardır. P-521 için kanıtlar eğrinin altındaki aritmetiği kapsar. Gerisi referanslara karşı ve bilerek yerleştirilmiş hatalarla test edilir.",
       "P2": "Bu taslaklar hâlâ değişebilir ve sonraki bir sürüm bugünün anahtarlarını ve imzalarını reddedebilir."
     }
   },

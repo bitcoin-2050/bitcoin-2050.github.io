@@ -282,7 +282,7 @@
     },
     "PROVED": {
       "TITLE": "Bukti",
-      "P1": "Beberapa fungsi di pustaka kami punya bukti yang diperiksa mesin: aritmetika di bawah P-521, fungsi SHA-256 yang menjadi tumpuan SHRINCS, dan fungsi yang memotong hash menjadi angka-angka sebuah tanda tangan. Tidak ada bukti yang mencakup pembuatan atau pemeriksaan tanda tangan utuh. Sisanya diuji, terhadap implementasi acuan dan dengan kesalahan yang sengaja ditanam.",
+      "P1": "Verifikasi tanda tangan SHRINCS punya bukti yang diperiksa mesin, termasuk SHA-256, dalam C dan dalam Rust, terhadap satu pernyataan BIP yang sama. Untuk P-521, buktinya mencakup aritmetika di bawah kurvanya. Sisanya diuji, terhadap implementasi acuan dan dengan kesalahan yang sengaja ditanam.",
       "P2": "Draf-draf ini masih bisa berubah, dan versi berikutnya bisa menolak kunci dan tanda tangan hari ini."
     }
   },
