@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 위성 다운링크: 우선순위와 암호화 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/trades/satellite-pass/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/trades/satellite-pass/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 위성 다운링크: 우선순위와 암호화 | Bitcoin 2050"><meta property="og:description" content="소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/trades/satellite-pass/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "한 직업을 위한 레시피", "item": "https://bitcoin2050.org/ko/cookbook/trades/"}, {"@type": "ListItem", "position": 4, "name": "위성이 보이는 동안 가장 중요한 데이터부터 내려보내기", "item": "https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "위성이 보이는 동안 가장 중요한 데이터부터 내려보내기", "description": "소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다.", "url": "https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/trades/satellite-pass/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "satellite-pass", "description": "소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다.", "url": "https://bitcoin2050.org/ko/cookbook/trades/satellite-pass/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/trades/satellite-pass", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/trades/satellite-pass/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/trades/satellite-pass/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/trades/satellite-pass/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/trades/satellite-pass/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/trades/satellite-pass/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/trades/satellite-pass/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/trades/satellite-pass/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/trades/satellite-pass/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/trades/satellite-pass/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/trades/satellite-pass/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/trades/satellite-pass/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/trades/satellite-pass/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/trades/satellite-pass/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/trades/satellite-pass/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/trades/satellite-pass/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/trades/satellite-pass/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li></ol></nav><h1>위성이 보이는 동안 가장 중요한 데이터부터 내려보내기</h1><p class="book-cover"><img src="/ko/cookbook/trades/satellite-pass/cover.svg" alt="소형 위성이 9분 동안 보이며 경보를 가장 먼저 보냅니다. 안테나로 엿듣는 사람은 아무것도 읽지 못합니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>상황.</strong> 어느 대학에 4킬로그램짜리 위성이 있습니다. 하루 네 번, 9분씩 지상국 위를 지나고, 모든 것이 순조로우면 무선으로 60 KB를 보냅니다. 위성에는 400 KB가 있습니다. 휠이 너무 뜨겁다는 두 줄, 밤사이의 측정값, 학생들이 기다리는 해안 사진입니다. 기록된 순서대로 보내면 그 두 줄은 목요일에야 도착합니다. 프레임은 스무 개에 하나꼴로 사라지고, 200유로짜리 안테나만 있으면 누구나 나머지를 듣고 녹화하고 자기 프레임을 보낼 수도 있습니다.</p>
+<p><strong>작동 방식.</strong> 파일마다 여러분이 정한 가치가 있고, 다른 파일이 필요할 수도 있습니다. 사진 타일은 색인 없이는 아무 의미가 없습니다. 패스 전에 위성은 차지하는 자리에 비해 가치가 가장 큰 파일을 필요한 파일과 함께 고르고, 남은 자리는 다음 파일의 앞부분으로 채웁니다. 프레임마다 어느 파일의 어느 부분인지 적혀 있어서, 하나를 잃어도 다른 프레임은 멀쩡합니다. 패스가 끝나면 지상에서 빠진 부분을 적은 프레임을 한두 개 올려 보냅니다. 빠진 부분은 다음번에 가장 먼저 오고, 지상이 온전히 받은 것은 다시 보내지 않습니다.</p>
+<p><strong>30년 뒤</strong>: 키가 새지 않는 한 여전히 읽을 수 없습니다. 각 프레임은 ChaCha20-Poly1305로 암호화하고 봉인합니다. 키는 256비트이고 발사 전에 양쪽에 기록해 두었습니다. 양자 컴퓨터가 풀 만한 키 합의를 무선으로 주고받은 적이 없습니다. 언젠가 지상국에서 키를 빼내는 사람은 그동안 녹화한 것을 모두 읽게 됩니다. 지상국 열쇠를 지키듯 이 키를 지키세요.</p>
+<p class="book-drawing"><img src="/ko/cookbook/trades/satellite-pass/drawing.svg" alt="위성은 가장 중요한 파일부터 봉인된 프레임으로 보냅니다. 지상이 잃어버린 프레임을 알리면 다시 오고, 엿듣는 사람은 아무것도 읽지 못합니다." width="525" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play satellite-pass
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take satellite-pass
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/trades/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/trades/satellite-pass">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<p>그냥 실행하면 프로그램은 프레임이 사라지는 무선 환경에서 소형 위성의 패스를 재현합니다. 들판의 누군가가 프레임 하나를 바꾸고, 하나를 지어내고, 녹화한 것을 전부 다시 보내고, 지상의 옛 응답을 위성에 다시 들려줍니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>satellite-pass
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>pass 1, 60 frames: alarms.txt 1, power.csv 14, coast.index 1, coast-6.tile 6, coast-5.tile 6, coast-7.tile 6, coast-4.tile 6, coast-8.tile 6, coast-3.tile 6, coast-9.tile 6, coast-2.tile 2
+  the ground: 3 frames lost, 7 files whole, 4 to go on with, 2 false frames out of 2 refused
+pass 2, 31 frames: power.csv 1, coast-6.tile 1, coast-9.tile 1, coast-2.tile 4, coast-10.tile 6, coast-1.tile 6, coast-11.tile 6, coast-12.tile 6
+  the ground: 5 frames lost, 5 files whole, 3 to go on with, 59 false frames out of 59 refused
+  the answer of the last pass, said again: it comes too late, or it came already
+pass 3, 5 frames: coast-6.tile 1, coast-1.tile 1, coast-12.tile 3
+  the ground: 1 frame lost, 2 files whole, 1 to go on with, 85 false frames out of 85 refused
+  the answer of the last pass, said again: it comes too late, or it came already
+pass 4, 1 frame: coast-1.tile 1
+  the ground: 0 frames lost, 1 file whole, 0 to go on with, 89 false frames out of 89 refused
+  the answer of the last pass, said again: it comes too late, or it came already
+15 files on the ground as they were on board
+whoever listened has 88 frames, and reads 0
+</code></pre></div></figure>
+<p>이제 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/satellite-pass/sample/list.csv">파일 일곱 개</a>로 직접 해 봅니다. 키는 발사 전에 만들어 위성에 복사합니다. 그런 다음 프레임 스무 개를 나르는 패스가 옵니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>satellite-pass new-key station.key
+cp station.key aboard.key
+cp -r trades/satellite-pass/sample aboard
+satellite-pass send aboard.key aboard 20 radio
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>station.key: a copy on board, and this one stays at the station
+alarms.txt: 1 frame
+power.csv: 10 frames
+coast.index: 1 frame
+coast-2.pgm: 6 frames
+coast-3.pgm: 2 frames
+3 files for another pass
+</code></pre></div></figure>
+<p>무선에서 6~8번 프레임, 즉 파일에서 669바이트가 사라지고, 지상은 무엇을 받았는지 알립니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>{ head -c 1115 radio; tail -c +1785 radio; } &gt; heard
+satellite-pass hear station.key ground heard to-send-up
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>coast-2.pgm: whole
+coast.index: whole
+alarms.txt: whole
+2 files to go on with, 0 frames refused
+</code></pre></div></figure>
+<p>응답이 올라가고, 다음 패스는 잃어버린 부분부터 시작합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>satellite-pass answer aboard.key aboard to-send-up
+satellite-pass send aboard.key aboard 40 radio
+satellite-pass hear station.key ground radio to-send-up
+</code></pre></div></figure>
+<p>이번에는 아무것도 잃지 않아 모든 파일이 지상에 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the next pass goes on from there
+power.csv: 3 frames
+coast-3.pgm: 4 frames
+coast-1.pgm: 6 frames
+coast-4.pgm: 6 frames
+0 files for another pass
+coast-1.pgm: whole
+coast-3.pgm: whole
+coast-4.pgm: whole
+power.csv: whole
+0 files to go on with, 0 frames refused
+</code></pre></div></figure>
+<p>응답을 녹화해 둔 누군가가 그것을 다시 보냅니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>satellite-pass answer aboard.key aboard to-send-up
+satellite-pass answer aboard.key aboard to-send-up
+</code></pre></div></figure>
+<p>첫 번째는 통과하고, 두 번째는 거부됩니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the next pass goes on from there
+to-send-up: it comes too late, or it came already
+</code></pre></div></figure>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add satellite-pass</code></a>를 실행하면 파일을 복사하고 크레이트를 추가한 뒤, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에서 그 자리에 보이는 <code>use</code> 줄들은 그대로 두세요. 그런 다음 호출하는 단계로 가서 <code>cargo run --release</code>로 프로그램을 실행하세요. 몇 배 빠릅니다. 같은 일을 손으로 하려면 다음 순서를 따릅니다.</p>
+<p><strong>1. 크레이트 추가하기.</strong> 하나는 서로 필요로 하는 것들을 가장 좋은 순서로 늘어놓고, 나머지는 압축하고 이름을 붙이고 봉인합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-mempool-cluster bitcoin2050-zstd bitcoin2050-primitives getrandom
+cargo add chacha20poly1305 --no-default-features --features alloc,zeroize
+cargo add zeroize --no-default-features --features alloc
+</code></pre></div></figure>
+<p><strong>2. 다음 파일을 <code>src</code> 폴더에 복사하기</strong>: 양쪽이 모두 갖는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/satellite-pass/segments.rs">segments.rs</a>, 위성용 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/satellite-pass/aboard.rs">aboard.rs</a>, 지상국용 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/satellite-pass/ground.rs">ground.rs</a>입니다. 이 파일들은 봉인하고 키를 보관하는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>와 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/key_files.rs">key_files.rs</a>, 보낼 것을 고르는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>와 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/list.rs">list.rs</a>, 파일을 온전히 쓰거나 아예 쓰지 않는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a>를 씁니다. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>도 필요합니다. 위성용 파일은 이렇게 시작합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::{<span class="code-type">BTreeMap</span>, <span class="code-type">BTreeSet</span>};
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::io::{<span class="code-type">ErrorKind</span>, <span class="code-type">Write</span>};
+<span class="code-keyword">use</span> std::path::{<span class="code-type">Path</span>, <span class="code-type">PathBuf</span>};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::key_files::<span class="code-type">KeptLine</span>;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::list::<span class="code-type">List</span>;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::new_file::<span class="code-type">NewFile</span>;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::order::{<span class="code-type">Group</span>, <span class="code-type">Thing</span>, best_order, those_that_fit};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::sealed::{<span class="code-type">Direction</span>, <span class="code-type">Kept</span>, <span class="code-type">Opener</span>, <span class="code-type">Refusal</span>, <span class="code-type">Sealer</span>, number_of};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::segments::{<span class="code-type">FRAMES_PER_KEY</span>, <span class="code-type">Runs</span>, <span class="code-type">Segment</span>, <span class="code-type">Tag</span>, parts_in, read_answer};
+</code></pre></div></figure>
+<p>패스 동안 내려가는 것은 이렇게 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 프레임 `room`개를 나르는 패스의 프레임들. 파일은 필요한 파일들 뒤에 오거나, 지상이 그 파일들을 받은 뒤에 온다. 패스가 끝나 잘린 것은 다음</span>
+<span class="code-comment">/// 패스에서 이어진다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> pass(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, room: usize) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Pass</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> (list, wrong_lines) = <span class="code-type">List</span>::read_unwatched(&amp;<span class="code-keyword">self</span>.folder.join(<span class="code-type">LIST</span>))?;
+    <span class="code-keyword">self</span>.troubles.extend(wrong_lines);
+    <span class="code-keyword">let</span> known = <span class="code-keyword">self</span>.said.len();
+    <span class="code-keyword">let</span> (candidates, <span class="code-keyword">mut</span> things) = <span class="code-keyword">self</span>.candidates(&amp;list);
+    <span class="code-keyword">if</span> <span class="code-keyword">self</span>.said.len() &lt; known {
+        <span class="code-keyword">let</span> written = write_said(&amp;<span class="code-keyword">self</span>.folder.join(<span class="code-type">SAID</span>), &amp;<span class="code-keyword">self</span>.said);
+        <span class="code-keyword">self</span>.troubles.extend(written.err().map(|error| error.to_string()));
+    }
+    <span class="code-keyword">let</span> groups = <span class="code-keyword">self</span>.order_of(&amp;candidates, &amp;<span class="code-keyword">mut</span> things)?;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> pass = <span class="code-type">Pass</span> { waiting: candidates.len(), ..<span class="code-type">Pass</span>::default() };
+    <span class="code-keyword">for</span> (place, frames) <span class="code-keyword">in</span> shares(&amp;things, &amp;groups, room)? {
+        <span class="code-keyword">let</span> <span class="code-type">Candidate</span> { name, segment, missing } = &amp;candidates[place];
+        <span class="code-keyword">for</span> part <span class="code-keyword">in</span> &amp;missing[..frames] {
+            pass.frames.push(<span class="code-keyword">self</span>.sealer.seal(&amp;segment.frame(*part))?);
+        }
+        pass.waiting -= usize::from(frames == missing.len());
+        pass.files.push((name.clone(), frames));
+    }
+    pass.troubles = std::mem::take(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.troubles);
+    <span class="code-type">Ok</span>(pass)
+}
+</code></pre></div></figure>
+<p>지상의 말은 이렇게 듣습니다. 누군가 붙잡아 두었다가 나중에 내보낸 응답은 거부됩니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 패스 뒤에 지상이 보낸 응답을 받는다. 지상만 보낼 수 있고, 응답은 한 번씩만 유효하다. 그러지 않으면 누군가 지상인 척 &quot;다 받았다&quot;고 해서 위성이 사진을</span>
+<span class="code-comment">/// 잊게 만들 수 있다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// 누군가 응답을 붙잡아 두었다가 더 새로운 응답 뒤에 보낼 수 있다. 그런 응답은 어제의 상태를 말한다.</span>
+    <span class="code-keyword">if</span> number_of(answer)? &lt; <span class="code-keyword">self</span>.opener.next_number() {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">Refusal</span>::<span class="code-type">TooLate</span>.into());
+    }
+    <span class="code-keyword">let</span> lacks = read_answer(&amp;<span class="code-keyword">self</span>.opener.open(answer)?).ok_or(<span class="code-type">Refusal</span>::<span class="code-type">Unwanted</span>)?;
+    <span class="code-keyword">self</span>.said.extend(lacks.into_iter().map(|lack| (lack.tag, lack.missing)));
+    <span class="code-comment">// 이 순서로 한다. 둘 사이에서 끊겨도 같은 응답을 다시 받고, 그 내용도 같다.</span>
+    write_said(&amp;<span class="code-keyword">self</span>.folder.join(<span class="code-type">SAID</span>), &amp;<span class="code-keyword">self</span>.said)?;
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.kept.write(<span class="code-keyword">self</span>.opener.saved())?)
+}
+</code></pre></div></figure>
+<p><code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> aboard;
+<span class="code-keyword">mod</span> ground;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> list;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> segments;
+
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> aboard::<span class="code-type">Satellite</span>;
+<span class="code-keyword">use</span> ground::<span class="code-type">Ground</span>;
+</code></pre></div></figure>
+<p><strong>3. 호출합니다.</strong> 위성에서, 패스 전에, 이번 패스에 실을 수 있는 프레임 수를 넘겨 호출합니다. <code>aboard</code> 폴더에는 파일들과, 각 파일의 가치를 적은 <code>list.csv</code>가 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>file,worth,bytes,needs
+alarms.txt,1000,75,
+power.csv,300,7116,
+coast.index,1,53,
+coast-1.pgm,50,3598,coast.index
+</code></pre></div></figure>
+<p>가치가 큰 파일이 먼저 내려가고, 다른 파일이 필요한 파일은 절대 그 파일보다 먼저 내려가지 않습니다. <code>bytes</code>는 사람이 읽기 위한 것이라 비워 두어도 됩니다. 프레임 수는 위성이 직접 셉니다. 이름에는 악센트 없는 로마자, 숫자, <code>-</code>, <code>_</code>, <code>.</code>만 씁니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> satellite = <span class="code-type">Satellite</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;aboard.key&quot;</span>), <span class="code-type">Path</span>::new(<span class="code-string">&quot;aboard&quot;</span>))?;
+<span class="code-keyword">let</span> pass = satellite.pass(<span class="code-number">20</span>)?;
+fs::write(<span class="code-string">&quot;radio&quot;</span>, pass.frames.concat())?; <span class="code-comment">// 무전기가 이 프레임들을 차례로 보낸다</span>
+</code></pre></div></figure>
+<p>지상에서는 무전기가 수신한 것을 넘깁니다. 파일은 <code>ground/files</code>에 도착합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> ground = <span class="code-type">Ground</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;station.key&quot;</span>), <span class="code-type">Path</span>::new(<span class="code-string">&quot;ground&quot;</span>))?;
+<span class="code-keyword">let</span> heard = ground.hear(&amp;fs::read(<span class="code-string">&quot;radio&quot;</span>)?)?;
+</code></pre></div></figure>
+<p><code>heard.answers</code>를 한 줄에 한 프레임씩 올려 보내면 위성이 수신합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">for</span> answer <span class="code-keyword">in</span> &amp;heard.answers {
+    satellite.hear(answer)?;
+}
+</code></pre></div></figure>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/satellite-pass/main.rs">main.rs</a>는 이 모든 과정을 파일로 처리합니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li><strong>프레임 하나는 223바이트</strong>로, 오류 정정을 쓰는 CCSDS 무전기가 싣는 크기입니다. 잡음 속에서 프레임의 시작을 찾고 비트를 정정하는 것은 무전기의 일입니다. 무전기의 크기가 다르면 <code>FRAME_BYTES</code>를 거기에 맞추십시오.</li>
+<li><strong>가치는 직접 정하는 것</strong>이고, 시간을 들일 만합니다. 경보는 1,000, 자기 타일에만 쓰이는 인덱스는 1처럼 정합니다. 가치가 0인 파일은 그것이 필요한 다른 파일을 위해서만 내려가고, 그 자체로는 내려가지 않습니다.</li>
+<li><strong>위성 안의 어떤 문제도 무전을 멈추지 않습니다.</strong> 목록에 있는데 사라진 파일, 너무 큰 파일, 잘못 적힌 줄, 서로를 기다리는 두 파일, 디스크 때문에 바뀐 기록은 패스와 함께 보고되고, 나머지 파일은 내려갑니다. 단, 목록 자체는 있어야 합니다.</li>
+<li>두 패스 사이에 바뀐 파일은 처음부터 다시 보냅니다. 두 버전의 반쪽을 합치는 일은 없습니다. 로그는 날마다 새 파일로 만드십시오.</li>
+<li>응답이 유실되면 자리만 낭비될 뿐입니다. 위성은 같은 파일을 다시 보내고, 지상은 이미 받은 것을 그대로 갖고 있습니다.</li>
+<li>엿듣는 사람은 프레임이 몇 개, 언제 지나가는지 볼 수 있습니다. 프레임의 길이는 내용과 상관없이 모두 같습니다.</li>
+<li><strong>회선의 옛 사본은 거부됩니다.</strong> 양쪽은 보낸 프레임과 받은 프레임의 수를 키와 따로, 계정의 <code>~/.local/state/line-counts</code>나 <code>XDG_STATE_HOME</code>이 가리키는 폴더에 기록합니다(Windows에서는 <code>%PROGRAMDATA%</code> 안에 있는, 사용자 이름이 붙고 다른 사용자에게는 닫힌 폴더). 지상국에 어젯밤 백업, 즉 <code>station.key</code>와 그 옆의 두 파일을 되돌려 놓으면 <code>this is an old copy of the line</code>이라고 응답합니다. 그 폴더도 지상국과 함께 백업하고, 복원할 때도 함께 되돌리십시오.</li>
+<li><strong>위성마다 키를 하나씩</strong> 두십시오. 그래야 하나를 도난당해도 다른 위성은 열리지 않습니다. 궤도에서 키를 바꾸려면 사람들이 서명한 명령이 필요합니다. <a href="/ko/cookbook/script/release-gate/">release-gate</a>를 보십시오.</li>
+<li><code>aboard.rs</code>는 많은 소형 위성처럼 파일이 있는 컴퓨터용으로 작성했습니다. 운영체제가 없는 컨트롤러라면 <code>sealed.rs</code>와 <code>segments.rs</code>를 가져다 쓰고, <a href="/ko/cookbook/small-devices/drone-telemetry/">drone-telemetry</a>처럼 키를 플래시에 보관합니다.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/trades/custody-log/"><img src="/ko/cookbook/trades/custody-log/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>2년 뒤에도 증거물을 누가 갖고 있었는지 밝히기</strong><span>압수한 휴대전화가 다른 사람에게 넘어갈 때마다 두 사람이 서명하여, 2년 뒤 법원이 누가 갖고 있었는지 알 수 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/train-recorder/"><img src="/ko/cookbook/trades/train-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>서로 믿지 않는 세 당사자를 위해 열차 운행 기록 보존하기</strong><span>열차가 정지 신호를 지나치고, 기록 장치가 그날의 기록에 서명하며, 6개월 뒤 누군가 고친 속도는 거부됩니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/cold-chain/"><img src="/ko/cookbook/trades/cold-chain/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>팔레트 인수가 거부됐을 때 누가 옳은지 가리기</strong><span>트럭이 운행 중에 온도 기록에 서명하여, 하역장에서 양쪽 모두 생선이 얼마나 오래 기준 온도를 넘었는지 읽을 수 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/ward-orders/"><img src="/ko/cookbook/trades/ward-orders/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>의사 두 명이 승인한 약을 한 번만 내주고 20년 뒤에도 증명하기</strong><span>모르핀 처방에는 의사 두 명이 필요하며, 누가 다시 요청하거나 디스크가 손상되어도 약은 약국에서 한 번만 나갑니다.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/" aria-current=true>한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

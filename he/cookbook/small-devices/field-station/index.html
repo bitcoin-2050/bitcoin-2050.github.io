@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<title>שליחת מדידות חיישנים בהודעת LoRa אחת ב־Rust | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה.">
+<link rel="canonical" href="https://bitcoin2050.org/he/cookbook/small-devices/field-station/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/field-station/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="שליחת מדידות חיישנים בהודעת LoRa אחת ב־Rust | Bitcoin 2050"><meta property="og:description" content="תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה."><meta property="og:url" content="https://bitcoin2050.org/he/cookbook/small-devices/field-station/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/field-station/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה."><meta property="og:locale" content="he_IL"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://bitcoin2050.org/he/"}, {"@type": "ListItem", "position": 2, "name": "ספר המתכונים", "item": "https://bitcoin2050.org/he/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "התקנים קטנים", "item": "https://bitcoin2050.org/he/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "לשלוח שעה של מדידות בהודעת LoRa אחת", "item": "https://bitcoin2050.org/he/cookbook/small-devices/field-station/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "לשלוח שעה של מדידות בהודעת LoRa אחת", "description": "תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה.", "url": "https://bitcoin2050.org/he/cookbook/small-devices/field-station/", "inLanguage": "he", "image": "https://bitcoin2050.org/cookbook/small-devices/field-station/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/he/cookbook/small-devices/field-station/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "field-station", "description": "תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה.", "url": "https://bitcoin2050.org/he/cookbook/small-devices/field-station/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/field-station", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">דילוג לטקסט</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/he/" aria-label="⁦Bitcoin 2050⁩, דף הבית"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="תפריט"><a href="/he/speed/">מהירות</a><a href="/he/disk/">דיסק</a><a href="/he/mining/">כרייה</a><a href="/he/wallet/">ארנק</a><a href="/he/post-quantum/">פוסט־קוונטי</a><a href="/he/crates/">ספריות ⁦Rust⁩</a><a href="/he/cookbook/" aria-current="true">ספר המתכונים</a><a href="/he/glossary/">מילון מונחים</a></nav><a class="button button-primary top-cta" href="/he/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>הורדה </a><details name="top-menu" class="langs"><summary aria-label="שפה"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">עברית</span><span class="lang-code">HE</span></summary><ul><li><a href="/cookbook/small-devices/field-station/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/field-station/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/field-station/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/field-station/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/field-station/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/field-station/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/field-station/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/field-station/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/field-station/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/field-station/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/field-station/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/field-station/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/field-station/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/field-station/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/field-station/" hreflang="he" lang="he" aria-current="page">עברית</a></li><li><a href="/hi/cookbook/small-devices/field-station/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="תפריט"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="תפריט"><a class="menu-download" href="/he/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>הורדה</a><a href="/he/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>בית</a><a href="/he/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>מהירות</a><a href="/he/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>הוכחות</a><a href="/he/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>דיסק</a><a href="/he/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>כרייה</a><a href="/he/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ארנק</a><a href="/he/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>פוסט־קוונטי</a><a href="/he/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>קוד המקור</a><a href="/he/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>ספריות ⁦Rust⁩</a><a href="/he/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>ספר המתכונים</a><a href="/he/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>מילון מונחים</a><a href="/he/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>מפת דרכים</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="אתם כאן"><ol><li><a href="/he/">דף הבית</a></li><li><a href="/he/cookbook/">ספר המתכונים</a></li><li><a href="/he/cookbook/small-devices/">התקנים קטנים</a></li></ol></nav><h1>לשלוח שעה של מדידות בהודעת ⁦LoRa⁩ אחת</h1><p class="book-cover"><img src="/he/cookbook/small-devices/field-station/cover.svg" alt="תחנה במטע שולחת שעה של מדידות בהודעת רדיו אחת, ושומרת אותן כשאין חשמל בחווה." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>אתם מגדלים משמשים, וקרה הורגת את הפרחים בלילה אחד. במטע עומדת תחנה, שלושה קילומטרים מהחווה, על שתי סוללות: הלחות והטמפרטורה של הקרקע, הטמפרטורה, הלחות והלחץ של האוויר, בכל דקה. ⁦LoRa⁩ מגיע למרחק הזה, אבל הודעה מכילה 222 בתים לכל היותר, ובאירופה החוק מתיר לכל מכשיר לשדר 1% מהזמן. הודעה לכל מדידה הייתה מרוקנת את הסוללות עד האביב.</p>
+<p>כאן התחנה שולחת הודעה אחת בשעה, ובה שישים המדידות שלה: 221 בתים, אטומים, במקום 840. היא שומרת את המדידות עד שהשרת שלכם אומר שהן אצלו, ואף אחד אחר לא יכול לומר זאת.</p>
+<p><strong>בעוד שלושים שנה</strong>: עדיין סגור, כל עוד המפתח נשאר שלכם. שום מפתח ציבורי לא משודר; עד כמה שידוע, מחשב קוונטי רק ינסה מהר יותר, ועדיין יצטרך הרבה יותר מדי ניסיונות כדי לפתוח חותם של ⁦ChaCha20-Poly1305⁩ בלי 32 הבתים שלו.</p>
+<p class="book-drawing"><img src="/he/cookbook/small-devices/field-station/drawing.svg" alt="שישים קריאות של תחנה בשדה יוצאות בהודעת LoRa חתומה אחת, ואף אחת לא חסרה." width="548" height="124" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>הריצו אותה</h2><p>הפקודה הזאת מריצה אותה בתיקייה זמנית שנמחקת בסוף. צריך ⁦Rust⁩ ואת <code>cookbook</code>, <a href="/he/cookbook/#play-one">שמתקינים פעם אחת</a>.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play field-station
+</code></pre></div></figure>
+<p>הפקודה הזאת יוצרת ממנה פרויקט, מוכן לבנייה ולשינויים:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take field-station
+</code></pre></div></figure>
+<p>את הפקודות שבעמוד הזה מקלידים בתיקייה של ספר המתכונים, אחרי שהתוכניות שלו נבנו: <a href="/he/cookbook/small-devices/#before-you-start">מה עושים קודם</a>. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/field-station">התוכנית המלאה ב־⁦GitHub⁩</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">נסו את זה</h3>
+<p>יממה אחת. ה־⁦gateway⁩ בלי חשמל משש עד תשע בערב, אחת התשובות שלו הולכת לאיבוד, וזר עונה במקומו:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1440 readings of 7 numbers: 20160 bytes
+28 messages, 221 bytes each, sealed
+holes on the server: 0
+at 23:59, soil 27.7 %, air 15.23 °C
+
+a stranger said &quot;received&quot; 3 times: the station kept its readings
+a stranger reads a message: refused, changed on the way, or not from the other end
+they send it again: refused, it came already
+they send a frost of their own: refused, changed on the way, or not from the other end
+they steal the station, and read its memory: it opens 0 of its messages
+</code></pre></div></figure>
+<p>שלוש שעות נשלחו שוב, שום קריאה לא חסרה, ומה שהגיע פעמיים נספר פעם אחת.</p>
+<h3 id="in-your-project">בפרויקט שלכם</h3>
+<p><strong>בפקודה אחת:</strong> <a href="/he/cookbook/#take-one-home"><code>cookbook add field-station</code></a>, בתיקיית הפרויקט שלכם, מעתיקה את הקבצים, מוסיפה את ה־⁦crates⁩ ואומרת לכם איזו שורה באה במקום שורות ה־<code>mod</code> שבראש <code>main.rs</code>: השאירו את שורות ה־<code>use</code> שהדף מראה שם. בשביל הלוח, <code>cookbook take field-station --board nrf52840</code> יוצרת פרויקט נפרד. אחר כך עברו לשלב שקורא לקוד, והריצו את התוכנית עם <code>cargo run --release</code>: מהיר פי כמה. אותו הדבר ידנית, שלב אחר שלב:</p>
+<p>התחנה קוראת ל־<code>add</code> בכל דקה, ול־<code>send_waiting</code> בכל שעה. השרת מעביר כל הודעה ל־<code>receive_in_database</code>, ושולח בחזרה את מה שהיא מחזירה. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/main.rs">⁦main.rs⁩</a> משחק את שני הצדדים על מחשב: קראו אותו קודם.</p>
+<p><strong>1. בתחנה</strong>, בצעו את <a href="/he/cookbook/small-devices/#put-one-on-your-board">השלבים האלה</a>, העתיקו את <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/device.rs">⁦device.rs⁩</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">⁦sealed.rs⁩</a> ו־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">⁦numbers.rs⁩</a> אל <code>src</code>, וכתבו בשורה <code>Reading</code> אילו חיישנים יש לכם:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> alloc::vec::<span class="code-type">Vec</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_zstd::{<span class="code-type">ChecksumOption</span>, <span class="code-type">CompressionLevel</span>, <span class="code-type">EncoderOptions</span>, compress};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::numbers;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::sealed::{<span class="code-type">ADDED_BYTES</span>, <span class="code-type">Kept</span>, <span class="code-type">NotSealed</span>, <span class="code-type">Saved</span>, <span class="code-type">Sealer</span>};
+
+<span class="code-comment">/// מספרים שלמים, אחד לכל חיישן: הדקה של הקריאה, ש־LoRaWAN נותן כשמבקשים, לחות הקרקע בעשיריות האחוז, הטמפרטורה שלה ושל האוויר במאיות המעלה, לחות האוויר בעשיריות</span>
+<span class="code-comment">/// האחוז, הלחץ בפסקל, הסוללה במיליוולט. יש לכם חיישנים אחרים? שנו את השורה הזאת.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">type</span> <span class="code-type">Reading</span> = [i32; <span class="code-number">7</span>];
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">FieldStation</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-comment">// כל המקום מוקצה מראש: זיכרון שגדל צריך מקום כפול, דווקא ביום שה־gateway מושבת.</span>
+        <span class="code-keyword">let</span> waiting = <span class="code-type">Vec</span>::with_capacity(<span class="code-type">MOST_WAITING</span>);
+        <span class="code-keyword">Self</span> {
+            start: sealer.next_number(),
+            waiting,
+            first_place: <span class="code-number">0</span>,
+            in_message: <span class="code-number">0</span>,
+            tries: <span class="code-number">0</span>,
+            sealer,
+        }
+    }
+
+    <span class="code-comment">/// בכל דקה.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, reading: <span class="code-type">Reading</span>) {
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.remove(<span class="code-number">0</span>);
+            <span class="code-keyword">self</span>.first_place += <span class="code-number">1</span>;
+            <span class="code-keyword">self</span>.in_message = <span class="code-keyword">self</span>.in_message.saturating_sub(<span class="code-number">1</span>);
+        }
+        <span class="code-keyword">self</span>.waiting.push(reading);
+    }
+
+    <span class="code-comment">/// בכל שעה. `exchange` מעבירה הודעה לרדיו, ומחזירה את מה שהרדיו שמע אחריה. אם זו לא התשובה של השרת, הקריאות מחכות לשעה הבאה. הרדיו יודע</span>
+    <span class="code-comment">/// מה האורך המותר להודעה היום.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send_waiting(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        largest_message_bytes: usize,
+        <span class="code-keyword">mut</span> exchange: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    ) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">while</span> !<span class="code-keyword">self</span>.waiting.is_empty() {
+            <span class="code-keyword">let</span> message = <span class="code-keyword">self</span>.next_message(largest_message_bytes)?;
+            <span class="code-keyword">let</span> heard = exchange(&amp;message);
+            <span class="code-keyword">if</span> heard.is_none_or(|answer| <span class="code-keyword">self</span>.sealer.open_answer(&amp;answer).is_err()) {
+                <span class="code-keyword">break</span>; <span class="code-comment">// אותה הודעה יוצאת שוב בשעה הבאה</span>
+            }
+            <span class="code-keyword">self</span>.waiting.drain(..<span class="code-keyword">self</span>.in_message);
+            <span class="code-keyword">self</span>.first_place += <span class="code-keyword">self</span>.in_message <span class="code-keyword">as</span> u32;
+            <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() &lt; <span class="code-type">READINGS_PER_MESSAGE</span> {
+                <span class="code-keyword">break</span>; <span class="code-comment">// המעטות שלא נכנסו יוצאות בשעה הבאה</span>
+            }
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// מה שגנב מוצא בתחנה, מלבד הקריאות שעוד מחכות.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+
+    <span class="code-comment">/// ההודעה שלא קיבלה תשובה, או חדשה.</span>
+    <span class="code-keyword">fn</span> next_message(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        largest_message_bytes: usize,
+    ) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">self</span>.tries += <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> may_leave_again = <span class="code-keyword">self</span>.tries &lt;= <span class="code-type">TRIES_OF_A_MESSAGE</span>;
+        <span class="code-keyword">let</span> fits = |message: &amp;&amp;[u8]| may_leave_again &amp;&amp; message.len() &lt;= largest_message_bytes;
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.sealer.unanswered().filter(fits) {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(message.to_vec());
+        }
+        <span class="code-keyword">let</span> (count, packed) = <span class="code-keyword">self</span>.fill(largest_message_bytes.saturating_sub(<span class="code-type">ADDED_BYTES</span>));
+        <span class="code-keyword">self</span>.in_message = count;
+        <span class="code-keyword">self</span>.tries = <span class="code-number">1</span>;
+        <span class="code-keyword">self</span>.sealer.ask(&amp;packed)
+    }
+
+    <span class="code-comment">/// הקריאות הישנות ביותר, כמה שנכנסות, ומספרן.</span>
+    <span class="code-keyword">fn</span> fill(&amp;<span class="code-keyword">self</span>, room_bytes: usize) -&gt; (usize, <span class="code-type">Vec</span>&lt;u8&gt;) {
+        <span class="code-keyword">let</span> messages_since_start = <span class="code-keyword">self</span>.sealer.next_number().wrapping_sub(<span class="code-keyword">self</span>.start);
+        <span class="code-keyword">let</span> name = <span class="code-type">Name</span> { messages_since_start, first_place: <span class="code-keyword">self</span>.first_place };
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> count = <span class="code-keyword">self</span>.waiting.len().min(<span class="code-type">READINGS_PER_MESSAGE</span>);
+        <span class="code-keyword">loop</span> {
+            <span class="code-keyword">let</span> packed = pack(name, <span class="code-keyword">self</span>.waiting.get(..count).unwrap_or_default());
+            <span class="code-keyword">if</span> packed.len() &lt;= room_bytes || count == <span class="code-number">1</span> {
+                <span class="code-keyword">return</span> (count, packed);
+            }
+            count = (count * room_bytes / packed.len()).max(<span class="code-number">1</span>);
+        }
+    }
+}
+</code></pre></div></figure>
+<p>קריאה היא שורה של מספרים שלמים: 21.43 מעלות נכתבות 2143. המעטות שלא נכנסות להודעה יוצאות בהודעה הבאה.</p>
+<p>קראו ל־<code>add</code> בכל דקה, ול־<code>send_waiting</code> בכל שעה. ה־⁦closure⁩ מעביר את ההודעה לרדיו שלכם, מאזין שתי שניות, ומחזיר את מה ששמע, או <code>None</code>:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>station.add(reading);
+<span class="code-keyword">if</span> minute % <span class="code-number">60</span> == <span class="code-number">59</span> {
+    station.send_waiting(<span class="code-number">222</span>, |message| radio_sends_then_listens(message))?;
+}
+</code></pre></div></figure>
+<p>הדרייבר של הרדיו יודע מה האורך המותר להודעה: 222 בתים ליד ה־⁦gateway⁩, 51 רחוק ממנו. בלי תשובה, אותן קריאות יוצאות שוב בשעה הבאה.</p>
+<p><strong>רחוק מה־⁦gateway⁩, מדדו לעיתים רחוקות יותר.</strong> ב־51 בתים נכנסות שתי קריאות, השם שלהן והחותם שלהן, ובמהירות האיטית ביותר הודעה נשארת באוויר 2.8 שניות. הנה יממה עם קריאה בכל דקה, ואחריה עם קריאה בכל חמש דקות:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station air 1
+field-station air 5
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1440 readings a day
+SF7, 222 bytes at most: 24 messages, 0.4 s an hour on the air
+SF8, 222 bytes at most: 24 messages, 0.6 s an hour on the air
+SF9, 115 bytes at most: 78 messages, 2.2 s an hour on the air
+SF10, 51 bytes at most: 669 messages, 18.4 s an hour on the air
+SF11, 51 bytes at most: 669 messages, 41.2 s an hour on the air, more than the 36 of the law
+SF12, 51 bytes at most: 669 messages, 73.6 s an hour on the air, more than the 36 of the law
+288 readings a day
+SF7, 222 bytes at most: 24 messages, 0.2 s an hour on the air
+SF8, 222 bytes at most: 24 messages, 0.3 s an hour on the air
+SF9, 115 bytes at most: 24 messages, 0.6 s an hour on the air
+SF10, 51 bytes at most: 93 messages, 2.6 s an hour on the air
+SF11, 51 bytes at most: 93 messages, 5.8 s an hour on the air
+SF12, 51 bytes at most: 93 messages, 10.5 s an hour on the air
+</code></pre></div></figure>
+<p>⁦SF7⁩ היא המהירות של תחנה שה־⁦gateway⁩ שומע היטב, ו־⁦SF12⁩ של תחנה בקצה הטווח שלו. רדיו שניצל את כל זמן השידור שלו לא מחזיר דבר, והקריאות מחכות לשעה הבאה: אם יש יותר מדי, אחרי יממה הישנות ביותר נמחקות.</p>
+<p><strong>2. בשרת</strong>, העתיקו את <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/station.rs">⁦station.rs⁩</a>, את <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/device.rs">⁦device.rs⁩</a> בשביל השורה <code>Reading</code>, ואת <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">⁦sealed.rs⁩</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">⁦numbers.rs⁩</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">⁦key_files.rs⁩</a> ו־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">⁦held_file.rs⁩</a> אל <code>src</code>, עם ה־⁦crates⁩ האלה:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>בראש ה־<code>main.rs</code> של השרת:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> station;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> station::{<span class="code-type">Field</span>, <span class="code-type">Readings</span>};
+</code></pre></div></figure>
+<p><code>Field::beside</code> מתחיל מהמפתח של התחנה הזאת, ש־<a href="/he/cookbook/small-devices/device-keys/">⁦device-keys⁩</a> יוצרת, ומהקריאות שבמסד הנתונים שלכם: מספיקות אלה של היממה האחרונה. העבירו כל הודעה ל־<code>receive_in_database</code>, עם הקוד שכותב את הקריאות החדשות בטבלה שלכם, ושלחו את התשובה שלה מיד בחזרה. הסדר הוא כל העניין: הטבלה שלכם, אחריה הקובץ שליד המפתח, ואז התשובה. בכל נקודה שבה החשמל נופל, עדיין יש לתחנה מה שחסר בטבלה. <code>message</code> הוא <code>Vec&lt;u8&gt;</code> שה־⁦gateway⁩ נותן. כאן הטבלה נמצאת בזיכרון:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> table = <span class="code-type">Readings</span>::new();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> field = <span class="code-type">Field</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;stations/field-1.key&quot;</span>), table.clone())?;
+<span class="code-keyword">let</span> answer = field.receive_in_database(&amp;message, |new| {
+    table.extend(new);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p>וזה מה ש־<code>receive_in_database</code> עושה בה:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// מקבלת הודעה, ומחזירה את התשובה שיש לשלוח מיד: בלעדיה התחנה שולחת את הקריאות האלה שוב. לפני כן `write` כותבת את החדשות במסד הנתונים שלכם. אם היא</span>
+<span class="code-comment">/// מחזירה שגיאה, למשל כשהדיסק מלא, אין תשובה, והתחנה שומרת אותן.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_database(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    message: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(&amp;<span class="code-type">Readings</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(answer) = <span class="code-keyword">self</span>.opener.answer_again(message) {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(answer.to_vec()); <span class="code-comment">// היא לא שמעה את התשובה</span>
+    }
+    <span class="code-keyword">let</span> number = number_of(message)?;
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> content = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> said = unpack(number, &amp;content).map(|said| <span class="code-keyword">self</span>.not_there_yet(said));
+    <span class="code-keyword">let</span> new = said.and_then(|new| write(&amp;new).map(|()| new)).inspect_err(|_| {
+        <span class="code-comment">// זה לא במסד הנתונים שלכם, או שבתחנה השורה `Reading` שונה מזו שבשרת. ההודעה הזאת תיפתח שוב כשתגיע שוב.</span>
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before);
+    })?;
+    <span class="code-keyword">self</span>.readings.extend(new);
+    <span class="code-comment">// הקריאות במסד הנתונים שלכם. עכשיו `answer` רושמת ב־`kept` שהן הגיעו, לפני שהיא מחזירה את התשובה.</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer(b<span class="code-string">&quot;&quot;</span>, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p><strong>השרת שלכם ב־⁦Python⁩?</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/station.py">⁦station.py⁩</a> עושה אותו הדבר: הוא מקבל כל הודעה פעם אחת, גם אם היא מאחרת מאוד, אומר אילו הודעות הוא דוחה, ורושם מה הגיע באותו קובץ שליד המפתח. קודם התקינו את מה שהוא צריך. החבילה השנייה מיועדת ל־⁦Python⁩ ישן מ־3.14, שכבר פותח ⁦zstd⁩ בעצמו:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 -m pip install cryptography <span class="code-string">&quot;backports.zstd; python_version &lt; '3.14'&quot;</span>
+</code></pre></div></figure>
+<p>נסו אותו עם המפתח וההודעות של היממה שלמעלה:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station station.key messages.hex
+python3 small-devices/field-station/station.py station.key messages.hex
+</code></pre></div></figure>
+<p>הוא מדפיס 1,440 שורות, אחת לכל דקה: <code>0,0,0,312,1378,1524,640,101325,3918</code>. שני המספרים הראשונים הם השם של הקריאה, בשביל המפתח של הטבלה שלכם. הריצו אותו שוב, ולא תגיע שום קריאה: ההודעות האלה כבר הגיעו. אף תוכנית לא דורסת קובץ קיים: כדי להריץ את היממה פעם שנייה, מחקו קודם את <code>station.key</code> ואת <code>messages.hex</code>. התוכנית המלאה נמצאת ב־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/main.rs">⁦main.rs⁩</a>.</p>
+<h3 id="good-to-know">כדאי לדעת</h3>
+<ul>
+<li><strong>לכל קריאה יש שם</strong>, שהתחנה אומרת: ההפעלה של התחנה, והמקום של הקריאה מאז ההפעלה הזאת. השתמשו בו כמפתח של הטבלה, כמו ב־<code>Readings</code>, ולעולם לא בדקה או במה שנמדד: עם סוללות חדשות הדקות נספרות שוב מאפס, ולילה רגוע אומר אותו הדבר כמו קודמו. לקריאה שנשלחת שוב, כי התשובה אבדה, יש אותו שם, והיא נספרת פעם אחת.</li>
+<li><code>holes</code> אומרת מה חסר: הדקות שלא הגיעו מעולם, והמקומות שבהם התחנה הופעלה מחדש בלי לדעת את השעה. ⁦LoRaWAN⁩ נותן את השעה לתחנה שמבקשת (<code>DeviceTimeReq</code>): ספרו את הדקות מאז 1970, וסוללה חדשה כבר לא תאבד את מקומה. מה שחיכה בזיכרון שלה אובד בכל מקרה.</li>
+<li><code>station.py</code> מדפיס קריאה שוב כשהתחנה לא שמעה שלוש תשובות, כי היא שולחת אותה בהודעה אחרת: אותה שורה, עם אותו שם. טבלה עם המפתח הזה מקבלת אותה פעם אחת.</li>
+<li>גם ⁦LoRaWAN⁩ מצפין, אבל לחברה שמפעילה את הרשת יש אחד מהמפתחות שלו, והתשובה שלו אומרת רק שה־⁦gateway⁩ שמע. החותם הזה מגיע מהתחנה שלכם עד השרת שלכם.</li>
+<li>⁦The Things Network⁩ ו־⁦ChirpStack⁩ נותנים לכם את ההודעה ב־⁦base64⁩: פענחו אותה, ואז העבירו את הבתים. ⁦The Things Network⁩ מאפשרת למכשיר עשר תשובות ביממה: שם, ליד ה־⁦gateway⁩, מדדו בכל רבע שעה וקראו ל־<code>send_waiting</code> בכל שלוש שעות. עם ⁦gateway⁩ משלכם ו־⁦ChirpStack⁩, איש לא סופר את התשובות.</li>
+<li>התחנה שומרת יממה של קריאות כשה־⁦gateway⁩ שותק. היא תופסת בשבילן את ה־⁦40 KB⁩ כבר בהפעלה: אם הזיכרון קטן מדי, תראו את זה על שולחן העבודה, ולא בליל סערה.</li>
+<li>הקריאות שמחכות נמצאות בזיכרון: הפסקת חשמל מוחקת אותן. כתבו אותן ל־⁦flash⁩ אם כל שעה חשובה.</li>
+<li>כשמדובר בקרה, שעה היא זמן ארוך. קראו ל־<code>send_waiting</code> מיד כשהאוויר יורד מתחת לשתי מעלות.</li>
+</ul>
+</section><section class="article-links"><h2>באותו נושא</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/he/cookbook/small-devices/heart-patch/"><img src="/he/cookbook/small-devices/heart-patch/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>הקלטת פעילות הלב במשך שבוע, בלי לאבד דבר</strong><span>מדבקה מקליטה את הלב במשך שבוע, משלימה את החסר כשהטלפון חוזר, ולא מגלה דבר למי שמוצא אותה.</span></a></li><li class="recipe-card"><a href="/he/cookbook/small-devices/flight-recorder/"><img src="/he/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>שמירת הדקות האחרונות לפני התרסקות</strong><span>רחפן נופל לאגם, והשבב הקטן שלו עדיין מחזיק את חמש וחצי הדקות האחרונות, עד ההתרסקות.</span></a></li><li class="recipe-card"><a href="/he/cookbook/small-devices/firmware-update/"><img src="/he/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>עדכון קושחה ברדיו: שולחים רק את מה שהשתנה</strong><span>תיקון נשלח ברדיו לשלושת אלפים חיישנים, קטן פי אחד עשר, ותוכנית שאינה שלכם לעולם לא עולה.</span></a></li><li class="recipe-card"><a href="/he/cookbook/small-devices/ship-report/"><img src="/he/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>דיווח מיקום מהים בלוויין, ותשלום על פי שלושה פחות הודעות</strong><span>ספינה מדווחת על מיקומה כל השבוע ב־21 הודעות לוויין במקום 60, ופיראט שקורא את הדואר לא מוצא כלום.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="בעמוד הזה"><h2>בעמוד הזה</h2><ol><li><a href="#try-it">נסו את זה</a></li><li><a href="#in-your-project">בפרויקט שלכם</a></li><li><a href="#good-to-know">כדאי לדעת</a></li></ol></nav><nav aria-label="לפי מקצוע"><h2>לפי מקצוע</h2><ul><li><a href="/he/cookbook/health/">בריאות ומחקר</a></li><li><a href="/he/cookbook/transport/">מטוסים, רכבות, אוניות ומכוניות</a></li><li><a href="/he/cookbook/energy/">אנרגיה, מים ומפעלים</a></li><li><a href="/he/cookbook/defence/">חלל, ביטחון והצלה</a></li><li><a href="/he/cookbook/law/">משפט, נוטריונים ובחירות</a></li><li><a href="/he/cookbook/shops/">בנקים וחנויות</a></li><li><a href="/he/cookbook/farms/">חקלאות, מזון וטבע</a></li><li><a href="/he/cookbook/servers/">שרתים, תקשורת ואבטחה</a></li><li><a href="/he/cookbook/media/">מדיה ומשחקים</a></li><li><a href="/he/cookbook/bitcoin/">ביטקוין</a></li></ul></nav><nav aria-label="כל ספר המתכונים"><h2>כל ספר המתכונים</h2><ul><li><a href="/he/cookbook/block-codec/">⁦block-codec⁩</a></li><li><a href="/he/cookbook/block-files/">⁦block-files⁩</a></li><li><a href="/he/cookbook/block-template/">⁦block-template⁩</a></li><li><a href="/he/cookbook/compact-encoding/">⁦compact-encoding⁩</a></li><li><a href="/he/cookbook/consensus/">⁦consensus⁩</a></li><li><a href="/he/cookbook/ipc/">⁦ipc⁩</a></li><li><a href="/he/cookbook/mempool-cluster/">⁦mempool-cluster⁩</a></li><li><a href="/he/cookbook/obfuscation/">⁦obfuscation⁩</a></li><li><a href="/he/cookbook/p2p/">⁦p2p⁩</a></li><li><a href="/he/cookbook/p521-schnorr/">⁦p521-schnorr⁩</a></li><li><a href="/he/cookbook/partial-archives/">⁦partial-archives⁩</a></li><li><a href="/he/cookbook/primitives/">⁦primitives⁩</a></li><li><a href="/he/cookbook/private-line/">⁦private-line⁩</a></li><li><a href="/he/cookbook/script/">⁦script⁩</a></li><li><a href="/he/cookbook/shrincs/">⁦shrincs⁩</a></li><li><a href="/he/cookbook/small-devices/" aria-current=true>התקנים קטנים</a></li><li><a href="/he/cookbook/snapshot/">⁦snapshot⁩</a></li><li><a href="/he/cookbook/swiftsync/">⁦swiftsync⁩</a></li><li><a href="/he/cookbook/together/">כמה ספריות יחד</a></li><li><a href="/he/cookbook/trades/">מתכונים למקצוע אחד</a></li><li><a href="/he/cookbook/all/">כל התוכניות</a></li><li><a href="/he/cookbook/utxo-store/">⁦utxo-store⁩</a></li><li><a href="/he/cookbook/validation/">⁦validation⁩</a></li><li><a href="/he/cookbook/zmtp/">⁦zmtp⁩</a></li><li><a href="/he/cookbook/zstd/">⁦zstd⁩</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/he/" aria-label="⁦Bitcoin 2050⁩, דף הבית"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>צומת ⁦Bitcoin 2050⁩: ⁦AGPL-3.0⁩ ומעלה. ⁦Copyright (C) 2026 Mounir R'Quiba⁩.</p><p>פרויקט עצמאי.</p></div><nav class="foot-nav" aria-label="תפריט"><ul><li><a href="/he/">בית</a></li><li><a href="/he/speed/">מהירות</a></li><li><a href="/he/proofs/">הוכחות</a></li><li><a href="/he/disk/">דיסק</a></li><li><a href="/he/mining/">כרייה</a></li><li><a href="/he/wallet/">ארנק</a></li><li><a href="/he/post-quantum/">פוסט־קוונטי</a></li><li><a href="/he/open-source/">קוד המקור</a></li><li><a href="/he/crates/">ספריות ⁦Rust⁩</a></li><li><a href="/he/cookbook/" aria-current="true">ספר המתכונים</a></li><li><a href="/he/glossary/">מילון מונחים</a></li><li><a href="/he/roadmap/">מפת דרכים</a></li><li><a href="/he/download/">הורדה</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>⁦Bitcoin 2050⁩ ב־⁦GitHub⁩</a></li></ul></nav></div></footer>
+</body></html>

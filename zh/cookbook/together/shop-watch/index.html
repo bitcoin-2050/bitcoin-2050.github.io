@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 无需私钥检测比特币订单是否已付款 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/together/shop-watch/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/together/shop-watch/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/together/shop-watch/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/together/shop-watch/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/together/shop-watch/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/together/shop-watch/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/together/shop-watch/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/together/shop-watch/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/together/shop-watch/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/together/shop-watch/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/together/shop-watch/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/together/shop-watch/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/together/shop-watch/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/together/shop-watch/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/together/shop-watch/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/together/shop-watch/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/together/shop-watch/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/together/shop-watch/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 无需私钥检测比特币订单是否已付款 | Bitcoin 2050"><meta property="og:description" content="商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/together/shop-watch/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/together/shop-watch/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "多个 crate 组合使用", "item": "https://bitcoin2050.org/zh/cookbook/together/"}, {"@type": "ListItem", "position": 4, "name": "查询哪些订单已用比特币付款", "item": "https://bitcoin2050.org/zh/cookbook/together/shop-watch/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "查询哪些订单已用比特币付款", "description": "商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。", "url": "https://bitcoin2050.org/zh/cookbook/together/shop-watch/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/together/shop-watch/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/together/shop-watch/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shop-watch", "description": "商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。", "url": "https://bitcoin2050.org/zh/cookbook/together/shop-watch/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/together/shop-watch", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/together/shop-watch/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/together/shop-watch/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/together/shop-watch/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/together/shop-watch/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/together/shop-watch/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/together/shop-watch/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/together/shop-watch/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/together/shop-watch/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/together/shop-watch/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/together/shop-watch/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/together/shop-watch/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/together/shop-watch/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/together/shop-watch/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/together/shop-watch/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/together/shop-watch/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/together/shop-watch/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li></ol></nav><h1>查询哪些订单已用比特币付款</h1><p class="book-cover"><img src="/zh/cookbook/together/shop-watch/cover.svg" alt="商店自己就能知道哪些订单已用比特币付款，闯入服务器的小偷找不到任何密钥。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong> 你卖地图和指南针，有些顾客用比特币付款，而支付公司要抽 1%，还可能关闭你的账户。你想自己查清哪些订单已付款。负责查询的服务器连着互联网：万一哪天有人闯入，里面必须没有东西可偷，也不能有办法让它相信一笔从未发生的付款。</p>
+<p><strong>工作原理。</strong> 你在家里用自己的钱包生成地址，每个订单一个。服务器上只有地址，没有密钥。它向任意一个比特币节点索取每个区块，在其中查找付到这些地址的款项。它不会因为节点说了就相信某个区块：每个区块都必须耗费过网络所要求的电力。要伪造一笔付款，就得挖出三个区块，并损失它们所值的钱。</p>
+<p class="book-drawing"><img src="/zh/cookbook/together/shop-watch/drawing.svg" alt="商店向任意节点索取区块，检查每个区块的成本，从而得知哪些订单已付款；它没有可偷的密钥。" width="452" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play shop-watch
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take shop-watch
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/together/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/together/shop-watch">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>两个订单及其价格：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir -p my-orders
+echo <span class="code-string">&quot;order-17 bcrt1qjy4eldg62rj0sdh42sykakh0hw9u06wcdycesa 1.75&quot;</span> &gt;&gt; my-orders/orders
+echo <span class="code-string">&quot;order-18 bcrt1qcaffqvzjv09lxg86nfgwa80h9k5zerm64hurqs 1&quot;</span> &gt;&gt; my-orders/orders
+</code></pre></div></figure>
+<p><a href="/zh/cookbook/p2p/serve-chain/">serve-chain</a> 扮演节点，每五秒产生一个新区块：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>serve-chain 127.0.0.1:18460 regtest sample/blocks.hex
+</code></pre></div></figure>
+<p>马上在另一个终端里运行：商店开张之前就有的付款，不算新付款。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>shop-watch watch 127.0.0.1:18460 regtest my-orders
+</code></pre></div></figure>
+<p>一位顾客付了款，另一位忘了算手续费；十秒后，第一笔付款已经足够深，可以确定了：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>calling 127.0.0.1:18460
+order-17: 1.75000000 BTC came, sure at block 115
+order-18: 0.99992870 BTC came, 0.00007130 BTC to come
+order-17: paid, 1.75000000 BTC
+</code></pre></div></figure>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令完成：</strong> 在项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add shop-watch</code></a>，它会复制文件、添加 crate，并给出一行代码，用来替换 <code>main.rs</code> 顶部的那些 <code>mod</code> 行；本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序：速度快好几倍。手动操作的步骤如下：</p>
+<p><strong>1. 添加 crate。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-p2p bitcoin2050-consensus bitcoin2050-primitives
+</code></pre></div></figure>
+<p><strong>2. 把十个文件复制到 <code>src</code> 文件夹</strong>：<a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shop-watch/shop.rs">shop.rs</a> 管理订单；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shared/whole_file.rs">whole_file.rs</a> 保证订单数据断电不丢；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shop-watch/difficulty.rs">difficulty.rs</a> 检查每个区块的成本；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/p2p/get-headers/headers.rs">headers.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/p2p/watch-blocks/watch.rs">watch.rs</a> 跟踪区块链，不漏掉任何内容；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/p2p/shared/nodes.rs">nodes.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/p2p/shared/networks.rs">networks.rs</a> 解析节点地址和网络名称；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shared/calls.rs">calls.rs</a> 判断何时该换节点；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shared/leftovers.rs">leftovers.rs</a> 清理断电留下的半截文件；<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 供其他文件使用。检查的代码如下：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">pub</span> <span class="code-keyword">fn</span> check_difficulty(chain: &amp;<span class="code-type">HeaderChain</span>, above: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> network = <span class="code-keyword">match</span> chain.network() {
+        <span class="code-type">Network</span>::<span class="code-type">Mainnet</span> =&gt; <span class="code-type">ChainParameters</span>::<span class="code-type">MAINNET</span>,
+        <span class="code-type">Network</span>::<span class="code-type">Testnet3</span> =&gt; <span class="code-type">ChainParameters</span>::<span class="code-type">TESTNET3</span>,
+        <span class="code-type">Network</span>::<span class="code-type">Testnet4</span> =&gt; <span class="code-type">ChainParameters</span>::<span class="code-type">TESTNET4</span>,
+        <span class="code-type">Network</span>::<span class="code-type">Signet</span> =&gt; <span class="code-type">ChainParameters</span>::<span class="code-type">SIGNET</span>,
+        <span class="code-type">Network</span>::<span class="code-type">Regtest</span> =&gt; <span class="code-type">ChainParameters</span>::<span class="code-type">REGTEST</span>,
+        <span class="code-type">Network</span>::<span class="code-type">Own</span>(_) =&gt; {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-string">&quot;the rules of a network of your own are not known here&quot;</span>.into());
+        }
+    };
+    <span class="code-keyword">let</span> now = <span class="code-type">SystemTime</span>::now().duration_since(<span class="code-type">UNIX_EPOCH</span>)?.as_secs();
+    <span class="code-keyword">for</span> height <span class="code-keyword">in</span> above + <span class="code-number">1</span>..=chain.tip_height() {
+        <span class="code-keyword">let</span> header = chain.header_at(height).ok_or(<span class="code-string">&quot;a header is missing&quot;</span>)?;
+        <span class="code-keyword">let</span> context = <span class="code-type">HeaderContext</span> {
+            network: network.consensus(),
+            parent_height: <span class="code-type">BlockHeight</span>::new(height - <span class="code-number">1</span>),
+            ancestry: &amp;<span class="code-type">Ancestry</span>(chain),
+            current_time: <span class="code-type">UnixTimeSeconds</span>::new(now.try_into()?),
+        };
+        check_header(header, &amp;context)
+            .map_err(|error| format!(<span class="code-string">&quot;block {height}: {}&quot;</span>, error.explanation()))?;
+    }
+    <span class="code-comment">// 一个人独自造出的整条链也能符合规则，但没有成千上万矿工的工作量。</span>
+    <span class="code-keyword">if</span> <span class="code-type">U256</span>::from(chain.work_above(<span class="code-number">0</span>)) &lt; network.minimum_chain_work() {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(
+            <span class="code-string">&quot;this node gives a chain with too little work: it is not that of the network&quot;</span>.into()
+        );
+    }
+    <span class="code-type">Ok</span>(())
+}
+</code></pre></div></figure>
+<p>在你的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> calls;
+<span class="code-keyword">mod</span> difficulty;
+<span class="code-keyword">mod</span> headers;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> leftovers;
+<span class="code-keyword">mod</span> networks;
+<span class="code-keyword">mod</span> nodes;
+<span class="code-keyword">mod</span> shop;
+<span class="code-keyword">mod</span> watch;
+<span class="code-keyword">mod</span> whole_file;
+
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_p2p::client::call_node;
+<span class="code-keyword">use</span> bitcoin2050_p2p::message::<span class="code-type">UserAgent</span>;
+<span class="code-keyword">use</span> bitcoin2050_p2p::session::<span class="code-type">LocalNode</span>;
+
+<span class="code-keyword">use</span> calls::<span class="code-type">EmptyCalls</span>;
+<span class="code-keyword">use</span> difficulty::check_difficulty;
+<span class="code-keyword">use</span> headers::<span class="code-type">Headers</span>;
+<span class="code-keyword">use</span> leftovers::remove_leftovers;
+<span class="code-keyword">use</span> networks::network_called;
+<span class="code-keyword">use</span> nodes::{node_at, note, tell};
+<span class="code-keyword">use</span> shop::<span class="code-type">Shop</span>;
+<span class="code-keyword">use</span> watch::{<span class="code-type">News</span>, <span class="code-type">Watcher</span>, catch_up, watch};
+
+<span class="code-keyword">const</span> <span class="code-type">PATIENCE</span>: <span class="code-type">Duration</span> = <span class="code-type">Duration</span>::from_secs(<span class="code-number">60</span>);
+<span class="code-keyword">const</span> <span class="code-type">PAUSE_BEFORE_CALLING_AGAIN</span>: <span class="code-type">Duration</span> = <span class="code-type">Duration</span>::from_secs(<span class="code-number">5</span>);
+</code></pre></div></figure>
+<p><strong>3. 把这项检查交给跟踪区块链的代码</strong>，要先于其他一切，就像 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/together/shop-watch/main.rs">main.rs</a> 那样。<strong>没有 <code>with_check</code>，你的商店会相信一条毫无成本的链</strong>：撒谎的节点伪造一笔付款，<code>orders</code> 就会回答 <code>paid</code>：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 跟踪区块链，不相信成本低于网络要求的区块。从 `payments` 中的最后一个区块继续，即使 `headers.dat` 已丢失。</span>
+<span class="code-keyword">fn</span> watcher_in(shop: &amp;<span class="code-type">Shop</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Watcher</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> read_up_to = shop.read_up_to()?;
+    <span class="code-keyword">let</span> path = shop.headers_path();
+    <span class="code-keyword">let</span> headers = <span class="code-type">Headers</span>::open(&amp;path, shop.network)
+        .map_err(|error| format!(<span class="code-string">&quot;{}: {error}&quot;</span>, path.display()))?;
+    <span class="code-keyword">let</span> headers = headers.with_check(check_difficulty);
+    <span class="code-keyword">let</span> is_new = read_up_to == <span class="code-number">0</span>;
+    <span class="code-type">Ok</span>(<span class="code-keyword">if</span> is_new { <span class="code-type">Watcher</span>::new(headers) } <span class="code-keyword">else</span> { <span class="code-type">Watcher</span>::after(headers, read_up_to) })
+}
+</code></pre></div></figure>
+<p><strong>4. 启动它</strong>，与你的网站并行运行。它呼叫节点，断线后会重新呼叫。网络上的新区块，或落败的分支，都会交给商店处理：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 只有文件夹出错时才会结束。</span>
+<span class="code-keyword">fn</span> watch_for_ever(address: &amp;str, shop: &amp;<span class="code-type">Shop</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> watcher = watcher_in(shop)?;
+    remove_leftovers(&amp;shop.folder)?; <span class="code-comment">// 区块头文件归我们独占：没有别人写入</span>
+    <span class="code-keyword">let</span> me = <span class="code-type">LocalNode</span>::client(<span class="code-type">UserAgent</span>::new(b<span class="code-string">&quot;/my-shop:0.1/&quot;</span>.to_vec())?);
+    note(format_args!(<span class="code-string">&quot;calling {address}&quot;</span>));
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> empty_calls = <span class="code-type">EmptyCalls</span>::default();
+    <span class="code-keyword">loop</span> {
+        <span class="code-keyword">let</span> ended = node_at(address)
+            .map_err(<span class="code-type">Box</span>::from)
+            .and_then(|node| <span class="code-type">Ok</span>(call_node(node, shop.network, &amp;me, <span class="code-type">PATIENCE</span>)?))
+            .and_then(|<span class="code-keyword">mut</span> node| {
+                <span class="code-keyword">let</span> <span class="code-keyword">mut</span> tell_us = |news| {
+                    empty_calls.forget();
+                    tell_the_shop(shop, news)?.iter().for_each(note);
+                    <span class="code-type">Ok</span>(())
+                };
+                catch_up(&amp;<span class="code-keyword">mut</span> node, &amp;<span class="code-keyword">mut</span> watcher, <span class="code-type">PATIENCE</span>, &amp;<span class="code-keyword">mut</span> tell_us)?;
+                shop.begin_at(watcher.height())?; <span class="code-comment">// 首次运行，还没有收到过区块</span>
+                watch(&amp;<span class="code-keyword">mut</span> node, &amp;<span class="code-keyword">mut</span> watcher, <span class="code-type">PATIENCE</span>, tell_us)
+            });
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(gone) = ended {
+            tell(format_args!(<span class="code-string">&quot;{address}: {gone}; {}&quot;</span>, empty_calls.advice()));
+        }
+        thread::sleep(<span class="code-type">PAUSE_BEFORE_CALLING_AGAIN</span>);
+    }
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> tell_the_shop(shop: &amp;<span class="code-type">Shop</span>, news: <span class="code-type">News</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;<span class="code-type">String</span>&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">match</span> news {
+        <span class="code-type">News</span>::<span class="code-type">Block</span> { height, block } =&gt; shop.read_block(height, &amp;block),
+        <span class="code-type">News</span>::<span class="code-type">Replaced</span> { above } =&gt; shop.forget_above(above),
+        <span class="code-comment">// 其中某个区块可能有付款：宁可停下，也不能漏掉。</span>
+        <span class="code-type">News</span>::<span class="code-type">TooOld</span> { up_to } =&gt; <span class="code-type">Err</span>(format!(
+            <span class="code-string">&quot;this node no longer has the blocks up to {up_to}: call one that keeps them all&quot;</span>
+        )
+        .into()),
+    }
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> shop = <span class="code-type">Shop</span> { folder: <span class="code-type">PathBuf</span>::from(<span class="code-string">&quot;my-orders&quot;</span>), network: network_called(<span class="code-string">&quot;mainnet&quot;</span>)? };
+shop.states()?; <span class="code-comment">// 文件有错立即报告，不等下一个区块</span>
+watch_for_ever(<span class="code-string">&quot;127.0.0.1:8333&quot;</span>, &amp;shop)?;
+</code></pre></div></figure>
+<p><strong>5. 从你的网站查询</strong>，网站用什么语言写的，就用什么语言：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>shop-watch orders regtest my-orders
+</code></pre></div></figure>
+<p>每个订单一行，最后一行显示最近一次读取区块的时间：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>order-17: paid, 1.75000000 BTC
+order-18: 0.99992870 BTC came, 0.00007130 BTC to come
+block 118 was read last, 2 minutes ago
+</code></pre></div></figure>
+<p>如果某一行以订单名加 <code>: paid</code> 开头，这个订单就已付款。用 PHP：</p>
+<figure class="terminal" dir="ltr" data-language="php"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>exec('/usr/local/bin/shop-watch orders mainnet /srv/my-orders', $lines, $code);
+$is_paid = $code === 0 &amp;&amp; preg_grep('/^order-17: paid/', $lines) !== [];
+</code></pre></div></figure>
+<p>用 Python：</p>
+<figure class="terminal" dir="ltr" data-language="python"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>command = [&quot;/usr/local/bin/shop-watch&quot;, &quot;orders&quot;, &quot;mainnet&quot;, &quot;/srv/my-orders&quot;]
+answer = subprocess.run(command, capture_output=True, text=True, check=True)
+is_paid = any(line.startswith(&quot;order-17: paid&quot;) for line in answer.stdout.splitlines())
+</code></pre></div></figure>
+<p>用 Node：</p>
+<figure class="terminal" dir="ltr" data-language="js"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>const { execFileSync } = require(&quot;node:child_process&quot;);
+const lines = execFileSync(&quot;/usr/local/bin/shop-watch&quot;, [&quot;orders&quot;, &quot;mainnet&quot;, &quot;/srv/my-orders&quot;], { encoding: &quot;utf8&quot; });
+const isPaid = lines.split(&quot;\n&quot;).some((line) =&gt; line.startsWith(&quot;order-17: paid&quot;));
+</code></pre></div></figure>
+<p>先运行 <code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-together --bin shop-watch</code>，再运行 <code>sudo cp ~/.cargo/bin/shop-watch /usr/local/bin/</code>，程序就装到那里了。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>先把订单写入文件，再向顾客显示地址。每来一个区块，文件都会重新读取。如果由程序来写，让它先写 <code>orders.new</code>，再执行 <code>mv orders.new orders</code>：否则写到一半时来了区块，还没写进去的订单就不会在这个区块里查找。文件为空时，区块会等待：导出失败就会留下空文件。所有订单都处理完后，在文件里写上 <code>no order</code>，区块就会继续读取：修剪节点不会长久保留区块。</li>
+<li>有人付了两次，或多打了一个零？<code>order-17: paid, 1.75000000 BTC, 0.50000000 BTC too much</code>：多付的部分由你退还。</li>
+<li>付款所在区块之上再有两个区块，这笔付款就可以确定，在主网上约需半小时。卖一杯咖啡或一辆车时，可以修改 <code>CONFIRMATIONS</code>。</li>
+<li>最新的几个区块可能被别的区块取代。原先在其中的付款就不再算数，程序会给出提示。</li>
+<li>停一个星期也没关系：它会从上次读到的区块继续，找出这期间的付款。首次运行时，它要获取整条链的区块头，需要一分钟。</li>
+<li><strong>每晚把 <code>payments</code> 复制到别处</strong>，和其他备份放在一起。它的第一行末尾有校验和：如果文件因磁盘问题发生改变，或者不见了，<code>watch</code> 和 <code>orders</code> 会给出提示并报错退出，不会把任何订单说成已付款。把最近的备份放回去，再启动 <code>watch</code>：它会读取此后的区块。没有备份？在文件里写一行 <code>read-up-to 870000</code>，数字换成你第一个订单之前某个区块的高度，然后按 Enter，并呼叫一个保留全部区块的节点。</li>
+<li>节点无法伪造付款，但可以不说话，也可以撒谎。程序不相信谎言，会重新呼叫；半分钟内没有得到任何有效内容，就提示你换一个节点。如果 <code>orders</code> 显示最近一次读取区块是在两个多小时以前，也请换一个节点。</li>
+<li><code>consensus</code> 采用 AGPL 许可证：如果你修改了这个程序，并让别人通过网络使用它，就必须向他们提供源代码。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/together/archive-new-blocks/"><img src="/zh/cookbook/together/archive-new-blocks/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>保存每个比特币新区块</strong><span>比特币的每个新区块都压缩三分之一后保存，五年后仍能出示今天的一笔付款。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/together/safe-backup/"><img src="/zh/cookbook/together/safe-backup/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>把备份保存三十年</strong><span>一家人的照片经过签名，保存在三块磁盘上；三十年后，一条命令就能说出哪份副本完好，而保管其中一份的兄弟什么也读不到。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/together/remote-switch/"><img src="/zh/cookbook/together/remote-switch/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>远程开门</strong><span>Ana 在办公室打开车库门；小偷录下她的指令再重放一遍，什么也打不开。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/together/weather-stations/"><img src="/zh/cookbook/together/weather-stations/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在网络时断时续的地方采集数据</strong><span>气象站在断网期间保存每一次测量数据，网络恢复后全部发出。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/" aria-current=true>多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

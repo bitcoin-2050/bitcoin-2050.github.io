@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 用 ZeroMQ 向多家门店同步价格表 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/zmtp/price-table/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/zmtp/price-table/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/zmtp/price-table/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 用 ZeroMQ 向多家门店同步价格表 | Bitcoin 2050"><meta property="og:description" content="总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/zmtp/price-table/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/zmtp/price-table/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "zmtp", "item": "https://bitcoin2050.org/zh/cookbook/zmtp/"}, {"@type": "ListItem", "position": 4, "name": "让所有门店的价格保持一致", "item": "https://bitcoin2050.org/zh/cookbook/zmtp/price-table/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "让所有门店的价格保持一致", "description": "总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。", "url": "https://bitcoin2050.org/zh/cookbook/zmtp/price-table/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/zmtp/price-table/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/zmtp/price-table/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "price-table", "description": "总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。", "url": "https://bitcoin2050.org/zh/cookbook/zmtp/price-table/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/price-table", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/zmtp/price-table/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/zmtp/price-table/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/zmtp/price-table/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/zmtp/price-table/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/zmtp/price-table/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/zmtp/price-table/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/zmtp/price-table/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/zmtp/price-table/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/zmtp/price-table/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/zmtp/price-table/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/zmtp/price-table/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/zmtp/price-table/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/zmtp/price-table/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/zmtp/price-table/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/zmtp/price-table/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/zmtp/price-table/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li></ol></nav><h1>让所有门店的价格保持一致</h1><p class="book-cover"><img src="/zh/cookbook/zmtp/price-table/cover.svg" alt="总部保存价格文件，一秒后十家门店就都有同样的文件；以前靠邮件，有一家店忘了更新，按旧价卖了一周。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong>十家门店，一份价格文件，每周一有人用邮件发出。六月，灯的价格降到 11.90，有一家店忘了看邮件，按 12.50 卖了一周。在这里，总部照常保存文件，一秒后每家门店的收银台旁就有了同样的文件。</p>
+<p><strong>工作原理。</strong>总部给每次改动编号。门店报出自己已有的最后一个编号，然后收到之后的改动：离线一小时，可能只有两行；新开的店，则收到全部。没收全之前它什么都不显示，所以绝不会新旧价格混用。</p>
+<p><strong>三十年后</strong>：只要密钥文件始终只在你手里，内容就仍然打不开。谁拿到了密钥文件，又有能破解 X25519 的量子计算机，就能解开当年录下的内容：见<a href="/zh/cookbook/zmtp/#give-a-key-to-each-machine">它的安全依据</a>。</p>
+<p class="book-drawing"><img src="/zh/cookbook/zmtp/price-table/drawing.svg" alt="总部保存一个文件，所有门店的价格就都一样，即使丢了一条消息也不例外。" width="456" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play price-table
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take price-table
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/zmtp/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/price-table">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>price-table try
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the shop has: garden chair 40, lamp 12.50
+somebody holds the cable, and looks for &quot;12.50&quot;: nothing
+they change a message: the line ends, a message was changed on the way, or is not from the other end
+they send one twice: the line ends, a message came twice
+they take one away: the line ends, a message was taken on the way
+they send one of their own: the line ends, a message was changed on the way, or is not from the other end
+they call with a key of their own: not let in, this is not the key of north
+the shop called again each time, and has: garden chair 40, lamp 9.90
+</code></pre></div></figure>
+<p>然后实际运行。在一个终端里启动总部：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>printf 'garden chair,40\nlamp,12.50\n' &gt; prices.csv
+price-table new-key shops north
+price-table serve 127.0.0.1:5559 shops prices.csv
+</code></pre></div></figure>
+<p>在另一个终端里启动门店，它维护自己的文件：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>price-table follow 127.0.0.1:5559 shops/north.key north.csv
+</code></pre></div></figure>
+<p>在 <code>prices.csv</code> 里改一个价格并保存。总部显示 <code>north has change 2</code>，<code>north.csv</code> 就和 <code>prices.csv</code> 一样了。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong>在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add price-table</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 顶部的那些 <code>mod</code> 行：本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，用 <code>cargo run --release</code> 运行程序，速度会快好几倍。手动操作的步骤如下：</p>
+<p>这两个程序可以直接使用：总部保存一个文件，收银台读取另一个。要把它们放进你自己的程序：</p>
+<p><strong>1. 复制<a href="/zh/cookbook/zmtp/#in-your-project">负责加密的文件</a></strong>及其 crate，还有 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/whole_file.rs">whole_file.rs</a>，两边都要。</p>
+<p><strong>2. 在总部</strong>，复制 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/table.rs">table.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/office.rs">office.rs</a>，后者监视文件并与门店通信：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 把 `file` 里的价格发给密钥在该文件夹里的门店，永不返回。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> serve(
+    line: &amp;<span class="code-type">Line</span>,
+    listener: &amp;<span class="code-type">TcpListener</span>,
+    keys: &amp;<span class="code-type">Path</span>,
+    file: &amp;<span class="code-type">Path</span>,
+) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> start = [<span class="code-number">0</span>; <span class="code-number">8</span>];
+    getrandom::fill(&amp;<span class="code-keyword">mut</span> start)?;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> watched = <span class="code-type">Watched</span> { file: file.to_owned(), seen: <span class="code-type">None</span>, taken: <span class="code-type">None</span> };
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> table = <span class="code-type">Numbered</span>::default();
+    table.take(&amp;read_file(file)?)?;
+    <span class="code-keyword">let</span> shared = <span class="code-type">Arc</span>::new(<span class="code-type">Shared</span> {
+        table: <span class="code-type">Mutex</span>::new(table),
+        changed: <span class="code-type">Condvar</span>::new(),
+        start,
+        report: <span class="code-type">Arc</span>::clone(&amp;line.report),
+    });
+
+    <span class="code-keyword">let</span> watching = <span class="code-type">Arc</span>::clone(&amp;shared);
+    thread::spawn(<span class="code-keyword">move</span> || {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> told = <span class="code-type">String</span>::new();
+        <span class="code-keyword">loop</span> {
+            thread::sleep(<span class="code-type">TIME_BETWEEN_LOOKS</span>);
+            <span class="code-comment">// 每次检查都重新读取，同一个问题只报告一次。</span>
+            <span class="code-keyword">let</span> trouble = watched.look(&amp;watching).err().map(|error| error.to_string());
+            <span class="code-keyword">let</span> trouble = trouble.unwrap_or_default();
+            <span class="code-keyword">if</span> !trouble.is_empty() &amp;&amp; trouble != told {
+                (watching.report)(format!(<span class="code-string">&quot;the shops keep the prices that they have: {trouble}&quot;</span>));
+            }
+            told = trouble;
+        }
+    });
+    line.serve(listener, keys, <span class="code-keyword">move</span> |name, link| shared.speak_to(name, link))
+}
+</code></pre></div></figure>
+<p>它导入：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::io::<span class="code-type">ErrorKind</span>;
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::{<span class="code-type">Path</span>, <span class="code-type">PathBuf</span>};
+<span class="code-keyword">use</span> std::sync::{<span class="code-type">Arc</span>, <span class="code-type">Condvar</span>, <span class="code-type">Mutex</span>, <span class="code-type">MutexGuard</span>};
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::{<span class="code-type">Duration</span>, <span class="code-type">SystemTime</span>};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::link::{<span class="code-type">Line</span>, <span class="code-type">Link</span>, <span class="code-type">LinkError</span>, <span class="code-type">Report</span>};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::table::{<span class="code-type">LONGEST_LINE_BYTES</span>, <span class="code-type">Numbered</span>, <span class="code-type">Prices</span>, read_prices};
+</code></pre></div></figure>
+<p>办公室程序的 <code>main.rs</code> 开头：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> office;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+<span class="code-keyword">mod</span> table;
+<span class="code-keyword">mod</span> whole_file;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> link::listen_on;
+</code></pre></div></figure>
+<p><code>shops</code> 是存放门店密钥的文件夹：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> keys = <span class="code-type">Path</span>::new(<span class="code-string">&quot;shops&quot;</span>);
+<span class="code-keyword">let</span> line = office::line(<span class="code-type">Arc</span>::new(|said| println!(<span class="code-string">&quot;{said}&quot;</span>)));
+office::serve(&amp;line, &amp;listen_on(<span class="code-string">&quot;0.0.0.0:7400&quot;</span>, keys)?, keys, <span class="code-type">Path</span>::new(<span class="code-string">&quot;prices.txt&quot;</span>))?;
+</code></pre></div></figure>
+<p>如果价格在数据库里，就在每次变动时把它们交给 <code>Numbered::take</code>，代替监视文件的线程。这样，门店缺什么，一次查询就知道：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 已有前 `changes` 次改动的一方所缺的行。没有价格：已停售。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> since(&amp;<span class="code-keyword">self</span>, changes: u64) -&gt; <span class="code-type">Vec</span>&lt;(<span class="code-type">String</span>, <span class="code-type">Option</span>&lt;<span class="code-type">String</span>&gt;)&gt; {
+    <span class="code-keyword">let</span> lines = <span class="code-keyword">self</span>.lines.iter().filter(|(_, line)| line.changed_in &gt; changes);
+    lines.map(|(name, line)| (name.clone(), line.price.clone())).collect()
+}
+</code></pre></div></figure>
+<p><strong>3. 在门店</strong>，复制同样的 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/table.rs">table.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/office.rs">office.rs</a>，再加上 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/shop.rs">shop.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">again.rs</a>。</p>
+<p>在商店程序的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> again;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> office;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+<span class="code-keyword">mod</span> shop;
+<span class="code-keyword">mod</span> table;
+<span class="code-keyword">mod</span> whole_file;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> shop::<span class="code-type">Copy</span>;
+</code></pre></div></figure>
+<p>然后指定收到新价格表后做什么。这里是写入文件。在多次调用之间要保留 <code>copy</code>：这样只会传来有变动的部分。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> line = office::line(<span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>)));
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> copy = <span class="code-type">Copy</span>::default();
+again::for_ever(<span class="code-string">&quot;203.0.113.7:7400&quot;</span>, |said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>), || {
+    copy.follow(&amp;line, <span class="code-string">&quot;203.0.113.7:7400&quot;</span>, <span class="code-type">Path</span>::new(<span class="code-string">&quot;north.key&quot;</span>), |copy| {
+        copy.write_to(<span class="code-type">Path</span>::new(<span class="code-string">&quot;prices-here.txt&quot;</span>))?;
+        println!(<span class="code-string">&quot;change {}, prices here: {}&quot;</span>, copy.changes, copy.prices.len());
+        <span class="code-type">Ok</span>(())
+    })
+});
+</code></pre></div></figure>
+<p>两者都在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/price-table/main.rs">main.rs</a>。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>有错误的文件不会发出，门店继续使用现有价格。总部会指出是哪一行：缺名称或价格、名称重复，或者像 <code>lamp,12,50</code> 这样，没人知道价格到底是多少。</li>
+<li>名称或价格里有逗号或分号时，要加引号：<code>lamp,"12,50"</code>，电子表格软件就是这样写的。文件请存为 UTF-8 编码、逗号分隔的 CSV。</li>
+<li>门店的文件里，各行按名称排序。</li>
+<li>断线时，门店继续使用最后收到的价格，并自动重连。</li>
+<li>文件的每一行由名称、逗号和值组成，最长 4,000 字节。也可以用来同步每种商品的库存，或一百台机器的配置。</li>
+<li>门店因磁盘已满而写不了文件时会报告，总部也会显示出来。</li>
+<li>60,000 种商品不到一秒就能送达。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/zmtp/collect-logs/"><img src="/zh/cookbook/zmtp/collect-logs/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>把所有日志集中到一处</strong><span>日志的每一行在写入的同时就保存到另一台机器，入侵者删掉本机的日志，也删不掉那边的。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/zmtp/stock-service/"><img src="/zh/cookbook/zmtp/stock-service/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>两处同时销售，库存不超卖</strong><span>门店和网站在答应顾客之前查的是同一份库存，所以最后一盏灯只卖出一次。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/zmtp/share-work/"><img src="/zh/cookbook/zmtp/share-work/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>让几台电脑分担一夜的工作</strong><span>四台电脑在夜里分担缩小照片的工作，不再由一台笔记本电脑花十一个小时完成。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/zmtp/game-server/"><img src="/zh/cookbook/zmtp/game-server/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>让每个玩家看到其他人的位置</strong><span>每个玩家每秒三十次看到其他人的位置；有人声称自己已在出口，也只能和大家一样走一步。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/zh/crates/zmtp/">bitcoin2050-zmtp crate</a></p></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/" aria-current=true>zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

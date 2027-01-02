@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 计算数据表哈希，检测任意单元格改动 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 计算数据表哈希，检测任意单元格改动 | Bitcoin 2050"><meta property="og:description" content="俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "snapshot", "item": "https://bitcoin2050.org/zh/cookbook/snapshot/"}, {"@type": "ListItem", "position": 4, "name": "封存你自己的表格", "item": "https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "封存你自己的表格", "description": "俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。", "url": "https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sealed-table", "description": "俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。", "url": "https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/snapshot/sealed-table/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/snapshot/sealed-table/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/snapshot/sealed-table/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/snapshot/sealed-table/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/snapshot/sealed-table/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/snapshot/sealed-table/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/snapshot/sealed-table/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/snapshot/sealed-table/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/snapshot/sealed-table/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/snapshot/sealed-table/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/snapshot/sealed-table/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/snapshot/sealed-table/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/snapshot/sealed-table/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/snapshot/sealed-table/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/snapshot/sealed-table/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/snapshot/sealed-table/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li></ol></nav><h1>封存你自己的表格</h1><p class="book-cover"><img src="/zh/cookbook/snapshot/sealed-table/cover.svg" alt="俱乐部在 4 月投票确定积分，并把表格的封印写进会议记录；到了 9 月，只改了一个数字的表格，封印就不同了。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong> 你是一个 300 人俱乐部的财务。4 月，会员大会投票确定每位会员的积分，表格由你保管。9 月，有人说自己的积分是 480，不是 80，还拿出了一个文件。两个文件中哪个才是 4 月的？如果封印写进了大会的会议记录，一行命令就能给出答案。</p>
+<p><strong>三十年后</strong>：仍能看出改动。封印只依赖 SHA-256；就目前所知，量子计算机只是试得更快，要造出另一张封印相同的表格，需要尝试的次数仍然多得无法完成。它既不证明是谁封存了表格，也不证明是什么时候：<a href="/zh/cookbook/snapshot/sealed-table/#who-sealed-it-and-when">请给它签名</a>。即使有一天谁手里都没有这个程序了，<a href="/zh/cookbook/snapshot/sealed-table/#make-the-seal-again-without-this-program">不用它</a>也能重新算出封印。</p>
+<p class="book-drawing"><img src="/zh/cookbook/snapshot/sealed-table/drawing.svg" alt="保存表格时得到一个封印；到了打开的那天，如果表格已被换成另一张，就会被拒绝。" width="464" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sealed-table
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sealed-table
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/snapshot/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv april.sealed
+sealed-table open april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+card,name,points
+1001,ada,1200
+1002,grace,350
+1003,jean,80
+1004,alan,0
+1005,mary,4075
+</code></pre></div></figure>
+<p>第一行就是封印值：把它另外记在别处，比如写在纸上。文件里只要改了一个字母，就什么也打不开，只会看到 <code>this is not the table that was sealed</code>。下个月的表有另一个封印值，程序会告诉你两张表之间改了什么：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv in-april.sealed
+sealed-table save snapshot/sealed-table/members-in-may.csv in-may.sealed
+sealed-table compare in-april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c in-may.sealed 17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+- 1003,jean,80
+- 1004,alan,0
++ 1003,jean,95
++ 1006,&quot;Smith, Ann&quot;,10
+</code></pre></div></figure>
+<p>登记表的列标题上方常常还有一行表头。说明顶部要保留几行（这里是两行），其余各行按顺序排在下面：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>echo <span class="code-string">&quot;Register of 2 March;;&quot;</span> &gt; register.csv
+echo <span class="code-string">&quot;ref;object;place&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;2;phone;B&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;1;knife;A&quot;</span> &gt;&gt; register.csv
+sealed-table save register.csv march.sealed 2
+sealed-table open march.sealed 56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+Register of 2 March,,
+ref,object,place
+1,knife,A
+2,phone,B
+</code></pre></div></figure>
+<p>并不是每张表都能靠一个单元格标识一行。基因组的一个变异要看染色体、位置和前后的碱基字母，共四个单元格。在顶部行数之后，写明用几个单元格标识一行。如果列标题里带有逗号，还要写明单元格之间用什么分隔：<code>comma</code>、<code>semicolon</code> 或 <code>tab</code>；如果每行就是一个单元格，写 <code>nothing</code>：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>printf 'chrom\tpos\tref\talt\treads, all\n' &gt; variants.tsv
+printf 'chr22\t1000\tA\tT\t31\nchr22\t200\tA\tG\t30\nchr22\t200\tA\tC\t29\n' &gt;&gt; variants.tsv
+sealed-table save variants.tsv variants.sealed 1 4 tab
+sealed-table open variants.sealed 009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+chrom,pos,ref,alt,&quot;reads, all&quot;
+chr22,200,A,C,29
+chr22,200,A,G,30
+chr22,1000,A,T,31
+</code></pre></div></figure>
+<h3 id="make-the-seal-again-without-this-program">不用本程序重新计算封印值</h3>
+<p>把 CSV 和封印文件放在一起：CSV 用什么都能打开，三十年后也一样，而且只用 SHA-256 就能重新算出封印值。首先，把所有行写成统一的形式，编码为 UTF-8：</p>
+<ol>
+<li>一行文本结束，表格的一行也就结束，除非还有未闭合的引号：多行文本要放在引号内。单元格两侧的引号不属于内容，内容里连续两个引号算一个。如果一张表的行可以有两种读法，它就没有封印值：<a href="/zh/cookbook/snapshot/sealed-table/#good-to-know">见下文</a>。</li>
+<li>U+FEFF 是一个看不见的字符，Excel 会把它写在表的开头。每行之前和每行第一个单元格开头的 U+FEFF 都要去掉，其他位置的保留。</li>
+<li>单元格内的换行只用字节 10：Windows 在它前面写入的字节 13 都要去掉。</li>
+<li>单独成字符的重音符号要与前面的字母合并，即 Unicode 所说的 NFC 形式。兼容表意文字 U+F900 至 U+FAFF 和 U+2F800 至 U+2FA1F 保持不变。</li>
+<li>单元格内含有逗号、分号、制表符、引号、字节 10 或字节 13 时，要放在引号内，文本中的每个引号写两遍。</li>
+<li>一行的各单元格之间用逗号分隔。行尾的空单元格省略，全空的行也省略。</li>
+</ol>
+<p>然后对各行做哈希：</p>
+<ol>
+<li>每行有一个键，即第一个单元格在第 5 步之前的内容的 SHA-256。如果由几个单元格标识一行，则取仅由这些单元格组成、经过第 6 步之后的内容的 SHA-256。顶部各行合为一行，中间用字节 10 隔开，它的键是 32 个零字节。所有行按键的顺序排列。</li>
+<li>每行切成 9,999 字节的片段，多数行只有一个片段。对每个片段，依次拼接：键、4 字节的片段编号（从 0 开始）、4 字节的数字 2、8 个零字节、长度、一个零字节，以及片段本身。长度包括最后这个零字节和片段：小于 253 时用一个字节，否则先写字节 253，再写两个字节。数字都是低位字节在前。</li>
+<li>封印值是以上全部内容的 SHA-256 再做一次 SHA-256，书写时最后一个字节在前。</li>
+</ol>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/make_seal.py">make_seal.py</a> 只用 Python 完成这些步骤，算出的正是本页的封印值：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 snapshot/sealed-table/make_seal.py snapshot/sealed-table/members.csv
+</code></pre></div></figure>
+<p>如果你的产品不公开源代码，也可以用它来封印表格：crate 采用 GNU AGPL 许可证，而这个文件采用 Apache 许可证。</p>
+<h3 id="who-sealed-it-and-when">谁封印的，什么时候</h3>
+<p>封印值只说明表格没有变，仅此而已。给文件签名吧，反正它不会再变了。<a href="/zh/cookbook/shrincs/sign-files/">sign-files</a> 就是做这个的，用 <code>cargo build --release -p cookbook-shrincs</code> 构建。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sign-files keygen treasurer.secret treasurer.public
+sign-files sign treasurer.secret april.sealed april.sig
+</code></pre></div></figure>
+<p><code>sign-files verify treasurer.public april.sealed april.sig</code> 会告诉你这张表是司库封印的。日期则只凭签名者自己的说法：让俱乐部的秘书用她自己的密钥给同一个文件签名，以后两人谁也不能说这张表当时不存在。如果表格每天都变，用 <a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a> 把封印文件记入登记册。</p>
+<p>如果法律要求特定的签名，比如公证人的签名，这里的签名只能与之并用，不能代替它。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令完成：</strong>在项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add sealed-table</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 顶部的那些 <code>mod</code> 行；本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，用 <code>cargo run --release</code> 运行程序，速度会快好几倍。下面是手动完成同样操作的步骤：</p>
+<p><strong>1. 添加 crate。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-snapshot bitcoin2050-primitives unicode-normalization
+</code></pre></div></figure>
+<p><strong>2. 把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/rows.rs">rows.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/primitives/shared/every_processor.rs">every_processor.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/shared/given_files.rs">given_files.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到 <code>src</code> 文件夹。</strong><code>rows.rs</code> 按电子表格软件的写法读取 CSV：引号内的单元格可以含有逗号和多行文本，分隔符也可以是分号。<code>every_processor.rs</code> 把工作分给各个处理器。<code>given_files.rs</code> 只打开普通文件，别的一概不开。<code>new_file.rs</code> 等文件写完整后才给它正式的名字，而且从不覆盖已有文件。每行成为一个条目，第一个单元格是它的键：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> entries = entries_of(<span class="code-type">KEY_ON_TOP</span>, &amp;on_top.join(&amp;b'\n'));
+<span class="code-keyword">let</span> parts: <span class="code-type">Vec</span>&lt;&amp;[&amp;<span class="code-type">Row</span>]&gt; = others.chunks(<span class="code-type">ROWS_AT_ONCE</span>).collect();
+<span class="code-keyword">let</span> entries_of_rows = |rows: &amp;&amp;[&amp;<span class="code-type">Row</span>]| -&gt; <span class="code-type">Vec</span>&lt;<span class="code-type">SnapshotCoin</span>&gt; {
+    rows.iter().flat_map(|row| entries_of(<span class="code-type">Sha256</span>::digest(&amp;row.key), &amp;row.text)).collect()
+};
+entries.extend(on_every_processor(&amp;parts, entries_of_rows).into_iter().flatten());
+</code></pre></div></figure>
+<p>文件在验证之前一次性完整读入。如果文件在别人的磁盘上，再读一次得到的可能就不是验证过的那张表了：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> bytes = <span class="code-type">Vec</span>::new();
+open_file(file)?.read_to_end(&amp;<span class="code-keyword">mut</span> bytes)?;
+</code></pre></div></figure>
+<p>在你的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> every_processor;
+<span class="code-keyword">mod</span> given_files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> rows;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::num::<span class="code-type">NonZeroUsize</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> rows::{<span class="code-type">Form</span>, rows_of};
+<span class="code-keyword">use</span> sealed::{open, save};
+</code></pre></div></figure>
+<p><strong>3. 封印你的表格。</strong>Form 说明表格的写法：顶部一行，第一个单元格是键，单元格之间用逗号。<code>Form::default()</code> 同样取顶部一行，并自动识别分隔符：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> form = <span class="code-type">Form</span> { top_count: <span class="code-type">Some</span>(<span class="code-number">1</span>), key_count: <span class="code-type">NonZeroUsize</span>::<span class="code-type">MIN</span>, separator: <span class="code-type">Some</span>(',') };
+<span class="code-keyword">let</span> rows = rows_of(&amp;std::fs::read(<span class="code-string">&quot;members.csv&quot;</span>)?, &amp;form)?;
+<span class="code-keyword">let</span> seal = save(&amp;rows, <span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>))?;
+println!(<span class="code-string">&quot;{seal}&quot;</span>);
+</code></pre></div></figure>
+<p><strong>4. 用这个封印值打开它。</strong>只要有一个单元格改过，表格就会被拒绝：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">for</span> row <span class="code-keyword">in</span> open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>), seal)? {
+    println!(<span class="code-string">&quot;{}&quot;</span>, <span class="code-type">String</span>::from_utf8_lossy(&amp;row.text));
+}
+</code></pre></div></figure>
+<p>记在纸上的封印值用 <code>parse()</code> 读回来。完整程序见 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/main.rs">main.rs</a>。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>
+<p><strong>第一行是列标题</strong>，这里是 <code>card,name,points</code>，它始终留在第一行。如果上面还有一行表头，就写 <code>2</code>；没有列标题的表写 <code>0</code>。这个数字是封印值的一部分，要和封印值一起记下来。如果第一行只有一个单元格，在你写明行数之前，表格会被拒绝。</p>
+</li>
+<li>
+<p><strong>第一个单元格标识一行</strong>：卡号、编号等。两行开头相同就会被拒绝，并指出是哪一行。如果由几个单元格共同标识，像上面那样写明个数。这个数字也是封印值的一部分。</p>
+</li>
+<li>
+<p><strong>多行文本要放在引号内</strong>，电子表格软件就是这样写的。没有引号，谁也说不清第二行文本属于哪一行：两行可以互换备注的后半段，而封印值不变。这样的表会被拒绝，并指出是哪一行：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>notes.csv, line 3: this row has 1 cell, and line 1 has 3: it may be a piece of the row above or below. Put a text of several lines between quotes, and write what separates the cells even where the last ones are empty
+</code></pre></div></figure>
+<p>一行断成两截后，两截的单元格加起来比原来多一个。所以，如果某行缺少末尾空单元格的逗号，只要它的单元格多到不可能是相邻行的一截，就会被接受；有可能是，就会被拒绝。只有一列的表，每行文本就是一行。</p>
+</li>
+<li>
+<p>两个人持有同一张表，封印值就相同，即使其中一人的行序不同，或者用另一种电子表格软件重新保存过：用分号分隔、每段文本都加引号、在 Windows 上保存、短行后面多出逗号、<code>é</code> 的重音符号与字母分开写（有些磁盘和 PDF 会这样），或者带有 Excel 写在表格开头的那个看不见的字符，哪怕因为两个文件首尾相接而出现在中间。所以他们打个电话就能核对，不必把表发给对方。但单元格里写的内容必须一样：<code>3.5</code> 和 <code>3,5</code> 就是两张不同的表。</p>
+</li>
+<li>
+<p><code>open</code> 显示的就是这种统一形式：单元格之间用逗号，上面列为等同的那些差异都不保留。它的封印值与你给出的表相同。如果需要逐字节一致的原件，请把自己的文件也留着。</p>
+</li>
+<li>
+<p><code>sort members.csv | sha256sum</code> 更快，得到的也是 64 个字符。但只要电子表格软件把同一张表重新保存一次，用了分号或引号，这些字符就变了。</p>
+</li>
+<li>
+<p>表格要保存为“CSV UTF-8”。换成其他编码，带重音的字母会得出另一个封印值，所以会被拒绝，并指出是哪一行。</p>
+</li>
+<li>
+<p>表格必须能装进内存，别人给你的文件也一样。文件没有加密：谁拿到都能读。</p>
+</li>
+<li>
+<p>两张表绝不会共用一个文件名：后一张会被拒绝，即使两张同时保存也是如此。如果中途断电，就不会有 <code>april.sealed</code>。留下的文件名为 <code>april.sealed.</code> 加十六个字母和数字再加 <code>.unfinished</code>，没有用处，删掉即可。</p>
+</li>
+<li>
+<p>封印文件以 <code>utxo</code> 开头，内部标明属于测试用的网络 <code>regtest</code>：它采用的是存放币的文件格式，而你的文件里并没有币。</p>
+</li>
+<li>
+<p>绝不要用程序为另一个文件显示的封印值覆盖你保存的那个，否则什么文件都会显得正确。</p>
+</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/snapshot/check-snapshot/"><img src="/zh/cookbook/snapshot/check-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>使用 UTXO 快照前先验证</strong><span>有人给你一份比特币归属清单；只要他给自己多加了一枚币，整份清单在你使用之前就会被拒绝。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/snapshot/receive-snapshot/"><img src="/zh/cookbook/snapshot/receive-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从任何人那里接收 UTXO 快照</strong><span>一个 9 GB 的文件来自朋友或陌生人；它在传输途中就接受检查，如果是假的，磁盘上什么也不会留下。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/snapshot/load-snapshot/"><img src="/zh/cookbook/snapshot/load-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从 UTXO 快照启动，不必从 2009 年开始</strong><span>服务器必须立刻回答一枚币是否还在；9 GB 的文件变成一个文件夹，不必读取其他币就能找到任何一枚。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/snapshot/balances/"><img src="/zh/cookbook/snapshot/balances/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>查询一批地址的余额</strong><span>一家人在自己家里算出十一个旧地址的总额；换作网站，就会知道这些地址属于同一家人。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/zh/crates/snapshot/">bitcoin2050-snapshot crate</a></p></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#make-the-seal-again-without-this-program">不用本程序重新计算封印值</a></li><li><a href="#who-sealed-it-and-when">谁封印的，什么时候</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/" aria-current=true>snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

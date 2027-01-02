@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustで小型無線機器のデータを圧縮・暗号化する | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="ドローン、心臓に貼るパッチ、畑の観測機、アイベックスの首輪。どれも電池は小さく、無線は遅く、一日中伝えることがあります。このページの10のプログラムは、送る前にデータを2分の1から8分の1に、アップデートなら11分の1に縮めます。さらに暗号化して封をし、途中で無線が何を落としても、受信側で元どおりに組み立てます。11番目のdevice-…">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/small-devices/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustで小型無線機器のデータを圧縮・暗号化する | Bitcoin 2050"><meta property="og:description" content="ドローン、心臓に貼るパッチ、畑の観測機、アイベックスの首輪。どれも電池は小さく、無線は遅く、一日中伝えることがあります。このページの10のプログラムは、送る前にデータを2分の1から8分の1に、アップデートなら11分の1に縮めます。さらに暗号化して封をし、途中で無線が何を落としても、受信側で元どおりに組み立てます。11番目のdevice-…"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/small-devices/">
+<meta property="og:image" content="https://bitcoin2050.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rustで小型無線機器のデータを圧縮・暗号化する | Bitcoin 2050"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型デバイスと無線: 送信量を減らし、他人に読ませない", "item": "https://bitcoin2050.org/ja/cookbook/small-devices/"}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rustで小型無線機器のデータを圧縮・暗号化する | Bitcoin 2050", "description": "ドローン、心臓に貼るパッチ、畑の観測機、アイベックスの首輪。どれも電池は小さく、無線は遅く、一日中伝えることがあります。このページの10のプログラムは、送る前にデータを2分の1から8分の1に、アップデートなら11分の1に縮めます。さらに暗号化して封をし、途中で無線が何を落としても、受信側で元どおりに組み立てます。11番目のdevice-…", "url": "https://bitcoin2050.org/ja/cookbook/small-devices/", "inLanguage": "ja", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/small-devices/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/small-devices/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li></ol></nav><h1>小型デバイスと無線: 送信量を減らし、他人に読ませない</h1></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+<p>ドローン、心臓に貼るパッチ、畑の観測機、アイベックスの首輪。どれも電池は小さく、無線は遅く、一日中伝えることがあります。このページの10のプログラムは、送る前にデータを2分の1から8分の1に、アップデートなら11分の1に縮めます。さらに暗号化して封をし、途中で無線が何を落としても、受信側で元どおりに組み立てます。11番目の<code>device-keys</code>は、各デバイスに鍵を渡します。</p>
+<p>10のプログラムは、それぞれ2つの部分に分かれています。<code>device.rs</code>はマイクロコントローラに入れるもので、OSは要りません。もう一方のファイルは、地上局、スマートフォン、サーバー用です。土台になっているのはクレート<a href="https://github.com/bitcoin-2050/zstd"><code>bitcoin2050-zstd</code></a>です。</p>
+<p><strong>速度</strong>: 衛星で報告する船が支払うのは、封をした状態で週21通分です。数値をそのまま送ると60通、protobufでは86通になります。電池にとって大事なのは、無線が動いている時間です。心電図10秒分は、そのまま送るセンサーでは5,000バイトですが、ここでは落ち着いた心臓で1,627バイト、リズムが変動する心臓で1,925バイトです。送信時間はそれぞれ3.1分の1、2.6分の1になります。<a href="/ja/cookbook/small-devices/#how-much-smaller">各プログラムの送信量</a>と<a href="/ja/cookbook/small-devices/#1-see-if-it-fits">チップ上での値</a>をご覧ください。</p>
+<p><strong>量子コンピュータに対して</strong>: 各デバイスは、あなたとの間で32バイトの乱数を共有します。これはケーブルで渡したもので、電波に乗ることはありません。知られている限り、量子コンピュータにできるのは試行を速めることだけで、この乱数を見つけるにも、それで封をしたものを開けるにも、必要な試行回数はやはり多すぎます。</p>
+<ul>
+<li>10のデバイスのうち7つは、これだけで済ませています。鍵のファイルがあなたの手元にある限り、送った内容は閉じたままです。</li>
+<li>ドローン、首輪、アップデートは通信も行い、接続のたびにX25519で新しい鍵を作ります。いつかファイルやデバイスが盗まれた場合、それ以前に記録された通信を守るのはX25519だけで、量子コンピュータなら開けてしまいます。接続の冒頭の短い内容、つまり時刻やバージョン番号は、盗んだ人にすぐ読まれます。</li>
+<li>アップデートの署名にはSHRINCSを使います。その安全性の根拠はSHA-256だけです。知られている限り、量子コンピュータにできるのは試行を速めることだけで、署名の偽造に必要な試行回数はやはり多すぎます。</li>
+</ul>
+<p>プログラムごとの違いは<a href="/ja/cookbook/small-devices/#what-do-you-have">表</a>にあります。患者の生涯にわたって守るものは、手元にある1つのファイルです。</p>
+<ul class="recipe-cards" id="recipes"><li class="recipe-card" id="give-each-device-its-key-and-take-it-back"><a href="/ja/cookbook/small-devices/device-keys/"><img src="/ja/cookbook/small-devices/device-keys/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>デバイスごとに鍵を渡し、取り消す</strong><span>ドローンは1機ごとに自分の鍵を持ち、日曜日に1機が盗まれるとその鍵は忘れられ、残りは月曜日に飛ぶ。</span></a></li><li class="recipe-card" id="fly-more-drones-on-one-radio"><a href="/ja/cookbook/small-devices/drone-telemetry/"><img src="/ja/cookbook/small-devices/drone-telemetry/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>1台の無線で飛ばせるドローンを増やす</strong><span>3機でいっぱいだった無線で8機のドローンが話し、他人からの命令は拒否される。</span></a></li><li class="recipe-card" id="send-an-hour-of-readings-in-one-lora-message"><a href="/ja/cookbook/small-devices/field-station/"><img src="/ja/cookbook/small-devices/field-station/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>1時間分の測定値をLoRaメッセージ1件で送る</strong><span>果樹園の観測局が1時間分の測定値を無線メッセージ1件で送り、農場が停電している間は保存しておく。</span></a></li><li class="recipe-card" id="record-a-heart-for-a-week-and-lose-nothing"><a href="/ja/cookbook/small-devices/heart-patch/"><img src="/ja/cookbook/small-devices/heart-patch/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>心電図を1週間、欠けなく記録する</strong><span>パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。</span></a></li><li class="recipe-card" id="keep-the-last-minutes-before-a-crash"><a href="/ja/cookbook/small-devices/flight-recorder/"><img src="/ja/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>墜落・故障直前の数分間のログを残す</strong><span>ドローンが湖に落ちても、小さなチップには墜落の瞬間までの最後の5分半が残っている。</span></a></li><li class="recipe-card" id="update-a-device-by-radio-with-what-changed"><a href="/ja/cookbook/small-devices/firmware-update/"><img src="/ja/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>無線でファームウェアを差分更新（OTA）</strong><span>修正版が11分の1の大きさになって無線で3,000台のセンサーに届き、他人のプログラムは決して起動しない。</span></a></li><li class="recipe-card" id="report-from-the-sea-and-pay-for-three-times-fewer-messages"><a href="/ja/cookbook/small-devices/ship-report/"><img src="/ja/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>海上から衛星で位置を報告し、通信料を3分の1に</strong><span>船が1週間の位置を60通ではなく21通の衛星メッセージで知らせ、通信を盗み読む海賊には何も分からない。</span></a></li><li class="recipe-card" id="follow-a-wild-animal-and-answer-to-the-rangers-alone"><a href="/ja/cookbook/small-devices/gps-collar/"><img src="/ja/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生動物をGPS首輪で追跡し、レンジャーにだけ応答する</strong><span>アイベックスの首輪が3週間分の足取りをレンジャーに渡し、密猟者の呼びかけには沈黙する。</span></a></li><li class="recipe-card" id="keep-five-months-of-glucose-in-32-kb"><a href="/ja/cookbook/small-devices/glucose-meter/"><img src="/ja/cookbook/small-devices/glucose-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>5か月分の血糖値データを32 KBに保存する</strong><span>数値のままでは8週間で満杯になる小さなリーダーに5か月分の血糖値が入り、医師がすべてを見られる。</span></a></li><li class="recipe-card" id="read-an-electricity-meter-over-a-line-that-is-cut"><a href="/ja/cookbook/small-devices/smart-meter/"><img src="/ja/cookbook/small-devices/smart-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>途切れる回線で電力メーターを検針する</strong><span>村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。</span></a></li><li class="recipe-card" id="send-the-reports-of-a-rescue-team"><a href="/ja/cookbook/small-devices/rescue-messages/"><img src="/ja/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>救助隊の報告を無線で送る</strong><span>救助隊が報告全体を暗号化した無線メッセージ1通で送り、「捜索終了」と言ういたずらは誰にも届かない。</span></a></li></ul></section><section class="article-section"><h2 id="before-you-start">始める前に</h2>
+<p><strong>1つだけ欲しい場合</strong>: <a href="/ja/cookbook/#take-one-home"><code>cookbook take device-keys</code></a>で、すぐに実行できるプロジェクトが自分のフォルダにできます。以下は、このクックブックの中で全部を試すための手順です。</p>
+<p>どれも、模擬センサー、データを落とす無線、盗み聞きする第三者を使って、あなたのコンピュータ上で動きます。基板に触る前に、それぞれの動作を確かめられます。ビルドは一度だけです。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>git clone https://github.com/bitcoin-2050/cookbook
+cd cookbook
+cargo build --release -p cookbook-small-devices
+export PATH=<span class="code-string">&quot;$PWD/target/release:$PATH&quot;</span>
+</code></pre></div></figure>
+<p>ここから先は、<code>drone-telemetry</code>や<code>field-station</code>のように、普通のコマンドと同じく名前で呼び出します。Windowsでは、Gitと一緒にインストールされるGit Bashで入力してください。すべてクックブックのフォルダで実行します。基板に載せるときは、まずそのレシピを開いてください。必要なファイルと、全プログラム共通の<a href="/ja/cookbook/small-devices/#put-one-on-your-board">手順</a>へのリンクがあります。</p>
+<p>プログラムが作る鍵は、自分のアカウントだけが読めます。Windowsでは、鍵はフォルダーの権限を引き継ぎます。<code>C:\Users\&lt;your name&gt;</code>の下に置いてください。ディスクの直下では、そのコンピュータのどのアカウントからも読めてしまいます。</p>
+</section><section class="article-section"><h2 id="what-do-you-have">手元にあるもので選ぶ</h2>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th><th>30年後</th><th>使用クレート</th></tr></thead><tbody>
+<tr><td>ドローンと、他の人も使う無線</td><td><a href="/ja/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td><td>鍵が見つからない限り、閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>畑の観測機と、1時間に1通のメッセージ</td><td><a href="/ja/cookbook/small-devices/field-station/">field-station</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>患者の心臓のセンサーとそのスマートフォン。1拍も失わない</td><td><a href="/ja/cookbook/small-devices/heart-patch/">heart-patch</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>壊れる前に何が起きたかを伝えるべき機械</td><td><a href="/ja/cookbook/small-devices/flight-recorder/">flight-recorder</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>無線でアップデートするデバイス</td><td><a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a></td><td>誰が署名したかを今も証明できる</td><td><code>zstd</code>, <code>shrincs</code></td></tr>
+<tr><td>船やブイと、1通ごとに課金される衛星</td><td><a href="/ja/cookbook/small-devices/ship-report/">ship-report</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>何か月も追跡する野生動物</td><td><a href="/ja/cookbook/small-devices/gps-collar/">gps-collar</a></td><td>鍵が見つからない限り、閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>数か月分の測定値と、32 KBのメモリ</td><td><a href="/ja/cookbook/small-devices/glucose-meter/">glucose-meter</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>バイト単位で課金される回線で検針するメーター</td><td><a href="/ja/cookbook/small-devices/smart-meter/">smart-meter</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>山岳のチームと、無線メッシュ</td><td><a href="/ja/cookbook/small-devices/rescue-messages/">rescue-messages</a></td><td>閉じたまま</td><td><code>zstd</code></td></tr>
+<tr><td>ペアリングするデバイスと、盗まれた1台</td><td><a href="/ja/cookbook/small-devices/device-keys/">device-keys</a></td><td>鍵は今も有効</td><td><code>zstd</code></td></tr>
+<tr><td>遠くから操作するゲート、ポンプ、照明</td><td><a href="/ja/cookbook/together/remote-switch/">remote-switch</a>と<a href="/ja/cookbook/small-devices/#to-command-a-device">命令に必要なもの</a></td><td>閉じたまま</td><td><code>p2p</code>, <code>shrincs</code></td></tr>
+</tbody></table>
+</div>
+<p><strong>30年後</strong>の欄は、今すべてを記録しておき、その時に量子コンピュータを持っている相手を想定しています。「閉じたまま」とは、鍵があなたの手元にある限り、という意味です。3つのデバイスは呼び出しをして応答を受けます。この3つでは、鍵が見つかる前に記録されたものを守るのはX25519だけです。</p>
+<p><strong>医療</strong>: <a href="/ja/cookbook/small-devices/heart-patch/">heart-patch</a>と<a href="/ja/cookbook/small-devices/glucose-meter/">glucose-meter</a>、次に<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a>と<a href="/ja/cookbook/small-devices/device-keys/">device-keys</a>。<a href="/ja/cookbook/small-devices/heart-patch/#for-a-medical-device">本物の医療機器にはほかに何が必要か</a>。<strong>動くもの</strong>: drone-telemetry、flight-recorder、ship-report、gps-collar。<strong>何年も同じ場所にあるもの</strong>: field-station、smart-meter。</p>
+</section><section class="article-section"><h2 id="how-fast">速さ</h2>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>ARM、14コア</th><th>x86-64、8コア</th></tr></thead><tbody>
+<tr><td>封をした1 MBのチップから、ブラックボックスのログ4 MBを読む</td><td>21 ms。opensslとgzipでは15 msだが、改ざんに気づかない</td><td></td></tr>
+</tbody></table>
+</div>
+<p>時間はいずれも5回の中央値です。これらのプログラムは、効果のある所ではすべてのプロセッサを使い、一般的なツールは1つだけ使います。あなたのコンピュータでの値は<code>python3 speed.py small-devices</code>で測れます。必要なものはこのコマンドがビルドします。</p>
+<p>一般的なツールのほうが速いもの：</p>
+<ul>
+<li><strong>封をした1 MBのチップから、ブラックボックスのログ4 MBを読む</strong>: <code>openssl</code>と<code>gzip</code>は、誰かに改ざんされたものでも開き、何も言いません。ここでは、各ページを検証してから開きます。</li>
+</ul>
+</section><section class="article-section"><h2 id="how-much-smaller">どれだけ小さくなるか</h2>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th style="text-align: right">そのまま</th><th style="text-align: right">送信時（封をした状態）</th><th style="text-align: right"></th></tr></thead><tbody>
+<tr><td>リズムが変動する心臓の10秒分</td><td style="text-align: right">5,000バイト</td><td style="text-align: right">1,925</td><td style="text-align: right">2.6×</td></tr>
+<tr><td>ドローンのメッセージ1通（JSON）</td><td style="text-align: right">165バイト</td><td style="text-align: right">70</td><td style="text-align: right">2.4×</td></tr>
+<tr><td>メーターの1か月分（15分ごと）</td><td style="text-align: right">5,760バイト</td><td style="text-align: right">2,312</td><td style="text-align: right">2.5×</td></tr>
+<tr><td>船の1週間分</td><td style="text-align: right">60通</td><td style="text-align: right">21</td><td style="text-align: right">2.9×</td></tr>
+<tr><td>血糖値の1日分</td><td style="text-align: right">576バイト</td><td style="text-align: right">196</td><td style="text-align: right">2.9×</td></tr>
+<tr><td>救助隊員の報告1件</td><td style="text-align: right">538バイト</td><td style="text-align: right">156</td><td style="text-align: right">3.4×</td></tr>
+<tr><td>畑の観測機の1時間分</td><td style="text-align: right">840バイト</td><td style="text-align: right">221</td><td style="text-align: right">3.8×</td></tr>
+<tr><td>チップ上のログ1メガバイト</td><td style="text-align: right">4.3 MB</td><td style="text-align: right">1 MB</td><td style="text-align: right">4.1×</td></tr>
+<tr><td>動物の3週間分</td><td style="text-align: right">65,952バイト</td><td style="text-align: right">8,612</td><td style="text-align: right">7.7×</td></tr>
+<tr><td>291 KBのアップデート（署名付き）</td><td style="text-align: right">290,830バイト</td><td style="text-align: right">26,411</td><td style="text-align: right">11×</td></tr>
+</tbody></table>
+</div>
+<p>途中で失われるものも、丸められるものもありません。数値は、単純なプロトコル（たとえばメーターのもの）での大きさに合わせ、1つ2バイトで数えています。同じ1か月分は<code>gzip -9</code>で3,082バイトになりますが、誰でも読めます。船の1週間分は、報告ごとに1通送るprotobufでは86通です。どれもデモでのバイト数で、実行すれば同じ値を確認できます。チップでの処理時間と電池の消費量は、実機で測っていないため載せていません。</p>
+</section><section class="article-section"><h2 id="who-can-listen-who-can-speak">誰が聞けて、誰が話せるか</h2>
+<p>電波は誰にでも届きます。同じ無線機を30ユーロで買えば、誰でもあなたのドローンの通信を聞けて、自分の庭に着陸しろと命令することもできます。そこで、これらのプログラムはどれも送る内容に封をします。各デモでは第三者が攻撃を試みます。盗み聞きし、メッセージを書き換え、本物を再送し、自分でも偽物を作ります。</p>
+<p>このページで「<em>封をした</em>」メッセージとは、内容が隠され、かつ保護されているものを指します。<a href="/ja/cookbook/snapshot/sealed-table/">表</a>の封は何も隠しません。誰でも作り直せるフィンガープリントです。</p>
+<ul>
+<li><strong>誰にも読めません。</strong> 送るものは暗号化されています。</li>
+<li><strong>誰もデバイスやあなたになりすませません。</strong> 各メッセージには、両端だけが作れる封が付いています。1ビットでも変われば拒否されます。</li>
+<li><strong>誰も同じことを2度言えません。</strong> 各メッセージには番号があります。本物の「帰還せよ」を記録して翌日に再送しても、拒否されます。</li>
+<li><strong>デバイスが他人の手に渡っても、過去は開きません。</strong> 鍵はメッセージとともに先へ進み、デバイスは前の鍵を忘れます。</li>
+<li><strong>どれだけ沈黙が続いても、通信は終わりません。</strong> 無線機が1日山の陰にあっても、観測機の声が何年も届かなくても、次のメッセージは開きます。</li>
+</ul>
+<p>10のプログラムすべてで、これを<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>が担います。使っているのは、ブラウザの鍵マークの通信でも使われるChaCha20-Poly1305（RFC 8439）で、クレート<code>chacha20poly1305</code>のものです。</p>
+<h3 id="pair-a-device-once">デバイスのペアリングは一度だけ</h3>
+<p>両端には同じ32バイトの乱数が必要で、鍵はデバイスごとに別です。<a href="/ja/cookbook/small-devices/device-keys/">device-keys</a>で作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>device-keys new ground-keys drone-1
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ground-keys/drone-1.key: put it in drone-1 by cable, then keep it here
+</code></pre></div></figure>
+<p>ファイルには、この32バイトと、それが元のままかどうかを示す4バイトが入っています。地上局のディスクは、いつか1ビット失うかもしれません。そのときプログラムは、あなたのドローンを他人と取り違えずに、破損を知らせます。デバイスへは、机の上でデバッグコネクタかシリアルポートにケーブルをつないで渡し、決して無線では送らないでください。ファイルは地上局のコンピュータが保管します。これらのプログラムのコードに鍵は入っておらず、あなたの鍵も入れるべきではありません。コードに書いた鍵は、すべてのデバイスとリポジトリに入ってしまいます。</p>
+<p>デバイスは鍵を自分のフラッシュに書き込み、その後で読み出し口を閉じます。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>チップ</th><th>乱数</th><th>フラッシュを保護するもの</th></tr></thead><tbody>
+<tr><td>nRF52840</td><td>ペリフェラル<code>RNG</code></td><td><code>APPROTECT</code>: デバッグポートが一切応答しなくなる</td></tr>
+<tr><td>STM32F405</td><td>ペリフェラル<code>RNG</code></td><td>読み出し保護、レベル1</td></tr>
+<tr><td>ESP32、ESP32-C3、ESP32-C6</td><td><code>esp-hal</code>の<code>Trng</code>（無線をオンにして使う）</td><td>フラッシュ暗号化</td></tr>
+<tr><td>RP2040</td><td><code>embassy-rp</code>の<code>RoscRng</code>（発振器のノイズ）から1キロバイトを取り、SHA-256に通す</td><td>なし: フラッシュが別チップで、盗んだ人に読まれる</td></tr>
+</tbody></table>
+</div>
+<p>これで防げるのは興味本位の人までで、時間をかけられる研究所は防げません。だからこそ、鍵はデバイスごとに別で、先へ進んでいきます。</p>
+<h3 id="the-keys-go-forward">鍵は先へ進む</h3>
+<p>誰かが、あなたのドローンの通信を何か月もすべて記録しているとします。やがてドローンが畑に落ち、その人が見つけて鍵を読み出します。鍵がずっと1つなら、記録したものがすべて開いてしまいます。</p>
+<p>ここでは鍵が変わります。たまにしか話さないデバイスではメッセージ1通ごと、ドローンでは224通ごとです。ビットコインノード間の暗号化接続（BIP 324）と同じように、今の鍵による暗号から次の鍵を取り出し、今の鍵は消去します。ある鍵から前の鍵へは、誰も戻れません。</p>
+<p>受信側はそれを追いかけます。たとえ100万通先でも、100ステップで先のどの鍵にも届きます。鍵の番号は走行距離計のように回ります。16の位置を持つ車輪が8つあり、それぞれが次の位置の鍵を持っています。そのため、長い沈黙の後に来たメッセージも開き、偽のメッセージは、どんな番号が付いていてもわずかな手間で拒否できます。</p>
+<p>畑で何年も待つデバイスは、ペアリングの鍵も消去し、今の鍵だけを残します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 片方向の最初の鍵。返信路がなく、新しい鍵を合意できないデバイス用。デバイスはこの戻り値を保持し、ペアリングの鍵を消去する。</span>
+<span class="code-comment">/// 以後、鍵は先へ進むだけ。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> start(&amp;<span class="code-keyword">self</span>, direction: <span class="code-type">Direction</span>, messages_per_key: u32) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Saved</span>&gt; {
+    <span class="code-type">Saved</span>::new(&amp;derived(&amp;<span class="code-keyword">self</span>.<span class="code-number">0</span>, direction.key_use())?, direction, messages_per_key)
+}
+</code></pre></div></figure>
+<p>送信と同じように受信もできるデバイスは、盗難にもっと強くなれます。ドローンなら飛行の前ごと、首輪ならレンジャーが近づいたときです。両端がそれぞれ32バイトの乱数を取り、X25519（RFC 7748）で計算した値を交換すると、その回の鍵が得られます。ペアリングの鍵をコピーしても、盗み聞きしただけの人には、この鍵は見つかりません。この部分は<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/session.rs">session.rs</a>が担います。チップから乱数が得られなければ、デバイスは起動を拒否します。</p>
+<p><strong>なぜここにML-KEMがないのか。</strong> このクックブックでは、コンピュータ2台の間の通信には、<a href="/ja/cookbook/private-line/private-line/#what-a-quantum-computer-would-see">量子コンピュータの日</a>に備えてML-KEMを加えています。接続ごとに2.3 KB増え、ドローンの無線では0.4秒、首輪ではLoRaメッセージ11通分になります。ここでは、ケーブルで渡した32バイトがすでにその役目を果たしています。弱点はどの鍵とも同じで、鍵が入ったままのデバイスを見つけられることです。</p>
+<h3 id="to-command-a-device">デバイスに命令する</h3>
+<p>命令は測定値より慎重に扱う必要があります。誰かが電波をノイズで埋め、ゲートに届かなかった本物の「開け」を記録し、夜中に流すかもしれません。その命令は一度も届いていないので、番号では防げません。デバイスは、命令が今のものだと確かめる必要があります。その方法を、このページの2つのレシピで示します。</p>
+<ul>
+<li>ゲートやポンプは、<a href="/ja/cookbook/small-devices/gps-collar/">首輪</a>と同じように接続を待ちます。接続のたびに両端で鍵を合意し、その後であなたが命令を送ります。数秒後にデバイスが<code>hang_up</code>で接続を切ると、足止めされていた命令は無価値になります。</li>
+<li><a href="/ja/cookbook/small-devices/drone-telemetry/">ドローン</a>は飛ぶ前に一度だけ呼び出しを行い、その後は各命令に出された時刻が入ります。</li>
+</ul>
+<h3 id="when-the-other-end-starts-again">相手側が再起動したとき</h3>
+<p>スマートフォンはアプリを終了させ、サーバーはアップデートを受けます。デバイスは動き続けるので、相手側は元の位置を見つけなければなりません。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>相手側</th><th>保存するもの（この順に）</th><th>その後の動作</th></tr></thead><tbody>
+<tr><td><a href="/ja/cookbook/small-devices/field-station/">観測機</a>や<a href="/ja/cookbook/small-devices/smart-meter/">メーター</a>のサーバー、<a href="/ja/cookbook/small-devices/heart-patch/">スマートフォン</a></td><td>まずデータベースに測定値、次にその<code>KeptLine</code>を保存し、それから応答を送る。<code>receive_in_database</code>と<code>receive_in_file</code>はこの順に行う</td><td>そのまま続ける。応答のなかったメッセージは再び届き、応答を受ける</td></tr>
+<tr><td>船の<a href="/ja/cookbook/small-devices/ship-report/">陸上事務所</a></td><td>メッセージを1件ずつデータベースに書き、そのあと<code>keep</code></td><td>先へ進み、遅れて届いたメッセージも受け取る</td></tr>
+<tr><td><a href="/ja/cookbook/small-devices/rescue-messages/">指揮所</a></td><td>メッセージを届いた順に1件ずつ</td><td>すべて読み直す</td></tr>
+<tr><td><a href="/ja/cookbook/small-devices/gps-collar/">レンジャー</a>の受信機</td><td>見回りのたびに<code>known</code></td><td>持っていないものを要求する</td></tr>
+<tr><td><a href="/ja/cookbook/small-devices/drone-telemetry/">ドローン</a>の地上局、<a href="/ja/cookbook/small-devices/firmware-update/">アップデート</a>のサーバー</td><td>ペアリング鍵だけ</td><td>待つ。デバイスのほうからまた呼び出してくる</td></tr>
+</tbody></table>
+</div>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>の<code>KeptLine</code>は、デバイスの現在の鍵をペアリング鍵の隣のファイルに書きます。このファイルは停電があっても壊れません。大事なのは順序です。メッセージを二度書いても害はありませんが、書く前に「届いた」と伝えたメッセージは、デバイスが捨ててしまうので失われます。そこで、最初の手順を自分で覚えておかなくて済むようにしてあります。データベースに書く処理をこれらの関数に渡せば、正しいタイミングで呼び出されます。</p>
+<h3 id="when-a-device-is-lost">デバイスを紛失したとき</h3>
+<p>相手側にそのデバイスを忘れさせ、プログラムを起動し直します。その鍵を持つものは、もう何も通りません。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>device-keys forget ground-keys drone-1
+</code></pre></div></figure>
+<p>これでペアリング鍵と、その隣にある現在の鍵が消えます。デバイスが見つかった場合や、鍵をコピーされたかもしれない場合も同じことをして、それからペアリングし直します。<code>new</code>を実行し、ケーブルでつなぎます。名前は同じでも、前のデバイスとの共通点はほかにありません。<code>forget</code>や<code>new</code>が途中で止まった場合も同じで、プログラムが古いデバイスについて書いたものは、新しいデバイスには効きません。</p>
+<h3 id="what-it-costs">必要な容量と時間</h3>
+<p>メッセージごとに番号と封で20バイト、応答には16バイトです。<a href="/ja/cookbook/small-devices/smart-meter/">メーター</a>のように、どこまで届いたかを伝える応答では、さらに7バイト増えます。デバイス側ではメモリが1キロバイト、フラッシュが封に7 KB、セッションにさらに48 KBです。封をする時間は、詰める時間より短く済みます。</p>
+<h3 id="limits">限界</h3>
+<ul>
+<li>盗んだデバイスを持つ人は、現在の鍵で封をした最後の数件のメッセージを開くことができ、あなたがそのデバイスを忘れさせるまで、なりすまして話せます。</li>
+<li>手元の側では、何も閉じられていません。ペアリング鍵のフォルダーがあれば、これらのデバイスについて誰かが初日から記録してきたものをすべて開け、デバイスになりすまして話せます。このコンピュータは、デバイスが伝える内容と同じくらい厳重に守ってください。</li>
+<li>ペアリング鍵をコピーした人は、デバイスになりすまして呼び出したり、新しい飛行で両端の間に割り込んだりできます。疑わしいときは、ペアリングし直してください。</li>
+<li>通信していること、その時刻、メッセージの長さは誰にでも見えます。メーターの伝えることが少なければ、その家は留守です。それが問題になる場合は、レシピに書いてあります。</li>
+<li>封が示すのは、メッセージが両端のどちらかから来たことだけで、どちらかは分かりません。両方が同じ鍵を持つからです。裁判官に対しては何の証明にもなりません。誰が書いたか、その後誰も変えていないかを記録で示す必要があるなら、手元で署名してください：<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>。</li>
+<li>無線は、誰でもノイズで埋めてしまえます。何も聞こえないときにデバイスがどうするかを決めておいてください。ドローンなら10秒後に自分で帰還します。これはオートパイロットの設定です。</li>
+<li>10種類のデバイスは、エミュレーターで再現したnRF52840のプロセッサで動作を確認しました。一部はESP32-C3とRP2040のプロセッサでも確認しています。どれをどこで試したか、どうすればもう一度動かせるかは<a href="/ja/cookbook/small-devices/#run-them-on-emulators">試した内容</a>にあります。実際のボード、実際の無線、電池では、まだどれも動かしていません。何かを飛ばしたり、誰かの健康を預けたりする前に、まず机の上で数日試してください。</li>
+</ul>
+</section><section class="article-section"><h2 id="put-one-on-your-board">ボードに組み込む</h2>
+<p>この手順は10個のレシピに共通です。追加の手順は各レシピに書いてあります。</p>
+<h3 id="1-see-if-it-fits">1. 収まるか確かめる</h3>
+<p>圧縮にはメモリが要ります。次の表は、各プログラムがnRF52840で使う最大量です。単位はKB、Rust 1.100.1でビルドし、最悪の日を想定しています。朝から晩までゲートウェイが止まった観測局、全部が新しいプログラムを受信する機器、何週間も衛星につながらず、その後岸壁に着いた船、毎分測定するリーダー、3か月間誰も回収に来なかった首輪などです。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>レシピ</th><th style="text-align: right">ヒープ</th><th style="text-align: right">スタック</th><th style="text-align: right">フラッシュ</th><th></th><th>レシピ</th><th style="text-align: right">ヒープ</th><th style="text-align: right">スタック</th><th style="text-align: right">フラッシュ</th></tr></thead><tbody>
+<tr><td>ship-report</td><td style="text-align: right">55</td><td style="text-align: right">24</td><td style="text-align: right">344</td><td></td><td>flight-recorder</td><td style="text-align: right">86</td><td style="text-align: right">24</td><td style="text-align: right">346</td></tr>
+<tr><td>firmware-update</td><td style="text-align: right">64</td><td style="text-align: right">26</td><td style="text-align: right">130</td><td></td><td>rescue-messages</td><td style="text-align: right">88</td><td style="text-align: right">43</td><td style="text-align: right">459</td></tr>
+<tr><td>glucose-meter</td><td style="text-align: right">67</td><td style="text-align: right">23</td><td style="text-align: right">417</td><td></td><td>gps-collar</td><td style="text-align: right">88</td><td style="text-align: right">27</td><td style="text-align: right">365</td></tr>
+<tr><td>drone-telemetry</td><td style="text-align: right">74</td><td style="text-align: right">46</td><td style="text-align: right">392</td><td></td><td>smart-meter</td><td style="text-align: right">94</td><td style="text-align: right">23</td><td style="text-align: right">345</td></tr>
+<tr><td>field-station</td><td style="text-align: right">76</td><td style="text-align: right">23</td><td style="text-align: right">344</td><td></td><td>heart-patch</td><td style="text-align: right">94</td><td style="text-align: right">24</td><td style="text-align: right">347</td></tr>
+</tbody></table>
+</div>
+<p>スタックは、表の値より8 KB多く取ってください。辞書を持つ2つ、ドローンと救助用無線機は、ほかの2倍のスタックを使います。このページで扱うほかの2つのチップでは、ヒープは同じで、残りは少し増えます。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>チップ</th><th>レシピ</th><th style="text-align: right">スタック</th><th style="text-align: right">フラッシュ</th></tr></thead><tbody>
+<tr><td>ESP32-C3</td><td>field-station</td><td style="text-align: right">25</td><td style="text-align: right">556</td></tr>
+<tr><td>ESP32-C3</td><td>drone-telemetry</td><td style="text-align: right">52</td><td style="text-align: right">616</td></tr>
+<tr><td>ESP32-C3</td><td>firmware-update</td><td style="text-align: right">25</td><td style="text-align: right">253</td></tr>
+<tr><td>RP2040</td><td>field-station</td><td style="text-align: right">23</td><td style="text-align: right">397</td></tr>
+<tr><td>RP2040</td><td>drone-telemetry</td><td style="text-align: right">53</td><td style="text-align: right">450</td></tr>
+</tbody></table>
+</div>
+<p>次のボードなら容量は足ります。ESP32（メモリ520 KB）、ESP32-C3（400）、RP2040つまりRaspberry Pi Pico（264）、nRF52840（256）、STM32F405（192、うち64は別領域なので、スタックはそこに置きます）。Arduino Unoは2 KBしかないので、<a href="/ja/cookbook/small-devices/#your-firmware-is-in-c-or-for-arduino">ゲートウェイ側で圧縮します</a>。</p>
+<h3 id="2-install-the-tools-on-your-computer">2. パソコンにツールをインストールする</h3>
+<p><a href="https://rustup.rs">rustup.rs</a>からRustを入れます。ESP32では1.100以降が必要です。次に、使うチップ向けのコードを生成するためのターゲットと、プログラムをボードに書き込むツールを入れます。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>チップ</th><th>ターゲット</th><th>書き込みツール</th></tr></thead><tbody>
+<tr><td>nRF52840、STM32F4、ほとんどのCortex-M4</td><td><code>thumbv7em-none-eabihf</code></td><td><code>probe-rs-tools</code></td></tr>
+<tr><td>RP2040</td><td><code>thumbv6m-none-eabi</code></td><td><code>probe-rs-tools</code></td></tr>
+<tr><td>ESP32-C3</td><td><code>riscv32imc-unknown-none-elf</code></td><td><code>espflash</code></td></tr>
+<tr><td>ESP32-C6</td><td><code>riscv32imac-unknown-none-elf</code></td><td><code>espflash</code></td></tr>
+</tbody></table>
+</div>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>rustup target add thumbv7em-none-eabihf
+cargo install probe-rs-tools --locked
+</code></pre></div></figure>
+<p><code>probe-rs</code>はボードのデバッグコネクタから、<code>espflash</code>はUSBコネクタからプログラムを書き込みます。初代ESP32とESP32-S3にはEspressifのコンパイラが必要です。<code>cargo install espup --locked</code>、続いて<code>espup install</code>を実行します。</p>
+<h3 id="3-load-the-example">3. サンプルを書き込む</h3>
+<p>この本には、3つのチップ向けの完全なプロジェクトがあります。<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/nrf52840">boards/nrf52840</a>、<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/esp32c3">boards/esp32c3</a>、<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/rp2040">boards/rp2040</a>です。ボードをつないで、次を実行します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cd small-devices/boards/nrf52840
+cargo run --release --bin field-station
+</code></pre></div></figure>
+<p>これでボードはシリアルポートの先で待機します。パソコンがセンサー、無線、サーバーの役を2日分演じ、パソコン上のもう1台のステーションが、ボードの出力が最後の1バイトまで同じことを検証します。別のターミナルで、システムがこのポートに付けた名前を指定して実行します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station board /dev/ttyACM0
+</code></pre></div></figure>
+<p>最後に次の行が表示されます。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2880 readings went through the board
+76 messages, 220 bytes each, sealed
+a station on the computer says the same, to the last byte
+holes on the server: 0
+</code></pre></div></figure>
+<p>ほかのデバイスも同じです。<code>drone-telemetry board</code>、<code>heart-patch board</code>と実行します。<code>firmware-update</code>には<a href="/ja/cookbook/small-devices/firmware-update/">もう1つ手順</a>が要ります。Macでは、ポートは<code>/dev/tty.usbmodem</code>に数字が続く名前です。Windowsでは<code>COM3</code>で、先に<code>mode COM3 baud=115200 parity=n data=8 stop=1</code>を実行します。Picoのシリアルポートは最初の2本のピンなので、そこにデバッグプローブの線をつなぎます。</p>
+<h3 id="4-make-it-yours">4. 自分用に作り替える</h3>
+<p>本の外では、プロジェクトは1つのフォルダです。<a href="/ja/cookbook/#take-one-home"><code>cookbook</code>コマンド</a>で作れます。nRF52840で動く畑のステーションなら、次のとおりです。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take field-station --board nrf52840 my-device
+cd my-device &amp;&amp; cargo build --release
+</code></pre></div></figure>
+<p>中には、このデバイスのファイルと必要なクレートが入っています。チップによって変わるのは<code>memory.x</code>と<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/boards/nrf52840/src/chip.rs">chip.rs</a>です。メモリの容量、フラッシュ内の鍵の置き場所、シリアルポートのピンが書かれています。使うチップが3つの中にないときは、最も近いものから始め、<code>chip.rs</code>でメーカーのクレートか<a href="https://embassy.dev">Embassy</a>のクレートを使います。</p>
+<p><code>firmware.rs</code>はデバイスのメインループです。センサーと無線の処理はここに書きます。ステーションのループは次のとおりです。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// `keys_start`は、フラッシュ内で鍵用の2セクタが始まる位置。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> run&lt;<span class="code-type">W</span>: <span class="code-type">Wire</span>, <span class="code-type">F</span>: <span class="code-type">NorFlash</span>&gt;(
+    cable: <span class="code-type">Cable</span>&lt;<span class="code-type">W</span>&gt;,
+    flash: &amp;<span class="code-type">RefCell</span>&lt;<span class="code-type">F</span>&gt;,
+    keys_start: u32,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Infallible</span>, <span class="code-type">Stopped</span>&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> computer = <span class="code-type">Computer</span>(cable);
+    <span class="code-keyword">let</span> (key, sectors) = computer.present_key(flash, keys_start, <span class="code-type">MESSAGES_PER_KEY</span>)?;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> station = <span class="code-type">FieldStation</span>::new(<span class="code-type">Sealer</span>::new(key, sectors));
+    <span class="code-keyword">loop</span> {
+        <span class="code-keyword">match</span> computer.asks()? {
+            <span class="code-comment">// 毎分呼ぶ。</span>
+            (<span class="code-type">Kind</span>::<span class="code-type">Measure</span>, content) =&gt; {
+                <span class="code-keyword">for</span> reading <span class="code-keyword">in</span> numbers::from_bytes(&amp;content).unwrap_or_default() {
+                    station.add(reading);
+                }
+            }
+            <span class="code-comment">// 1時間ごと。</span>
+            _ =&gt; station.send_waiting(<span class="code-type">LARGEST_MESSAGE_BYTES</span>, |message| {
+                computer.exchange(message).unwrap_or_default()
+            })?,
+        }
+        computer.done(b<span class="code-string">&quot;&quot;</span>)?;
+    }
+}
+</code></pre></div></figure>
+<ul>
+<li><code>computer.asks()</code>は、測定値が届くか1時間が終わるまで待ちます。ここを自分のセンサーと時計に置き換えます。</li>
+<li><code>computer.exchange(message)</code>は、メッセージを無線に渡し、受信したものを返します。ここを自分の無線のドライバに置き換えます。</li>
+<li><code>computer.present_key</code>はそのまま残します。初回は、シリアルポートからペアリング鍵が届くのを待ちます。</li>
+</ul>
+<h3 id="5-what-the-flash-keeps">5. フラッシュに残るもの</h3>
+<p>デバイスは次に使う鍵を、16個につき1回、必ず先回りして自分のフラッシュに書きます。そのため、電源が切れても、番号が同じメッセージは生じません。これを行うのが<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_sectors.rs">key_sectors.rs</a>で、4 KBのセクタを2つ使います。新しい記録は前回の記録の後ろに、末尾にチェック値を付けて書き、その後で初めて前回の記録を消します。鍵224個でセクタが一杯になると、次はもう一方のセクタに書きます。だから、いつ電源が切れても、前の鍵か新しい鍵のどちらかが完全な形で残ります。nRF52840のセクタは10,000回の消去に耐えます。1時間に1メッセージなら5世紀、10秒ごとに鍵が変わるパッチなら1年半です。その後は摩耗します。書いた内容を読み出せない場所は飛ばして次を使い、セクタ全体が摩耗すると、もう一方だけで続けます。そこからは現在の鍵が入ったままのセクタを消去するので、その0.1秒の間に電源が切れると鍵を失います。そのときはペアリングし直すか、そうなる前にデバイスを交換してください。</p>
+<p>クレートがフラッシュに<code>embedded-storage</code>の<code>NorFlash</code>トレイトを実装していて、書き込み済みの場所にゼロを上書きできるチップなら、どれでも動きます。nRF52、RP2040、ESP32、STM32F4がそうです。STM32H7とSTM32L5は、同じ場所に1回しか書けません。その場合は、FRAMなど別のメモリに鍵を保管します。</p>
+<p>ボードをペアリングし直すときは、先に<code>probe-rs erase --chip nRF52840_xxAA --allow-erase-all</code>か<code>espflash erase-flash</code>でフラッシュを消去します。その後は必ず、<code>device-keys forget</code>と<code>new</code>で別の鍵を与えてください。同じ鍵のままだと番号がまたゼロから始まり、同じ番号のメッセージが2つあると、両方とも解読されてしまいます。</p>
+<p>プログラムは異常終了しても自動で再起動し、鍵の続きから動きます。メモリで待っていたデータは失われます。大事なデータは、<a href="/ja/cookbook/small-devices/flight-recorder/">ブラックボックス</a>や<a href="/ja/cookbook/small-devices/heart-patch/">パッチ</a>のようにフラッシュに書いてください。</p>
+<p>Embassy、FreeRTOSなど、タスクのあるシステムでは、圧縮を行うタスクに、表の値に8 KBを足したスタックを割り当てます。</p>
+<h3 id="run-them-on-emulators">エミュレータで動かす</h3>
+<p>ボードがまだなくても、1つのコマンドで、これらのチップのプロセッサ上ですべてを動かせます。通信相手はパソコン上で動きます。必要なのは<a href="https://renode.io">Renode</a>、<a href="https://github.com/espressif/qemu/releases">Espressif版QEMU</a>、<code>cargo install espflash --locked</code>、<a href="https://nodejs.org">Node</a>です。名前が違うときは、変数<code>RENODE</code>、<code>QEMU_RISCV32</code>、<code>ESPFLASH</code>、<code>NODE</code>で場所を指定します。Rustには各チップのターゲットが必要で、ESP32-C3ではバージョン1.100が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>rustup target add thumbv7em-none-eabihf thumbv6m-none-eabi riscv32imc-unknown-none-elf
+emulated-boards
+emulated-boards esp32c3 rp2040
+</code></pre></div></figure>
+<div class="table-scroll book-table"><table><thead><tr><th>チップ</th><th>エミュレータ</th><th>試した内容</th></tr></thead><tbody>
+<tr><td>nRF52840</td><td>Renode 1.17.1</td><td>10種のデバイス（鍵はフラッシュに保存）</td></tr>
+<tr><td>nRF52840 3台</td><td>Renode 1.17.1</td><td>ドローンと地上局、次に救助用無線機2台。チップの無線で通信し、同じ無線機を持つ部外者がいて、20個に1個のパケットが失われる条件</td></tr>
+<tr><td>nRF52840</td><td>Renode 1.17.1</td><td>ステーション。電源を200回切り、その半分はフラッシュの書き込みか消去の最中</td></tr>
+<tr><td>ESP32-C3</td><td>Espressif版QEMU 9.2</td><td>ステーション、ドローン、更新。ボードが自分のプログラムの次のバージョンを受け取り、それで起動する</td></tr>
+<tr><td>RP2040</td><td>rp2040js 1.4.4</td><td>ステーションとドローン</td></tr>
+</tbody></table>
+</div>
+<p>これらのエミュレータにない部分は、本のファイルが代役を務めます。nRF52840のフラッシュコントローラ、シリアルポート、EEPROM（<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/nrf52840/renode">renode</a>）と、RP2040のROMとノイズ（<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/boards/rp2040/emulator/board.js">board.js</a>）です。実際の速度、消費電流、本物のアンテナのことは、エミュレータではわかりません。STM32F405とESP32-C6では実行しておらず、<code>device.rs</code>がコンパイルできることだけを確かめました。パソコン側のシリアルポートはUnix系システムで試し、Windowsでは試していません。</p>
+<h3 id="the-other-end">相手側</h3>
+<p><code>station.rs</code>、<code>phone.rs</code>、<code>server.rs</code>、<code>office.rs</code>は、パソコン、Raspberry Pi、スマートフォンのいずれかで、フル機能のクレートを使って動きます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>ドローン、首輪、更新には<code>session.rs</code>のセッションがあり、さらに3つのクレートが必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add curve25519-dalek@5.1 --features zeroize
+cargo add hkdf@0.13 sha2@0.11
+</code></pre></div></figure>
+<p>レシピが挙げるファイルを、<code>sealed.rs</code>と一緒に<code>src</code>フォルダにコピーし、<code>main.rs</code>の先頭で宣言します。<code>mod station;</code>、<code>mod device;</code>、<code>mod sealed;</code>、<code>mod numbers;</code>、セッションがあれば<code>mod session;</code>、そしてこれらのファイルに必要な<code>extern crate alloc;</code>です。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>は、フォルダからペアリング鍵を読み、デバイスの現在の鍵をファイルに保存します。何をいつ書くかは、<a href="/ja/cookbook/small-devices/#when-the-other-end-starts-again">相手側が再起動したとき</a>にあります。</p>
+<p>サーバーがPython、アプリがKotlinでも、ChaCha20-Poly1305とzstdのライブラリはどの言語にもあります。<a href="/ja/cookbook/small-devices/field-station/">畑のステーション</a>には250行のPython版サーバーもあるので、そこから始めてください。</p>
+<h3 id="your-firmware-is-in-c-or-for-arduino">ファームウェアがCやArduinoの場合</h3>
+<p>ファームウェアはそのままにして、ボードから生の測定値を有線でRaspberry Piなどのゲートウェイに送ります。<code>device.rs</code>はOSの機能を何も使わないので、同じものがそこで動き、ゲートウェイがメッセージを圧縮し、封をして、遠くへ送ります。メモリが2 KBのArduino Unoでは、これが唯一の方法です。ボードとゲートウェイの間を無線にすると、その内容は封をされていません。有線か、ペアリング済みのBluetooth接続に限ってください。</p>
+<p>ボード自身で圧縮する必要があるなら、RustのライブラリをCから呼び出せます。<code>staticlib</code>型のプロジェクトに<code>extern "C"</code>の関数を2つ、測定値を受け取るものとメッセージを返すものを用意します。言語をまたぐこうした入口には<code>unsafe</code>コードが必要ですが、この本では使っていません。書き方は<a href="https://docs.rust-embedded.org/book/interoperability/rust-with-c.html">Embedded Rust Book</a>にあります。</p>
+</section><section class="article-section"><h2 id="what-makes-them-small">メッセージが小さくなる仕組み</h2>
+<p>ここでは、何も失われず、丸めもありません。すべては3つの工夫によるもので、10個のプログラムに共通です。</p>
+<p><strong>変化だけを送る。</strong> 気温21.4、21.4、21.5度は、整数の列214、214、215になり、変化で表すと214、0、1です。小さな数は4バイトではなく1バイトで済み、互いに似ています。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>がこれを1列ずつ行います。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 1列ずつ、各数値を前の行からの変化で表す。測定値はゆっくり動くので、変化はほとんど1バイトで済み、互いに似る。zstdはそこを</span>
+<span class="code-comment">/// 縮める。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> to_bytes&lt;<span class="code-keyword">const</span> <span class="code-type">COLUMNS</span>: usize&gt;(rows: &amp;[[i32; <span class="code-type">COLUMNS</span>]]) -&gt; <span class="code-type">Vec</span>&lt;u8&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> bytes = <span class="code-type">Vec</span>::with_capacity(<span class="code-number">2</span> * <span class="code-type">COLUMNS</span> * rows.len());
+    <span class="code-keyword">for</span> column <span class="code-keyword">in</span> <span class="code-number">0</span>..<span class="code-type">COLUMNS</span> {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> before = <span class="code-number">0_i32</span>;
+        <span class="code-keyword">for</span> row <span class="code-keyword">in</span> rows {
+            <span class="code-keyword">let</span> change = row[column].wrapping_sub(before);
+            before = row[column];
+            <span class="code-comment">// 0, -1, 1, -2, 2… を 0, 1, 2, 3, 4… にする。小さな変化は、符号によらず小さな数のまま。</span>
+            push(&amp;<span class="code-keyword">mut</span> bytes, ((change &lt;&lt; <span class="code-number">1</span>) ^ (change &gt;&gt; <span class="code-number">31</span>)).cast_unsigned());
+        }
+    }
+    bytes
+}
+</code></pre></div></figure>
+<p><strong>次にzstd、それから封。</strong> zstdは繰り返しを見つけ、よく出るものほど短い符号を割り当てます。ブロック全体を一度に、レベル9で圧縮します。レベル7から10では、10秒分の心拍データの圧縮に使うメモリは69 KB、レベル3では125 KBで、圧縮後のサイズは同じです。順序が大切です。暗号化したデータはノイズのように見え、もう縮みません。</p>
+<p><strong>チップにその余裕がないときは、</strong> zstdを省きます。<code>numbers.rs</code>だけで、10秒分の心拍データは5,000バイトから2,610バイトになります。封で20バイト増えますが、69 KBのメモリは不要で、フラッシュもほとんど使いません。ごくわずかなコストで、道のりの半分まで行けます。</p>
+<p><strong>変わらないものは省く。</strong> zstdのフレームは、必ず同じ4バイト<code>28 B5 2F FD</code>で始まります。デバイスがこれを取り除き、相手側が元に戻します。50バイトのメッセージでは、この差が効きます。フレームのチェックサムも省きます。封のほうが確実だからです。</p>
+</section></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#before-you-start">始める前に</a></li><li><a href="#what-do-you-have">手元にあるもので選ぶ</a></li><li><a href="#how-fast">速さ</a></li><li><a href="#how-much-smaller">どれだけ小さくなるか</a></li><li><a href="#who-can-listen-who-can-speak">誰が聞けて、誰が話せるか</a></li><li><a href="#put-one-on-your-board">ボードに組み込む</a></li><li><a href="#what-makes-them-small">メッセージが小さくなる仕組み</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/" aria-current=true>小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

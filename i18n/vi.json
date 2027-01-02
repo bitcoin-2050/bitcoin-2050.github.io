@@ -1,0 +1,848 @@
+{
+  "LANG_NAME": "Tiếng Việt",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050: một nút Bitcoin nhanh hơn và nhẹ hơn",
+    "HOME": {
+      "TITLE": "Bitcoin 2050: một nút Bitcoin nhanh hơn và nhẹ hơn",
+      "DESCRIPTION": "Bitcoin 2050 là nút Bitcoin viết bằng Rust, nhanh hơn và nhẹ hơn, cho Linux, macOS và Windows: nút đầy đủ chiếm dưới 10 GB đĩa khi đã kiểm tra xong chuỗi."
+    },
+    "SPEED": {
+      "TITLE": "Đồng bộ nút Bitcoin nhanh | Bitcoin 2050",
+      "DESCRIPTION": "Tốc độ của nút Bitcoin 2050 trên mainnet: từ khối đầu tiên đến đỉnh của mạng, bên cạnh một nút khác trên cùng máy chủ, và cách đo."
+    },
+    "PROOFS": {
+      "TITLE": "Tự kiểm tra nút Bitcoin 2050 | Bitcoin 2050",
+      "DESCRIPTION": "Cách kiểm tra rằng nút Bitcoin 2050 tuân theo các quy tắc của Bitcoin: toàn bộ chuỗi, các script, bitcoinfuzz và các kiểm thử, kèm những lệnh cần gõ."
+    },
+    "DISK": {
+      "TITLE": "Nút Bitcoin đầy đủ dưới 10 GB | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 giữ nút Bitcoin đầy đủ dưới 10 GB đĩa khi đã kiểm tra xong chuỗi: tệp coin nhỏ, mặc định cắt tỉa, hoặc giữ toàn bộ chuỗi."
+    },
+    "MINERS": {
+      "TITLE": "Nút Bitcoin cho thợ đào | Bitcoin 2050",
+      "DESCRIPTION": "Một nút Bitcoin cho thợ đào: getblocktemplate và submitblock đúng như phần mềm đào mong đợi, pool Stratum V1, Stratum V2 và thông báo ZMQ."
+    },
+    "WALLET": {
+      "TITLE": "Ví Bitcoin tích hợp trong nút | Bitcoin 2050",
+      "DESCRIPTION": "Nút Bitcoin 2050 có ví của riêng nó: các descriptor chuẩn, bốn loại địa chỉ chuẩn, ví phần cứng, tăng phí sau khi đã gửi giao dịch, và PSBT."
+    },
+    "QUANTUM": {
+      "TITLE": "Địa chỉ Bitcoin hậu lượng tử | Bitcoin 2050",
+      "DESCRIPTION": "Địa chỉ hậu lượng tử do Waystone đề xuất cho Bitcoin (BIP-360, BIP-363): Schnorr trên P-521 và SHRINCS của chúng tôi, bằng C và Rust, giấy phép MIT."
+    },
+    "OPEN": {
+      "TITLE": "Mã nguồn của nút Bitcoin 2050, viết bằng Rust",
+      "DESCRIPTION": "Mã của nút Bitcoin 2050, viết bằng Rust từ các đặc tả, có trên GitHub theo giấy phép AGPL-3.0. Mỗi thay đổi đi kèm năm nhóm kiểm thử."
+    },
+    "ROADMAP": {
+      "TITLE": "Lộ trình của nút Bitcoin 2050",
+      "DESCRIPTION": "Lộ trình của nút Bitcoin 2050: mọi bước đã đạt, từ các quy tắc của Bitcoin đến phiên bản 1.0.1, được khuyên dùng cho môi trường thực tế, và các bước tiếp theo."
+    },
+    "DOWNLOAD": {
+      "TITLE": "Tải nút Bitcoin 2050",
+      "DESCRIPTION": "Tải nút Bitcoin 2050 cho Linux, macOS, Windows hoặc Docker: các chương trình, yêu cầu, cách khởi động, cài đặt, Tor, và nơi nút lưu dữ liệu."
+    }
+  },
+  "HEADER": {
+    "SKIP": "Chuyển đến nội dung",
+    "HOME": "Bitcoin 2050, trang chủ",
+    "LANGUAGE": "Ngôn ngữ",
+    "MENU": "Menu"
+  },
+  "NAV": {
+    "HOME": "Trang chủ",
+    "SPEED": "Tốc độ",
+    "PROOFS": "Bằng chứng",
+    "DISK": "Ổ đĩa",
+    "MINERS": "Đào",
+    "WALLET": "Ví",
+    "QUANTUM": "Hậu lượng tử",
+    "OPEN": "Mã nguồn",
+    "CRATES": "Crate Rust",
+    "COOKBOOK": "Cookbook",
+    "GLOSSARY": "Thuật ngữ",
+    "ROADMAP": "Lộ trình",
+    "DOWNLOAD": "Tải về"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "Tải về",
+    "SEE_SPEED": "Xem tốc độ",
+    "GITHUB": "Bitcoin 2050 trên GitHub",
+    "DOWNLOAD_PAGE": "Đến trang tải về",
+    "SEE_DISK": "Xem dung lượng đĩa cần dùng",
+    "SEE_ROADMAP": "Xem lộ trình",
+    "SEE_CODE": "Xem cách nó được làm ra",
+    "FOLLOW_GITHUB": "Theo dõi dự án trên GitHub"
+  },
+  "HOME": {
+    "PILL": "Viết bằng Rust",
+    "TITLE": "Một nút Bitcoin nhanh hơn và nhẹ hơn.",
+    "SUB": "Nó tự kiểm tra mọi khối. Nó tới đỉnh của mainnet sớm hơn, và một nút đầy đủ chiếm dưới 10 GB đĩa khi đã kiểm tra xong chuỗi. Nó chạy trên Linux, macOS và Windows.",
+    "PROOFS_TITLE": "Cùng quy tắc, cùng tập coin",
+    "SPEEDS_TITLE": "Nhanh hơn và nhẹ hơn",
+    "PROOFS_LINK": "Hãy tự kiểm tra",
+    "STATS": {
+      "MAINNET": "nhanh hơn từ khối đầu tiên đến đỉnh của mạng",
+      "SNAPSHOT": "nhanh hơn khi nạp ảnh chụp mainnet",
+      "DISK": "một nút Bitcoin đầy đủ trên mainnet",
+      "UTXO": "trạng thái UTXO nhỏ hơn trên mainnet",
+      "VERSUS": "{{ours}} so với {{theirs}}",
+      "DISK_DETAIL": "mặc định cắt tỉa, khi đã kiểm tra xong chuỗi"
+    },
+    "COMPARE_LINK": "Mọi so sánh, từng phép đo một",
+    "TOPICS_TITLE": "Tìm hiểu thêm",
+    "TERMINAL_LABEL": "Nút được khởi động bằng một lệnh, và các dòng trong nhật ký của nó, từ khối đầu tiên đến khối cuối"
+  },
+  "SPEED": {
+    "TITLE": "Một nút Bitcoin đồng bộ nhanh hơn",
+    "TEXT": "Từ khối đầu tiên, Bitcoin 2050 nhận toàn bộ chuỗi, kiểm tra chuỗi, và tới đỉnh của mạng sớm hơn.",
+    "CARD": "Từ khối đầu tiên đến đỉnh của mạng, sớm hơn.",
+    "TABLE": {
+      "TITLE": "So sánh, từng phép đo một",
+      "TEXT": "Bitcoin 2050 bên cạnh Bitcoin Core 32.1, mỗi dòng một phép đo. Dấu ≈ chỉ một con số ước tính.",
+      "MEASURE": "Phép đo",
+      "RESULT": "Kết quả",
+      "FASTER": "nhanh hơn {{value}}",
+      "SMALLER": "nhỏ hơn {{value}}",
+      "SMALLER_ONLY": "nhỏ hơn"
+    },
+    "FIRST_TITLE": "Từ khối đầu tiên, trên ba máy chủ",
+    "FIRST_TEXT": "Khi không có ảnh chụp, nút nhận và kiểm tra toàn bộ chuỗi.",
+    "WHY": {
+      "TITLE": "Công việc của một nút mới",
+      "P1": "Một nút mới tìm các nút khác, nhận chuỗi, khoảng 800 GB, và kiểm tra mọi khối kể từ khối đầu tiên. Thời gian nhận chuỗi tùy vào kết nối của bạn, và đây thường là phần lâu nhất. Thời gian còn lại dành cho việc kiểm tra chữ ký và tìm coin mà mỗi khoản thanh toán tiêu.",
+      "P2": "Theo mặc định, nút bỏ qua một việc: chạy script của các khối cũ, nằm dưới một khối mà chương trình chỉ định và có lịch sử đã biết là hợp lệ. Đặt assumevalid thành số không thì nút chạy tất cả, và mất nhiều thời gian hơn."
+    },
+    "SNAPSHOT": {
+      "TITLE": "Khởi động từ một ảnh chụp",
+      "P1": "Ảnh chụp là một tệp chứa mọi coin tồn tại ở một khối. Chương trình biết giá trị băm của vài ảnh chụp, mỗi ảnh ở một khối nhất định. Nút đọc tệp, tính giá trị băm của nó, và từ chối tệp nếu có dù chỉ một coin sai khác, nên tệp có thể đến từ bất kỳ nguồn nào.",
+      "P2": "Sau đó nút đi theo mạng, và kiểm tra các khối cũ hơn ở chế độ nền, từ khối đầu tiên trở đi. Khi xong, nó đã tự mình tính ra đúng những coin ấy."
+    },
+    "SAVED": {
+      "TITLE": "Nguồn gốc của tốc độ",
+      "CORES_TITLE": "Kiểm tra song song",
+      "CORES_TEXT": "Các khối được kiểm tra song song. Chỉ có coin phải chờ đến lượt, vì một khối tiêu những gì khối trước tạo ra.",
+      "AHEAD_TITLE": "Đọc trước",
+      "AHEAD_TEXT": "Nút biết các khối kế tiếp trước khi cần đến. Nó lấy coin của chúng trong khi đang xử lý khối hiện tại.",
+      "WRITES_TITLE": "Ít lần ghi hơn",
+      "WRITES_TEXT": "Phần lớn coin bị tiêu không lâu sau khi sinh ra. Trong lúc chờ, chúng ở trong bộ nhớ, và nhiều đồng không bao giờ xuống tới đĩa.",
+      "SCRIPTS_TITLE": "Kiểm tra trực tiếp các khoản thông thường",
+      "SCRIPTS_TEXT": "Gần như mọi khoản thanh toán có một trong vài dạng. Những dạng đó được kiểm tra trực tiếp, phần còn lại đi qua trình thông dịch."
+    },
+    "MEASURED": {
+      "TITLE": "Cách đo",
+      "MACHINE": "Thời gian được tính từ lúc khởi động chương trình đến khối cuối của mạng, đi từ khối đầu tiên và không dùng ảnh chụp. Cả hai nút chạy trên cùng một máy chủ Linux, có {{cores}} lõi x86-64 và {{memory}} bộ nhớ, lần lượt từng nút một, từ {{first_day}} đến {{last_day}}. Mỗi nút tự tìm các peer của mình.",
+      "PRUNING": "Cả hai nút giữ {{kept_blocks}} khối. Đây là cài đặt mặc định của chúng tôi. Nút kia mặc định giữ toàn bộ chuỗi, và việc giữ ít hơn khiến nó ghi xuống đĩa nhiều hơn. Khi không có cài đặt này, hoặc trên một đĩa rất nhanh, chênh lệch có thể nhỏ hơn: chúng tôi chưa đo điều đó.",
+      "SCRIPTS": "Cả hai nút coi script của các khối trước khối {{assumed_height}} là hợp lệ, đúng như mặc định của mỗi nút. Mọi thứ khác đều được kiểm tra từ khối đầu tiên.",
+      "ONE_RUN": "Mỗi bên chạy một lần.",
+      "RUNS": "Số lần chạy: {{ours_runs}} của nút chúng tôi, {{core_runs}} của nút kia. Thời gian được ghi là thời gian nằm ở giữa.",
+      "OTHERS": "Việc nạp ảnh chụp được đo riêng, lần lượt từng chương trình một. Các con số thay đổi theo máy: đĩa, số lõi, bộ nhớ và kết nối của máy."
+    }
+  },
+  "PROOFS": {
+    "TITLE": "Hãy tự kiểm tra nút Bitcoin của chúng tôi",
+    "TEXT": "Bốn bằng chứng rằng nó tuân theo cùng quy tắc với phần còn lại của mạng, và cách tự làm lại trên máy của bạn.",
+    "CHAIN": {
+      "HEADLINE": "{{blocks}}",
+      "LABEL": "khối mainnet đã kiểm tra, gồm cả từng chữ ký",
+      "SUMMARY": "rồi cùng tập coin với Bitcoin Core 32.1",
+      "TITLE": "Toàn bộ chuỗi, từng chữ ký",
+      "SHORTCUT": "Theo mặc định, một nút bỏ qua script của các khối cũ. Chúng tôi chạy nút của mình mà không đi đường tắt đó. Từ khối đầu tiên đến khối {{blocks}}, nó kiểm tra từng script và từng chữ ký, và chấp nhận cùng một chuỗi với mạng.",
+      "COINS": "Ở khối đó, nó giữ {{coins}} coin. Bitcoin Core 32.1 cho cùng giá trị băm với tập coin của nó. Bitcoin Core đã khởi đầu từ ảnh chụp ở khối {{snapshot}} và kiểm tra các khối sau đó.",
+      "RUN": "chạy mọi script từ khối đầu tiên, và giữ giá trị băm của các coin ở mỗi khối",
+      "ASK": "khi chuỗi đã kiểm tra xong, hỏi giá trị băm ở khối {{blocks}}",
+      "ANSWER": "câu trả lời có giá trị băm này",
+      "OTHERS": "Hãy hỏi cùng câu đó với bất kỳ nút nào khác có giữ chỉ mục này (coinstatsindex). Giá trị băm giống nhau, ở khối này và ở mọi khối khác. Kiểm tra từng chữ ký lâu hơn nhiều so với một lần khởi động thông thường."
+    },
+    "SCRIPTS": {
+      "HEADLINE": "{{spends}}",
+      "LABEL": "lần tiêu sinh ngẫu nhiên, lần nào cũng cùng phán quyết với thư viện của Bitcoin Core",
+      "SUMMARY": "và các trường hợp trong bộ kiểm thử của nó",
+      "TITLE": "Cùng phán quyết cho từng lần tiêu",
+      "BESIDE": "Một chương trình đặt thư viện script của chúng tôi cạnh thư viện của Bitcoin Core, viết bằng C++. Cả hai cùng xét {{spends}} lần tiêu sinh ngẫu nhiên, nguyên vẹn hoặc bị làm hỏng, rồi đến các trường hợp đi kèm thư viện của Bitcoin Core. Chỉ một khác biệt là chương trình dừng và báo lỗi.",
+      "GET": "mã nguồn",
+      "COMPARE": "so sánh hai thư viện",
+      "DRAW": "sinh những lần tiêu khác, và nhiều hơn",
+      "NEEDS": "Bạn cần Rust, một trình biên dịch C++, CMake và các tệp header của Boost."
+    },
+    "FUZZING": {
+      "HEADLINE": "{{amount}} tỷ",
+      "LABEL": "đầu vào từ bitcoinfuzz, so sánh với Bitcoin Core và các thư viện khác",
+      "SUMMARY": "script, khối, khóa, PSBT",
+      "TITLE": "bitcoinfuzz",
+      "PROJECT": "bitcoinfuzz là một dự án công khai. Nó đưa cùng một đầu vào cho nhiều thư viện Bitcoin, và dừng lại khi hai câu trả lời khác nhau. Trong đó, các thư viện của chúng tôi đã nhận {{inputs}} đầu vào: script, giao dịch, khối, địa chỉ, khóa, descriptor và PSBT.",
+      "OTHERS": "Các thư viện còn lại là thư viện của Bitcoin Core, rust-bitcoin, rust-miniscript, rust-psbt, btcd, libbitcoin và libwally.",
+      "MODULE": "Mô-đun của chúng tôi đã được đề xuất với dự án, trước hết cho phần script:"
+    },
+    "TESTS": {
+      "HEADLINE": "{{tests}}+",
+      "LABEL": "kiểm thử đạt trên mỗi hệ điều hành, với phiên bản {{version}} của nút",
+      "SUMMARY": "Linux, macOS và Windows",
+      "TITLE": "Kiểm thử của nút",
+      "COUNT": "Với phiên bản {{version}}, {{linux}} kiểm thử đạt trên Linux, {{macos}} trên macOS và {{windows}} trên Windows. GitHub chạy chúng sau mỗi thay đổi, và cho mọi người xem kết quả.",
+      "GET": "mã nguồn",
+      "FILES": "trên macOS và Linux, cho phép các bài kiểm thử mở đủ tệp",
+      "RUN": "chạy mọi kiểm thử",
+      "ONLINE": "Kết quả trên GitHub:"
+    }
+  },
+  "DISK": {
+    "TITLE": "Một nút Bitcoin đầy đủ dưới 10 GB",
+    "TEXT": "Khi đã kiểm tra xong chuỗi, trạng thái UTXO gọn, bảng script dùng chung và việc cắt tỉa mặc định giữ cho nút nhỏ. Đặt prune thành số không ở lần khởi động đầu tiên thì nút giữ toàn bộ chuỗi.",
+    "CARD": "Một nút đầy đủ dưới 10 GB, khi đã kiểm tra xong chuỗi.",
+    "FIGURES_TITLE": "Đo trên đĩa",
+    "KEEPS": {
+      "TITLE": "Bên trong thư mục dữ liệu",
+      "P1": "Mọi thứ nằm trong một thư mục, gọi là thư mục dữ liệu, gồm có:",
+      "COINS_TITLE": "Các coin",
+      "COINS_TEXT": "Mọi coin đang tồn tại mà chưa ai tiêu. Nút cần chúng để kiểm tra một khoản thanh toán mới, và chúng chiếm phần lớn nhất.",
+      "BLOCKS_TITLE": "Các khối gần đây",
+      "BLOCKS_TEXT": "Chúng phục vụ những nút chậm hơn một chút, và phục vụ nút của bạn khi các khối cuối của chuỗi bị thay.",
+      "UNDO_TITLE": "Dữ liệu hoàn tác",
+      "UNDO_TEXT": "Khi hai thợ đào tìm ra khối cùng lúc, một trong hai khối bị bỏ, và nút phải hoàn tác khối đó.",
+      "WALLETS_TITLE": "Ví của bạn",
+      "WALLETS_TEXT": "Chúng nhỏ. Hãy sao chép chúng, vì mọi thứ khác đều tải lại được."
+    },
+    "PRUNING": {
+      "TITLE": "Cắt tỉa",
+      "P1": "Để kiểm tra một khối mới, nút chỉ cần các coin đang tồn tại hôm nay. Nó kiểm tra từng khối, cập nhật danh sách coin, rồi về sau xóa khối. Nút đã cắt tỉa kiểm tra kỹ như mọi nút đầy đủ khác.",
+      "P2": "Nút đã cắt tỉa không còn các khối cũ, nhưng có thể xin một khối từ nút khác, bằng getblockfrompeer hoặc cài đặt fetcholdblocks, và nó kiểm tra xem có đúng khối đó không. Với cài đặt addressindex, bật từ lần khởi động đầu tiên, nút còn tìm được mọi khoản thanh toán và lịch sử của mọi địa chỉ. Muốn giữ lại mọi khối, nút phải tải lại chuỗi."
+    },
+    "CHOOSE": {
+      "TITLE": "Chọn giữ bao nhiêu",
+      "P1": "Tùy chọn prune quyết định điều này. Với một con số, nút giữ bấy nhiêu MiB khối.",
+      "DEFAULT": "Chỉ các khối gần đây: mặc định.",
+      "MORE": "Thêm vài tuần khối.",
+      "ALL": "Mọi khối kể từ khối đầu tiên.",
+      "INDEX": "Mọi khối, và một chỉ mục để tìm bất kỳ khoản thanh toán nào.",
+      "ADDRESS": "Các khối gần đây, và một chỉ mục của mọi khoản thanh toán và mọi địa chỉ, lớn hơn tất cả phần còn lại."
+    },
+    "SMALL": {
+      "TITLE": "Cách lưu coin",
+      "SCRIPTS_TITLE": "Script rút gọn",
+      "SCRIPTS_TEXT": "Gần như coin nào cũng bị khóa theo một trong vài cách. Chỉ phần thay đổi được ghi lại.",
+      "SHARED_TITLE": "Một bảng dùng chung",
+      "SHARED_TEXT": "Script nào được dùng đi dùng lại thì vào một bảng chung.",
+      "YOUNG_TITLE": "Coin mới nằm trong bộ nhớ",
+      "YOUNG_TEXT": "Nhiều đồng bị tiêu trước khi đến lúc phải ghi xuống đĩa."
+    },
+    "ROOM": {
+      "TITLE": "Chỗ trống cho lần khởi động đầu",
+      "P1": "Lần khởi động đầu cần nhiều chỗ hơn về sau. Khi đi từ khối đầu tiên, nút chiếm nhiều chỗ trên đường đi hơn lúc kết thúc: các con số ở trên cho biết cả hai. Hãy để trống 25 GB.",
+      "P2": "Sau khi khởi động từ một ảnh chụp, nút kiểm tra các khối cũ hơn ở chế độ nền. Trong lúc đó, đĩa chứa hai tập coin: tập hiện tại và tập đang được dựng lại. Tập thứ hai bị xóa khi xong, và bạn có thể xóa tệp ảnh chụp ngay khi nạp xong."
+    }
+  },
+  "MINERS": {
+    "TITLE": "Một nút Bitcoin cho thợ đào",
+    "TEXT": "Những gì phần mềm đào chờ đợi ở một nút: mẫu khối và việc gửi khối, pool Stratum, và thông báo cho mỗi khối mới.",
+    "CARD": "Mẫu khối, pool Stratum, thông báo ZMQ.",
+    "POINTS_TITLE": "Giao diện cho phần mềm đào",
+    "TEMPLATES_TITLE": "getblocktemplate và submitblock",
+    "TEMPLATES_TEXT": "Mẫu khối và việc gửi khối trả lời đúng như phần mềm đào mong đợi.",
+    "STRATUM_TITLE": "Pool Stratum",
+    "STRATUM_TEXT": "Pool Stratum V1 đào qua nút, và các chương trình cung cấp mẫu khối Stratum V2 kết nối với giao diện IPC của nút, trên Linux và macOS.",
+    "ZMQ_TITLE": "Thông báo ZMQ",
+    "ZMQ_TEXT": "Khối và giao dịch mới được thông báo qua ZMQ.",
+    "WAY": {
+      "TITLE": "Từ nút đến các máy",
+      "STEP1": "Nút chọn những khoản thanh toán trả nhiều nhất và dựng một khối quanh chúng.",
+      "STEP2": "Phần mềm pool của bạn nhận khối đó, thêm khoản thưởng cho bạn, rồi chia việc cho các máy.",
+      "STEP3": "Một máy tìm ra con số đúng, và phần mềm gửi khối trở lại.",
+      "STEP4": "Nút kiểm tra khối và báo ngay cho mạng."
+    },
+    "TIME": {
+      "TITLE": "Thời gian giữa hai khối",
+      "P1": "Khi người khác tìm ra một khối, máy của bạn chạy vô ích cho đến khi có việc mới. Một phần độ trễ này đến từ mạng, một phần từ nút đang chuẩn bị khối kế tiếp. Nút của chúng tôi luôn giữ các khoản thanh toán theo thứ tự, khoản trả nhiều nhất đứng trước, nên khi một khối đến thì chỉ còn ít việc phải làm.",
+      "P2": "Với lệnh waitforminingtip, phần mềm của bạn biết có khối mới ngay khi tiêu đề của khối được xác nhận là đúng, kèm mọi thứ cần cho một khối rỗng dựng trên khối đó: các máy có việc trong lúc khối được kiểm tra. Qua socket IPC, nút cũng báo khi phí đã tăng đủ để đáng dựng một khối mới."
+    },
+    "PAYMENTS": {
+      "TITLE": "Chọn các khoản thanh toán",
+      "P1": "Nút lấy những khoản trả nhiều nhất cho phần chỗ chúng chiếm, cùng với các khoản mà chúng phụ thuộc. Khoản trả ít vẫn được đưa vào khi một khoản khác tiêu nó và trả đủ cho cả hai."
+    },
+    "COMMANDS": {
+      "TITLE": "Các lệnh",
+      "P1": "Các lệnh quen thuộc dùng được từ dòng lệnh và từ chương trình của bạn.",
+      "INFO": "Cho biết nút đã đồng bộ đến đâu.",
+      "TEMPLATE": "Xin một khối để làm việc.",
+      "TIP": "Chờ khối kế tiếp để đào tiếp trên đó.",
+      "SOCKET": "Mở socket cho phần mềm đào, trên Linux và macOS.",
+      "NEWS": "Báo mỗi khối mới."
+    },
+    "BEFORE": {
+      "TITLE": "Trước khi đào",
+      "TIP_TITLE": "Chờ đồng bộ xong",
+      "TIP_TEXT": "Khi còn chậm so với mạng, hoặc không có peer nào, nút từ chối giao việc, vì khối dựng trên một khối cũ sẽ bị từ chối.",
+      "ADDRESS_TITLE": "Kiểm tra địa chỉ của bạn",
+      "ADDRESS_TEXT": "Phần mềm của bạn ghi địa chỉ nhận tiền vào khối, và nút không kiểm tra địa chỉ đó. Hãy kiểm tra ngay trong phần mềm của bạn.",
+      "WAIT_TITLE": "Thời hạn trước khi tiêu phần thưởng",
+      "WAIT_TEXT": "Mạng chỉ cho bạn tiêu nó sau khi có thêm một trăm khối."
+    }
+  },
+  "WALLET": {
+    "TITLE": "Một ví Bitcoin tích hợp trong nút",
+    "TEXT": "Nút có ví riêng, viết từ đầu, với những lệnh ví quen thuộc.",
+    "CARD": "Ví riêng, với descriptor chuẩn.",
+    "POINTS_TITLE": "Tính năng của ví",
+    "DESCRIPTORS_TITLE": "Descriptor chuẩn",
+    "DESCRIPTORS_TEXT": "Mỗi ví được làm từ các descriptor đầu ra chuẩn, và ví liệt kê cũng như nhập được chúng.",
+    "ADDRESSES_TITLE": "Các địa chỉ chuẩn",
+    "ADDRESSES_TEXT": "Địa chỉ kiểu cũ, SegWit lồng, SegWit gốc và Taproot, mỗi loại từ descriptor của nó.",
+    "LEGACY_TITLE": "Ví kiểu cũ",
+    "LEGACY_TEXT": "Lệnh migratewallet chuyển một ví kiểu cũ thành ví descriptor, và giữ một bản sao của tệp cũ.",
+    "HARDWARE_TITLE": "Ví phần cứng",
+    "HARDWARE_TEXT": "Các khóa ở lại trong thiết bị. Nút chuẩn bị khoản thanh toán, một chương trình như HWI chuyển nó đi, và bạn chấp nhận trên màn hình của thiết bị.",
+    "FEES_TITLE": "Tăng phí sau khi gửi",
+    "FEES_TEXT": "Trong lúc một khoản thanh toán chờ một khối, lệnh bumpfee thay nó bằng chính khoản đó với phí cao hơn.",
+    "SHARED_TITLE": "Khoản thanh toán do nhiều người ký",
+    "SHARED_TEXT": "Nút tạo, ký và ghép các tệp PSBT, và ví của nó nhận descriptor có nhiều khóa, miniscript hoặc MuSig2.",
+    "FIRST": {
+      "TITLE": "Tạo, nhận, gửi",
+      "P1": "Bốn lệnh là đủ cho việc dùng ví hằng ngày.",
+      "CREATE": "Tạo một ví tên là savings.",
+      "ADDRESS": "Cho một địa chỉ mới: lấy một địa chỉ cho mỗi khoản bạn chờ nhận.",
+      "BALANCE": "Cho biết bạn có bao nhiêu, và bao nhiêu đang trên đường tới.",
+      "SEND": "Trả tiền, với mức phí bạn chọn."
+    },
+    "SAFE": {
+      "TITLE": "Sao lưu và mật khẩu",
+      "COPY_TITLE": "Tạo một bản sao",
+      "COPY_TEXT": "Các khóa nằm trong một tệp trên đĩa của bạn, và không ai trả lại chúng cho bạn được. Hãy giữ một bản sao trên thiết bị khác.",
+      "PASSWORD_TITLE": "Đặt mật khẩu cho ví",
+      "PASSWORD_TEXT": "Khi đó các khóa được mã hóa trên đĩa, và ví chỉ mở trong khoảng thời gian bạn yêu cầu. Nếu bạn quên mật khẩu, coin sẽ mất.",
+      "RECENT_TITLE": "Sao chép thường xuyên trên nút đã cắt tỉa",
+      "RECENT_TEXT": "Ví tìm các khoản thanh toán của nó trong những khối đến sau khi bản sao được tạo. Nếu nút đã xóa một số khối đó, nó từ chối mở bản sao. Theo mặc định, nút chỉ chắc chắn còn các khối của hai ngày gần nhất."
+    },
+    "OWN": {
+      "TITLE": "Riêng tư với nút của chính bạn",
+      "P1": "Chiếc ví dựa vào máy chủ của người khác cho họ biết địa chỉ nào là của bạn, và phải tin câu trả lời của họ. Với nút của chính bạn, số dư đến từ những khối mà nút đã tự kiểm tra, và các địa chỉ của bạn ở lại trên máy của bạn."
+    },
+    "LIMITS": {
+      "TITLE": "Giới hạn",
+      "P1": "Ví không có giao diện đồ họa, và được dùng từ dòng lệnh hoặc từ chương trình của bạn. Nó không mở tệp ví của nút khác: hãy chuyển ví sang bằng migratewallet hoặc một bản xuất. Chúng tôi đã thử ví phần cứng với một chương trình đóng vai thiết bị, nên hãy thử thiết bị của bạn với một số tiền nhỏ trước."
+    }
+  },
+  "QUANTUM": {
+    "BADGE": "Đề xuất, chưa kích hoạt",
+    "TITLE": "Địa chỉ Bitcoin hậu lượng tử, chuẩn bị từ trước",
+    "TEXT": "Tháng Mười Hai năm 2026, một nhóm nhà phát triển Bitcoin đã đặt chữ ký hậu lượng tử làm ưu tiên. Thiết kế của họ, Waystone, đề xuất các đầu ra P2MR (BIP-360). Khóa của chúng có thể là Schnorr trên P-521, một đường cong elliptic lớn hơn, là SHRINCS, một chữ ký hậu lượng tử dựa trên hàm băm (BIP-363, bản nháp), hoặc cả hai. Địa chỉ của thiết kế này sẽ bắt đầu bằng bc1z.",
+    "CARD": "Địa chỉ mới được đề xuất cho Bitcoin, chuẩn bị từ trước.",
+    "PROOFS": {
+      "TITLE": "{{theorems}} định lý, {{lines}} dòng, được Lean và Rocq kiểm tra",
+      "TEXT": "Lean và Rocq là các chương trình kiểm tra chứng minh toán học.",
+      "THEOREMS": "định lý",
+      "SHRINCS_PARTS": "{{lean}} cho bản Rust, {{rocq}} cho bản C",
+      "SHRINCS_CLAIM": "Mã khả chuyển chấp nhận đúng những chữ ký mà BIP-363 chấp nhận.",
+      "CURVE_PARTS": "{{lean}} bằng Lean, {{rocq}} bằng Rocq",
+      "CURVE_CLAIM": "Mã chấp nhận đúng những chữ ký mà bản nháp libp521 chấp nhận.",
+      "SEE": "Xem các chứng minh"
+    },
+    "WARNING": "Các loại địa chỉ này cần một soft fork được cộng đồng Bitcoin chấp nhận. Chúng chưa được kích hoạt trên Bitcoin và không thể dùng hôm nay. Đừng bao giờ gửi tiền đến một địa chỉ được giới thiệu là hậu lượng tử.",
+    "EXAMPLE_LABEL": "Định dạng được đề xuất, chỉ để minh họa. Không dùng được như một địa chỉ thật.",
+    "OURS_TITLE": "Các bản triển khai của chúng tôi",
+    "OURS_TEXT": "Các bản triển khai của riêng chúng tôi, viết từ các đặc tả: Schnorr trên P-521 và SHRINCS, mỗi bản đều có bằng C và bằng Rust. Chúng có trên GitHub cùng với các chứng minh, dành cho cộng đồng, theo giấy phép MIT.",
+    "SOURCES": "Nguồn: đề xuất Waystone (Delving Bitcoin, chủ đề 3789), nghiên cứu P-521 cho Bitcoin (chủ đề 3723), và các bản nháp BIP-360 và BIP-363. Các định dạng vẫn có thể thay đổi.",
+    "WHY": {
+      "TITLE": "Rủi ro từ máy tính lượng tử",
+      "P1": "Chữ ký của Bitcoin dựa trên một đường cong elliptic, và một máy tính lượng tử đủ lớn có thể tính ra khóa riêng từ khóa công khai. Hiện nay chưa có máy nào như thế. Đổi chữ ký của cả một mạng mất nhiều năm, nên công việc bắt đầu ngay bây giờ."
+    },
+    "CONCERNED": {
+      "TITLE": "Những coin gặp rủi ro",
+      "P1": "Rủi ro tùy vào việc khóa công khai có hiện ra trên blockchain hay không.",
+      "SEEN_TITLE": "Khóa đã lộ",
+      "SEEN_TEXT": "Những coin rất cũ trả thẳng cho một khóa công khai, coin Taproot, và mọi địa chỉ đã từng dùng để tiêu.",
+      "HIDDEN_TITLE": "Khóa còn ẩn",
+      "HIDDEN_TEXT": "Các địa chỉ khác chỉ cho thấy giá trị băm của khóa. Khóa lộ ra khi bạn tiêu, trong lúc khoản thanh toán chờ một khối.",
+      "HABIT_TITLE": "Đề phòng",
+      "HABIT_TEXT": "Dùng một địa chỉ mới cho mỗi khoản thanh toán, nhờ thế khóa của bạn còn ẩn cho đến khi bạn tiêu."
+    },
+    "TWO": {
+      "TITLE": "Hai loại khóa",
+      "SHRINCS_TITLE": "SHRINCS",
+      "SHRINCS_TEXT": "Một chữ ký hậu lượng tử làm từ hàm băm. Với các chữ ký ngắn, người ký phải ghi lại những phần nào của khóa đã dùng, và không bao giờ dùng một phần hai lần. Các chữ ký dài hơn không cần ghi như vậy.",
+      "CURVE_TITLE": "P-521",
+      "CURVE_TEXT": "Một đường cong elliptic lớn hơn, với khoảng cách an toàn rộng hơn trước máy tính thông thường. Nó không phải hậu lượng tử, vì một máy tính lượng tử lớn cũng sẽ phá được nó."
+    },
+    "PROVED": {
+      "TITLE": "Chứng minh",
+      "P1": "Việc xác minh một chữ ký đã được chứng minh, và máy kiểm tra chứng minh đó: mã của chúng tôi chấp nhận đúng những chữ ký mà bản nháp chấp nhận. Điều này áp dụng cho Schnorr trên P-521 và cho mã khả chuyển của SHRINCS, gồm cả SHA-256, mỗi bản đều có bằng C và bằng Rust. Việc ký, việc tạo khóa, việc kiểm tra nhiều chữ ký cùng lúc và các phiên bản dùng lệnh đặc biệt của bộ xử lý không có chứng minh như vậy. Chúng được kiểm thử, bằng cách so với các bản tham chiếu và bằng các lỗi cố ý cài vào.",
+      "P2": "Các chứng minh này nói về mã của chúng tôi, và không chứng minh nào nói rằng không ai giả mạo được chữ ký. Các bản nháp vẫn có thể thay đổi, và một phiên bản sau có thể từ chối các khóa và chữ ký của hôm nay."
+    }
+  },
+  "OPEN": {
+    "TITLE": "Mã nguồn nút Bitcoin của chúng tôi",
+    "TEXT": "Mã của nút có trên GitHub, theo giấy phép AGPL-3.0. Mã được viết bằng Rust từ các đặc tả, với năm nhóm kiểm thử.",
+    "CARD": "AGPL-3.0, viết từ các đặc tả.",
+    "POINTS_TITLE": "Giấy phép và phương pháp",
+    "LICENCE_TITLE": "AGPL-3.0 hoặc mới hơn",
+    "LICENCE_TEXT": "Mã của nút theo giấy phép GNU Affero General Public License, phiên bản 3 hoặc bất kỳ phiên bản nào mới hơn.",
+    "WRITTEN_TITLE": "Mã tự viết",
+    "WRITTEN_TEXT": "Mã được viết từ các đặc tả, không sao chép mã của nút nào khác.",
+    "TESTS_TITLE": "Năm nhóm kiểm thử",
+    "TESTS_TEXT": "Mỗi thay đổi đi kèm kiểm thử thuộc năm nhóm: đường đi mong đợi, đường đi bị từ chối, những gì không được thay đổi, thao tác ngược lại và các hệ quả gián tiếp.",
+    "MIT_TITLE": "MIT cho cộng đồng",
+    "MIT_TEXT": "Các thư viện hậu lượng tử cho cộng đồng theo giấy phép MIT, để mọi dự án Bitcoin đều có thể dùng chúng.",
+    "RESULTS_TITLE": "Kết quả kiểm thử",
+    "LIBRARIES": {
+      "TITLE": "Các thư viện",
+      "P1": "Nút được làm từ những thư viện cũng dùng riêng được, để đọc khối, chạy script, lưu coin hoặc nén dữ liệu. Mỗi thư viện có một trang với ví dụ, số đo và giới hạn của nó."
+    },
+    "FAULTS": {
+      "TITLE": "Kiểm thử",
+      "REAL_TITLE": "Lịch sử của mainnet",
+      "REAL_TEXT": "Nút kiểm tra toàn bộ lịch sử của mainnet, từng khối một, và cuối cùng phải ra đúng những coin cần có.",
+      "NONSENSE_TITLE": "Fuzzing",
+      "NONSENSE_TEXT": "Các chương trình gửi dữ liệu hỏng và dữ liệu tùy ý vào mọi phần đọc từ bên ngoài. Mã phải trả về lỗi và chạy tiếp.",
+      "PLANTED_TITLE": "Lỗi cài sẵn",
+      "PLANTED_TEXT": "Chúng tôi cố ý cài một lỗi rồi chạy kiểm thử. Nếu không bài nào thất bại, tức là còn thiếu một bài.",
+      "CRASH_TITLE": "Dừng cưỡng bức",
+      "CRASH_TEXT": "Nút bị dừng cưỡng bức khi đang ghi, rồi được mở lại. Nó phải trở về một trạng thái đã kiểm tra."
+    },
+    "LICENCES": {
+      "TITLE": "Nghĩa vụ của từng giấy phép",
+      "NODE_TITLE": "AGPL-3.0: nút và các thư viện chính của nó",
+      "NODE_TEXT": "Nếu bạn đưa cho người khác một chương trình dựng từ mã này, bạn phải cung cấp mã nguồn của chương trình cho họ. Nếu bạn sửa mã và để người khác dùng nó qua mạng, bạn phải cung cấp cho họ mã nguồn phiên bản của bạn.",
+      "GENERAL_TITLE": "Apache-2.0: các thư viện chung",
+      "GENERAL_TEXT": "Giữ giấy phép và thông báo cùng với mã. Bạn có thể dùng chúng trong một chương trình đóng.",
+      "SIGNATURES_TITLE": "MIT: các thư viện chữ ký",
+      "SIGNATURES_TEXT": "Giữ giấy phép cùng với mã."
+    },
+    "READ": {
+      "TITLE": "Đọc mã",
+      "P1": "Hãy bắt đầu từ những phần đọc dữ liệu bên ngoài: thông điệp của các peer, các khối và các script. Lỗi ở đó gây hậu quả nặng nhất, và phần mã này được viết cho người đọc lần đầu."
+    }
+  },
+  "CRATES": {
+    "CARD": "Các thư viện của nút, mỗi thư viện một trang, trong đó có zstd thuần Rust."
+  },
+  "COOKBOOK": {
+    "CARD": "Các chương trình cho việc thực tế, chạy được ngay và đưa được vào dự án của bạn."
+  },
+  "GLOSSARY": {
+    "CARD": "Các từ của Bitcoin, có hình vẽ và ví dụ."
+  },
+  "ROADMAP": {
+    "TITLE": "Lộ trình của nút Bitcoin 2050",
+    "TEXT": "Mọi bước đã đạt đều có trong phiên bản 1.0.1 hoặc trên mạng: bạn có thể thử, đọc hoặc tải về.",
+    "CARD": "Mọi bước đã đạt, và các bước tiếp theo.",
+    "REACHED": "bước đã đạt",
+    "SHARE": "{{reached}} trên {{all}}",
+    "CHAPTERS": {
+      "RULES": {
+        "TITLE": "Các quy tắc của Bitcoin",
+        "CHAIN_TITLE": "Kiểm tra toàn bộ chuỗi",
+        "CHAIN_TEXT": "Mọi khối kể từ khối đầu tiên được nhận và kiểm tra theo thứ tự: bằng chứng công việc, coin và số tiền của khối.",
+        "SCRIPTS_TITLE": "Trình thông dịch script của riêng chúng tôi",
+        "SCRIPTS_TEXT": "Được viết từ các đặc tả, nó xét mọi loại thanh toán, từ những loại cũ nhất đến Taproot.",
+        "HEADERS_TITLE": "Mọi quy tắc của tiêu đề khối",
+        "HEADERS_TEXT": "Bằng chứng công việc, thời gian, phiên bản và độ khó: tiêu đề nào vi phạm một trong các quy tắc này thì bị từ chối, và nút cho biết đó là quy tắc nào.",
+        "CORES_TITLE": "Kiểm tra trên mọi lõi",
+        "CORES_TEXT": "Các khối được kiểm tra song song, và chỉ có coin phải chờ đến lượt.",
+        "BRANCH_TITLE": "Chuỗi có nhiều công việc nhất",
+        "BRANCH_TEXT": "Khi hai thợ đào tìm ra khối cùng lúc, nút hoàn tác khối thua và đi theo khối kia.",
+        "TESTED_TITLE": "{{ours}} script kiểm thử của nút được dùng nhiều nhất",
+        "TESTED_TEXT": "Bản thân nút đó đạt {{all}} script, và các script này điều khiển cả một nút từ bên ngoài. Phần lớn các script còn lại mở các tệp riêng của nút đó, hoặc chờ đúng từng chữ trong các câu của nó."
+      },
+      "SYNC": {
+        "TITLE": "Đồng bộ",
+        "FAST_TITLE": "Tới đỉnh của mạng nhanh hơn {{ratio}}",
+        "FAST_TEXT": "Từ khối đầu tiên, {{ours}} so với {{core}} của một nút khác trên cùng máy chủ.",
+        "SNAPSHOT_TITLE": "Khởi động từ một ảnh chụp",
+        "SNAPSHOT_TEXT": "Nút nạp một tệp chứa mọi coin, từ chối tệp nếu có dù chỉ một coin sai khác, và kiểm tra các khối cũ hơn ở chế độ nền.",
+        "RESUME_TITLE": "Khởi động lại sau khi bị dừng đột ngột",
+        "RESUME_TEXT": "Dù bị dừng cưỡng bức vào lúc nào, nút vẫn mở lại ở một khối mà nó đã kiểm tra, và đi tiếp từ đó.",
+        "HINTS_TITLE": "Kiểm tra lịch sử bằng SwiftSync",
+        "HINTS_TEXT": "Sau khi khởi động từ một ảnh chụp, hai cài đặt cung cấp cho nút một tệp gợi ý và một máy chủ chứa các coin đã tiêu. Khi gặp lỗi đầu tiên, nút quay về cách kiểm tra thông thường.",
+        "REBUILD_TITLE": "Dựng lại coin mà không tải về",
+        "REBUILD_TEXT": "Nút giữ mọi khối có thể dựng lại coin và các chỉ mục của nó từ những khối đó."
+      },
+      "DISK": {
+        "TITLE": "Dung lượng đĩa",
+        "SMALL_TITLE": "Một nút đầy đủ dưới 10 GB",
+        "SMALL_TEXT": "Nhiều nhất là {{total}} trên ba máy chủ, khi đã kiểm tra xong toàn bộ chuỗi.",
+        "COINS_TITLE": "Coin chiếm ít chỗ hơn {{reduction}}",
+        "COINS_TEXT": "Mọi coin của mạng trong {{ours}}, trong một kho lưu trữ do chúng tôi tự viết.",
+        "PACKED_TITLE": "Khối nhỏ hơn",
+        "PACKED_TEXT": "Mỗi khối được nén trước khi ghi, và khi đọc lại thì đúng từng byte.",
+        "PRUNING_TITLE": "Lịch sử do bạn chọn",
+        "PRUNING_TEXT": "Các khối gần đây, thêm vài tuần, hoặc mọi khối: chỉ cần một cài đặt. Nút có thể xin một khối cũ từ nút khác.",
+        "ARCHIVES_TITLE": "Lịch sử do nhiều nút cùng giữ",
+        "ARCHIVES_TEXT": "Với vài cài đặt, mỗi nút Bitcoin 2050 giữ một phần các khối cũ, để nhiều nút gộp lại thì có đủ tất cả.",
+        "ADDRESSES_TITLE": "Lịch sử của mọi địa chỉ",
+        "ADDRESSES_TEXT": "Với một cài đặt bật từ lần khởi động đầu tiên, một chỉ mục tìm được mọi khoản thanh toán của một địa chỉ, kể cả trên nút xóa các khối cũ.",
+        "MASKED_TITLE": "Khối được che trên đĩa",
+        "MASKED_TEXT": "Các khối chứa những byte do người lạ chọn. Chúng được che đi, để phần mềm diệt virus không nhầm một khối với virus."
+      },
+      "NETWORK": {
+        "TITLE": "Mạng",
+        "PEERS_TITLE": "Một peer giữa các peer khác",
+        "PEERS_TEXT": "Nút tự tìm các nút khác, gửi cho chúng các khối gần đây và các khoản thanh toán, và đi theo đỉnh của chuỗi.",
+        "ENCRYPTED_TITLE": "Kết nối được mã hóa",
+        "ENCRYPTED_TEXT": "Mọi thông điệp đều được mã hóa với những nút hỗ trợ việc này, không cần cài đặt gì.",
+        "TOR_TITLE": "Tor, I2P và CJDNS",
+        "TOR_TEXT": "Khi có Tor trên cùng máy, nút tự nhận một địa chỉ onion. Vài cài đặt mở hai mạng còn lại.",
+        "COMPACT_TITLE": "Khối rút gọn, cả hai chiều",
+        "COMPACT_TEXT": "Một khối mới được truyền đi dưới dạng một danh sách ngắn, vì mỗi nút đã có sẵn phần lớn các khoản thanh toán của khối.",
+        "LIGHT_TITLE": "Phục vụ ví nhẹ",
+        "LIGHT_TEXT": "Với hai cài đặt, các ví này xin nút bộ lọc của các khối, và tìm ra các khoản thanh toán của mình mà không tiết lộ địa chỉ.",
+        "PRIVATE_TITLE": "Khoản thanh toán giấu nơi xuất phát",
+        "PRIVATE_TEXT": "Với một cài đặt, khoản thanh toán đưa vào sendrawtransaction được gửi đi qua Tor hoặc I2P, và các nút nhận nó không biết địa chỉ của bạn. Các khoản thanh toán của ví vẫn được gửi đi như trước.",
+        "GUARD_TITLE": "Giới hạn cho từng peer",
+        "GUARD_TEXT": "Thời gian, bộ nhớ và số byte của từng peer đều được tính, và một địa chỉ có thể bị cấm."
+      },
+      "MINING": {
+        "TITLE": "Thanh toán và đào",
+        "MEMPOOL_TITLE": "Khoản thanh toán luôn được sắp thứ tự",
+        "MEMPOOL_TEXT": "Các khoản đang chờ được xếp cùng những khoản mà chúng phụ thuộc, khoản trả cao nhất đứng trước.",
+        "TEMPLATES_TITLE": "Khối sẵn sàng để đào",
+        "TEMPLATES_TEXT": "Nút dựng khối kế tiếp từ những khoản thanh toán trả nhiều nhất, và kiểm tra khối đúng như các nút khác sẽ làm.",
+        "SOFTWARE_TITLE": "Phần mềm đào không cần sửa đổi",
+        "SOFTWARE_TEXT": "getblocktemplate và submitblock trả lời đúng như phần mềm đào mong đợi, và pool Stratum V1 đào qua nút.",
+        "SOCKET_TITLE": "Socket cho Stratum V2",
+        "SOCKET_TEXT": "Với một cài đặt, các chương trình cung cấp mẫu khối kết nối thẳng với nút, trên Linux và macOS.",
+        "TIP_TITLE": "Có việc ngay khi tiêu đề khối đến",
+        "TIP_TEXT": "Với lệnh waitforminingtip, phần mềm đào biết có khối mới trong lúc nút còn đang kiểm tra khối đó, và các máy không phải chờ.",
+        "FEES_TITLE": "Mức phí phù hợp",
+        "FEES_TEXT": "Nút cho biết một khoản thanh toán nên trả bao nhiêu để được xác nhận trong vòng một số khối.",
+        "PACKAGES_TITLE": "Khoản thanh toán trả phí thay cho khoản khác",
+        "PACKAGES_TEXT": "Các khoản thanh toán gửi cùng nhau được xét cùng nhau, nên một khoản có thể trả thay cho các khoản khác."
+      },
+      "WALLET": {
+        "TITLE": "Ví",
+        "OWN_TITLE": "Ví viết từ đầu",
+        "OWN_TEXT": "Nhiều ví cùng lúc, descriptor chuẩn, và bốn loại địa chỉ, gồm cả Taproot.",
+        "HARDWARE_TITLE": "Ví phần cứng",
+        "HARDWARE_TEXT": "Các khóa ở lại trong thiết bị, và bạn chấp nhận từng khoản thanh toán trên màn hình của nó.",
+        "SHARED_TITLE": "Khoản thanh toán do nhiều người ký",
+        "SHARED_TEXT": "Tệp PSBT, descriptor có nhiều khóa, miniscript và MuSig2.",
+        "RAISED_TITLE": "Tăng phí sau khi gửi",
+        "RAISED_TEXT": "Trong lúc một khoản thanh toán chờ một khối, một lệnh thay nó bằng chính khoản đó với phí cao hơn.",
+        "MIGRATED_TITLE": "Chuyển ví kiểu cũ sang",
+        "MIGRATED_TEXT": "Một lệnh chuyển ví kiểu cũ thành ví descriptor, và giữ một bản sao của tệp cũ.",
+        "LOCKED_TITLE": "Khóa được bảo vệ bằng mật khẩu",
+        "LOCKED_TEXT": "Các khóa được mã hóa trên đĩa, và ví chỉ mở trong khoảng thời gian bạn yêu cầu.",
+        "WATCHING_TITLE": "Ví chỉ xem, không tiêu được",
+        "WATCHING_TEXT": "Một lệnh ghi ra một bản sao không có khóa riêng nào, để bạn theo dõi các khoản thanh toán của mình từ một máy tính khác."
+      },
+      "TOOLS": {
+        "TITLE": "Lệnh và công cụ",
+        "COMMANDS_TITLE": "Các lệnh mà chương trình của bạn đã biết",
+        "COMMANDS_TEXT": "Ví, trình duyệt khối và phần mềm đào gặp lại các tên lệnh quen thuộc qua JSON-RPC, và bitcoin.conf giữ nguyên cú pháp.",
+        "REST_TITLE": "Khối và khoản thanh toán qua REST",
+        "REST_TEXT": "Không cần mật khẩu, dành cho một trang web hoặc một script. Giao diện này đóng cho đến khi bạn yêu cầu mở.",
+        "NEWS_TITLE": "Tin báo về mỗi khối",
+        "NEWS_TEXT": "Với một cài đặt, nút báo cho chương trình của bạn về các khối và các khoản thanh toán qua ZMQ, ngay khi chúng đến.",
+        "PROGRAMS_TITLE": "{{programs}} chương trình",
+        "PROGRAMS_TEXT": "Nút, dòng lệnh của nút, và các công cụ xử lý ví và khoản thanh toán mà không cần nút.",
+        "CHAIN_TITLE": "Một chuỗi của riêng bạn",
+        "CHAIN_TEXT": "Một lệnh tạo ra một mạng để bạn kiểm thử, với khối đầu tiên, nhịp độ và phần thưởng riêng của nó.",
+        "MEASURES_TITLE": "Một nút mà bạn theo dõi được",
+        "MEASURES_TEXT": "Với một cài đặt, nút gửi chiều cao khối, số peer, bộ nhớ và dung lượng đĩa của nó cho Prometheus, để bạn vẽ biểu đồ và đặt cảnh báo."
+      },
+      "QUANTUM": {
+        "TITLE": "Chữ ký hậu lượng tử và chứng minh",
+        "THEOREMS_TITLE": "{{theorems}} định lý",
+        "THEOREMS_TEXT": "Đã có chứng minh rằng mã khả chuyển của chúng tôi chấp nhận đúng những chữ ký mà các bản nháp chấp nhận. Lean và Rocq kiểm tra các chứng minh này.",
+        "SHRINCS_TITLE": "SHRINCS, bằng Rust và bằng C",
+        "SHRINCS_TEXT": "Một chữ ký chỉ làm từ hàm băm, để chống lại máy tính lượng tử.",
+        "CURVE_TITLE": "Schnorr trên P-521, bằng Rust và bằng C",
+        "CURVE_TEXT": "Một đường cong lớn hơn đường cong của Bitcoin. Việc xác minh một chữ ký mất {{time}} trên bộ xử lý ARM 64 bit.",
+        "JUDGED_TITLE": "{{cases}} chữ ký được đánh giá hai lần",
+        "JUDGED_TEXT": "Dù chữ ký hợp lệ hay bị làm hỏng, SHRINCS của chúng tôi và bản tham chiếu của bản nháp lần nào cũng cho cùng câu trả lời.",
+        "TOGETHER_TITLE": "Một chữ ký cho nhiều người",
+        "TOGETHER_TEXT": "Trên P-521, tất cả các khóa cùng ký với MuSig2, hoặc một số khóa ký thay cho tất cả với FROST.",
+        "SECRETS_TITLE": "Không để sót bí mật nào",
+        "SECRETS_TEXT": "Sau mỗi lần gọi SHRINCS, các bài kiểm thử tìm bí mật còn sót trong ngăn xếp và các thanh ghi của bộ xử lý."
+      },
+      "LIBRARIES": {
+        "TITLE": "Các thư viện và cookbook",
+        "CRATES_TITLE": "{{crates}} crate bằng Rust",
+        "CRATES_TEXT": "Nút được làm từ các thư viện đăng trên crates.io, và các chương trình khác cũng dùng được chúng.",
+        "RECIPES_TITLE": "{{recipes}} công thức",
+        "RECIPES_TEXT": "Các chương trình hoàn chỉnh bằng Rust, mỗi chương trình có trang và kiểm thử của nó, chạy được ngay hoặc đưa được vào dự án của bạn.",
+        "ZSTD_TITLE": "zstd không dùng C",
+        "ZSTD_TEXT": "Định dạng này được viết bằng Rust thuần, từ mức nén nhanh nhất đến mức cho tệp nhỏ nhất.",
+        "MINISCRIPT_TITLE": "Miniscript",
+        "MINISCRIPT_TEXT": "Thư viện này đọc, kiểm tra và tiêu theo các điều kiện của một khoản thanh toán, chẳng hạn hai trong ba khóa, hoặc một khóa sau một năm.",
+        "LINE_TITLE": "Lời gọi được mã hóa giữa hai chương trình",
+        "LINE_TEXT": "Mỗi đầu biết đầu bên kia là ai, và việc trao đổi khóa được thiết kế để chống lại máy tính lượng tử.",
+        "GUIDE_TITLE": "Hướng dẫn dài {{pages}} trang",
+        "GUIDE_TEXT": "Dành cho nút và cho từng thư viện, với các ví dụ được biên dịch.",
+        "GLOSSARY_TITLE": "Giải thích {{words}} từ",
+        "GLOSSARY_TEXT": "Từ địa chỉ đến bằng chứng không kiến thức, có hình vẽ và ví dụ."
+      },
+      "RELEASE": {
+        "TITLE": "Phiên bản 1.0.1",
+        "PRODUCTION_TITLE": "Được khuyên dùng cho môi trường thực tế",
+        "PRODUCTION_TEXT": "Nút chạy trên mạng chính, và một trình duyệt khối công khai đọc chuỗi từ nút.",
+        "FILES_TITLE": "{{files}} tệp để tải về",
+        "FILES_TEXT": "Windows, macOS và Linux, hai hệ điều hành sau có cả bản cho ARM: hãy lấy tệp của bạn và khởi động nút.",
+        "SIGNED_TITLE": "Được GitHub dựng và ký",
+        "SIGNED_TEXT": "Các chương trình được dựng từ mã công khai. Một giá trị SHA-256 và một lệnh cho thấy tệp của bạn là đúng.",
+        "EXPLORER_TITLE": "Trình duyệt khối công khai",
+        "EXPLORER_TEXT": "Mọi khối, mọi khoản thanh toán và mọi địa chỉ của mạng chính, được đọc từ một trong các nút của chúng tôi.",
+        "SOURCE_TITLE": "{{repositories}} kho mã mở",
+        "SOURCE_TEXT": "Nút, các thư viện, các chứng minh, hướng dẫn và cookbook, cùng với kiểm thử của chúng.",
+        "TESTS_TITLE": "{{linux}} kiểm thử trên Linux, {{windows}} trên Windows",
+        "TESTS_TEXT": "Tất cả đều đạt, trên mã của phiên bản 1.0.1.",
+        "LANGUAGES_TITLE": "{{languages}} ngôn ngữ",
+        "LANGUAGES_TEXT": "Trang này, bảng thuật ngữ và cookbook của nó, gồm cả hình vẽ."
+      }
+    },
+    "NEXT": {
+      "TITLE": "Các bước tiếp theo",
+      "PROCESSES_TITLE": "Các tiến trình tách biệt",
+      "PROCESSES_TEXT": "Phần mạng và phần kiểm tra, mỗi phần nằm trong một tiến trình riêng mà hệ điều hành cô lập với phần còn lại.",
+      "SAME_BYTES_TITLE": "Cùng một tệp khi bạn tự dựng",
+      "SAME_BYTES_TEXT": "Bạn sẽ tự dựng các chương trình và nhận được đúng những byte như của chúng tôi.",
+      "WINDOW_TITLE": "Giao diện cửa sổ",
+      "WINDOW_TEXT": "Nút được dùng từ terminal và qua các chương trình của bạn. Một giao diện cửa sổ sẽ có thêm bên cạnh hai cách đó.",
+      "ADDRESSES_TITLE": "Địa chỉ hậu lượng tử",
+      "ADDRESSES_TEXT": "Các chữ ký của chúng tôi đã sẵn sàng để được nghiên cứu. Muốn dùng chúng trên Bitcoin thì phải thay đổi quy tắc, và cộng đồng quyết định việc đó."
+    }
+  },
+  "FAQ": {
+    "TITLE": "Câu hỏi về nút Bitcoin 2050",
+    "TEXT": "Những câu hỏi thường gặp nhất.",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050 là gì?",
+      "ANSWER": "Một nút Bitcoin đầy đủ, viết bằng Rust. Nó tự kiểm tra mọi khối, giữ ví của bạn, giao việc cho thợ đào và trả lời các chương trình của bạn. Nó chiếm dưới 10 GB đĩa khi đã kiểm tra xong chuỗi."
+    },
+    "SYSTEMS": {
+      "QUESTION": "Nó chạy trên những hệ điều hành nào?",
+      "ANSWER": "Linux, macOS và Windows, trong terminal. Nó không có giao diện đồ họa. Trên Windows, phần mềm đào xin khối từ nút qua JSON-RPC, và một tác vụ theo lịch khởi động nút cùng với máy tính."
+    },
+    "DISK": {
+      "QUESTION": "Cần bao nhiêu dung lượng đĩa?",
+      "ANSWER": "Dưới 10 GB khi đã kiểm tra xong chuỗi, với cấu hình mặc định, có cắt tỉa các khối cũ. Lần khởi động đầu tạm thời cần nhiều chỗ hơn: hãy để trống 25 GB. Đặt prune thành số không thì nút giữ toàn bộ chuỗi, vài trăm GB."
+    },
+    "DOWNLOAD": {
+      "QUESTION": "Tôi có thể tải nó ở đâu?",
+      "ANSWER": "Ở trang tải về, mỗi hệ điều hành Windows, macOS và Linux có một tệp, và có thêm một image Docker. Trang này cho biết cách kiểm tra tệp và cách khởi động nút. Mã nguồn có trên GitHub."
+    },
+    "TOR": {
+      "QUESTION": "Nó có hoạt động với Tor không?",
+      "ANSWER": "Có, và cả với I2P và CJDNS. Khi có Tor trên cùng máy, nút nhận một địa chỉ onion và kết nối tới địa chỉ onion của các nút khác. Một cài đặt đưa mọi kết nối ra internet của nút qua Tor, và các peer không còn thấy bạn ở đâu."
+    },
+    "FIGURES": {
+      "QUESTION": "Các con số đến từ đâu?",
+      "ANSWER": "Từ các phép đo của chính dự án, trên mainnet. Trang tốc độ cho biết chúng được đo như thế nào."
+    },
+    "QUANTUM": {
+      "QUESTION": "Hôm nay tôi có dùng được địa chỉ hậu lượng tử không?",
+      "ANSWER": "Không. Các loại địa chỉ được đề xuất cần một soft fork được cộng đồng Bitcoin chấp nhận, và chưa loại nào được kích hoạt trên Bitcoin. Các bản triển khai của chúng tôi và chứng minh của chúng có trên GitHub; quyết định thuộc về cộng đồng."
+    },
+    "LICENCE": {
+      "QUESTION": "Theo giấy phép nào?",
+      "ANSWER": "Nút theo giấy phép AGPL-3.0 hoặc bất kỳ phiên bản nào mới hơn, còn các thư viện hậu lượng tử cho cộng đồng theo giấy phép MIT."
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "Tải nút Bitcoin 2050",
+    "TEXT": "Phiên bản 1.0.1 chạy trên Linux, macOS và Windows. Hãy lấy tệp dành cho hệ điều hành của bạn, kiểm tra tệp, giải nén, rồi khởi động nút.",
+    "YOUR_SYSTEM": "Hệ điều hành của bạn",
+    "FILES": {
+      "WINDOWS_X86_64": "64 bit",
+      "MACOS_AARCH64": "Chip Apple",
+      "MACOS_X86_64": "Intel",
+      "LINUX_X86_64": "Intel, AMD",
+      "LINUX_AARCH64": "ARM 64 bit"
+    },
+    "OLDEST": {
+      "WINDOWS": "{{windows}} hoặc mới hơn",
+      "MACOS": "{{macos}} hoặc mới hơn, {{intel}} trên Intel",
+      "LINUX": "{{debian}}, {{ubuntu}} hoặc mới hơn"
+    },
+    "CHECK_FILES": "Kiểm tra các tệp (SHA256SUMS)",
+    "WITH_DOCKER": "Chạy bằng Docker",
+    "CODE": "Mã nguồn trên GitHub",
+    "STEPS": {
+      "TITLE": "Từ tệp tải về đến nút",
+      "TEXT": "Hãy mở terminal trong thư mục chứa tệp: trên Windows là PowerShell. Lệnh đầu tiên in SHA-256 của tệp, và giá trị này phải trùng với giá trị mà SHA256SUMS ghi cho tên tệp đó. Windows in nó bằng chữ hoa.",
+      "CHECK": "In SHA-256 của tệp.",
+      "OPEN": "Giải nén tệp.",
+      "START": "Vào thư mục vừa giải nén, rồi khởi động nút.",
+      "OPENED": "Trình duyệt của bạn có thể đã tự giải nén tệp, như Safari có thể làm. Chỉ kiểm tra được SHA-256 trên tệp nén: hãy tải lại tệp bằng curl -LO, theo sau là địa chỉ của nút tải về, rồi bắt đầu từ lệnh đầu tiên.",
+      "NAMES": "Các lệnh khác trên trang này gọi chương trình bằng tên: hãy thêm thư mục này vào biến PATH của terminal, hoặc gõ ./ trước mỗi tên, và .\\ trên Windows."
+    },
+    "WARNINGS": {
+      "TITLE": "Lần đầu tiên",
+      "MACOS_TITLE": "macOS",
+      "MACOS_TEXT": "Các chương trình không có chữ ký của một nhà phát triển mà Apple biết, và macOS chặn từng chương trình ở lần khởi động đầu tiên, cả trong Terminal. Khi đã thấy SHA-256 là đúng, hãy khởi động chương trình một lần, rồi mở Cài đặt hệ thống, mục Quyền riêng tư & Bảo mật: nút \"Vẫn mở\" cho chương trình đó chạy, và không cho chương trình nào khác. Hãy làm việc này cho bitcoin2050d, rồi cho bitcoin2050-cli.",
+      "WINDOWS_TITLE": "Windows",
+      "WINDOWS_TEXT": "Các chương trình không có chữ ký của một nhà phát hành mà Microsoft biết, và Windows có thể báo rằng nó đã bảo vệ máy tính của bạn. Khi đã thấy SHA-256 là đúng, hãy mở liên kết cho biết thêm thông tin (\"More info\"), rồi dùng nút vẫn chạy chương trình (\"Run anyway\"): chương trình đó được chạy, và không có chương trình nào khác. Trên máy đang bật Smart App Control, những chương trình mà nó không biết và không có chữ ký sẽ không khởi động.",
+      "ANTIVIRUS_TITLE": "Phần mềm diệt virus",
+      "ANTIVIRUS_TEXT": "Phần mềm diệt virus có thể cách ly một chương trình, vì nó mới hoặc vì nó liên quan đến Bitcoin. Nếu SHA-256 là đúng, hãy khôi phục tệp đó từ khu cách ly, và vẫn để phần mềm diệt virus bật."
+    },
+    "DOCKER": {
+      "TITLE": "Docker",
+      "P1": "Với Docker, một lệnh duy nhất tải nút về và khởi động nó. Image chứa các chương trình của bản phát hành và những gì chúng cần để chạy, cho máy tính Intel, AMD và ARM 64 bit. Docker Hub cũng có image này, dưới tên bitcoin2050/bitcoin-node.",
+      "RUN": "Tải image về và khởi động nút.",
+      "PROGRESS": "Cho biết nó đã đi đến đâu.",
+      "STOP": "Dừng nút.",
+      "AGAIN": "Khởi động lại nút: nó đi tiếp từ chỗ đã dừng.",
+      "P2": "Các khối, các đồng coin và ví của bạn nằm trong volume bitcoin2050, và vẫn ở đó khi container bị xóa. Trong vài giây đầu, nút có thể trả lời rằng nó chưa sẵn sàng: hãy hỏi lại.",
+      "P3": "Hướng dẫn cho biết cách sao lưu ví, thay đổi một cài đặt hoặc chuyển sang phiên bản mới, kể cả với Compose và Kubernetes.",
+      "GUIDE": "Hướng dẫn cho Docker"
+    },
+    "PROGRAMS_TITLE": "Nội dung của một bản phát hành",
+    "PROGRAMS_TEXT": "Nút, dòng lệnh của nút, một công cụ ví, một công cụ giao dịch, vài công cụ nhỏ và một lệnh để khởi động tất cả, với cú pháp bitcoin.conf quen thuộc.",
+    "PROGRAMS": {
+      "DAEMON": "Nút: đồng bộ, xác thực từng khối và phục vụ JSON-RPC.",
+      "CLI": "Gửi một lệnh tới nút đang chạy và in câu trả lời.",
+      "WALLET": "Làm việc ngoại tuyến với tệp ví: thông tin, tạo mới và xuất ra.",
+      "TX": "Tạo hoặc sửa một giao dịch thô.",
+      "UTIL": "Các công cụ nhỏ không cần nút. Một trong số đó tạo một chuỗi của riêng bạn, để kiểm thử.",
+      "NODE": "Nút dành cho các chương trình giao tiếp với nó qua socket.",
+      "WRAPPER": "Một lệnh để khởi động các chương trình khác."
+    },
+    "START_TITLE": "Khởi động nút",
+    "START_TEXT": "Nút đọc bitcoin.conf trong thư mục dữ liệu của nó, với cú pháp quen thuộc.",
+    "START": {
+      "RUN": "Khởi động nút trên mainnet, mặc định cắt tỉa.",
+      "FULL": "Giữ mọi khối, thay cho mặc định.",
+      "INFO": "Cho biết nút đã đồng bộ đến đâu.",
+      "STOP": "Dừng nút.",
+      "HELP": "Liệt kê mọi tùy chọn."
+    },
+    "DATA_DIRECTORY": "Thư mục dữ liệu",
+    "BUILD": {
+      "TITLE": "Dựng nút",
+      "GET": "Lấy mã nguồn.",
+      "ENTER": "Vào thư mục của mã nguồn.",
+      "MAKE": "Dựng các chương trình, đặt trong target/release.",
+      "P1": "Bạn cần Git, Rust 1.100 hoặc mới hơn và một trình biên dịch C. Hướng dẫn trình bày từng bước, cả trên Windows."
+    },
+    "NEED": {
+      "TITLE": "Yêu cầu",
+      "SYSTEM_TITLE": "Linux, macOS hoặc Windows",
+      "SYSTEM_TEXT": "Nút chạy trong terminal, và không có giao diện đồ họa. Thẻ của mỗi hệ điều hành ghi phiên bản cũ nhất mà các tệp hỗ trợ. Trên Linux, các tệp cần thư viện C 2.31 hoặc mới hơn: đó là phiên bản có trong Debian 11 và Ubuntu 20.04. Alpine dùng một thư viện C khác: hãy dựng nút ngay trên đó. README của mỗi tệp nêu tên những hệ điều hành mà tệp đã được chạy thử.",
+      "DISK_TITLE": "Một ổ SSD",
+      "DISK_TEXT": "Nút liên tục đọc coin từ ổ này. Hãy để trống 25 GB cho lần khởi động đầu, vì lần đó cần nhiều chỗ hơn khi dùng bình thường.",
+      "LINE_TITLE": "Một kết nối internet",
+      "LINE_TEXT": "Khi khởi động từ khối đầu tiên, nút tải toàn bộ chuỗi một lần, khoảng 800 GB."
+    },
+    "FIRST": {
+      "TITLE": "Lần khởi động đầu tiên",
+      "P1": "Từ khối đầu tiên, nút tìm các nút khác, nhận mọi khối và kiểm tra chúng theo thứ tự.",
+      "GENESIS": "Từ khối đầu tiên.",
+      "PROGRESS": "Cho biết nó đã đi đến đâu.",
+      "P2": "Câu trả lời cho biết khối cuối đã kiểm tra, Blocks, và khối cuối đã biết, Headers. Nút sẵn sàng khi Headers ngừng tăng và Blocks đã đuổi kịp. Bạn có thể dừng nút bất cứ lúc nào: lần sau nó đi tiếp từ đó."
+    },
+    "SETTINGS": {
+      "TITLE": "Cài đặt",
+      "P1": "Cài đặt mặc định là đủ để chạy nút. Muốn đổi một mục, hãy ghi nó vào bitcoin.conf, mỗi dòng một mục.",
+      "PRUNE": "Giữ mọi khối.",
+      "LISTEN": "Không cho kết nối vào từ bên ngoài.",
+      "CONNECTIONS": "Kết nối với ít nút hơn.",
+      "WALLET": "Mở ví của bạn mỗi lần khởi động."
+    },
+    "HABITS": {
+      "TITLE": "Dừng và sao lưu",
+      "STOP_TITLE": "Dừng nút trước khi tắt máy",
+      "STOP_TEXT": "Nó ghi trạng thái khi dừng. Sau khi mất điện, nó lùi lại một chút và xin lại các khối còn thiếu.",
+      "SAVE_TITLE": "Sao chép ví của bạn",
+      "SAVE_TEXT": "Thư mục ví là thư mục duy nhất không tải lại được."
+    },
+    "NETWORKS": {
+      "TITLE": "Tor, I2P và CJDNS",
+      "P1": "Khi có Tor trên cùng máy, nút xin Tor một địa chỉ onion và kết nối tới địa chỉ onion của các nút khác. Tor cần hai dòng trong cài đặt của chính nó, và người dùng chạy nút phải có quyền đọc cookie của Tor.",
+      "PORT": "Cho phép các chương trình trên máy này nói chuyện với Tor.",
+      "COOKIE": "Cho vào những chương trình đọc được cookie của Tor.",
+      "P2": "Các peer khác của bạn vẫn thấy bạn ở đâu. Để ẩn điều đó, hãy đưa các kết nối ra internet qua Tor.",
+      "HIDE": "Đi qua Tor, và chỉ chọn địa chỉ onion.",
+      "I2P": "Kết nối ra và nhận kết nối qua I2P, bằng router của máy này.",
+      "CJDNS": "Kết nối tới cả các địa chỉ CJDNS."
+    },
+    "INTERFACES": {
+      "TITLE": "Giao diện cho chương trình của bạn",
+      "RPC_TITLE": "JSON-RPC",
+      "RPC_TEXT": "Các lệnh mà ví, trình duyệt khối và phần mềm đào đã biết, với cùng tên gọi.",
+      "REST_TITLE": "REST",
+      "REST_TEXT": "Khối, giao dịch và trạng thái của chuỗi, không cần mật khẩu. Giao diện này đóng cho đến khi bạn yêu cầu mở.",
+      "ZMQ_TITLE": "ZMQ",
+      "ZMQ_TEXT": "Mỗi khối mới và mỗi giao dịch mới, ngay khi chúng đến.",
+      "INDEXES_TITLE": "Chỉ mục",
+      "INDEXES_TEXT": "Mọi giao dịch theo mã của nó, những gì một địa chỉ đã nhận và đã tiêu, bộ lọc của các khối, và thống kê về coin. Mỗi chỉ mục là một cài đặt."
+    },
+    "EXPLORER": {
+      "TITLE": "Trình duyệt khối",
+      "P1": "Trình duyệt khối của chúng tôi hiển thị mainnet qua một trong các nút của chúng tôi. Nút này xóa các khối cũ: nó tìm mọi khoản thanh toán và mọi địa chỉ bằng chỉ mục của mình, và xin nút khác khối cũ mà bạn mở."
+    }
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "Số liệu ngày {{date}}."
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} giây",
+    "MICROSECONDS": "{{value}} µs",
+    "MINUTES": "{{value}} phút",
+    "HOURS_MINUTES": "{{hours}} giờ {{minutes}} phút",
+    "GIGABYTES": "{{value}} GB",
+    "MEGABYTES": "{{value}} MB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}}×",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "FROM_ZERO": {
+      "TITLE": "mainnet, từ khối đầu tiên đến đỉnh",
+      "HEADLINE": "Nhanh hơn {{ratio}}",
+      "DETAIL": "Toàn bộ chuỗi được nhận và kiểm tra trong {{ours}}, cả hai bên đều giữ {{kept_blocks}} khối."
+    },
+    "SNAPSHOT_START": {
+      "TITLE": "Khởi động từ ảnh chụp mainnet",
+      "HEADLINE": "Nhanh hơn {{ratio}}",
+      "DETAIL": "Ảnh chụp được nạp và xác minh trong {{ours}}."
+    },
+    "FIRST_BLOCK": {
+      "TITLE": "Từ khối đầu đến khối cuối",
+      "HEADLINE": "{{fastest}} đến {{slowest}}",
+      "DETAIL": "Toàn bộ chuỗi được nhận và kiểm tra, trên ba máy chủ x86-64 có kết nối rất nhanh, mỗi máy khởi động một lần. Khi xong, cả ba có đúng những coin giống nhau."
+    },
+    "UTXO_STATE": {
+      "TITLE": "Trạng thái UTXO trên mainnet",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "Mọi coin của mainnet, chiếm ít chỗ hơn {{reduction}}. Kích thước dao động giữa {{least}} và {{most}}, khi nút sắp xếp lại các tệp của nó."
+    },
+    "MAINNET_DISK": {
+      "TITLE": "Một nút đầy đủ trên mainnet",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "Mức cao nhất trong ba máy chủ ở gần khối {{height}}, khi đã kiểm tra xong toàn bộ chuỗi. Mức thấp nhất là {{least}}. Trên đường đi, một nút chiếm tới {{peak}}."
+    },
+    "P521_VERIFY": {
+      "TITLE": "Schnorr trên P-521 của chúng tôi, bằng Rust",
+      "HEADLINE": "{{time}}",
+      "DETAIL": "Để xác minh một chữ ký trên bộ xử lý ARM 64 bit, nhanh hơn {{openssl}} so với cùng công việc đó làm bằng các hàm của OpenSSL. Hai bên cho câu trả lời giống nhau."
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "SHRINCS của chúng tôi",
+      "HEADLINE": "{{cases}} trường hợp",
+      "DETAIL": "Các chữ ký, hợp lệ và bị làm hỏng, được thư viện của chúng tôi và bản tham chiếu của BIP-363 đánh giá, lần nào cũng cho cùng câu trả lời. {{signatures}} chữ ký công bố kèm bản tham chiếu đó đều được chấp nhận."
+    },
+    "NODE_TESTS": {
+      "TITLE": "Kiểm thử của nút",
+      "HEADLINE": "{{linux}} trên Linux",
+      "DETAIL": "Và {{windows}} trên Windows. Tất cả đều đạt, trên mã của phiên bản 1.0.1."
+    },
+    "NODE_SCRIPTS": {
+      "TITLE": "Script của nút được dùng nhiều nhất",
+      "HEADLINE": "{{ours}} trên {{all}}",
+      "DETAIL": "Nút đó đi kèm các script điều khiển cả một nút từ bên ngoài. Bản thân nó đạt {{all}} script, và nút của chúng tôi đạt {{ours}}. Mỗi script còn lại có lý do riêng: phần lớn mở các tệp của nút đó, hoặc chờ đúng từng chữ trong các câu của nó."
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Nút Bitcoin 2050: AGPL-3.0 hoặc mới hơn. Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "Một dự án độc lập."
+  },
+  "CONSENT": {
+    "TEXT": "Bạn có đồng ý để trang này đếm lượt truy cập bằng Google Analytics không? Công cụ này đặt cookie và gửi dữ liệu đến Google. Bạn có thể đổi ý ở cuối mỗi trang.",
+    "ACCEPT": "Đồng ý",
+    "REFUSE": "Từ chối",
+    "CHANGE": "Lựa chọn cookie"
+  },
+  "PAGE_LINKS": {
+    "LIBRARIES": "Các thư viện đằng sau trang này",
+    "GLOSSARY": "Bảng thuật ngữ giải thích các từ trên trang này."
+  }
+}

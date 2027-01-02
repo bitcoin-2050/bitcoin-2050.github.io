@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustでウェアラブルパッチの心電記録を暗号化する | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustでウェアラブルパッチの心電記録を暗号化する | Bitcoin 2050"><meta property="og:description" content="パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型デバイス", "item": "https://bitcoin2050.org/ja/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "心電図を1週間、欠けなく記録する", "item": "https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "心電図を1週間、欠けなく記録する", "description": "パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。", "url": "https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "heart-patch", "description": "パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。", "url": "https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/small-devices/heart-patch/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/heart-patch/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/heart-patch/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/heart-patch/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/heart-patch/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/heart-patch/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/heart-patch/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/heart-patch/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/heart-patch/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/heart-patch/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/heart-patch/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/small-devices/heart-patch/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/heart-patch/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/heart-patch/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/heart-patch/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/heart-patch/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li></ol></nav><h1>心電図を1週間、欠けなく記録する</h1><p class="book-cover"><img src="/ja/cookbook/small-devices/heart-patch/cover.svg" alt="パッチが心電図を1週間記録し、スマートフォンが戻ると遅れを取り戻す。拾った人には何も読めない。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>週に2回、30秒だけ現れる不整脈を医師が疑っています。そこで患者は7日間、胸にパッチを貼ります。パッチは毎秒250回心電図を測り、Bluetoothで患者のスマートフォンに送ります。患者が庭にいる間、スマートフォンは台所に置いたままで、発作が起きるのは決まって庭にいるときです。10秒の欠落が、肝心の10秒かもしれません。しかも心臓の記録は私的なものです。保険会社や雇用主が見てよいものではありません。</p>
+<p>パッチは10秒分ずつまとめて圧縮します。普通の心電図なら5,000バイトが1,925バイトに、穏やかなものなら1,627バイトになります。電池を減らすのは無線で、その動作時間が2.5分の1から3分の1になります。患者が走るとノイズが増え、パケットも大きくなります。各パケットはすぐに封をされ、その鍵をパッチは忘れます。パケットは、スマートフォンが受け取ったと知らせるまで待ちます。</p>
+<p><strong>30年後も、</strong> 鍵が自分の手元にある限り、封は閉じたままです。公開鍵は電波に乗りません。知られている限り、量子コンピュータにできるのは試行を速めることだけで、32バイトの鍵なしにChaCha20-Poly1305の封を開けるには、それでも試行回数が多すぎます。誰が測ったかの証明にはなりません。両側が同じ鍵を持つからです。いつ測ったかの証明にもなりません。毎日の記録に時刻を書き、自宅で<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>を使って署名してください。</p>
+<p class="book-drawing"><img src="/ja/cookbook/small-devices/heart-patch/drawing.svg" alt="パッチは各パケットに封をし、スマートフォンに届くまで保持する。パッチを拾った人には何も読めない。" width="605" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play heart-patch
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take heart-patch
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/small-devices/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<p>心電図1時間分の例です。スマートフォンは20分間別の部屋にあり、OSがアプリを終了させ、無線はときどきパケットを壊したり応答を失ったりし、チップには摩耗したセクターが二つあり、電極が1分間外れ、同じ部屋の見知らぬ誰かが侵入を試みます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>heart-patch
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>900000 measures of 2 bytes: 1800 KB
+ten seconds, sealed: 1627 bytes for this calm heart, 1925 for one whose rhythm varies
+395 packets sent, 652 KB, sealed
+sent again: 30, of which 18 damaged on the way
+a new battery while 60 packets waited
+worn sectors in the chip, that the patch went past: 2
+the application of the phone was closed, and started again
+an electrode was off for a minute: its noise took 12 packets, and each says when it began
+missing on the phone: from 30:00 to 30:10, when the battery was changed
+
+a stranger answered 120 times in the place of the phone: the patch kept its packets
+a stranger made 3 packets of their own: the phone answers 0
+a stranger recorded the 395 packets: they open 0
+a stranger steals the patch, and reads its memory: they open 0
+</code></pre></div></figure>
+<p>最後の行は、プールの更衣室で誰かに拾われたパッチです。中でまだ待っているパケットも、閉じたままです。</p>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド一つで：</strong> プロジェクトのフォルダーで<a href="/ja/cookbook/#take-one-home"><code>cookbook add heart-patch</code></a>を実行すると、ファイルをコピーし、クレートを追加し、<code>main.rs</code>の先頭にある<code>mod</code>の行と置き換える行を表示します。このページでそこに示している<code>use</code>の行は残してください。ボード用には、<code>cookbook take heart-patch --board nrf52840</code>で独立したプロジェクトができます。あとは呼び出しの手順に進み、<code>cargo run --release</code>で実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p>パッチは測定値を<code>add</code>に渡し、<code>to_send</code>が返すものを送信し、応答を<code>hear</code>に渡します。スマートフォンは届いたパケットを<code>receive_in_file</code>に渡し、その戻り値を送り返します。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a>は1台のコンピュータで両方の役を演じます。まずこれを読んでください。</p>
+<p><strong>1. パッチ側</strong>では、<a href="/ja/cookbook/small-devices/#put-one-on-your-board">この手順</a>に従い、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>を<code>src</code>にコピーします。パケットはフラッシュチップで待ちます。チップの操作には七つの関数を使います。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// パケットがスマートフォンを待つ場所：フラッシュチップ。パケット一つに4 KBのセクター一つ。</span>
+<span class="code-comment">///</span>
+<span class="code-comment">/// セクターは一つずつ摩耗していく。ここでの対処は不要。ドライバーがエラーを返したら、そのまま返す。エラーが出なくても、読み戻したバイトが違えばパッ</span>
+<span class="code-comment">/// チが気づく。パッチは各パケットを読み戻し、壊れていれば次のセクターに書く。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">trait</span> <span class="code-type">Store</span> {
+    <span class="code-keyword">type</span> <span class="code-type">Error</span>;
+
+    <span class="code-comment">/// 保持できるパケットの数。16 MBのチップは4,096セクター：スマートフォンなしで11時間以上。</span>
+    <span class="code-keyword">fn</span> packets(&amp;<span class="code-keyword">self</span>) -&gt; u32;
+    <span class="code-comment">/// 入るパケットの最大長。</span>
+    <span class="code-keyword">fn</span> packet_bytes(&amp;<span class="code-keyword">self</span>) -&gt; usize;
+    <span class="code-comment">/// パケットを書き、その後で番号を書く。電源断で書きかけになったパケットには番号がない。</span>
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32, number: u32, packet: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> read(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// このパケットはスマートフォンに届いた。番号の隣に0をいくつか書いて印にする。フラッシュは消去なしで0を書ける。</span>
+    <span class="code-keyword">fn</span> mark_received(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// このセクターは摩耗している。番号を0で上書きして印にする。電源断の後も残る。</span>
+    <span class="code-keyword">fn</span> mark_worn_out(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> find(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Found</span>, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// セクターの中身。</span>
+#[derive(<span class="code-type">Debug</span>, <span class="code-type">Clone</span>, <span class="code-type">Copy</span>, <span class="code-type">PartialEq</span>, <span class="code-type">Eq</span>)]
+<span class="code-keyword">pub</span> <span class="code-keyword">enum</span> <span class="code-type">Found</span> {
+    <span class="code-comment">/// 完全なパケットがない：消去済みか、書き込み中に電源が落ちた。</span>
+    <span class="code-type">Nothing</span>,
+    <span class="code-type">Packet</span> {
+        number: u32,
+        is_received: bool,
+    },
+    <span class="code-type">WornOut</span>,
+}
+</code></pre></div></figure>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/firmware.rs">firmware.rs</a>には、ドライバーが<code>NorFlash</code>トレイトを実装しているフラッシュならどれでも使える、これらの関数があります。</p>
+<p>パッチ側の呼び出しは三つです。センサーの測定値には<code>add</code>、無線で送るパケットには<code>to_send</code>、応答には<code>hear</code>。スマートフォンは受領証で応答します。ほかの誰にも作れない16バイトです。パッチはパケットの鍵をすぐに忘れ、届くはずの受領証を保持します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 10秒ごとに、センサーの測定値を渡す。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, measures: &amp;[i16]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> content = content_of(<span class="code-keyword">self</span>.next_number, <span class="code-keyword">self</span>.measured, measures);
+    <span class="code-keyword">let</span> packed = pack(&amp;content);
+    <span class="code-keyword">let</span> fits = packed.len() + <span class="code-type">ADDED_BYTES</span> + <span class="code-type">BEHIND_BYTES</span> &lt;= <span class="code-keyword">self</span>.store.packet_bytes()
+        &amp;&amp; content.len() &lt;= <span class="code-type">MOST_OPENED_BYTES</span>;
+    <span class="code-keyword">if</span> !fits &amp;&amp; measures.len() &gt; <span class="code-number">1</span> {
+        <span class="code-comment">// 外れた電極はノイズを測る。ノイズは圧縮できず、パケットが二つ要る。</span>
+        <span class="code-keyword">let</span> (first, second) = measures.split_at(measures.len() / <span class="code-number">2</span>);
+        <span class="code-keyword">let</span> first = <span class="code-keyword">self</span>.add(first);
+        <span class="code-keyword">return</span> <span class="code-keyword">self</span>.add(second).and(first);
+    }
+    <span class="code-keyword">let</span> number = <span class="code-keyword">self</span>.next_number;
+    <span class="code-keyword">self</span>.next_number = number.saturating_add(<span class="code-number">1</span>); <span class="code-comment">// 1,300年後</span>
+    <span class="code-keyword">self</span>.measured += measures.len() <span class="code-keyword">as</span> u64;
+    <span class="code-keyword">self</span>.keep(number, &amp;packed)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 書き込める次のセクターにパケットを書く。</span>
+<span class="code-keyword">fn</span> keep(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, number: u32, packed: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// パケットが壊れたセクターは再び使う。</span>
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Ok</span>(oldest) = <span class="code-keyword">self</span>.oldest_whole() {
+        <span class="code-keyword">self</span>.oldest = oldest.map(|whole| whole.waiting);
+    }
+    <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+    <span class="code-keyword">let</span> (<span class="code-keyword">mut</span> packet, receipt) =
+        <span class="code-keyword">self</span>.sealer.seal_with_receipt(packed).map_err(<span class="code-type">NotKept</span>::<span class="code-type">NotSealed</span>)?;
+    <span class="code-comment">// 受領証はここ、パケットの後ろに残す。パッチはこれでスマートフォンの応答を見分ける。</span>
+    packet.extend(receipt.<span class="code-number">0</span>);
+    packet.extend(<span class="code-keyword">self</span>.measured.to_be_bytes());
+    packet.extend(check_of(&amp;packet));
+
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> refused = <span class="code-type">NotKept</span>::<span class="code-type">WornOut</span>;
+    <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> <span class="code-number">0</span>..<span class="code-type">SECTORS_PER_PACKET</span> {
+        <span class="code-keyword">let</span> step = <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+        <span class="code-keyword">let</span> place = (<span class="code-keyword">self</span>.next_place + step) % <span class="code-keyword">self</span>.store.packets();
+        <span class="code-keyword">match</span> <span class="code-keyword">self</span>.write_and_read_back(place, number, &amp;packet) {
+            <span class="code-type">Ok</span>(()) =&gt; {
+                <span class="code-keyword">self</span>.oldest.get_or_insert(<span class="code-type">Waiting</span> { number, place });
+                (<span class="code-keyword">self</span>.next_place, <span class="code-keyword">self</span>.passed) = ((place + <span class="code-number">1</span>) % <span class="code-keyword">self</span>.store.packets(), <span class="code-number">0</span>);
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(());
+            }
+            <span class="code-type">Err</span>(reason) =&gt; refused = reason,
+        }
+        <span class="code-keyword">self</span>.passed = step + <span class="code-number">1</span>;
+        <span class="code-comment">// チップがこれも拒否したら、セクターは印のないまま残り、順番が来たらまた試す。</span>
+        <span class="code-keyword">self</span>.store.mark_worn_out(place).ok();
+    }
+    <span class="code-type">Err</span>(refused)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// スマートフォンの応答。最も古いパケットの受領証なら、確実に保存されたということ。それ以外では何も変わらない。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotHeard</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> sent = <span class="code-keyword">self</span>.oldest_whole().map_err(<span class="code-type">NotHeard</span>::<span class="code-type">Store</span>)?;
+    <span class="code-keyword">let</span> sent = sent.filter(|sent| sent.receipt.is(answer)).ok_or(<span class="code-type">NotHeard</span>::<span class="code-type">NoReceipt</span>)?.waiting;
+    <span class="code-comment">// チップがこの印を拒否しても何も失われない。次のパケットの印が、これも届いたことを示す。</span>
+    <span class="code-keyword">self</span>.store.mark_received(sent.place).ok();
+    <span class="code-keyword">self</span>.oldest = <span class="code-keyword">self</span>.behind(sent);
+    <span class="code-type">Ok</span>(())
+}
+</code></pre></div></figure>
+<p><code>add</code>のエラーは、この10秒分が失われたという意味です。ランプを点け、次の10秒に進んでください。失われた分にも番号と時刻があったので、スマートフォンは欠けていることに気づきます。</p>
+<p>各パケットには、パッチを貼ってからそれまでの測定回数が入っています。これがパケットの時刻です。番号からは分かりません。電極が外れるとノイズになり、ノイズは10秒分でパケットを二つ使うからです。センサーの測定が毎秒250回でなければ、<code>MEASURES_PER_SECOND</code>を変えてください。</p>
+<p>ループの中で、10秒ごとに呼びます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>patch.add(&amp;measures)?;
+<span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(packet) = patch.to_send()? {
+    <span class="code-keyword">let</span> answer = bluetooth_exchange(&amp;packet);
+    <span class="code-keyword">if</span> answer.is_none_or(|answer| patch.hear(&amp;answer).is_err()) {
+        <span class="code-keyword">break</span>; <span class="code-comment">// 応答がないか、他人の応答：同じパケットを10秒後に再送する</span>
+    }
+}
+</code></pre></div></figure>
+<p><code>bluetooth_exchange</code>は自分で書く関数です。パケットを送り、たとえば0.1秒間、受領証を待ちます。何も来ないか、別のものが来たら、無線は休止し、同じパケットを10秒後に再送します。スマートフォンが離れていても、電池は空になりません。</p>
+<p><strong>2. スマートフォン側</strong>では、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/phone.rs">phone.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>を<code>src</code>にコピーし、次のクレートを追加します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+cargo add sha2@0.11
+</code></pre></div></figure>
+<p>スマートフォン側の<code>main.rs</code>の先頭に書きます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> phone;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+
+<span class="code-keyword">use</span> device::<span class="code-type">MESSAGES_PER_KEY</span>;
+<span class="code-keyword">use</span> key_files::{<span class="code-type">KeptFile</span>, read_key};
+<span class="code-keyword">use</span> phone::{<span class="code-type">Heart</span>, <span class="code-type">Phone</span>};
+<span class="code-keyword">use</span> sealed::<span class="code-type">Direction</span>;
+</code></pre></div></figure>
+<p>初回でも2回目以降でも、アプリは起動時に、パッチの鍵と自分が最後に書いたものを読み込みます。<code>files</code>は<code>PathBuf</code>で、アプリのフォルダーです。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> key = read_key(&amp;files.join(<span class="code-string">&quot;patch.key&quot;</span>))?;
+<span class="code-keyword">let</span> first = key.start(<span class="code-type">Direction</span>::<span class="code-type">FromDevice</span>, <span class="code-type">MESSAGES_PER_KEY</span>).ok_or(<span class="code-string">&quot;no first key&quot;</span>)?;
+<span class="code-keyword">let</span> mark = key.mark().ok_or(<span class="code-string">&quot;no mark for this key&quot;</span>)?;
+<span class="code-keyword">let</span> kept = <span class="code-type">KeptFile</span>(files.join(<span class="code-string">&quot;patch.line&quot;</span>));
+<span class="code-keyword">let</span> saved = kept.saved()?.unwrap_or(first);
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> phone = <span class="code-type">Phone</span>::new(mark, saved, kept, <span class="code-type">Heart</span>::of(mark))?;
+</code></pre></div></figure>
+<p>その後は、パケットが届くたびに、受領証をすぐに送り返します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> receipt = phone.receive_in_file(&amp;packet, |number, packet| {
+    <span class="code-comment">// テーブルには、パケットごとに1行、この四つで足りる。</span>
+    println!(<span class="code-string">&quot;{number}, {}, {}, {:?}&quot;</span>, packet.start, packet.count, packet.measures);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>packet</code>は<code>Vec&lt;u8&gt;</code>です。何が届いても、<code>receive_in_file</code>は送り返す受領証か拒否を返し、拒否なら送るものはありません。その前に、書き込むべき測定値を渡してきます。自分では一つも保持しません。1週間で300 MBになるからです。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 同じ処理の1週間分で、300 MBになる。</span>
+<span class="code-comment">/// `write`が測定値をパケット番号とともにファイルに書き込み、メモリには残さない。ディスクの空きがないなどでこれがエラーを返すと、受領確認は出ず、パッチはそのパケットを再送する。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_file(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">self</span>.receive_with(packet, |number, packet| {
+        write(number, packet)?;
+        packet.measures = <span class="code-type">Vec</span>::new();
+        <span class="code-type">Ok</span>(())
+    })
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> take(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    keep: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-keyword">mut</span> <span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> (number, <span class="code-keyword">mut</span> packet) = unpack(&amp;<span class="code-keyword">self</span>.opener.open(packet)?)?;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = keep(number, &amp;<span class="code-keyword">mut</span> packet) {
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before); <span class="code-comment">// もう一度届けば、また開ける</span>
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(error);
+    }
+    <span class="code-keyword">self</span>.heart.packets.insert(number, packet);
+    <span class="code-comment">// 測定値はファイルに入った。ここで`answer`が、届いたことを`kept`に書いてから受領証を返す。</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer(b<span class="code-string">&quot;&quot;</span>, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p>アプリはシステムの都合でいつでも終了させられ、患者がまた起動します。<code>Phone::new</code>は、<code>kept</code>が書き込んだものと<code>Heart</code>から続きを始めます。後者の<code>packets</code>にはテーブルの行を測定値抜きで入れ、<code>receipts</code>にはときどき書き出しておくファイルの内容を入れてください。テーブルから取れば、最後のパケットを受け取った直後にアプリが終了していても、そのパケットまで揃います。心臓のデータの古いコピーから始めると、実際にはない欠落が医師に伝わってしまいます。翌週、患者は新しいパッチを受け取り、パケットの番号はまた0から始まります。心臓のデータには新しいファイルを用意してください。このデータには、<code>PairingKey::mark</code>が返すパッチの印が入っています。別のパッチのものを渡すと、<code>Phone::new</code>は上書きせずに拒否します。</p>
+<p>スマートフォンの代わりにコンピュータを使う場合は、同じ<code>key_files.rs</code>の<code>KeptLine::beside(key_file, Direction::FromDevice, MESSAGES_PER_KEY)</code>が<code>saved</code>と<code>kept</code>の両方を返し、古いコピーを拒否します。1時間の全体は、両側がペアリング鍵から始める方法も含めて<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a>にあります。</p>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li><code>Packet::began</code>は、パッチを貼ってから何秒後に各パケットが始まるかを示し、<code>holes</code>は記録のない時間帯を示します。空きがない、チップがパケットを失った、電池を替えた、といった場合です。両方を医師に見せてください。「50分10秒の時点」という情報が、答えの半分です。パッチを貼った時刻も添えてください。</li>
+<li>電池交換による欠落は、表示より長いことがあります。パッチの時計はセンサーなので、電源のなかった時間は分かりません。電池を替えたら、時刻を改めて書いてください。<code>missing</code>は、届かなかったパケットの数です。</li>
+<li>電源が切れた後、パッチは、どのパケットがあり、どれがスマートフォンに届いたかをチップから読み取って再開し、パケットは一つも失われません。失われるのは、測定中だった10秒分だけです。</li>
+<li>書き込み時にセクターが摩耗していても、何も失われません。パケットは次のセクターに入り、そこを二度と使わないよう印が付きます。パケットが待っている間に摩耗した場合は、その10秒分だけが失われます。</li>
+<li>16 MBのチップは、スマートフォンなしで11時間以上持ちます。満杯になると<code>add</code>は<code>NoRoom</code>を返します。患者がスマートフォンを取りに戻るよう、ランプを点けてください。</li>
+<li>外れた電極はノイズを測り、ノイズは圧縮できません。10秒分が、5秒ずつ二つのパケットになります。</li>
+<li>1週間の測定値は300 MB、無線で送る量は98～116 MBです。<code>receive</code>は測定値をメモリに保持するので、数時間分に向きます。<code>receive_in_file</code>は測定値をファイルに渡します。</li>
+<li>ペアリング鍵だけを持つ新しいスマートフォンは、その時点から届くものを受け取ります。受け取れなかったパケットの数は<code>missing</code>が示します。医師に伝えてください。</li>
+<li>パケットの長さからは、心拍のことが少し漏れます。速い心拍は圧縮が効きにくいからです。それが困る場合は、封をする前に、すべてのパケットをゼロで2 KBまで埋めてください。</li>
+<li>このコードは一例であり、認証を受けた医療機器ではありません：<a href="/ja/cookbook/small-devices/heart-patch/#for-a-medical-device">残っている作業</a>。</li>
+</ul>
+<h3 id="for-a-medical-device">医療機器にするには</h3>
+<p>これらのプログラムは、測定値を運び、隠します。患者が使う機器にはさらに必要なものがあり、それはメーカーが書き、認証機関の審査を受けます。</p>
+<ul>
+<li><strong>何も届かないときの警報。</strong> スマートフォンは<code>holes</code>を表示し、1分たつとパッチが沈黙していると知らせます。はがれた、遠すぎる、電池が切れた、のいずれかです。</li>
+<li><strong>正しい時刻。</strong> パッチは、貼られた瞬間から時間を数えます。スマートフォンがその時刻を記録し、電池を替えるたびに記録し直します。</li>
+<li><strong>何が動いていたか。</strong> バージョン番号を各患者の記録に残します。番号は<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a>がバージョンごとに付けます。</li>
+<li><strong>誰が、いつ。</strong> 毎日の記録に<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>で署名してください。封だけでは、どちらも分かりません。</li>
+<li><strong>標準のものと、そうでないもの。</strong> ChaCha20-Poly1305はRFC 8439、X25519はRFC 7748、HKDFはRFC 5869です。<code>sealed.rs</code>で鍵を先へ進める方法は独自のもので、SHRINCSはBIP 363、まだ草案です。認証機関がFIPSだけを求めるなら、暗号はAES-256-GCMに、署名はML-DSA（FIPS 204）に置き換えてください。</li>
+<li><strong>独自の試験</strong>を、実際の基板と実際の電池で行います。</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/small-devices/flight-recorder/"><img src="/ja/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>墜落・故障直前の数分間のログを残す</strong><span>ドローンが湖に落ちても、小さなチップには墜落の瞬間までの最後の5分半が残っている。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/firmware-update/"><img src="/ja/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>無線でファームウェアを差分更新（OTA）</strong><span>修正版が11分の1の大きさになって無線で3,000台のセンサーに届き、他人のプログラムは決して起動しない。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/ship-report/"><img src="/ja/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>海上から衛星で位置を報告し、通信料を3分の1に</strong><span>船が1週間の位置を60通ではなく21通の衛星メッセージで知らせ、通信を盗み読む海賊には何も分からない。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/gps-collar/"><img src="/ja/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生動物をGPS首輪で追跡し、レンジャーにだけ応答する</strong><span>アイベックスの首輪が3週間分の足取りをレンジャーに渡し、密猟者の呼びかけには沈黙する。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li><li><a href="#for-a-medical-device">医療機器にするには</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/" aria-current=true>小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

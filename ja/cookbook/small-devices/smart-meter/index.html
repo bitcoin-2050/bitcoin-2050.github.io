@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustで不安定な回線のスマートメーターのデータを圧縮 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/smart-meter/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustで不安定な回線のスマートメーターのデータを圧縮 | Bitcoin 2050"><meta property="og:description" content="村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/smart-meter/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型デバイス", "item": "https://bitcoin2050.org/ja/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "途切れる回線で電力メーターを検針する", "item": "https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "途切れる回線で電力メーターを検針する", "description": "村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。", "url": "https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/small-devices/smart-meter/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "smart-meter", "description": "村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。", "url": "https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/smart-meter", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/small-devices/smart-meter/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/smart-meter/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/smart-meter/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/smart-meter/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/smart-meter/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/smart-meter/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/smart-meter/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/smart-meter/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/smart-meter/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/smart-meter/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/smart-meter/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/small-devices/smart-meter/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/smart-meter/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/smart-meter/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/smart-meter/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/smart-meter/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li></ol></nav><h1>途切れる回線で電力メーターを検針する</h1><p class="book-cover"><img src="/ja/cookbook/small-devices/smart-meter/cover.svg" alt="村の各メーターが1か月分の電力量を半分以下のサイズで送り、偽の月は拒否される。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>電力網から遠く離れた村で、太陽光パネルと蓄電池を運用しているとします。400戸に1台ずつメーターがあり、衛星モデムは全体で1台、料金はキロバイト単位です。蓄電池の計画には15分ごとの消費量が必要で、1戸あたり月5.8 KB、合計2.3 MB分の通信料がかかります。回線は数分おきに切れます。同じ回線にいる泥棒は誰が留守かを知りたがり、料金を安くしたい客もいます。</p>
+<p>ここでは、1戸の1か月分が暗号化した状態で2.3 KB、村全体で0.9 MBです。回線が切れても、レポートは続きから送られます。そして請求書を作る前に、まずメーターが、次にサーバーが、15分値の合計と計器の指示値の一致を検証します。</p>
+<p><strong>30年後は</strong>：鍵が自分の手元にある限り、閉じたままです。公開鍵は電波に乗りません。知られている限り、量子コンピュータにできるのは総当たりを速めることだけで、32バイトの鍵なしにChaCha20-Poly1305の封を開けるには、それでも試行回数が多すぎます。このデータは、あなたに不利な証拠にはなりません。会社も同じ鍵を持っていて、この月を自分で書くこともできたからです。</p>
+<p class="book-drawing"><img src="/ja/cookbook/small-devices/smart-meter/drawing.svg" alt="1か月分の電力量が、暗号化された断片に分かれて途切れる回線を渡り、合計が合って初めて請求書になる。" width="612" height="124" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play smart-meter
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take smart-meter
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/small-devices/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/smart-meter">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<p>1戸の1か月分を、断片が失われる回線で送ります。隣人もモデムを持っています。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>smart-meter
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2880 quarters of an hour, 2 bytes each: 5760 bytes
+sent: 2312 bytes in 5 pieces, sealed
+and 3 of them again, that the line had lost
+month 12: 303.925 kWh, and the quarters add up to it
+at night: 24.200 kWh
+
+a neighbour listens to the line: refused, changed on the way, or not from the other end
+they send December again in January: refused, it came already
+again, after the server has started again: refused, it came already
+they send a month of 1 Wh: refused, changed on the way, or not from the other end
+they answer in the place of the server: refused, changed on the way, or not from the other end
+they open the meter, and read its keys: they open 0 of the 8 pieces
+</code></pre></div></figure>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド一つで：</strong> プロジェクトのフォルダで<a href="/ja/cookbook/#take-one-home"><code>cookbook add smart-meter</code></a>を実行すると、ファイルがコピーされ、クレートが追加され、<code>main.rs</code>の先頭の<code>mod</code>行と置き換える行が表示されます。このページでそこに示す<code>use</code>行は残してください。ボード用には、<code>cookbook take smart-meter --board nrf52840</code>が独立したプロジェクトを作ります。その後は呼び出しの手順に進み、<code>cargo run --release</code>でプログラムを実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p>メーターは毎月1日に<code>close_month</code>を呼び、その後は<code>true</code>が返るまで1時間ごとに<code>send</code>を呼びます。会社は断片を一つずつ<code>receive_in_database</code>に渡し、その戻り値を送り返します。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/main.rs">main.rs</a>は、1台のコンピュータで両方の役をします。まずこれを読んでください。</p>
+<p><strong>1. メーターで</strong>、<a href="/ja/cookbook/small-devices/#put-one-on-your-board">この手順</a>に従い、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>を<code>src</code>にコピーします。ペアリング鍵を使うのは、ケーブルでつなぐ日の一度だけです。その後、<code>Sealer</code>は<a href="/ja/cookbook/small-devices/#5-what-the-flash-keeps">フラッシュに保存した状態</a>から始めます。ペアリング鍵からやり直すとカウンターが0に戻り、サーバーがその月を拒否します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">Meter</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-keyword">Self</span> { sealer, waiting: <span class="code-type">VecDeque</span>::new(), received: <span class="code-number">0</span>, tries: <span class="code-number">0</span> }
+    }
+
+    <span class="code-comment">/// 毎月1日に呼ぶ。引数は月の番号、前の月の開始時と終了時の指示値（Wh）、15分ごとの消費量。合計が合わない月は送らず、エラーで知らせる。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> close_month(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        month: u16,
+        first_index: i64,
+        last_index: i64,
+        quarters: &amp;[i32],
+    ) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotClosed</span>&gt; {
+        <span class="code-keyword">let</span> numbers = quarters.iter().copied().map(i64::from);
+        <span class="code-keyword">let</span> content = numbers::large_to_bytes([first_index, last_index].into_iter().chain(numbers));
+        <span class="code-keyword">if</span> content.len() &gt; <span class="code-type">MOST_REPORT_BYTES</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotClosed</span>::<span class="code-type">TooLong</span>);
+        }
+        consumed(first_index, last_index, quarters.iter().copied())
+            .map_err(<span class="code-type">NotClosed</span>::<span class="code-type">DoesNotAddUp</span>)?;
+        <span class="code-keyword">let</span> level = <span class="code-type">CompressionLevel</span>::new(<span class="code-type">LEVEL</span>).unwrap_or(<span class="code-type">CompressionLevel</span>::<span class="code-type">DEFAULT</span>);
+        <span class="code-comment">// 封が全体を守るので、もう一つのチェックサムは不要。</span>
+        <span class="code-keyword">let</span> options = <span class="code-type">EncoderOptions</span>::new(level).with_checksum(<span class="code-type">ChecksumOption</span>::<span class="code-type">Omitted</span>);
+        <span class="code-keyword">let</span> bytes = compress(&amp;content, &amp;options).split_off(<span class="code-type">MAGIC_BYTES</span>);
+        <span class="code-comment">// Noiseで数バイト長くなる。送信データの長さは2バイトで表す。</span>
+        <span class="code-keyword">if</span> bytes.len() &gt; <span class="code-type">MOST_REPORT_BYTES</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotClosed</span>::<span class="code-type">TooLong</span>);
+        }
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.pop_front();
+            (<span class="code-keyword">self</span>.received, <span class="code-keyword">self</span>.tries) = (<span class="code-number">0</span>, <span class="code-number">0</span>);
+        }
+        <span class="code-keyword">self</span>.waiting.push_back(<span class="code-type">Report</span> { month, bytes });
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 月を閉じたら呼び、以後は`true`（サーバーに全部届いた）が返るまで1時間ごとに呼ぶ。</span>
+    <span class="code-comment">/// `exchange`は断片をモデムに渡し、その後に届いたものを返す。回線がどこで切れても、レポートは続きから送られる。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        <span class="code-keyword">mut</span> exchange: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    ) -&gt; <span class="code-type">Result</span>&lt;bool, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> silences = <span class="code-number">0</span>;
+        <span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.next_message()? {
+            <span class="code-keyword">let</span> answer = exchange(&amp;message);
+            <span class="code-keyword">if</span> answer.is_some_and(|answer| <span class="code-keyword">self</span>.hear(&amp;answer).is_ok()) {
+                silences = <span class="code-number">0</span>;
+                <span class="code-keyword">continue</span>;
+            }
+            silences += <span class="code-number">1</span>;
+            <span class="code-keyword">if</span> silences == <span class="code-type">MOST_SILENCES</span> {
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-keyword">false</span>);
+            }
+        }
+        <span class="code-type">Ok</span>(<span class="code-keyword">true</span>)
+    }
+
+    <span class="code-comment">/// 次の断片。応答がなければ同じ断片。サーバーに全部届いていればNone。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> next_message(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">let</span> <span class="code-type">Some</span>(<span class="code-type">Report</span> { month, bytes }) = <span class="code-keyword">self</span>.waiting.front() <span class="code-keyword">else</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">None</span>);
+        };
+        <span class="code-keyword">self</span>.tries += <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> may_leave_again = (<span class="code-number">2</span>..=<span class="code-type">TRIES_OF_A_MESSAGE</span>).contains(&amp;<span class="code-keyword">self</span>.tries);
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.sealer.unanswered().filter(|_| may_leave_again) {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">Some</span>(message.to_vec()));
+        }
+        <span class="code-keyword">self</span>.tries = <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> piece = <span class="code-type">Vec</span>::with_capacity(<span class="code-type">LARGEST_PIECE_BYTES</span>);
+        <span class="code-keyword">for</span> number <span class="code-keyword">in</span> [*month, bytes.len() <span class="code-keyword">as</span> u16, <span class="code-keyword">self</span>.received <span class="code-keyword">as</span> u16] {
+            piece.extend(number.to_be_bytes());
+        }
+        <span class="code-keyword">let</span> left = bytes.iter().skip(<span class="code-keyword">self</span>.received);
+        piece.extend(left.take(<span class="code-type">LARGEST_PIECE_BYTES</span> - <span class="code-type">ADDED_BYTES</span> - <span class="code-type">HEADER_BYTES</span>));
+        <span class="code-keyword">self</span>.sealer.ask(&amp;piece).map(<span class="code-type">Some</span>)
+    }
+
+    <span class="code-comment">/// サーバーの応答は受信済みのバイト数。メーターはそこから続ける。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Refusal</span>&gt; {
+        <span class="code-keyword">let</span> received = <span class="code-keyword">self</span>.sealer.open_salted_answer(answer)?;
+        <span class="code-keyword">let</span> received = received.as_slice().try_into().map_err(|_| <span class="code-type">Refusal</span>::<span class="code-type">TooShort</span>)?;
+        <span class="code-keyword">self</span>.received = usize::from(u16::from_be_bytes(received));
+        <span class="code-keyword">self</span>.tries = <span class="code-number">0</span>;
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.front().is_some_and(|report| report.bytes.len() &lt;= <span class="code-keyword">self</span>.received) {
+            <span class="code-keyword">self</span>.waiting.pop_front();
+            <span class="code-keyword">self</span>.received = <span class="code-number">0</span>;
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// サーバーにまだ届いていない月。メモリ上にしかないので、15分値はフラッシュに残し、停電後にこれらの月を閉じ直すこと。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> waiting(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-keyword">impl</span> <span class="code-type">Iterator</span>&lt;<span class="code-type">Item</span> = u16&gt; + '_ {
+        <span class="code-keyword">self</span>.waiting.iter().map(|report| report.month)
+    }
+
+    <span class="code-comment">/// 送信待ちの月のほかに、泥棒がメーターから得られるもの。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+}
+</code></pre></div></figure>
+<p><strong>断片ごとに送る。</strong> 毎月1日に<code>close_month</code>、その後は<code>true</code>が返るまで1時間ごとに<code>send</code>を呼びます。<code>close_month</code>は、請求書にできない月を、15分値がまだメーターにあるうちに拒否します："the quarters add up to 90 Wh, and the meter says 100"。停電で15分値の一つが途中で切れたのかもしれません。不足分を電源が戻った時の15分値に加え、月を閉じ直してください。サーバーの応答は受信済みのバイト数を示し、メーターはその続きを送ります。応答がなければ、同じメッセージをあと2回送り、次に同じ断片を新しいメッセージで送ります。サーバーが用意していた応答を失った可能性があるからです。その後に届いた最初のメッセージへの応答は拒否され、その断片の通信料はもう一度かかります。全部で5回送ると、モデムは次の1時間まで休みます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> has_everything = meter.send(|message| modem_exchanges(message))?;
+</code></pre></div></figure>
+<p><code>modem_exchanges</code>は自分で用意する関数です。メッセージをモデムに渡し、その後に届いたもの、または<code>None</code>を返します。</p>
+<p><strong>2. 会社で</strong>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/server.rs">server.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>を<code>src</code>にコピーし、次のクレートを追加します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>会社側の<code>main.rs</code>の先頭に書きます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> server;
+
+<span class="code-keyword">use</span> std::collections::<span class="code-type">BTreeMap</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> server::{<span class="code-type">Month</span>, <span class="code-type">Receiving</span>, <span class="code-type">Report</span>};
+</code></pre></div></figure>
+<p><code>Receiving::beside</code>は、<a href="/ja/cookbook/small-devices/device-keys/">device-keys</a>が作るメーターの鍵と、データベースにある最後のレポート、または<code>Report::default()</code>から始めます。断片を一つずつ、テーブルに書き込む処理と一緒に<code>receive_in_database</code>へ渡し、その応答をすぐに送り返します。ここではテーブルはメモリ上にあります。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 会社がメーター1台について保存するもの。ここではメモリ上、実際には自分のテーブルに置く。</span>
+#[derive(<span class="code-type">Default</span>)]
+<span class="code-keyword">struct</span> <span class="code-type">Database</span> {
+    <span class="code-comment">/// 月の番号ごとに、届いたところまで。開けないものも、調べる人のためにここに残す。</span>
+    reports: <span class="code-type">BTreeMap</span>&lt;u16, <span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    months: <span class="code-type">BTreeMap</span>&lt;u16, <span class="code-type">Month</span>&gt;,
+}
+
+<span class="code-keyword">impl</span> <span class="code-type">Database</span> {
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, report: &amp;<span class="code-type">Report</span>) {
+        <span class="code-keyword">self</span>.reports.insert(report.month, report.to_bytes());
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Ok</span>(month) = report.open() {
+            <span class="code-keyword">self</span>.months.insert(month.number, month);
+        }
+    }
+
+    <span class="code-comment">/// サーバー起動時に`Receiving::beside`へ渡す。</span>
+    <span class="code-keyword">fn</span> last_report(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">Report</span> {
+        <span class="code-keyword">let</span> last = <span class="code-keyword">self</span>.reports.values().next_back();
+        last.and_then(|bytes| <span class="code-type">Report</span>::from_bytes(bytes)).unwrap_or_default()
+    }
+}
+</code></pre></div></figure>
+<p><code>message</code>は<code>Vec&lt;u8&gt;</code>で、メーターからの断片一つです。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> database = <span class="code-type">Database</span>::default();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> meter = <span class="code-type">Receiving</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;meters/12-oak-street.key&quot;</span>), database.last_report())?;
+<span class="code-keyword">let</span> answer = meter.receive_in_database(&amp;message, |report| {
+    database.write(report);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>report.to_bytes()</code>は一つのフィールドに収まります。<code>report.open()</code>は、全バイトが届き、15分値の合計が合えば、その月を返します。<code>receive_in_database</code>の処理は、テーブル、鍵の隣のファイル、応答の順です。どこで電源が落ちても、テーブルに足りないものはまだメーターにあります。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 断片を一つ受け取り、すぐに送り返す応答を返す。内容は、ここに届いているバイト数。その前に</span>
+<span class="code-comment">/// `write`が、レポートを届いたところまでデータベースに書き込み、全部そろえばその月の分も書き込む。これがエラーを返すと（ディスクが満杯の場合など）応答はなく、メーターは同じ断片を再送する。第三者が作った断片や改変した断片にも応答しない。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_database(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    message: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(&amp;<span class="code-type">Report</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// メーターに応答が届かなかった。レポートを失ったサーバーは、受信済みとは答えない。</span>
+    <span class="code-keyword">let</span> has_a_report = <span class="code-keyword">self</span>.report.length &gt; <span class="code-number">0</span>;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(answer) = <span class="code-keyword">self</span>.opener.answer_again(message).filter(|_| has_a_report) {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(answer.to_vec());
+    }
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> piece = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> report = <span class="code-keyword">self</span>.report_with(&amp;piece)?;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = write(&amp;report) {
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before); <span class="code-comment">// もう一度届けば、また開ける</span>
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(error);
+    }
+    <span class="code-keyword">self</span>.report = report;
+    <span class="code-comment">// サーバーのディスクを以前の状態に戻した日には、この断片が再び届き、バイト数も変わる。</span>
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> salt = [<span class="code-number">0</span>; <span class="code-type">SALT_BYTES</span>];
+    getrandom::fill(&amp;<span class="code-keyword">mut</span> salt)?;
+    <span class="code-keyword">let</span> received = u16::try_from(<span class="code-keyword">self</span>.report.bytes.len())?.to_be_bytes();
+    <span class="code-comment">// レポートはデータベースに入った。ここで断片の受信を`kept`に記録してから、応答を返す。</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer_salted(salt, &amp;received, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p>1か月分の全体は<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/main.rs">main.rs</a>にあります。</p>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li><strong>400台のメーター</strong>：メーターから通信が来たら<code>Receiving::beside</code>でその回線を開き、応答したら手放します。開いたままの回線は、それぞれロックファイルを一つ占有します。一つのプログラムが開けるファイルは、<code>ulimit -n</code>で増やさない限り、Macで256個、Linuxで1,024個です。</li>
+<li><strong>99,999の次に0へ戻る計器</strong>でも、その月は有効です。最後の指示値が最初の値より小さくなりますが、<code>consumed</code>は正しい値を返します。桁数は問わず、32ビットのカウンターでも動きます。指示値は64ビットなので、町全体の給電線にも使えます。</li>
+<li>モデムの料金は双方向にかかります。サーバーの応答は1回25バイト、この月では125バイトです。失われた断片の料金は、もう一度かかります。</li>
+<li>サーバーのディスクが壊れ、昨夜のコピーを戻す場合は、サーバーを動かすアカウントの<code>~/.local/state</code>も戻してください。戻さないと、回線は<a href="/ja/cookbook/small-devices/device-keys/">古いコピー</a>として拒否され、削除すべきファイルがエラーに示されます。断片が再び届いたとき、サーバーにあるレポートは前より短いことがあります。応答が7バイトの乱数で始まるのは、その日のためです。両方の応答を記録した隣人でも、「全部受け取った」という三つ目の応答は作れません。受信中の月については、メーターはサーバーにあるところから続けます。そのコピーの後に終わった月は、もうメーターにありません。次の月の最初の指示値が、手元の最後の値と違うので分かります。メーターのフラッシュに15分値がまだあれば閉じ直し、月が終わるたびにデータベースをコピーしてください。</li>
+<li>回線が一季節ずっと不通だったら？ メーターは直近の3か月分を保持し、回線が戻ると順に送ります。ただし置き場所はメモリなので、停電で消えます。<code>waiting</code>にその月が出ている間は、15分値をメーターのフラッシュに残し、停電後に閉じ直してください。二度届いた月も、一度しか数えません。</li>
+<li>留守の家の月は短くなり、その長さは回線上で見えます。それが困るなら、レポートを3 KBまで0で埋めてください。</li>
+<li>月の番号は1から12ではなく、最初の月からの通し番号にします。そうしないと、来年の12月がデータベースで今年の12月を上書きします。</li>
+<li>水道、ガス、熱、電気自動車など、積算式のメーターなら同じように使えます。</li>
+<li>メーターの時計は協定世界時（UTC）で読みます。そうしないと、夏時間の切り替えの日は15分値が92個または100個になります。</li>
+<li><strong>客が確かめられる請求書</strong>には、会社には作れない、メーターの署名が必要です。月に一度、二つの指示値と15分値のSHA-256に<a href="/ja/cookbook/shrincs/sign-with-state/">短い署名</a>を付け、公開鍵をメーターに印刷しておきます。一つの鍵で256回、21年分の署名ができます。</li>
+<li>家の電力消費からは、住人の寝る時間が分かります。必要以上に長く保存しないでください。</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/small-devices/rescue-messages/"><img src="/ja/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>救助隊の報告を無線で送る</strong><span>救助隊が報告全体を暗号化した無線メッセージ1通で送り、「捜索終了」と言ういたずらは誰にも届かない。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/device-keys/"><img src="/ja/cookbook/small-devices/device-keys/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>デバイスごとに鍵を渡し、取り消す</strong><span>ドローンは1機ごとに自分の鍵を持ち、日曜日に1機が盗まれるとその鍵は忘れられ、残りは月曜日に飛ぶ。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/drone-telemetry/"><img src="/ja/cookbook/small-devices/drone-telemetry/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>1台の無線で飛ばせるドローンを増やす</strong><span>3機でいっぱいだった無線で8機のドローンが話し、他人からの命令は拒否される。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/small-devices/field-station/"><img src="/ja/cookbook/small-devices/field-station/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>1時間分の測定値をLoRaメッセージ1件で送る</strong><span>果樹園の観測局が1時間分の測定値を無線メッセージ1件で送り、農場が停電している間は保存しておく。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/" aria-current=true>小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

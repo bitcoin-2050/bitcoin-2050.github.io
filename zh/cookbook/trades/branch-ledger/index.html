@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 实现银行网点间转账，精确一次不重复 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/trades/branch-ledger/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/trades/branch-ledger/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 实现银行网点间转账，精确一次不重复 | Bitcoin 2050"><meta property="og:description" content="银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/trades/branch-ledger/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "为某一行业编写的实例", "item": "https://bitcoin2050.org/zh/cookbook/trades/"}, {"@type": "ListItem", "position": 4, "name": "三家支行共用一份余额：断线重试也不重复转账", "item": "https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "三家支行共用一份余额：断线重试也不重复转账", "description": "银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。", "url": "https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/trades/branch-ledger/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "branch-ledger", "description": "银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。", "url": "https://bitcoin2050.org/zh/cookbook/trades/branch-ledger/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/trades/branch-ledger", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/trades/branch-ledger/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/trades/branch-ledger/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/trades/branch-ledger/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/trades/branch-ledger/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/trades/branch-ledger/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/trades/branch-ledger/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/trades/branch-ledger/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/trades/branch-ledger/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/trades/branch-ledger/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/trades/branch-ledger/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/trades/branch-ledger/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/trades/branch-ledger/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/trades/branch-ledger/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/trades/branch-ledger/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/trades/branch-ledger/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/trades/branch-ledger/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li></ol></nav><h1>三家支行共用一份余额：断线重试也不重复转账</h1><p class="book-cover"><img src="/zh/cookbook/trades/branch-ledger/cover.svg" alt="银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong> 一家小银行有三家支行，每位客户只有一份余额。北部支行的柜员把 250 欧元从 Ana 转给南部支行的客户 Chloe。线路断了，没有收到答复。钱转出去了吗？柜员再请求一次，会不会转两次？如果账本服务器在扣款和入账之间断电，这 250 欧元又在哪里？</p>
+<p><strong>工作原理。</strong> 支行给每笔转账编一个号，然后呼叫账本，账本凭密钥认出支行。账本取出两个账户，改好后连同编号一起放回，一步完成：磁盘上要么全有，要么全无。写入完成后，账本才答复。用同一编号再次请求，得到同样的答复，不会再动钱。编号相同而金额不同，则拒绝。</p>
+<p><strong>三十年后</strong>：支行说过的内容仍然是保密的。要解开录下的通信，必须同时攻破 ML-KEM-768 和 X25519，或者在通信期间从两台计算机之一取走密钥。磁盘上的账本既没有加密，也没有签名：能写入该文件夹的人，就能写入另一个余额。</p>
+<p class="book-drawing"><img src="/zh/cookbook/trades/branch-ledger/drawing.svg" alt="支行带编号请求转账；两个账户一步同时更改，再次发送同一请求不会再动钱。" width="532" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play branch-ledger
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take branch-ledger
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/trades/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/trades/branch-ledger">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>程序名后面不加任何参数时，程序会模拟两家支行，以及各种想挪动别人钱的人：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>branch-ledger
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>before:                                          3 accounts, 3000.00
+north pays 250.00 from ana to chloe:             done, 750.00 left
+the answer was lost, north asks again:           done, 750.00 left
+the same number for 900.00:                      the other end says no: 17 was used for another transfer
+south takes 100.00 from ana:                     the other end says no: ana is a client of another branch
+north pays 2000.00 from ben:                     the other end says no: only 1000.00 are left
+somebody listens to 50.00 from ben to ana:       done, 950.00 left, and they read nothing
+they say it all again:                           ben has 900.00
+they change one bit:                             the call ends, ben has 900.00
+a stranger calls:                                the other end does not let us in: is our public key in its list, and are the two clocks right?
+after:                                           3 accounts, 3000.00
+</code></pre></div></figure>
+<p>然后在两个终端里实际运行。先启动账本，支行的公钥放在一个文件夹里：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir -p branches
+branch-ledger new-keys ledger
+branch-ledger new-keys north
+cp north.public branches
+branch-ledger open books north ana 100000
+branch-ledger open books south chloe 5000
+branch-ledger serve books 127.0.0.1:34820 ledger.secret branches
+</code></pre></div></figure>
+<p>支行付款，然后假设答复丢失，再请求一次：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>branch-ledger pay 127.0.0.1:34820 north.secret ledger.public 17 ana chloe 25000
+branch-ledger pay 127.0.0.1:34820 north.secret ledger.public 17 ana chloe 25000
+</code></pre></div></figure>
+<p>输出如下：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>17: 250.00 from ana to chloe; ana has 750.00
+17: 250.00 from ana to chloe; ana has 750.00
+</code></pre></div></figure>
+<p>停止账本，运行 <code>branch-ledger total books</code> 把所有账户加起来：<code>2 accounts, 1050.00</code>，与之前一样。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong> 在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add branch-ledger</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的那些 <code>mod</code> 行；本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序，速度会快好几倍。手动操作的话，步骤如下：</p>
+<p><strong>1. 添加 crate。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-private-line --features fast-signatures
+cargo add bitcoin2050-utxo-store
+cargo add bitcoin2050-primitives
+</code></pre></div></figure>
+<p><strong>2. 把四个文件复制到你的 <code>src</code> 文件夹</strong>：<a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/branch-ledger/ledger.rs">ledger.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/branch-ledger/branch.rs">branch.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/compact-encoding/shared/counted.rs">counted.rs</a>，以及 <a href="/zh/cookbook/utxo-store/">utxo-store</a> 页面的 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/utxo-store/shared/things.rs">things.rs</a>，它保存只存在一份的东西。关键的一步就是这段：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> step = things.change(
+    &amp;[from, to],
+    vec![
+        (from, <span class="code-type">Thing</span> { number: left, ..payer }),
+        (to, <span class="code-type">Thing</span> { number: received, ..payee }),
+        (done, <span class="code-type">Thing</span> { number: left, text: what }),
+    ],
+);
+</code></pre></div></figure>
+<p>在你的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> branch;
+<span class="code-keyword">mod</span> counted;
+<span class="code-keyword">mod</span> ledger;
+<span class="code-keyword">mod</span> things;
+
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::io::{<span class="code-keyword">self</span>, <span class="code-type">Write</span>};
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::{<span class="code-type">Arc</span>, <span class="code-type">Mutex</span>};
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{
+    <span class="code-type">CallError</span>, <span class="code-type">Caller</span>, <span class="code-type">Door</span>, <span class="code-type">OwnKey</span>, <span class="code-type">PeopleInFolder</span>, read_person, serve,
+};
+
+<span class="code-keyword">use</span> branch::{<span class="code-type">PURPOSE</span>, answer_a_branch, ask};
+<span class="code-keyword">use</span> counted::counted;
+<span class="code-keyword">use</span> ledger::{<span class="code-type">Ledger</span>, <span class="code-type">Transfer</span>};
+
+<span class="code-keyword">const</span> <span class="code-type">TIME_BETWEEN_CALLS</span>: <span class="code-type">Duration</span> = <span class="code-type">Duration</span>::from_secs(<span class="code-number">1</span>);
+<span class="code-keyword">const</span> <span class="code-type">MOST_CALLS</span>: u32 = <span class="code-number">5</span>;
+<span class="code-keyword">const</span> <span class="code-type">TIME_TO_BEGIN</span>: <span class="code-type">Duration</span> = <span class="code-type">Duration</span>::from_secs(<span class="code-number">20</span>);
+</code></pre></div></figure>
+<p><strong>3. 调用它</strong>，在账本这一侧，打开文件夹并开始监听：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> ledger = <span class="code-type">Ledger</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;books&quot;</span>))?;
+<span class="code-keyword">let</span> branches = <span class="code-type">PeopleInFolder</span>::new(<span class="code-string">&quot;branches&quot;</span>)?;
+<span class="code-keyword">let</span> door = <span class="code-type">Door</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;office.secret&quot;</span>)?, branches)?;
+<span class="code-keyword">let</span> listener = <span class="code-type">TcpListener</span>::bind(<span class="code-string">&quot;0.0.0.0:7300&quot;</span>)?;
+</code></pre></div></figure>
+<p>支行的名称由它的密钥得出：它只能从自己客户的账户扣款。摘自 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/branch-ledger/main.rs">main.rs</a>：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> ledger = <span class="code-type">Arc</span>::new(<span class="code-type">Mutex</span>::new(ledger));
+serve(&amp;listener, &amp;<span class="code-type">Arc</span>::new(door), <span class="code-keyword">move</span> |caller, branch| {
+    <span class="code-keyword">let</span> answered = branch.and_then(|<span class="code-keyword">mut</span> branch| {
+        <span class="code-keyword">let</span> name = branch.person().name.clone();
+        answer_a_branch(&amp;ledger, &amp;<span class="code-keyword">mut</span> branch).map(|done| (name, done))
+    });
+    <span class="code-keyword">let</span> line = <span class="code-keyword">match</span> answered {
+        <span class="code-type">Ok</span>((name, done)) =&gt; format!(<span class="code-string">&quot;{name}: {}&quot;</span>, counted(done, <span class="code-string">&quot;request&quot;</span>)),
+        <span class="code-type">Err</span>(error) =&gt; format!(<span class="code-string">&quot;{caller}: {error}&quot;</span>),
+    };
+    writeln!(io::stdout(), <span class="code-string">&quot;{line}&quot;</span>).ok(); <span class="code-comment">// 可能没有人在读输出</span>
+})?;
+</code></pre></div></figure>
+<p>在支行这一侧，<code>pay</code> 最多呼叫五次，直到有答复为止，每次都用同一编号。每次呼叫失败后，它会说明为什么没有答复，以及如果就此停下，之后该用哪个编号再次请求。它也在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/branch-ledger/main.rs">main.rs</a> 里：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> pay(
+    caller: &amp;<span class="code-type">Caller</span>,
+    address: &amp;str,
+    public: &amp;str,
+    transfer: &amp;<span class="code-type">Transfer</span>,
+) -&gt; <span class="code-type">Result</span>&lt;u64, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> ledger = read_person(public)?;
+    <span class="code-keyword">let</span> number = &amp;transfer.number;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> last = <span class="code-type">None</span>;
+    <span class="code-keyword">for</span> call <span class="code-keyword">in</span> <span class="code-number">1</span>..=<span class="code-type">MOST_CALLS</span> {
+        <span class="code-keyword">let</span> answer = caller.call(address, &amp;ledger).and_then(|<span class="code-keyword">mut</span> line| {
+            <span class="code-keyword">let</span> left = ask(&amp;<span class="code-keyword">mut</span> line, transfer)?;
+            line.hang_up().ok(); <span class="code-comment">// 答复已收到：结束消息丢了也无妨</span>
+            <span class="code-type">Ok</span>(left)
+        });
+        <span class="code-keyword">match</span> answer {
+            <span class="code-type">Ok</span>(left) =&gt; <span class="code-keyword">return</span> <span class="code-type">Ok</span>(left),
+            <span class="code-type">Err</span>(<span class="code-type">CallError</span>::<span class="code-type">Declined</span>(why)) =&gt; <span class="code-keyword">return</span> <span class="code-type">Err</span>(why.into()),
+            <span class="code-type">Err</span>(why) =&gt; {
+                <span class="code-comment">// 在此停下的人必须知道：再次请求时要用同一编号，不能用别的。</span>
+                writeln!(
+                    io::stderr(),
+                    <span class="code-string">&quot;call {call} of {MOST_CALLS}: {why}. If you stop now, ask again with number {number}&quot;</span>
+                )
+                .ok(); <span class="code-comment">// 可能没有人在读输出</span>
+                last = <span class="code-type">Some</span>(why);
+            }
+        }
+        std::thread::sleep(<span class="code-type">TIME_BETWEEN_CALLS</span>);
+    }
+    <span class="code-keyword">let</span> why = last.map_or(<span class="code-type">String</span>::new(), |why| why.to_string());
+    <span class="code-type">Err</span>(format!(<span class="code-string">&quot;nobody answers, ask again later with the same number, {number}: {why}&quot;</span>).into())
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">// 编号、付款方、收款方、金额（分）。</span>
+<span class="code-keyword">let</span> transfer = <span class="code-type">Transfer</span>::read(<span class="code-string">&quot;17 ana chloe 25000&quot;</span>).map_err(|why| why.to_string())?;
+<span class="code-keyword">let</span> caller = <span class="code-type">Caller</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;north.secret&quot;</span>)?).within(<span class="code-type">TIME_TO_BEGIN</span>);
+<span class="code-keyword">let</span> left_cents = pay(&amp;caller, <span class="code-string">&quot;ledger.my-bank.example:7300&quot;</span>, <span class="code-string">&quot;office.public&quot;</span>, &amp;transfer)?;
+</code></pre></div></figure>
+<p><strong>4. 请求之前先记下编号</strong>，在支行的程序里与转账一起保存。如果支行的计算机也停了，柜员要用磁盘上的编号再次请求，而不是用新编号：用新编号会付两次。</p>
+<p><strong>5. 每晚备份文件夹</strong>，在账本停止时复制，或从磁盘快照复制。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>三家支行请求 1,800 笔转账期间，我们强行终止账本 34 次：每个余额都与支行日志算出的结果一致，分毫不差，所有账户的总和也没有变。</li>
+<li>客户的钱只凭其支行的一句话就能转动。支行的密钥被盗，就能转走它所有客户的钱，直到你把它的文件从 <code>branches</code> 中移走：从下一次呼叫起，它就被拒之门外。</li>
+<li>在途中被扣留超过三十秒的请求会被拒绝。支行有编号，再请求一次即可。</li>
+<li>每笔转账都要等磁盘写完才答复。如果同时来几百笔，就让它们共用一次等待：做法见 <a href="/zh/cookbook/utxo-store/">sell-seats</a>。</li>
+<li>旧转账的编号一直留在账本里，每个 120 字节：正因如此，每笔转账永远只算一次。</li>
+<li><code>bitcoin2050-utxo-store</code> 的许可证是 AGPL：用它运行服务，就要向服务的使用者提供源代码。</li>
+<li>两个程序不能同时打开同一个账本：<code>open</code> 和 <code>total</code> 只能在账本不提供服务时使用。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/trades/trade-items/"><img src="/zh/cookbook/trades/trade-items/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>游戏玩家交易：用剑换金币，绝不复制出两把剑</strong><span>Ada 用剑换 Bela 的盾和 500 金币；服务器中途崩溃，剑仍然只有一把。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/site-alarms/"><img src="/zh/cookbook/trades/site-alarms/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>基站告警排序：线路也断了，仍能查出哪个站点先故障</strong><span>雷击使多个基站和线路一起中断；线路恢复后，监控中心知道哪个基站最先故障。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/sealed-posts/"><img src="/zh/cookbook/trades/sealed-posts/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>把档案存放在六个城市，丢掉两处也不怕</strong><span>总部的档案存放在六个城市；两个站点烧毁后，档案仍能完整恢复，而带走硬盘的人什么也读不到。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/watch-a-fleet/"><img src="/zh/cookbook/trades/watch-a-fleet/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从两百台机器中找出昨夜被人改动的那一台</strong><span>两百台水泵每天夜里上报，被人改动的那一台到早上就会被指出来。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/" aria-current=true>为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

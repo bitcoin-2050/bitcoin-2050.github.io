@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustで優先度と依存関係付きのジョブキューを作る | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/block-template/job-queue/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/block-template/job-queue/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustで優先度と依存関係付きのジョブキューを作る | Bitcoin 2050"><meta property="og:description" content="3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/block-template/job-queue/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/block-template/job-queue/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "block-template", "item": "https://bitcoin2050.org/ja/cookbook/block-template/"}, {"@type": "ListItem", "position": 4, "name": "各ワーカーに最適なジョブを渡す", "item": "https://bitcoin2050.org/ja/cookbook/block-template/job-queue/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "各ワーカーに最適なジョブを渡す", "description": "3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。", "url": "https://bitcoin2050.org/ja/cookbook/block-template/job-queue/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/block-template/job-queue/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/block-template/job-queue/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "job-queue", "description": "3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。", "url": "https://bitcoin2050.org/ja/cookbook/block-template/job-queue/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/block-template/job-queue", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/block-template/job-queue/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/block-template/job-queue/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/block-template/job-queue/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/block-template/job-queue/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/block-template/job-queue/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/block-template/job-queue/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/block-template/job-queue/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/block-template/job-queue/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/block-template/job-queue/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/block-template/job-queue/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/block-template/job-queue/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/block-template/job-queue/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/block-template/job-queue/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/block-template/job-queue/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/block-template/job-queue/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/block-template/job-queue/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li></ol></nav><h1>各ワーカーに最適なジョブを渡す</h1><p class="book-cover"><img src="/ja/cookbook/block-template/job-queue/cover.svg" alt="3台のコンピュータが夜間の仕事を分担し、それぞれが次にすることを尋ね、ほかのジョブが待っているものから先に進む。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>状況。</strong> 店では毎晩、200枚の請求書を作り、その日の写真を縮小し、メールを送り、売上を集計します。請求書には注文のエクスポートが必要で、統計にも必要です。仕事は3台のコンピュータで分担します。1台は事務所に、2台はよそで借りています。単純なリストでは、すぐ終わるメールが請求書より先に送られ、1台が遅い晩には全体が待たされます。ここでは、各コンピュータが次にすることを尋ね、その時点で最適なジョブを受け取ります。</p>
+<p><strong>仕組み。</strong> ジョブには、名前、価値、かかる秒数、必要とするジョブの名前があります。エクスポートは単独ではほとんど価値がありませんが、請求書がそれを待っています。合わせると1分当たりの稼ぎがメールより大きいので、エクスポートが先になります。2,000のショットを待つ映画でも同じです。多くのプログラムは、実行可能なジョブをヒープに入れ、稼ぎが最大のものを取ります。応答はさらに速いのですが、エクスポートは最後になり、それを待つものはもっと後になります。</p>
+<p>コンピュータはインターネット越しにキューを呼び出します。それぞれが鍵を持ち、キューには問い合わせを許された相手の一覧があります。それ以外の人は、ジョブを受け取ることも、読むことも、完了を報告することもできません。ジョブを送るのは事務所で、ほかは受け取るだけです。盗まれたコンピュータは、誰にも命令できません。</p>
+<p><strong>30年後も</strong>、閉じたままです。記録された通信を開くには、ML-KEMとX25519の両方を破るか、通信中に2台のどちらかから秘密を奪うしかありません。署名はSHA-256だけに基づいています。知られている限り、量子コンピュータにできるのは試行を速めることだけで、一つ偽造するにも、なお途方もない回数の試行が必要です。</p>
+<p class="book-drawing"><img src="/ja/cookbook/block-template/job-queue/drawing.svg" alt="ワーカーが次にすることを尋ね、最も価値の高いジョブを、それが必要とするものから順に受け取る。部外者は何も受け取れない。" width="614" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play job-queue
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take job-queue
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/block-template/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/block-template/job-queue">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<p>名前の後に何も付けずに実行すると、プログラムがキュー、事務所、ワーカー、回線上であらゆる手を試す人、泥棒の役をすべて演じます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the office sends export 1 60:            noted
+the office sends invoices 90 30 export:  noted
+the office sends mail 5 10:              noted
+ana asks what is next:                   export
+somebody listens to the list:            they read nothing
+they change one bit of a `done`:         the call ends
+they say an `add` again:                 the queue has 1 report
+they stand in the middle:                another key answers, or a program of another name, or somebody stands in the middle
+they ask with their own key:             the other end does not let us in: is our public key in its list, and are the two clocks right?
+ana says that the export is done:        noted
+ana asks what is next:                   invoices
+a thief sends a job with the key of ana: the other end says no: ana takes jobs, and may not send or cancel any
+we take ana.public away, and they go on: the other end says no: this key is no longer in the list
+</code></pre></div></figure>
+<p>次は本番です。それぞれが自分の鍵を作り、キューには、問い合わせを許された全員の公開鍵を入れたフォルダーを置きます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir -p night/people
+job-queue new-keys night/queue
+job-queue new-keys night/office
+job-queue new-keys night/ana
+cp night/office.public night/ana.public night/people
+job-queue serve 127.0.0.1:7400 night/queue.secret night/people night/journal office
+</code></pre></div></figure>
+<p>最後の語は、ジョブの送信と取り消しができる人を示します。<code>office</code>、2人なら<code>office,ben</code>です。ほかの人はジョブを受け取り、その結果を報告します。</p>
+<p>2つ目のターミナルで、事務所がジョブを送り、ワーカーが尋ねます。答えているのが本物のキューだと確かめるため、どちらもキューの公開鍵を指定します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add export 1 60
+job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add invoices 90 30 export
+job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add mail 5 10
+job-queue ask 127.0.0.1:7400 night/ana.secret night/queue.public next
+</code></pre></div></figure>
+<p>答えは<code>export</code>です。終わったら、<code>next</code>の代わりに<code>done export</code>で報告します。そこで初めて、誰かが請求書を受け取れます。ほかの問い合わせもあります。<code>again export</code>はジョブの失敗を伝え、<code>list</code>は、実行中のものとその担当、待機中のもの、送った人を示します。事務所は<code>cancel mail</code>でジョブを取り消すこともできます。</p>
+<h3 id="on-your-computers">自分のコンピュータで使う</h3>
+<p><strong>1. プログラムをインストールします。</strong> 各コンピュータで行います。<a href="https://rustup.rs">Rust</a>でビルドし、プログラムの置き場所に移します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-block-template --bin job-queue
+sudo cp ~/.cargo/bin/job-queue /usr/local/bin/
+</code></pre></div></figure>
+<p><strong>2. 鍵を作ります。</strong> 各コンピュータで<code>job-queue new-keys &lt;its name&gt;</code>を実行します。<code>.secret</code>ファイルはそこから動かしません。<code>.public</code>ファイルは、メールなどで相手側に渡します。メールは途中で書き換えられるおそれがあるので、プログラムが表示する数字を電話で読み合わせてください。</p>
+<p><strong>3. キューを起動します。</strong> ほかのコンピュータから接続できる1台で行います。最後の語はあえて指定させています。これがないと、キューは自分のコンピュータにしか応答しません。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue serve 0.0.0.0:7400 queue.secret people journal office --from-anywhere
+</code></pre></div></figure>
+<p><strong>4. ワーカーを起動します。</strong> 残りの各コンピュータで行います。これが完全なワーカー、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/worker.sh">worker.sh</a>です。ファイルを<code>sh worker.sh</code>で起動します。<code>run-job</code>は自分で用意するもので、ジョブの名前を受け取ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>queue() { job-queue ask queue.example:7400 ana.secret queue.public <span class="code-string">&quot;$@&quot;</span>; }
+while true; do
+    if ! job=$(queue next); then
+        sleep 10 <span class="code-comment"># 実行可能なジョブがない、またはキューが応答しない</span>
+        continue
+    fi
+    if ./run-job <span class="code-string">&quot;$job&quot;</span>; then
+        for pause in 0 5 15 30 60; do <span class="code-comment"># キューが一時的に不在かもしれない：それだけでジョブをやり直さない</span>
+            sleep $pause
+            queue done <span class="code-string">&quot;$job&quot;</span> &amp;&amp; break
+        done
+    else
+        queue again <span class="code-string">&quot;$job&quot;</span>
+        sleep 60 <span class="code-comment"># ディスクかネットワークの問題かもしれない：少し待つ</span>
+    fi
+done
+</code></pre></div></figure>
+<p><strong>誰かを外すには</strong>、<code>people</code>フォルダーからその人のファイルを削除します。すでに開いている回線でも、次の問い合わせから有効になります。</p>
+<h3 id="when-a-key-is-stolen">鍵が盗まれたとき</h3>
+<p>動いているコンピュータ、たとえば<code>ana</code>が、鍵が入ったまま盗まれたとします。泥棒はそのコンピュータになりすましてジョブを受け取り、終わっていないのに終わったと報告できます。しかし、ほかのコンピュータにジョブを送ること、ジョブを取り消すこと、ほかのコンピュータのジョブを終わらせること、以前のやり取りを読むことはできません。占有できる接続は256本のうち最大16本なので、ほかのコンピュータは引き続き接続でき、キューは<code>ana has 16 lines open, and gets no more</code>と書き出します。</p>
+<ol>
+<li><code>people/ana.public</code>を削除します。泥棒は次に何か言った時点で追い出され、担当していたジョブは、制限時間が過ぎると別の担当に渡ります。</li>
+<li>この鍵が何をしたかを調べます。ジャーナルの各行は、問い合わせた人の名前で始まります：<code>grep -E '^ana(/[^ ]*)? / ' journal</code>。完了と報告されたものの疑わしいジョブは、別の名前で送り直します。</li>
+<li>代わりのコンピュータには新しい鍵を作り、<code>people</code>に入れます。同じ名前でもかまいません。</li>
+</ol>
+<p>事務所の鍵はもっと重要です。ほかのすべてのコンピュータに仕事を送れるからです。ほかの用途に使わないコンピュータに置いてください。それが盗まれたら、同じ手順を行います。そのうえで、<code>list</code>で待機中の各ジョブを誰が送ったかを確かめ、自分が送っていないものを事務所の新しい鍵で取り消します。</p>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド一つで：</strong> プロジェクトのフォルダーで<a href="/ja/cookbook/#take-one-home"><code>cookbook add job-queue</code></a>を実行すると、ファイルをコピーし、クレートを追加し、<code>main.rs</code>の先頭にある<code>mod</code>の行と置き換える行を表示します。このページでそこに示している<code>use</code>の行は残してください。その後、呼び出しの手順に進み、<code>cargo run --release</code>でプログラムを実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p><strong>1. クレートを追加します。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-block-template bitcoin2050-mempool-cluster bitcoin2050-primitives
+</code></pre></div></figure>
+<p><strong>2. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a>と<a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>を<code>src</code>フォルダーにコピーします。</strong> どちらもネットワークには関知しません。順序を保つのは、ノードがトランザクションに使うグラフで、変更の影響を受けるジョブだけを計算し直します。つなげられるのは最大64件で、それより大きな家族は<code>order.rs</code>が並べます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::cmp::<span class="code-type">Ordering</span>;
+<span class="code-keyword">use</span> std::collections::{<span class="code-type">BTreeMap</span>, <span class="code-type">BTreeSet</span>, <span class="code-type">HashMap</span>, <span class="code-type">HashSet</span>, <span class="code-type">VecDeque</span>};
+<span class="code-keyword">use</span> std::iter;
+
+<span class="code-keyword">use</span> bitcoin2050_block_template::graph::{<span class="code-type">ClusterLimits</span>, <span class="code-type">TransactionGraph</span>};
+<span class="code-keyword">use</span> bitcoin2050_mempool_cluster::{
+    <span class="code-type">FeeAndWeight</span>, <span class="code-type">MAX_CLUSTER_TRANSACTIONS</span>, <span class="code-type">MAX_TRANSACTION_FEE_SATS</span>, <span class="code-type">MAX_TRANSACTION_WEIGHT_UNITS</span>,
+};
+<span class="code-keyword">use</span> bitcoin2050_primitives::{<span class="code-type">Hash256</span>, <span class="code-type">Txid</span>};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::order::{<span class="code-type">Group</span>, <span class="code-type">MOST</span>, <span class="code-type">Thing</span>, best_order};
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 必要なジョブがすべて完了しているものの中で最良のジョブ。</span>
+<span class="code-comment">/// `done`を報告する前に再び尋ねたワーカーには同じジョブを返す：応答が途中で失われた可能性がある。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> next(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, worker: &amp;str, now: u64) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Option</span>&lt;<span class="code-type">String</span>&gt;, <span class="code-type">String</span>&gt; {
+    <span class="code-keyword">self</span>.take_back_from_those_who_left(now);
+    <span class="code-keyword">let</span> its_own = <span class="code-keyword">self</span>.running.get(worker).and_then(|id| <span class="code-keyword">self</span>.jobs.get(id));
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(job) = its_own {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">Some</span>(job.name.clone()));
+    }
+    <span class="code-keyword">let</span> abandoned = <span class="code-keyword">self</span>.abandoned.pop_front();
+    <span class="code-keyword">let</span> best = <span class="code-keyword">match</span> abandoned {
+        <span class="code-type">Some</span>(id) =&gt; <span class="code-type">Some</span>(id),
+        <span class="code-type">None</span> =&gt; <span class="code-keyword">self</span>.first_that_is_ready()?,
+    };
+    <span class="code-keyword">let</span> <span class="code-type">Some</span>(id) = best.or_else(|| <span class="code-keyword">self</span>.failed.pop_front()) <span class="code-keyword">else</span> {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">None</span>);
+    };
+    <span class="code-keyword">if</span> <span class="code-keyword">self</span>.is(&amp;id, &amp;<span class="code-type">State</span>::<span class="code-type">Waiting</span>) {
+        <span class="code-keyword">self</span>.take_out_of_the_order(id)?;
+    }
+    <span class="code-keyword">self</span>.give(id, worker, now)?;
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.jobs.get(&amp;id).map(|job| job.name.clone()))
+}
+</code></pre></div></figure>
+<p><strong>3. 自分のプログラムから呼び出します。</strong></p>
+<p>自分でジョブを実行するプログラムの<code>main.rs</code>の先頭に書きます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+
+<span class="code-keyword">use</span> queue::<span class="code-type">Queue</span>;
+</code></pre></div></figure>
+<p>ここでは、自分のジョブを一つずつ実行します。<code>do_it(job)</code>は自分で用意し、<code>()</code>を返します。<code>now()</code>も自分で用意し、<code>u64</code>を返します。起点は任意で、秒を数える時計です。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> queue = <span class="code-type">Queue</span>::new();
+<span class="code-comment">// 名前、価値、かかる秒数、必要とするジョブの名前。そして送り主。</span>
+queue.add(<span class="code-string">&quot;export 1 60&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+queue.add(<span class="code-string">&quot;invoices 90 30 export&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+queue.add(<span class="code-string">&quot;mail 5 10&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+<span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(job) = queue.next(<span class="code-string">&quot;me&quot;</span>, now())? {
+    do_it(&amp;job);
+    queue.finish(&amp;job, <span class="code-string">&quot;me&quot;</span>)?;
+}
+</code></pre></div></figure>
+<p>失敗したジョブは<code>give_back</code>で戻すと、最後に再試行されます。</p>
+<p><strong>4. ほかのコンピュータのワーカーを使うには</strong>、ジョブを持つコンピュータに<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/service.rs">service.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/journal.rs">journal.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>をコピーします。通信を行うクレートがもう一つ必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-private-line --features fast-signatures
+</code></pre></div></figure>
+<p>キュー側の<code>main.rs</code>の先頭に書きます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> journal;
+<span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+<span class="code-keyword">mod</span> service;
+
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Instant</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Door</span>, <span class="code-type">OwnKey</span>, <span class="code-type">PeopleInFolder</span>, serve};
+
+<span class="code-keyword">use</span> service::{<span class="code-type">House</span>, <span class="code-type">PURPOSE</span>, <span class="code-type">Service</span>};
+</code></pre></div></figure>
+<p><code>people</code>は、ワーカーと、ジョブを送る人（ここでは<code>office</code>）の鍵を入れるフォルダーです。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> people = <span class="code-type">PeopleInFolder</span>::new(<span class="code-type">Path</span>::new(<span class="code-string">&quot;people&quot;</span>))?;
+<span class="code-keyword">let</span> door = <span class="code-type">Arc</span>::new(<span class="code-type">Door</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;queue.secret&quot;</span>)?, people)?);
+<span class="code-keyword">let</span> house = <span class="code-type">House</span>::new(<span class="code-type">Arc</span>::clone(&amp;door), <span class="code-type">Service</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;jobs.journal&quot;</span>), &amp;[<span class="code-string">&quot;office&quot;</span>])?);
+<span class="code-keyword">let</span> started = <span class="code-type">Instant</span>::now();
+<span class="code-keyword">let</span> listener = <span class="code-type">TcpListener</span>::bind(<span class="code-string">&quot;0.0.0.0:7700&quot;</span>)?;
+serve(&amp;listener, &amp;door, <span class="code-keyword">move</span> |address, caller| <span class="code-keyword">match</span> caller {
+    <span class="code-type">Ok</span>(peer) =&gt; {
+        <span class="code-keyword">let</span> clock = || started.elapsed().as_secs();
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = house.converse(peer, clock, |said| println!(<span class="code-string">&quot;{address}: {said}&quot;</span>)) {
+            eprintln!(<span class="code-string">&quot;the journal cannot be written: {error}&quot;</span>);
+            std::process::exit(<span class="code-number">1</span>); <span class="code-comment">// 記録済みの内容はディスクにある：次回の起動はそこから続ける</span>
+        }
+    }
+    <span class="code-type">Err</span>(refusal) =&gt; println!(<span class="code-string">&quot;{address}: {refusal}&quot;</span>),
+})?;
+</code></pre></div></figure>
+<p><strong>5. 各ワーカーに</strong>、同じ4つのファイル<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/service.rs">service.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/journal.rs">journal.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>をコピーし、同じクレートを追加します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-private-line --features fast-signatures
+</code></pre></div></figure>
+<p>ワーカーの<code>main.rs</code>の先頭に書きます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> journal;
+<span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+<span class="code-keyword">mod</span> service;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Caller</span>, <span class="code-type">OwnKey</span>, read_person};
+
+<span class="code-keyword">use</span> service::{<span class="code-type">PURPOSE</span>, ask};
+</code></pre></div></figure>
+<p><code>ask</code>は、コマンドと同じ語（ワーカーなら<code>next</code>か<code>done</code>）を送り、答えを返します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> caller = <span class="code-type">Caller</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;worker-1.secret&quot;</span>)?);
+<span class="code-keyword">let</span> queue = read_person(<span class="code-type">Path</span>::new(<span class="code-string">&quot;queue.public&quot;</span>))?;
+println!(<span class="code-string">&quot;{}&quot;</span>, ask(<span class="code-string">&quot;203.0.113.7:7700&quot;</span>, &amp;caller, &amp;queue, <span class="code-string">&quot;next&quot;</span>)?);
+</code></pre></div></figure>
+<p>すべて<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/main.rs">main.rs</a>に入っています。</p>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li>盗聴者にわかるのは、2台のコンピュータが通信していることとその量だけで、内容も、誰が呼び出しているかもわかりません。量子コンピュータでも、それ以上は見えません。<a href="/ja/cookbook/private-line/private-line/#what-a-quantum-computer-would-see">何が見えるか</a>をご覧ください。</li>
+<li><code>ana.secret</code>の隣に<code>ana.day-….secret</code>ができます。プログラムが1日に1、2回署名する鍵です。署名にかかる時間は、プロセッサの命令を使うフィーチャー<code>fast-signatures</code>を有効にすると10分の1秒、無効だとその5〜7倍です。どちらのファイルもバックアップに含めないでください。</li>
+<li>ジョブの価値は、好きな単位の整数で、0も使えます。所要時間は秒単位で、1から4,194,303まで、48日以上です。</li>
+<li><strong>ワーカーが落ちても、何も失われません。</strong> 持ち時間はジョブの所要時間の3倍に1分を加えたもので、それを過ぎると、ジョブは次に尋ねたワーカーに渡ります。回線が切れたワーカーは、もう一度尋ねれば同じジョブを受け取ります。</li>
+<li><strong>失敗したジョブが、ほかを待たせることはありません。</strong> <code>again</code>の後は、ほかに実行可能なものがなくなったときに再試行されます。</li>
+<li>所要時間当たりの価値が同じジョブが2つあれば、短いほうが先です。それも同じなら、先に届いたほうが先です。ジョブに締め切り時刻はありません。急ぎのものには、ほかのどれよりも高い価値を付けてください。</li>
+<li><strong>キューは止まってもかまいません。</strong> 何を送ったか、誰が何を持っているか、何が終わったかは、返事が出る前にファイル<code>journal</code>に書かれます。キューが再び起動すると、各ワーカーのジョブは持ち時間も丸ごとそのまま残っていて、<code>done</code>も受け付けられます。</li>
+<li>遅かっただけでジョブを別のワーカーに取られたワーカーは、<code>done</code>と言ったときに<code>`export` does not run at ana</code>を受け取ります。この場合、ジョブは二度実行されます。二度実行しても害のないように作り、それぞれに調子の悪い日にかかる時間を与えてください。</li>
+<li>行の途中で停電しても、失われるのはその行だけです。しかも、記録したとはまだ誰にも伝えていません。</li>
+<li>ディスクがジャーナルを1バイトでも変えると、それを知らせます。各行の末尾にチェックサムがあり、合わない行を見つけたキューは起動しません：<code>line 7 of the journal: the disk has changed it</code>。ジャーナルをバックアップから戻すか、そのジョブの行を取り除いて送り直してください。</li>
+<li>一つのジャーナルを使えるキューは一度に一つで、二つ目は拒否されます。空のファイル<code>journal.lock</code>はそのためのものです。</li>
+<li>ジョブにはそれぞれ固有の名前が要ります。毎晩のジョブなら、名前に日付を入れます：<code>export-2026-12-27</code>。</li>
+<li>質問は一度に一つ、一行で送ります。多くのプログラムが末尾に付ける改行は、あっても結果は変わりません。</li>
+<li>待てるジョブの数に制限はありません。いくつのジョブが同じ一つを必要としてもよく、一つがすべてを必要としてもかまいません。どのジョブも、自分が待つジョブの順位に反映されます。2,000個がつながっているとき、一つの質問にかかる時間は1000分の1秒です。</li>
+<li>一つの鍵を複数のワーカーで使うときは、それぞれが一語で名乗ります：<code>next kitchen</code>、終わったら<code>done export kitchen</code>。キューはこのワーカーを<code>ana/kitchen</code>と呼びます。人がこの形の名前を持つことはできません。</li>
+<li>終わったジョブも名前は残ります。新しいジョブが必要とするかもしれないからです。10万個のジョブ、つまり毎晩200個で1年半分が、メモリ110 MBとジャーナル15 MBを使いますが、何も遅くなりません。最初からやり直すには、待っているジョブがないときにキューを止め、ジャーナルを別の場所に移します。</li>
+<li>限られているのは時間ではなく容量ですか？ 無線の1回の通信、電話、ディスクに何を入れるかは、<a href="/ja/cookbook/mempool-cluster/offline-pack/">offline-pack</a>が選びます。</li>
+<li>ほかのジョブを必要とするジョブがありませんか？ それなら順番は時間あたりの価値で決まり、ヒープ（Rustでは<code>BinaryHeap</code>）のほうが速く、このクレートも要りません。</li>
+<li>通信路上の誰かが自分の通信に何をできるかを見るには、<a href="/ja/cookbook/private-line/attack-a-call/">attack-a-call</a>を使います。変わらないリストなら、<a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a>で足ります。</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/block-template/private-chain/"><img src="/ja/cookbook/block-template/private-chain/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>自分専用のビットコインでアプリをテストする</strong><span>メモリ上の小さなビットコインで、頼めばすぐブロックができ、店のテストが支払いの到着と6個目のブロックを確かめる様子。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-template/mine-by-hand/"><img src="/ja/cookbook/block-template/mine-by-hand/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>ブロックを手作業でマイニングする</strong><span>30人の生徒がブロックを成立させる数を探し、ビットコインを1枚多く取った人がどうなるかを見る様子。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-template/pool-payouts/"><img src="/ja/cookbook/block-template/pool-payouts/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>一つのブロックで100人のマイナーに支払う</strong><span>100人が一緒にブロックをマイニングし、全員のお金を預かるウォレットなしに、ブロックそのものが一人ひとりに支払う様子。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-template/chain-simulator/"><img src="/ja/cookbook/block-template/chain-simulator/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>ノードなしで、メモリ上でチェーンをマイニングする</strong><span>ブロックを読むプログラムのために、700 GBの本物の代わりとなるテスト用の小さなチェーンが1秒でできる様子。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/ja/crates/block-template/">クレートbitcoin2050-block-template</a></p></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#on-your-computers">自分のコンピュータで使う</a></li><li><a href="#when-a-key-is-stolen">鍵が盗まれたとき</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/" aria-current=true>block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

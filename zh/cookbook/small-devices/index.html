@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 为小型无线设备压缩并加密数据 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="无人机、贴在心口的贴片、田间的监测站、羱羊脖子上的项圈：电池都很小，无线电都很慢，却整天都有数据要发。本页的十个程序在数据发出之前把它缩小到二分之一至八分之一，固件更新则缩小到十一分之一。它们把数据加密封装，再在另一端还原，不管无线电在途中丢了什么。第十一个程序 device-keys 给每台设备发一把密钥。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/small-devices/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 为小型无线设备压缩并加密数据 | Bitcoin 2050"><meta property="og:description" content="无人机、贴在心口的贴片、田间的监测站、羱羊脖子上的项圈：电池都很小，无线电都很慢，却整天都有数据要发。本页的十个程序在数据发出之前把它缩小到二分之一至八分之一，固件更新则缩小到十一分之一。它们把数据加密封装，再在另一端还原，不管无线电在途中丢了什么。第十一个程序 device-keys 给每台设备发一把密钥。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/small-devices/">
+<meta property="og:image" content="https://bitcoin2050.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rust 为小型无线设备压缩并加密数据 | Bitcoin 2050"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型设备与无线电：少发数据，不让别人读到", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/"}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rust 为小型无线设备压缩并加密数据 | Bitcoin 2050", "description": "无人机、贴在心口的贴片、田间的监测站、羱羊脖子上的项圈：电池都很小，无线电都很慢，却整天都有数据要发。本页的十个程序在数据发出之前把它缩小到二分之一至八分之一，固件更新则缩小到十一分之一。它们把数据加密封装，再在另一端还原，不管无线电在途中丢了什么。第十一个程序 device-keys 给每台设备发一把密钥。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/", "inLanguage": "zh", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/small-devices/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/small-devices/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li></ol></nav><h1>小型设备与无线电：少发数据，不让别人读到</h1></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+<p>无人机、贴在心口的贴片、田间的监测站、羱羊脖子上的项圈：电池都很小，无线电都很慢，却整天都有数据要发。本页的十个程序在数据发出之前把它缩小到二分之一至八分之一，固件更新则缩小到十一分之一。它们把数据加密封装，再在另一端还原，不管无线电在途中丢了什么。第十一个程序 <code>device-keys</code> 给每台设备发一把密钥。</p>
+<p>这十个程序各分两半。<code>device.rs</code> 放进你的微控制器，不需要操作系统。另一个文件用于地面端、手机或服务器。它们底层用的是 crate <a href="https://github.com/bitcoin-2050/zstd"><code>bitcoin2050-zstd</code></a>。</p>
+<p><strong>速度</strong>：一艘通过卫星报告的船，加密封装后每周只需付 21 条消息的费用，直接发原始数值要 60 条，用 protobuf 要 86 条。对电池来说，关键是无线电开多久：十秒的心电数据，传感器原样发送是 5,000 字节，在这里，平稳的心跳是 1,627 字节，节律多变的是 1,925 字节，空中时间分别缩短到 1/3.1 和 1/2.6。<a href="/zh/cookbook/small-devices/#how-much-smaller">每个程序占用的空中时间</a>，以及<a href="/zh/cookbook/small-devices/#1-see-if-it-fits">在芯片上的开销</a>。</p>
+<p><strong>面对量子计算机</strong>：每台设备与你共享 32 个随机字节，它们通过线缆传入，从不经过无线电。就目前所知，量子计算机只是试得更快，要找出这些字节，或打开用它们封装的内容，需要尝试的次数仍然多得无法完成。</p>
+<ul>
+<li>十种设备中有七种到此为止。只要密钥文件还在你手里，它们说过的内容就一直打不开。</li>
+<li>无人机、项圈和固件更新还会发起呼叫，每次呼叫都用 X25519 换一把新密钥。如果有一天文件或设备被盗，此前被录下的呼叫就只靠 X25519 保护，而量子计算机能打开它们。呼叫开头的那几个字段，比如时间或版本号，小偷马上就能读到。</li>
+<li>固件更新用 SHRINCS 签名，它只依赖 SHA-256：就目前所知，量子计算机只是试得更快，要伪造这样的签名，需要尝试的次数仍然多得无法完成。</li>
+</ul>
+<p><a href="/zh/cookbook/small-devices/#what-do-you-have">表格</a>里逐一写明了每个程序的情况。要在病人的一生中守住的，只是你家里的一个文件。</p>
+<ul class="recipe-cards" id="recipes"><li class="recipe-card" id="give-each-device-its-key-and-take-it-back"><a href="/zh/cookbook/small-devices/device-keys/"><img src="/zh/cookbook/small-devices/device-keys/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>为每台设备分配密钥，并可随时收回</strong><span>每架无人机都有自己的密钥：周日有一架被盗，它的密钥被忘记，其余的周一照常飞行。</span></a></li><li class="recipe-card" id="fly-more-drones-on-one-radio"><a href="/zh/cookbook/small-devices/drone-telemetry/"><img src="/zh/cookbook/small-devices/drone-telemetry/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>让一台电台带更多无人机</strong><span>原本三架就占满的电台上，有八架无人机在通信，陌生人的指令被拒绝。</span></a></li><li class="recipe-card" id="send-an-hour-of-readings-in-one-lora-message"><a href="/zh/cookbook/small-devices/field-station/"><img src="/zh/cookbook/small-devices/field-station/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用一条 LoRa 消息发送一小时的传感器读数</strong><span>果园里的监测站用一条无线电消息发送一小时的读数，农场停电时会把读数保存下来。</span></a></li><li class="recipe-card" id="record-a-heart-for-a-week-and-lose-nothing"><a href="/zh/cookbook/small-devices/heart-patch/"><img src="/zh/cookbook/small-devices/heart-patch/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>连续一周记录心电，数据不丢失</strong><span>贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。</span></a></li><li class="recipe-card" id="keep-the-last-minutes-before-a-crash"><a href="/zh/cookbook/small-devices/flight-recorder/"><img src="/zh/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>保留坠毁前最后几分钟的日志</strong><span>一架无人机坠入湖中，它的小芯片里仍保存着直到坠毁那一刻的最后五分半钟。</span></a></li><li class="recipe-card" id="update-a-device-by-radio-with-what-changed"><a href="/zh/cookbook/small-devices/firmware-update/"><img src="/zh/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>通过无线电为设备做差分固件升级（OTA）</strong><span>一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。</span></a></li><li class="recipe-card" id="report-from-the-sea-and-pay-for-three-times-fewer-messages"><a href="/zh/cookbook/small-devices/ship-report/"><img src="/zh/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从海上报告船位，卫星消息费用降到三分之一</strong><span>一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。</span></a></li><li class="recipe-card" id="follow-a-wild-animal-and-answer-to-the-rangers-alone"><a href="/zh/cookbook/small-devices/gps-collar/"><img src="/zh/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生动物 GPS 项圈追踪，只回应护林员</strong><span>羱羊的项圈把三周的轨迹交给护林员，偷猎者呼叫时则保持沉默。</span></a></li><li class="recipe-card" id="keep-five-months-of-glucose-in-32-kb"><a href="/zh/cookbook/small-devices/glucose-meter/"><img src="/zh/cookbook/small-devices/glucose-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 32 KB 保存五个月的血糖数据</strong><span>小小的读取器能保存五个月的血糖，而普通数字八周就把它装满，这样医生能看到全部数据。</span></a></li><li class="recipe-card" id="read-an-electricity-meter-over-a-line-that-is-cut"><a href="/zh/cookbook/small-devices/smart-meter/"><img src="/zh/cookbook/small-devices/smart-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在经常断线的线路上远程抄电表</strong><span>一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。</span></a></li><li class="recipe-card" id="send-the-reports-of-a-rescue-team"><a href="/zh/cookbook/small-devices/rescue-messages/"><img src="/zh/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 LoRa 电台发送山地救援队报告</strong><span>救援队用一条加密的无线电消息发出整份报告，有人恶作剧谎称搜救结束，也没人会听到。</span></a></li></ul></section><section class="article-section"><h2 id="before-you-start">开始之前</h2>
+<p><strong>只想要其中一个？</strong> <a href="/zh/cookbook/#take-one-home"><code>cookbook take device-keys</code></a> 会在你自己的文件夹里生成一个可以直接运行的项目。下面讲的是在本书里把它们全部试一遍。</p>
+<p>它们都能在你的电脑上演示：传感器是模拟的，无线电会丢数据，还有一个陌生人在窃听。这样，在动手碰开发板之前，你就能看到每个程序的运行情况。只需构建一次：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>git clone https://github.com/bitcoin-2050/cookbook
+cd cookbook
+cargo build --release -p cookbook-small-devices
+export PATH=<span class="code-string">&quot;$PWD/target/release:$PATH&quot;</span>
+</code></pre></div></figure>
+<p>从这里开始，每个程序都像普通命令一样，直接用名字调用：<code>drone-telemetry</code>、<code>field-station</code>。在 Windows 上，请在 Git 自带的 Git Bash 里输入这些命令。所有命令都在 cookbook 的文件夹里运行。要把某个程序放到开发板上，先看它的配方：里面写明需要哪些文件，并链接到所有程序通用的<a href="/zh/cookbook/small-devices/#put-one-on-your-board">步骤</a>。</p>
+<p>程序生成的密钥只供你自己的账户使用。在 Windows 上，密钥文件会继承所在文件夹的权限：请把它放在 <code>C:\Users\&lt;your name&gt;</code> 下，因为放在磁盘根目录时，这台电脑上的所有账户都能读取它。</p>
+</section><section class="article-section"><h2 id="what-do-you-have">你手上有什么？</h2>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th><th>三十年后</th><th>所用 crate</th></tr></thead><tbody>
+<tr><td>一架无人机，和一个别人也在用的无线电频段</td><td><a href="/zh/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td><td>打不开，除非密钥被找到</td><td><code>zstd</code></td></tr>
+<tr><td>田间的监测站，每小时一条消息</td><td><a href="/zh/cookbook/small-devices/field-station/">field-station</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>病人心口的传感器和手机，一次心跳都不丢</td><td><a href="/zh/cookbook/small-devices/heart-patch/">heart-patch</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>一台必须说清故障前发生了什么的机器</td><td><a href="/zh/cookbook/small-devices/flight-recorder/">flight-recorder</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>需要通过无线电更新的设备</td><td><a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a></td><td>仍能证明是谁签的名</td><td><code>zstd</code>, <code>shrincs</code></td></tr>
+<tr><td>一艘船或一个浮标，和按条计费的卫星</td><td><a href="/zh/cookbook/small-devices/ship-report/">ship-report</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>一只要跟踪几个月的野生动物</td><td><a href="/zh/cookbook/small-devices/gps-collar/">gps-collar</a></td><td>打不开，除非密钥被找到</td><td><code>zstd</code></td></tr>
+<tr><td>几个月的测量数据，和 32 KB 的存储器</td><td><a href="/zh/cookbook/small-devices/glucose-meter/">glucose-meter</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>要抄读的电表，线路按字节计费</td><td><a href="/zh/cookbook/small-devices/smart-meter/">smart-meter</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>山里的一支队伍，和一个无线 mesh 网络</td><td><a href="/zh/cookbook/small-devices/rescue-messages/">rescue-messages</a></td><td>打不开</td><td><code>zstd</code></td></tr>
+<tr><td>需要配对的设备，其中一台被盗</td><td><a href="/zh/cookbook/small-devices/device-keys/">device-keys</a></td><td>它的密钥仍然可靠</td><td><code>zstd</code></td></tr>
+<tr><td>要远程控制的大门、水泵或灯</td><td><a href="/zh/cookbook/together/remote-switch/">remote-switch</a>，以及<a href="/zh/cookbook/small-devices/#to-command-a-device">一条指令需要什么</a></td><td>打不开</td><td><code>p2p</code>, <code>shrincs</code></td></tr>
+</tbody></table>
+</div>
+<p><strong>三十年后</strong>，指的是有人今天把一切都录下来，到那时又有了量子计算机。“打不开”的前提是密钥一直在你手里。有三种设备会发起呼叫并得到应答，对它们来说，密钥被找到之前录下的内容只靠 X25519 保护。</p>
+<p><strong>医疗</strong>：<a href="/zh/cookbook/small-devices/heart-patch/">heart-patch</a> 和 <a href="/zh/cookbook/small-devices/glucose-meter/">glucose-meter</a>，然后是 <a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a> 和 <a href="/zh/cookbook/small-devices/device-keys/">device-keys</a>。<a href="/zh/cookbook/small-devices/heart-patch/#for-a-medical-device">真正的医疗设备还需要什么</a>。<strong>会移动的东西</strong>：drone-telemetry、flight-recorder、ship-report、gps-collar。<strong>多年待在原地的东西</strong>：field-station、smart-meter。</p>
+</section><section class="article-section"><h2 id="how-fast">速度</h2>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>ARM，14 核</th><th>x86-64，8 核</th></tr></thead><tbody>
+<tr><td>读取黑匣子的日志：4 MB，存在 1 MB 的芯片里，已加密封装</td><td>21 ms；用 openssl 加 gzip 是 15 ms，但它们发现不了任何改动</td><td></td></tr>
+</tbody></table>
+</div>
+<p>每个时间都是五次测量的中位数。这些程序在有用的地方会用上所有处理器核心，常用工具只用一个。要测你自己电脑上的时间：<code>python3 speed.py small-devices</code>。它会自动构建所需的程序。</p>
+<p>常用工具更快的地方：</p>
+<ul>
+<li><strong>读取黑匣子的日志：4 MB，存在 1 MB 的芯片里，已加密封装</strong>：<code>openssl</code> 和 <code>gzip</code> 会打开被人改动过的内容，而且什么都不说。这里的每一页都先检查，再打开。</li>
+</ul>
+</section><section class="article-section"><h2 id="how-much-smaller">能缩小多少</h2>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th style="text-align: right">原始大小</th><th style="text-align: right">封装后的发送量</th><th style="text-align: right"></th></tr></thead><tbody>
+<tr><td>十秒的心电数据，节律多变</td><td style="text-align: right">5,000 字节</td><td style="text-align: right">1,925</td><td style="text-align: right">2.6×</td></tr>
+<tr><td>无人机的一条消息，JSON 格式</td><td style="text-align: right">165 字节</td><td style="text-align: right">70</td><td style="text-align: right">2.4×</td></tr>
+<tr><td>一块电表一个月的数据，每一刻钟一个读数</td><td style="text-align: right">5,760 字节</td><td style="text-align: right">2,312</td><td style="text-align: right">2.5×</td></tr>
+<tr><td>一艘船一周的报告</td><td style="text-align: right">60 条消息</td><td style="text-align: right">21</td><td style="text-align: right">2.9×</td></tr>
+<tr><td>一天的血糖数据</td><td style="text-align: right">576 字节</td><td style="text-align: right">196</td><td style="text-align: right">2.9×</td></tr>
+<tr><td>一名救援人员的报告</td><td style="text-align: right">538 字节</td><td style="text-align: right">156</td><td style="text-align: right">3.4×</td></tr>
+<tr><td>田间监测站一小时的数据</td><td style="text-align: right">840 字节</td><td style="text-align: right">221</td><td style="text-align: right">3.8×</td></tr>
+<tr><td>1 MB 的日志，存在芯片里</td><td style="text-align: right">4.3 MB</td><td style="text-align: right">1 MB</td><td style="text-align: right">4.1×</td></tr>
+<tr><td>一只动物三周的数据</td><td style="text-align: right">65,952 字节</td><td style="text-align: right">8,612</td><td style="text-align: right">7.7×</td></tr>
+<tr><td>一个 291 KB 的固件更新，已签名</td><td style="text-align: right">290,830 字节</td><td style="text-align: right">26,411</td><td style="text-align: right">11×</td></tr>
+</tbody></table>
+</div>
+<p>途中没有任何丢失或舍入。这里每个数值按普通协议所用的两个字节计算，比如电表的协议。同一个月的数据，<code>gzip -9</code> 压缩后是 3,082 字节，而且谁都能读。船一周的数据用 protobuf，每次报告发一条，共 86 条消息。这些字节数都来自演示程序，你自己运行时会再次看到。这里没有给出芯片上的耗时，也没有给出耗电量：没有在真实的芯片上测过。</p>
+</section><section class="article-section"><h2 id="who-can-listen-who-can-speak">谁能听，谁能说</h2>
+<p>无线电是对所有人说话的。谁花三十欧元买个同样的，就能听到你的无人机，还能命令它降落在自家院子里。所以这些程序都会把要说的内容加密封装，而每个演示里都有一个陌生人来尝试：窃听、改动消息、重发一条真消息、自己伪造一条。</p>
+<p>本页所说的<em>封装</em>过的消息，既隐藏了内容，又受到保护。<a href="/zh/cookbook/snapshot/sealed-table/">表格</a>的封印则什么都不隐藏：它只是一个指纹，谁都能重新算出来。</p>
+<ul>
+<li><strong>没人能读。</strong> 发出去的内容都已加密。</li>
+<li><strong>没人能冒充你的设备，也没人能冒充你。</strong> 每条消息都带有一个认证标签，只有两端能生成。改动一个比特，消息就会被拒绝。</li>
+<li><strong>没人能重复一遍。</strong> 每条消息都有编号。一条真的“返航”指令，被录下来第二天重发，会被拒绝。</li>
+<li><strong>设备落入他人之手，也打不开过去的内容。</strong> 密钥随消息向前推进，设备会忘掉前一把。</li>
+<li><strong>沉默再久也不会中断。</strong> 无线电在山后待了一天，监测站多年没人听到：下一条消息照样能打开。</li>
+</ul>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a> 为这十个程序完成这些工作，用的是 ChaCha20-Poly1305（RFC 8439），来自 crate <code>chacha20poly1305</code>；你浏览器里的那把小锁也用这个算法。</p>
+<h3 id="pair-a-device-once">设备配对，只需一次</h3>
+<p>两端需要相同的 32 个随机字节，每台设备一把密钥。<a href="/zh/cookbook/small-devices/device-keys/">device-keys</a> 负责生成：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>device-keys new ground-keys drone-1
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ground-keys/drone-1.key: put it in drone-1 by cable, then keep it here
+</code></pre></div></figure>
+<p>文件里存着这 32 个字节，后面还有 4 个字节，用来判断它们是否完好：地面端的磁盘有一天可能会错一个比特，这时程序会明说，而不是把你的无人机当成陌生人。请在你的桌边通过线缆把它交给设备：走调试接口或串口，绝不要走无线电。文件由地面端的电脑保管。这些程序的代码里没有任何密钥，你的代码里也不该有：写在代码里的密钥会出现在每台设备上，也会出现在你的代码仓库里。</p>
+<p>设备把它写进自己的 flash，然后把门关上：</p>
+<div class="table-scroll book-table"><table><thead><tr><th>你的芯片</th><th>随机字节</th><th>用什么锁住 flash</th></tr></thead><tbody>
+<tr><td>nRF52840</td><td>外设 <code>RNG</code></td><td><code>APPROTECT</code>：调试端口不再输出任何内容</td></tr>
+<tr><td>STM32F405</td><td>外设 <code>RNG</code></td><td>读保护，级别 1</td></tr>
+<tr><td>ESP32、ESP32-C3、ESP32-C6</td><td><code>esp-hal</code> 里的 <code>Trng</code>，需开启无线电</td><td>flash 加密</td></tr>
+<tr><td>RP2040</td><td>从 <code>embassy-rp</code> 的 <code>RoscRng</code> 取一千字节，即振荡器的噪声，再经过 SHA-256</td><td>没有：它的 flash 是另一颗芯片，小偷可以直接读取</td></tr>
+</tbody></table>
+</div>
+<p>这能挡住好奇的人，挡不住时间充裕的实验室。所以每台设备都有自己的密钥，密钥也会不断向前推进。</p>
+<h3 id="the-keys-go-forward">密钥只向前推进</h3>
+<p>有人把你的无人机说的一切录了几个月。后来它掉在田里，被他们捡到，读出了密钥。如果从头到尾只用一把密钥，他们现在就能打开录下的所有内容。</p>
+<p>在这里，密钥会更换：很少说话的设备每发一条消息换一次，无人机每 224 条换一次。下一把密钥由密码算法用当前密钥生成，和比特币节点之间的加密连接（BIP 324）一样，随后当前密钥被擦除。没人能从一把密钥推回前一把。</p>
+<p>另一端会跟上，一百步就能到达后面的任何一把密钥，哪怕隔了一百万条消息：密钥编号像里程表一样转动，共八个轮子，每个轮子十六个位置，每个轮子都存着自己下一个位置的密钥。所以，长时间沉默之后到来的消息能打开，而一条假消息，不管前面写的是什么编号，拒绝它的代价都很小。</p>
+<p>在田里一等就是几年的设备还会擦除配对密钥，只保留当前密钥：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 一个方向的第一把密钥，用于没有回传通道、无法协商新密钥的设备。设备保存本函数的返回值，并擦除配对密钥：此后它的密钥只向前推</span>
+<span class="code-comment">/// 进。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> start(&amp;<span class="code-keyword">self</span>, direction: <span class="code-type">Direction</span>, messages_per_key: u32) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Saved</span>&gt; {
+    <span class="code-type">Saved</span>::new(&amp;derived(&amp;<span class="code-keyword">self</span>.<span class="code-number">0</span>, direction.key_use())?, direction, messages_per_key)
+}
+</code></pre></div></figure>
+<p>既能说又能听的设备，防小偷的能力更强：无人机在每次起飞前，项圈在护林员走近时。两端各取 32 个随机字节，交换 X25519 由此算出的结果（RFC 7748），就得到这次飞行的密钥。只复制了配对密钥、只在一旁窃听的人找不到它：这部分由 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/session.rs">session.rs</a> 完成。如果芯片给不出随机字节，设备会拒绝启动。</p>
+<p><strong>这里为什么不用 ML-KEM？</strong> 本书中有两台电脑在呼叫时加上了它，为<a href="/zh/cookbook/private-line/private-line/#what-a-quantum-computer-would-see">量子计算机到来的那一天</a>做准备。它让每次呼叫多出 2.3 KB：对无人机的无线电是十分之四秒，对项圈是十一条 LoRa 消息。在这里，通过线缆传入的 32 个字节已经起到了这个作用，它们的弱点和任何密钥一样：设备被人捡到时，密钥还在里面。</p>
+<h3 id="to-command-a-device">向设备下达指令</h3>
+<p>指令比测量数据更敏感：有人可以用噪声淹没无线电，录下你的大门没听到的那条真“开门”指令，到夜里再放出来。编号帮不上忙，因为这条指令从未到达过。所以设备必须知道指令是此刻发出的，本页有两个配方演示怎么做。</p>
+<ul>
+<li>大门或水泵等着别人呼叫，和<a href="/zh/cookbook/small-devices/gps-collar/">项圈</a>一样。每次通话时两端协商一把密钥，然后你下达指令。几秒后设备用 <code>hang_up</code> 挂断，被扣下的指令就毫无用处了。</li>
+<li><a href="/zh/cookbook/small-devices/drone-telemetry/">无人机</a>在起飞前呼叫一次，之后每条指令都写明自己的发出时间。</li>
+</ul>
+<h3 id="when-the-other-end-starts-again">另一端重启时</h3>
+<p>手机会关闭应用，服务器会更新。设备照常运行，另一端必须找回自己的位置：</p>
+<div class="table-scroll book-table"><table><thead><tr><th>另一端</th><th>它保存什么，按此顺序</th><th>之后它做什么</th></tr></thead><tbody>
+<tr><td><a href="/zh/cookbook/small-devices/field-station/">监测站</a>或<a href="/zh/cookbook/small-devices/smart-meter/">电表</a>的服务器、<a href="/zh/cookbook/small-devices/heart-patch/">手机</a></td><td>先把读数存进你的数据库，再存它的 <code>KeptLine</code>，然后才发出应答：<code>receive_in_database</code> 和 <code>receive_in_file</code> 就按这个顺序做</td><td>继续运行；没有得到应答的消息会再来一次，并得到应答</td></tr>
+<tr><td>船的<a href="/zh/cookbook/small-devices/ship-report/">岸上办公室</a></td><td>每条消息先写入数据库，再调用 <code>keep</code></td><td>继续运行，迟到的消息仍然接收</td></tr>
+<tr><td><a href="/zh/cookbook/small-devices/rescue-messages/">指挥所</a></td><td>每条消息，随到随处理</td><td>全部重新读一遍</td></tr>
+<tr><td><a href="/zh/cookbook/small-devices/gps-collar/">护林员</a>的接收器</td><td><code>known</code>，每次巡护之后</td><td>请求补发自己缺少的内容</td></tr>
+<tr><td><a href="/zh/cookbook/small-devices/drone-telemetry/">无人机</a>的地面站、<a href="/zh/cookbook/small-devices/firmware-update/">更新</a>服务器</td><td>只有配对密钥</td><td>等待：设备会再次呼叫</td></tr>
+</tbody></table>
+</div>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 里的 <code>KeptLine</code> 把设备的当前密钥写在配对密钥旁边，所用的文件即使断电也保持完整。顺序很重要：一条消息写两次没有害处；还没写入就说已经收到，这条消息就丢了，因为设备会把它删掉。所以第一步不用你来记：你把写数据库的代码交给这些函数，它们会在合适的时刻调用。</p>
+<h3 id="when-a-device-is-lost">设备丢失时怎么办</h3>
+<p>让它的另一端忘记它，然后重启你的程序。此后，持有它密钥的人发来的任何内容都不再通过：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>device-keys forget ground-keys drone-1
+</code></pre></div></figure>
+<p>这会删除它的配对密钥，以及旁边的当前密钥。设备又找到了，或者怀疑密钥被人复制过？同样先删除，再重新配对：<code>new</code>，然后接线。它的名字不变，除此之外与之前那台毫无共同之处，即使 <code>forget</code> 或 <code>new</code> 中途被打断也是如此：你的程序为旧设备写下的内容，对新设备不算数。</p>
+<h3 id="what-it-costs">开销</h3>
+<p>每条消息多 20 字节，即编号和认证标签；每个应答多 16 字节。如果应答要说明收到了多少，如<a href="/zh/cookbook/small-devices/smart-meter/">表计</a>的应答，再多 7 字节。设备上占用 1 KB 内存，加密部分占 7 KB 闪存，会话部分另占 48 KB。加密比打包更快。</p>
+<h3 id="limits">局限</h3>
+<ul>
+<li>拿到被盗设备的人，能解开用当前密钥加密的最后几条消息，并能冒充它发言，直到你忘记它为止。</li>
+<li>在你家里的这一端，什么都没有上锁。有了配对密钥文件夹，就能解开别人从第一天起录下的这些设备的全部通信，还能冒充它们：这些设备说的内容有多重要，就要多小心地保护这台电脑。</li>
+<li>复制了配对密钥的人，可以冒充设备发起呼叫，或在新一次飞行中充当两端之间的中间人。有疑问就重新配对。</li>
+<li>谁都能看到你在通信、什么时候通信、消息有多长。表计没什么可报，就说明家里没人：在这一点要紧的地方，示例里会说明。</li>
+<li>认证标签只说明消息来自两端之一，不说明是哪一端，因为两端都有密钥。它对法官证明不了什么。如果记录必须表明是谁写的、之后没有人改过，就在你这一端签名：<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>。</li>
+<li>谁都能用噪声压制无线电。要决定设备什么都收不到时怎么做：无人机 10 秒后自行返航，这是自动驾驶仪的一项设置。</li>
+<li>这十种设备都在 nRF52840 的处理器上运行过，其中一些还在 ESP32-C3 和 RP2040 的处理器上运行过，都是用模拟器：<a href="/zh/cookbook/small-devices/#run-them-on-emulators">测试记录</a>写明了是哪些，以及如何重新运行。目前还没有一种在真实的板子上、通过真实的无线电或靠电池运行过。先把你的设备放在桌上试几天，再让它飞行，或让人的健康依赖它。</li>
+</ul>
+</section><section class="article-section"><h2 id="put-one-on-your-board">在开发板上运行</h2>
+<p>这 10 个配方的步骤都相同。每个配方会再说明自己额外需要什么。</p>
+<h3 id="1-see-if-it-fits">1. 看看是否放得下</h3>
+<p>压缩需要内存。下面是每个程序在 nRF52840 上的最大占用，单位 KB，用 Rust 1.100.1 构建，取最糟糕的一天：网关从早到晚都不通的监测站、收到全新程序的设备、几周没有卫星信号后靠港的船、每分钟测量一次的读数仪、3 个月没人去查看的项圈：</p>
+<div class="table-scroll book-table"><table><thead><tr><th>配方</th><th style="text-align: right">堆</th><th style="text-align: right">栈</th><th style="text-align: right">闪存</th><th></th><th>配方</th><th style="text-align: right">堆</th><th style="text-align: right">栈</th><th style="text-align: right">闪存</th></tr></thead><tbody>
+<tr><td>ship-report</td><td style="text-align: right">55</td><td style="text-align: right">24</td><td style="text-align: right">344</td><td></td><td>flight-recorder</td><td style="text-align: right">86</td><td style="text-align: right">24</td><td style="text-align: right">346</td></tr>
+<tr><td>firmware-update</td><td style="text-align: right">64</td><td style="text-align: right">26</td><td style="text-align: right">130</td><td></td><td>rescue-messages</td><td style="text-align: right">88</td><td style="text-align: right">43</td><td style="text-align: right">459</td></tr>
+<tr><td>glucose-meter</td><td style="text-align: right">67</td><td style="text-align: right">23</td><td style="text-align: right">417</td><td></td><td>gps-collar</td><td style="text-align: right">88</td><td style="text-align: right">27</td><td style="text-align: right">365</td></tr>
+<tr><td>drone-telemetry</td><td style="text-align: right">74</td><td style="text-align: right">46</td><td style="text-align: right">392</td><td></td><td>smart-meter</td><td style="text-align: right">94</td><td style="text-align: right">23</td><td style="text-align: right">345</td></tr>
+<tr><td>field-station</td><td style="text-align: right">76</td><td style="text-align: right">23</td><td style="text-align: right">344</td><td></td><td>heart-patch</td><td style="text-align: right">94</td><td style="text-align: right">24</td><td style="text-align: right">347</td></tr>
+</tbody></table>
+</div>
+<p>栈要比表中的数值多留 8 KB。无人机和救援电台这两个程序带有字典，占用的栈是其他程序的两倍。在本页的另外两种芯片上，堆的用量相同，其余略多一些：</p>
+<div class="table-scroll book-table"><table><thead><tr><th>芯片</th><th>配方</th><th style="text-align: right">栈</th><th style="text-align: right">闪存</th></tr></thead><tbody>
+<tr><td>ESP32-C3</td><td>field-station</td><td style="text-align: right">25</td><td style="text-align: right">556</td></tr>
+<tr><td>ESP32-C3</td><td>drone-telemetry</td><td style="text-align: right">52</td><td style="text-align: right">616</td></tr>
+<tr><td>ESP32-C3</td><td>firmware-update</td><td style="text-align: right">25</td><td style="text-align: right">253</td></tr>
+<tr><td>RP2040</td><td>field-station</td><td style="text-align: right">23</td><td style="text-align: right">397</td></tr>
+<tr><td>RP2040</td><td>drone-telemetry</td><td style="text-align: right">53</td><td style="text-align: right">450</td></tr>
+</tbody></table>
+</div>
+<p>这些开发板的内存够用：ESP32（520 KB 内存）、ESP32-C3（400）、RP2040，也就是 Raspberry Pi Pico（264）、nRF52840（256）、STM32F405（192，其中 64 是独立的一块：把栈放在那里）。Arduino Uno 只有 2 KB：这种情况<a href="/zh/cookbook/small-devices/#your-firmware-is-in-c-or-for-arduino">由网关打包</a>。</p>
+<h3 id="2-install-the-tools-on-your-computer">2. 在电脑上安装工具</h3>
+<p>先从 <a href="https://rustup.rs">rustup.rs</a> 安装 Rust，ESP32 需要 1.100 或更高版本；再安装为你的芯片编译所需的目标，以及把程序烧录到开发板的工具：</p>
+<div class="table-scroll book-table"><table><thead><tr><th>你的芯片</th><th>编译目标</th><th>烧录工具</th></tr></thead><tbody>
+<tr><td>nRF52840、STM32F4、大多数 Cortex-M4</td><td><code>thumbv7em-none-eabihf</code></td><td><code>probe-rs-tools</code></td></tr>
+<tr><td>RP2040</td><td><code>thumbv6m-none-eabi</code></td><td><code>probe-rs-tools</code></td></tr>
+<tr><td>ESP32-C3</td><td><code>riscv32imc-unknown-none-elf</code></td><td><code>espflash</code></td></tr>
+<tr><td>ESP32-C6</td><td><code>riscv32imac-unknown-none-elf</code></td><td><code>espflash</code></td></tr>
+</tbody></table>
+</div>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>rustup target add thumbv7em-none-eabihf
+cargo install probe-rs-tools --locked
+</code></pre></div></figure>
+<p><code>probe-rs</code> 通过开发板的调试接口烧录程序，<code>espflash</code> 通过 USB 接口烧录。初代 ESP32 和 ESP32-S3 需要乐鑫的编译器：先运行 <code>cargo install espup --locked</code>，再运行 <code>espup install</code>。</p>
+<h3 id="3-load-the-example">3. 烧录示例</h3>
+<p>本书为三种芯片各备有一个完整的项目：<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/nrf52840">boards/nrf52840</a>、<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/esp32c3">boards/esp32c3</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/rp2040">boards/rp2040</a>。接上开发板，然后运行：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cd small-devices/boards/nrf52840
+cargo run --release --bin field-station
+</code></pre></div></figure>
+<p>现在开发板在串口另一端等待。你的电脑模拟它的传感器、无线电和服务器，跑完两天的数据；电脑上还有第二个站点，核对开发板的输出是否逐字节一致。在另一个终端里运行下面的命令，端口名用你的系统给出的名称：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station board /dev/ttyACM0
+</code></pre></div></figure>
+<p>最后会输出这几行：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2880 readings went through the board
+76 messages, 220 bytes each, sealed
+a station on the computer says the same, to the last byte
+holes on the server: 0
+</code></pre></div></figure>
+<p>其他程序也一样：<code>drone-telemetry board</code>、<code>heart-patch board</code>。<code>firmware-update</code> 需要<a href="/zh/cookbook/small-devices/firmware-update/">多做一步</a>。在 Mac 上，端口是 <code>/dev/tty.usbmodem</code> 加几位数字。在 Windows 上是 <code>COM3</code>，要先运行 <code>mode COM3 baud=115200 parity=n data=8 stop=1</code>。Pico 的串口在最前面的两个引脚上：把调试器的串口线接到那里。</p>
+<h3 id="4-make-it-yours">4. 改成你自己的项目</h3>
+<p>离开本书，一个项目就是一个文件夹。<a href="/zh/cookbook/#take-one-home"><code>cookbook</code> 命令</a>可以生成它，下面以 nRF52840 上的农田监测站为例：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take field-station --board nrf52840 my-device
+cd my-device &amp;&amp; cargo build --release
+</code></pre></div></figure>
+<p>里面有这个设备的文件和它需要的 crate。随芯片而变的是 <code>memory.x</code> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/boards/nrf52840/src/chip.rs">chip.rs</a>：内存有多大、密钥放在 flash 的什么位置、串口用哪些引脚。你的芯片不在这三种之中？从最接近的一种改起，在 <code>chip.rs</code> 里换用芯片厂商或 <a href="https://embassy.dev">Embassy</a> 的 crate。</p>
+<p><code>firmware.rs</code> 是设备的主循环，你的传感器和无线电就接在这里。监测站的主循环如下：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// `keys_start`：存放密钥的两个扇区在 flash 中的起始位置。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> run&lt;<span class="code-type">W</span>: <span class="code-type">Wire</span>, <span class="code-type">F</span>: <span class="code-type">NorFlash</span>&gt;(
+    cable: <span class="code-type">Cable</span>&lt;<span class="code-type">W</span>&gt;,
+    flash: &amp;<span class="code-type">RefCell</span>&lt;<span class="code-type">F</span>&gt;,
+    keys_start: u32,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Infallible</span>, <span class="code-type">Stopped</span>&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> computer = <span class="code-type">Computer</span>(cable);
+    <span class="code-keyword">let</span> (key, sectors) = computer.present_key(flash, keys_start, <span class="code-type">MESSAGES_PER_KEY</span>)?;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> station = <span class="code-type">FieldStation</span>::new(<span class="code-type">Sealer</span>::new(key, sectors));
+    <span class="code-keyword">loop</span> {
+        <span class="code-keyword">match</span> computer.asks()? {
+            <span class="code-comment">// 每分钟一次。</span>
+            (<span class="code-type">Kind</span>::<span class="code-type">Measure</span>, content) =&gt; {
+                <span class="code-keyword">for</span> reading <span class="code-keyword">in</span> numbers::from_bytes(&amp;content).unwrap_or_default() {
+                    station.add(reading);
+                }
+            }
+            <span class="code-comment">// 每小时一次。</span>
+            _ =&gt; station.send_waiting(<span class="code-type">LARGEST_MESSAGE_BYTES</span>, |message| {
+                computer.exchange(message).unwrap_or_default()
+            })?,
+        }
+        computer.done(b<span class="code-string">&quot;&quot;</span>)?;
+    }
+}
+</code></pre></div></figure>
+<ul>
+<li><code>computer.asks()</code> 等待一次读数，或等待一小时结束。把你的传感器和时钟接在这里。</li>
+<li><code>computer.exchange(message)</code> 把一条消息交给无线电，并返回收到的内容。把你的无线电驱动接在这里。</li>
+<li><code>computer.present_key</code> 保留不动：首次运行时，它在串口上等待配对密钥。</li>
+</ul>
+<h3 id="5-what-the-flash-keeps">5. flash 里保存什么</h3>
+<p>设备把接下来要用的密钥写进自己的 flash，每十六个密钥写一次，总是提前写：断电之后，不会有两条消息用同一个编号。这由 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_sectors.rs">key_sectors.rs</a> 完成，用两个 4 KB 的扇区。新内容写在上一次的后面，末尾带校验，写完才擦掉上一次的内容。一个扇区写满（224 个密钥）后，下一个密钥写到另一个扇区。因此无论何时断电，留下的不是上一次的密钥就是新的密钥，而且都是完整的。nRF52840 的一个扇区可擦除 10,000 次：每小时一条消息，能用五个世纪；心电贴每十秒换一个密钥，能用一年半。之后它会磨损：如果某个位置读出的内容与写入的不符，就跳过它，用下一个位置；整个扇区都磨损后，由另一个扇区单独继续。从那时起，擦除时当前密钥就在这个扇区里，如果恰好在那十分之一秒内断电，密钥就会丢失：需要重新配对设备，或者提前更换设备。</p>
+<p>只要芯片的 crate 为 flash 实现了 <code>embedded-storage</code> 的 trait <code>NorFlash</code>，而且 flash 允许在已写入的内容上再写零，就可以使用：nRF52、RP2040、ESP32、STM32F4 都行。STM32H7 和 STM32L5 的每个位置只能写一次：这时要把密钥放在单独的存储器里，例如 FRAM。</p>
+<p>要给开发板重新配对，先擦除 flash：<code>probe-rs erase --chip nRF52840_xxAA --allow-erase-all</code>，或 <code>espflash erase-flash</code>。然后一定要换一个新密钥，用 <code>device-keys forget</code> 和 <code>new</code>。如果沿用原来的密钥，它会重新从零计数，而同一编号下的两条消息会让两条都被破解。</p>
+<p>程序出错后会自行重启，并接着用原来的密钥。内存中等待发送的数据会丢失：如果数据重要，就写进 flash，像<a href="/zh/cookbook/small-devices/flight-recorder/">黑匣子</a>和<a href="/zh/cookbook/small-devices/heart-patch/">心电贴</a>那样。</p>
+<p>使用 Embassy、FreeRTOS 或其他带任务的系统时，给负责打包的任务分配表中的栈，再加 8 KB。</p>
+<h3 id="run-them-on-emulators">在模拟器上运行</h3>
+<p>还没有开发板？一条命令就能在这些芯片的处理器上运行全部程序，通信的另一端在你的电脑上。它需要 <a href="https://renode.io">Renode</a>、<a href="https://github.com/espressif/qemu/releases">乐鑫版 QEMU</a>、<code>cargo install espflash --locked</code> 和 <a href="https://nodejs.org">Node</a>；如果它们的名称不同，用变量 <code>RENODE</code>、<code>QEMU_RISCV32</code>、<code>ESPFLASH</code> 和 <code>NODE</code> 指明位置。Rust 需要每种芯片的编译目标，ESP32-C3 需要 1.100 版：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>rustup target add thumbv7em-none-eabihf thumbv6m-none-eabi riscv32imc-unknown-none-elf
+emulated-boards
+emulated-boards esp32c3 rp2040
+</code></pre></div></figure>
+<div class="table-scroll book-table"><table><thead><tr><th>芯片</th><th>模拟器</th><th>测试内容</th></tr></thead><tbody>
+<tr><td>nRF52840</td><td>Renode 1.17.1</td><td>十个设备，密钥都存在 flash 里</td></tr>
+<tr><td>三块 nRF52840</td><td>Renode 1.17.1</td><td>无人机与地面站，然后是两台救援电台，都用芯片自带的无线电；旁边有一个使用同款无线电的陌生人，每二十个数据包丢失一个</td></tr>
+<tr><td>nRF52840</td><td>Renode 1.17.1</td><td>监测站，断电 200 次，其中一半发生在 flash 写入或擦除的中途</td></tr>
+<tr><td>ESP32-C3</td><td>乐鑫版 QEMU 9.2</td><td>监测站、无人机，以及一次更新：开发板收到自身程序的下一个版本，并从新版本启动</td></tr>
+<tr><td>RP2040</td><td>rp2040js 1.4.4</td><td>监测站和无人机</td></tr>
+</tbody></table>
+</div>
+<p>这些模拟器缺少一些部件，由本书的文件来模拟：nRF52840 的 flash 控制器、串口和 EEPROM（<a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/boards/nrf52840/renode">renode</a>），RP2040 的 ROM 和噪声源（<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/boards/rp2040/emulator/board.js">board.js</a>）。模拟器无法说明真实的速度、耗电电流和真实天线的表现。STM32F405 和 ESP32-C6 没有运行过：<code>device.rs</code> 能为它们编译通过。电脑端的串口在 Unix 系统上测试过，没有在 Windows 上测试。</p>
+<h3 id="the-other-end">另一端</h3>
+<p><code>station.rs</code>、<code>phone.rs</code>、<code>server.rs</code> 或 <code>office.rs</code> 运行在电脑、Raspberry Pi 或手机上，使用完整的 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>无人机、项圈和更新程序有会话，写在 <code>session.rs</code> 里，还需要另外三个 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add curve25519-dalek@5.1 --features zeroize
+cargo add hkdf@0.13 sha2@0.11
+</code></pre></div></figure>
+<p>把示例中列出的文件连同 <code>sealed.rs</code> 一起复制到 <code>src</code> 文件夹，并在 <code>main.rs</code> 开头声明它们：<code>mod station;</code>、<code>mod device;</code>、<code>mod sealed;</code>、<code>mod numbers;</code>，有会话时加上 <code>mod session;</code>，还有它们需要的 <code>extern crate alloc;</code>。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 从文件夹读取配对密钥，并把设备的当前密钥保存在文件里。该写什么、何时写，见<a href="/zh/cookbook/small-devices/#when-the-other-end-starts-again">另一端重启时</a>。</p>
+<p>你的服务器用 Python 写，或者应用用 Kotlin 写？各种语言的库里都有 ChaCha20-Poly1305 和 zstd。<a href="/zh/cookbook/small-devices/field-station/">农田监测站</a>也有 Python 版的服务器，共二百五十行：可以从它改起。</p>
+<h3 id="your-firmware-is-in-c-or-for-arduino">固件是 C 或 Arduino 写的</h3>
+<p>固件不用改：让开发板通过导线把原始读数发给网关，例如一台 Raspberry Pi。同一个 <code>device.rs</code> 可以在网关上运行，因为它不依赖操作系统；网关负责打包、加密封装，再把消息发往远处。Arduino Uno 只有 2 KB 内存，这是唯一的办法。两者之间如果走无线，数据是没有加密的：请用导线，或用已配对的蓝牙连接。</p>
+<p>如果必须由开发板自己打包，可以从 C 调用 Rust 库：建一个 <code>staticlib</code> 类型的项目，提供两个 <code>extern "C"</code> 函数，一个接收读数，一个给出消息。两种语言之间的这种接口需要 <code>unsafe</code> 代码，本书没有使用。写法见 <a href="https://docs.rust-embedded.org/book/interoperability/rust-with-c.html">Embedded Rust Book</a>。</p>
+</section><section class="article-section"><h2 id="what-makes-them-small">消息为什么这么小</h2>
+<p>这里没有任何数据丢失或被舍入。全靠三个思路，十个程序都用它们。</p>
+<p><strong>只发送变化量。</strong> 气温 21.4、21.4、21.5 度，就是一列整数 214、214、215，变化量是 214、0、1。小的数只占一个字节，而不是四个，而且彼此相似。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a> 就做这件事，一列接一列：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 一列接一列，每个数存为与上一行的差值。测量值变化缓慢：多数差值只占一个字节，而且彼此相似，zstd 正好能压缩。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> to_bytes&lt;<span class="code-keyword">const</span> <span class="code-type">COLUMNS</span>: usize&gt;(rows: &amp;[[i32; <span class="code-type">COLUMNS</span>]]) -&gt; <span class="code-type">Vec</span>&lt;u8&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> bytes = <span class="code-type">Vec</span>::with_capacity(<span class="code-number">2</span> * <span class="code-type">COLUMNS</span> * rows.len());
+    <span class="code-keyword">for</span> column <span class="code-keyword">in</span> <span class="code-number">0</span>..<span class="code-type">COLUMNS</span> {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> before = <span class="code-number">0_i32</span>;
+        <span class="code-keyword">for</span> row <span class="code-keyword">in</span> rows {
+            <span class="code-keyword">let</span> change = row[column].wrapping_sub(before);
+            before = row[column];
+            <span class="code-comment">// 0, -1, 1, -2, 2… 变为 0, 1, 2, 3, 4…：变化小，数就小，与正负无关。</span>
+            push(&amp;<span class="code-keyword">mut</span> bytes, ((change &lt;&lt; <span class="code-number">1</span>) ^ (change &gt;&gt; <span class="code-number">31</span>)).cast_unsigned());
+        }
+    }
+    bytes
+}
+</code></pre></div></figure>
+<p><strong>先 zstd，再加密封装。</strong> zstd 找出重复的内容，并给最常出现的内容分配最短的编码。每次压缩一整块，用级别 9：级别 7 到 10 打包十秒心电数据需要 69 KB 内存，级别 3 需要 125 KB，压缩后大小相同。顺序很重要：加密后的数据看起来像噪声，再也压不小。</p>
+<p><strong>芯片放不下？</strong> 那就去掉 zstd。单靠 <code>numbers.rs</code>，十秒心电数据就能从 5,000 字节减到 2,610 字节，加密封装再加二十字节，既不需要那 69 KB 内存，也省下大部分 flash：几乎不花代价就走完了一半的路。</p>
+<p><strong>去掉从不变化的内容。</strong> 每个 zstd 帧都以同样的四个字节 <code>28 B5 2F FD</code> 开头。设备把它们去掉，另一端再补上。对一条五十字节的消息来说，这很可观。帧的校验和也去掉：加密封装自带的校验更可靠。</p>
+</section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#before-you-start">开始之前</a></li><li><a href="#what-do-you-have">你手上有什么？</a></li><li><a href="#how-fast">速度</a></li><li><a href="#how-much-smaller">能缩小多少</a></li><li><a href="#who-can-listen-who-can-speak">谁能听，谁能说</a></li><li><a href="#put-one-on-your-board">在开发板上运行</a></li><li><a href="#what-makes-them-small">消息为什么这么小</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/" aria-current=true>小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

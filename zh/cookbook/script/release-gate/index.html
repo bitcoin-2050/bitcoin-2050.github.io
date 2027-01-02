@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>软件发布需 2-of-3 签名才能通过（Rust） | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/script/release-gate/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/script/release-gate/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/script/release-gate/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/script/release-gate/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/script/release-gate/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/script/release-gate/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/script/release-gate/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/script/release-gate/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/script/release-gate/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/script/release-gate/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/script/release-gate/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/script/release-gate/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/script/release-gate/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/script/release-gate/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/script/release-gate/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/script/release-gate/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/script/release-gate/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/script/release-gate/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="软件发布需 2-of-3 签名才能通过（Rust） | Bitcoin 2050"><meta property="og:description" content="三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/script/release-gate/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/script/release-gate/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "script", "item": "https://bitcoin2050.org/zh/cookbook/script/"}, {"@type": "ListItem", "position": 4, "name": "三人中两人同意才放行", "item": "https://bitcoin2050.org/zh/cookbook/script/release-gate/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "三人中两人同意才放行", "description": "三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。", "url": "https://bitcoin2050.org/zh/cookbook/script/release-gate/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/script/release-gate/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/script/release-gate/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "release-gate", "description": "三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。", "url": "https://bitcoin2050.org/zh/cookbook/script/release-gate/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/script/release-gate", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/script/release-gate/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/script/release-gate/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/script/release-gate/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/script/release-gate/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/script/release-gate/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/script/release-gate/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/script/release-gate/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/script/release-gate/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/script/release-gate/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/script/release-gate/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/script/release-gate/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/script/release-gate/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/script/release-gate/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/script/release-gate/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/script/release-gate/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/script/release-gate/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/script/">script</a></li></ol></nav><h1>三人中两人同意才放行</h1><p class="book-cover"><img src="/zh/cookbook/script/release-gate/cover.svg" alt="三名开发者中须有两人签名，更新才能发布；偷走一台笔记本电脑，什么也发布不了。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong> 你有三名开发者，小偷偷走了其中一人的笔记本电脑，也就得到了它的全部权限：写入你的代码仓库，以及发布。当晚，你的 40,000 个客户收到了一个你从未做过的更新。只偷到一台笔记本电脑，不应该就能做到这些。所以每名开发者都有一把密钥，负责发布的机器要求其中两人对即将发布的那个文件签名。</p>
+<p><strong>不一定是程序。</strong> 案件的证物要离开保管室，须经书记员、法官和鉴定人中的两人同意：项目就是案号，文件就是出库清单。这属于<a href="/zh/cookbook/script/release-gate/#an-order-that-must-be-obeyed-once">一次性指令</a>。</p>
+<p><strong>原理。</strong> 一份几行的策略写明谁必须同意。每一行都是一种放行的方式。机器把它转成脚本，用手头的签名来运行。每个签名只对一个文件、一个项目和一个编号有效，所以谁也不能拿旧签名让旧版本重新发布。</p>
+<p><strong>30 年后</strong>：仍能证明是谁签的名。这些签名只依赖 SHA-256；就目前所知，量子计算机只是尝试得更快，要伪造一个签名，所需的尝试次数仍然多得无法完成。签名不说明时间：发布编号只能说明先后，仅此而已。每个签名很长，有 5,777 字节。</p>
+<p class="book-drawing"><img src="/zh/cookbook/script/release-gate/drawing.svg" alt="三人中有两人为一次发布签名；负责发布的机器进行检查，并拒绝更旧的版本。" width="491" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play release-gate
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take release-gate
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/script/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/script/release-gate">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>三名成员和创始人各自生成密钥。实际使用时，每个人都在自己的电脑上操作：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>release-gate key alice
+release-gate key bob
+release-gate key carol
+release-gate key founder
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>keep alice.secret for you, give alice.public
+keep bob.secret for you, give bob.public
+keep carol.secret for you, give carol.public
+keep founder.secret for you, give founder.public
+</code></pre></div></figure>
+<p><code>gate</code> 文件夹属于负责发布的机器，里面有策略和公钥：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir gate &amp;&amp; cp alice.public bob.public carol.public founder.public gate
+echo <span class="code-string">&quot;2 of alice bob carol&quot;</span> &gt;&gt; gate/policy.txt
+echo <span class="code-string">&quot;1 of founder from 2027-03-01&quot;</span> &gt;&gt; gate/policy.txt
+release-gate explain gate
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2 of alice bob carol
+    alice + bob
+    alice + carol
+    bob + carol
+1 of founder from 2027-03-01
+    founder
+</code></pre></div></figure>
+<p><code>explain</code> 会尝试每一种人员组合，列出足以放行的最小组合：再有别人加入也不影响结果。每次修改策略后都要看一遍。</p>
+<p><strong>签名只能表示同意。</strong> “法官同意即可，除非鉴定人反对”不能写成一行策略：想获得放行的人自己提交签名，他会故意不带鉴定人的那个。<code>explain</code> 会拒绝这样的行，gate 也一样：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>gate/policy.txt, line 1, judge CHECKSIG SWAP expert CHECKSIG NOT BOOLAND: it says yes to judge, and no when expert signs too. A signature can only say yes: whoever asks would take this one away
+</code></pre></div></figure>
+<p>应该改写成谁必须同意：<code>1 of judge and 1 of expert</code>。需要有人能叫停一切？让他把策略从 gate 的文件夹里拿走：没有策略，什么也发布不了。</p>
+<p>现在是 <code>my-shop</code> 的第 12 次发布。签名之前，每个人都计算自己手中文件的哈希，并口头核对这 64 个字符：小偷可能给了其中一人另一个文件。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cp sample/chain.txt app.tar
+release-gate hash app.tar
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>71d45021b6d35b328f5cfdb7c47b3f576420c29f7add6827f7037bb3c510308c
+</code></pre></div></figure>
+<p><code>sha256sum app.tar</code> 给出的结果相同。大家核对一致，于是先由 Alice 一人签名，随后 Carol 也签名：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>release-gate sign alice app.tar my-shop 12
+release-gate allow gate app.tar my-shop 12
+release-gate sign carol app.tar my-shop 12
+release-gate allow gate app.tar my-shop 12
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>you signed my-shop 12 71d45021b6d35b328f5cfdb7c47b3f576420c29f7add6827f7037bb3c510308c
+NO: no line of the policy is satisfied
+you signed my-shop 12 71d45021b6d35b328f5cfdb7c47b3f576420c29f7add6827f7037bb3c510308c
+yes: 2 of alice bob carol
+</code></pre></div></figure>
+<p>他们每个人签的，就是自己看到的那一行：项目、编号和哈希。</p>
+<h3 id="on-your-machines">部署到你的机器上</h3>
+<p><strong>1. 安装程序</strong>，在签名者的电脑和负责发布的机器上都要装：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-script --bin release-gate
+sudo cp ~/.cargo/bin/release-gate /usr/local/bin/
+</code></pre></div></figure>
+<p><strong>2. 创建 gate 的文件夹</strong>，放在负责发布的机器上，签名者不能访问：谁能写入它，谁就能独自决定。另一个文件夹存放要发布的内容。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sudo mkdir /etc/release-gate /srv/release
+sudo cp alice.public bob.public carol.public founder.public policy.txt /etc/release-gate/
+</code></pre></div></figure>
+<p><strong>3. 在部署流程中调用它</strong>，并发布它生成的副本。回答为否时，它以 1 退出，带 <code>set -e</code> 的脚本会就此停止：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>set -e
+sudo /usr/local/bin/release-gate allow /etc/release-gate app.tar my-shop 12 /srv/release/app.tar
+rsync /srv/release/app.tar deploy@my-shop.example:/srv/app/
+</code></pre></div></figure>
+<p>用 <code>sudo</code>，是因为 gate 要写入这两个文件夹，而其他人都不该有写入权限。副本的内容与经过判定的字节完全一致：在放行之后再改 <code>app.tar</code>，丝毫不影响发布的内容。两次部署同时进行也不会混淆：各自用自己的文件名写副本，判定依次进行，旧版本绝不会排到新版本之后。回答 “NO” 之后，上一次发布的副本保持不变，缺少签名的文件不会留下任何副本。签名文件 <code>app.tar.12.alice.signature</code> 可以用任何方式发送，放在 <code>app.tar</code> 旁边即可：它不是秘密。</p>
+<h3 id="an-order-that-must-be-obeyed-once">只能执行一次的指令</h3>
+<p>“打开天线”、“汇出这笔钱”、“删除这些文件”：不一定是程序。但同一次发布可以再次放行，因为部署可能中断。如果有人录下一条指令，带着真实的签名再发一次，它就会被执行两次。所以对于指令，请用 <code>allow-once</code>：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>echo <span class="code-string">&quot;open the antenna&quot;</span> &gt; order.txt
+release-gate sign alice order.txt antenna 7
+release-gate sign carol order.txt antenna 7
+release-gate allow-once gate order.txt antenna 7 to-obey.txt
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>you signed antenna 7 b965f11b58202d591a02c04c80e9f545204b3a2aee4afc6db0bac163298ec9e5
+you signed antenna 7 b965f11b58202d591a02c04c80e9f545204b3a2aee4afc6db0bac163298ec9e5
+yes: 2 of alice bob carol
+</code></pre></div></figure>
+<p>第二次，回答是否：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>release-gate allow-once gate order.txt antenna 7 to-obey.txt
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>NO: antenna 7 went out already: sign a larger number
+</code></pre></div></figure>
+<p>处理指令的脚本要用 <code>allow-once</code>，绝不能用 <code>allow</code>：后者会对最后一条指令再次放行，就像对待部署中断的程序那样。</p>
+<p>请按副本的内容执行，这里是 <code>to-obey.txt</code>：它与经过判定的字节完全一致。如果机器在放行之后、执行之前停机，指令就没有执行，也不会再次放行：需要大家用新的编号重新签名。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong> 在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add release-gate</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的 <code>mod</code> 行：页面在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行你的程序：速度会快好几倍。手动操作的步骤如下：</p>
+<p><strong>1. 添加 crate。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-script bitcoin2050-primitives getrandom
+cargo add bitcoin2050-shrincs --features arm-sha2,x86-avx2
+</code></pre></div></figure>
+<p><strong>2. 把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/script/release-gate/gate.rs">gate.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/script/release-gate/policy.rs">policy.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/script/release-gate/release.rs">release.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a></strong> 复制到你的 <code>src</code> 文件夹，另外还有 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/shared/given_files.rs">given_files.rs</a>，它只打开普通文件；以及 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a>，它在文件写完整之后才为其命名。判定过程如下：读取策略，验证每个签名，再逐行检查策略。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::<span class="code-type">BTreeMap</span>;
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_shrincs::<span class="code-type">PublicKey</span>;
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::policy::{<span class="code-type">Way</span>, read_policy};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::release::{<span class="code-type">Copy</span>, <span class="code-type">Release</span>, <span class="code-type">Released</span>, <span class="code-type">SecondTime</span>, read_public_key, read_signature};
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 每一行都会试，这样无法运行的行能提前发现，而不是等到要用的那天。</span>
+<span class="code-keyword">fn</span> way_that_says_yes(
+    folder: &amp;str,
+    file: &amp;str,
+    release: &amp;<span class="code-type">Release</span>,
+    now_seconds: i64,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Option</span>&lt;<span class="code-type">String</span>&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> gate = <span class="code-type">Gate</span>::open(folder)?;
+    <span class="code-keyword">let</span> has_signed = |name: &amp;str| {
+        <span class="code-keyword">let</span> signature = read_signature(&amp;signature_file(file, release, name)).unwrap_or_default();
+        gate.keys.get(name).is_some_and(|key| release.is_signed_by(key, &amp;signature))
+    };
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> yes = <span class="code-type">None</span>;
+    <span class="code-keyword">for</span> way <span class="code-keyword">in</span> &amp;gate.policy {
+        <span class="code-keyword">if</span> way.says_yes(now_seconds, has_signed)? {
+            yes = yes.or(<span class="code-type">Some</span>(&amp;way.line));
+        }
+    }
+    <span class="code-type">Ok</span>(yes.cloned())
+}
+</code></pre></div></figure>
+<p>在你的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> gate;
+<span class="code-keyword">mod</span> given_files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> policy;
+<span class="code-keyword">mod</span> release;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::time::{<span class="code-type">SystemTime</span>, <span class="code-type">UNIX_EPOCH</span>};
+
+<span class="code-keyword">use</span> gate::{allow_once, publish};
+<span class="code-keyword">use</span> release::<span class="code-type">Release</span>;
+</code></pre></div></figure>
+<p><strong>3. 调用。</strong> <code>decide</code> 回答是或否。签名人数足够时，<code>publish</code> 还会生成副本：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> now = <span class="code-type">SystemTime</span>::now().duration_since(<span class="code-type">UNIX_EPOCH</span>)?.as_secs().try_into()?;
+<span class="code-keyword">let</span> release = <span class="code-type">Release</span>::of_file(<span class="code-string">&quot;shop.tar&quot;</span>, <span class="code-string">&quot;shop&quot;</span>, <span class="code-string">&quot;12&quot;</span>)?;
+<span class="code-keyword">match</span> publish(<span class="code-string">&quot;gate&quot;</span>, <span class="code-string">&quot;shop.tar&quot;</span>, &amp;release, <span class="code-type">Path</span>::new(<span class="code-string">&quot;public/shop.tar&quot;</span>), now)? {
+    <span class="code-type">Ok</span>(yes) =&gt; println!(<span class="code-string">&quot;published: {yes}&quot;</span>),
+    <span class="code-type">Err</span>(refusal) =&gt; println!(<span class="code-string">&quot;NO: {refusal}&quot;</span>),
+}
+</code></pre></div></figure>
+<p>对于指令，例如一笔转账，<code>allow_once</code> 只放行一次，同一编号不会再次放行：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> order = <span class="code-type">Release</span>::of_file(<span class="code-string">&quot;order.txt&quot;</span>, <span class="code-string">&quot;transfers&quot;</span>, <span class="code-string">&quot;1041&quot;</span>)?;
+<span class="code-keyword">match</span> allow_once(<span class="code-string">&quot;gate&quot;</span>, <span class="code-string">&quot;order.txt&quot;</span>, &amp;order, <span class="code-type">Path</span>::new(<span class="code-string">&quot;orders/1041.txt&quot;</span>), now)? {
+    <span class="code-type">Ok</span>(yes) =&gt; println!(<span class="code-string">&quot;carry it out: {yes}&quot;</span>),
+    <span class="code-type">Err</span>(refusal) =&gt; println!(<span class="code-string">&quot;NO: {refusal}&quot;</span>),
+}
+</code></pre></div></figure>
+<p>完整的程序在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/script/release-gate/main.rs">main.rs</a>。</p>
+<p><strong>你有自己的签名方案？</strong> 只取 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/script/release-gate/policy.rs">policy.rs</a>，配合 <code>bitcoin2050-script</code> 这个 crate。它不涉及文件，也不涉及密钥。用 <code>read_policy</code> 读取一次策略，然后逐行检查，并告诉它谁签了名：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 这一行是否满足。对该行中的每个人，以其名字调用一次 `has_signed`。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> says_yes(
+    &amp;<span class="code-keyword">self</span>,
+    now_seconds: i64,
+    has_signed: <span class="code-keyword">impl</span> <span class="code-type">Fn</span>(&amp;str) -&gt; bool,
+) -&gt; <span class="code-type">Result</span>&lt;bool, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// …</span>
+}
+</code></pre></div></figure>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>这些签名采用的方案是 BIP 363，目前仍是草案。<a href="/zh/cookbook/#which-signature">选哪种签名？</a>把它与其他方案作了比较。</li>
+<li><strong>两个签名占 11.6 KB</strong>：用每秒 9,600 比特的无线电传输需要 10 秒。线路这么慢时，可以由一台保存计数的机器生成<a href="/zh/cookbook/shrincs/sign-with-state/">短签名</a>，最小 548 字节。</li>
+<li>你在维护产品的密码学组件清单？这个 crate 带有一个用于比特币曲线的 C 语言库 secp256k1。<code>release-gate</code> 从不调用它。</li>
+<li>同时要求两个小组：<code>1 of alice bob and 1 of dave erin</code>，即团队一人加安全部门一人。</li>
+<li><code>of</code> 表达不了的规则，可以直接写脚本：<code>carol CHECKSIG IF 1 ELSE alice CHECKSIG SWAP bob CHECKSIG BOOLAND ENDIF</code>。无人签名也会放行的行，会在一开始就被拒绝；签名反而起否决作用的行，以及名字后面缺少 <code>CHECKSIG</code> 的行，也是如此。要等待，就写日期，<code>from 2027-03-01</code>：<code>CHECKSEQUENCEVERIFY</code> 衡量的是币的年龄，在这里会被拒绝。</li>
+<li>要退回旧版本，就用新的编号重新签名。gate 把最近一次发布记在 <code>released.txt</code> 里，并在末尾写入这些行的 SHA-256。如果这个文件损坏了哪怕 1 个比特、被截断或丢失，它会一直拒绝，直到你放回最近的备份：没有这个文件，旧的发布会被当成第一次发布，指令也会被再次执行。如果机器在第一次调用时停机，什么也不会丢失，下次调用会接着完成。</li>
+<li>你用同一个编号重新构建了 <code>app.tar</code>，而 <code>sign</code> 说签名已经存在？删掉它，重新签名：旧签名对新文件毫无用处。</li>
+<li>名字由小写字母、数字和连字符组成，以字母开头：<code>jean-2</code>。每个名字都有自己的密钥：gate 会拒绝两个名字使用同一把密钥，否则一个人会被算作两个人。</li>
+<li>文件可以比机器的内存还大：它是分块读取的。判定本身用时不到 0.1 秒。</li>
+<li>有人丢了密钥，或者离职了？生成新密钥并替换文件夹里的 <code>.public</code> 文件，或者把名字从策略中删去。从下一次发布起生效。</li>
+<li>密钥是一个只有所有者能读取的文件。请在别处保存一份备份：没有人能重新生成它。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/script/check-withdrawal/"><img src="/zh/cookbook/script/check-withdrawal/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>提现发出前的检查</strong><span>每笔提现发出之前，由另一个程序检查付给谁、付多少以及手续费；只要出现一个没人要求付款的地址，提现就会被拦下。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/script/who-can-spend/"><img src="/zh/cookbook/script/who-can-spend/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>查看谁能花掉金库里的比特币，以及何时能花</strong><span>把钱存入金库之前，先读出谁能在什么时候打开它；漏掉一个词，任何人都能打开。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/script/verify-transaction/"><img src="/zh/cookbook/script/verify-transaction/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>检查比特币交易是否有效，以及无效的原因</strong><span>一笔花费六枚币的付款被拒绝，只得到一个代号；程序指出是哪枚币有问题，并用一句话说明原因。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/script/sign-elsewhere/"><img src="/zh/cookbook/script/sign-elsewhere/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 HSM 或云端 KMS 里的私钥签名比特币交易</strong><span>公司的密钥留在保险箱里；付款送到保险箱去签名，密钥从不离开。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/zh/crates/script/">bitcoin2050-script crate</a></p></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#on-your-machines">部署到你的机器上</a></li><li><a href="#an-order-that-must-be-obeyed-once">只能执行一次的指令</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/" aria-current=true>script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

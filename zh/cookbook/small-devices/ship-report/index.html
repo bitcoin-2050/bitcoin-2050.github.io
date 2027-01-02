@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 卫星位置报告压缩与加密 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/ship-report/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 卫星位置报告压缩与加密 | Bitcoin 2050"><meta property="og:description" content="一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/ship-report/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型设备", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "从海上报告船位，卫星消息费用降到三分之一", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "从海上报告船位，卫星消息费用降到三分之一", "description": "一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/small-devices/ship-report/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ship-report", "description": "一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/ship-report", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/small-devices/ship-report/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/ship-report/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/ship-report/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/ship-report/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/ship-report/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/ship-report/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/ship-report/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/ship-report/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/ship-report/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/ship-report/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/ship-report/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/ship-report/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/ship-report/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/small-devices/ship-report/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/ship-report/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/ship-report/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li></ol></nav><h1>从海上报告船位，卫星消息费用降到三分之一</h1><p class="book-cover"><img src="/zh/cookbook/small-devices/ship-report/cover.svg" alt="一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>一艘货船从里斯本驶向西南。办公室要每十分钟知道一次它的位置、航速和周围的天气。在那片海上只有卫星能通：一条消息最多 340 字节，不管装没装满，每条都要计费。直接写成普通数字，十七份报告就装满一条消息，一周要六十条。消息送到办公室的邮箱，拿到密码的海盗每天都知道船在哪里。</p>
+<p>这里的消息装满才发，一条约有五十份报告，一周只要二十一条。出了问题则不等。停在码头时什么都不变，消息装不满，但每天照样发一条。邮箱里看到的只有噪声。船上的盒子可以是一块小开发板，也可以是普通计算机：树莓派，或驾驶台的 PC。</p>
+<p><strong>三十年后</strong>：依然保密，只要密钥始终只在你手里。没有任何公钥通过无线电传输；就目前所知，量子计算机只是试得更快，没有那 32 字节，要解开 ChaCha20-Poly1305 加密的内容，所需的尝试次数仍然多得无法完成。</p>
+<p class="book-drawing"><img src="/zh/cookbook/small-devices/ship-report/drawing.svg" alt="船上的报告攒满一条卫星消息才发出：只需付二十一条的钱，而不是六十条。" width="561" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play ship-report
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take ship-report
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/small-devices/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/ship-report">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>海上一周。每三次发送有一次失败，因为船在摇晃，天线会丢失卫星。海盗能读办公室的邮箱，还往里面写东西：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ship-report
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1008 reports in 7 days
+messages to pay for: 60 as they are, 86 in protobuf, 21 packed and sealed
+tries that the satellite did not take: 10
+missing in the office, where the last one came first: 0
+after three days: 27.355, -23.705
+
+a pirate looks for the position: refused, changed on the way, or not from the other end
+they send an old message again: refused, it came already
+they say that the ship is in the harbour: refused, changed on the way, or not from the other end
+again, after the office has started again: refused, it came already
+they board the ship, and read the memory of the box: it opens 0 of its messages
+</code></pre></div></figure>
+<p>再看船上用普通计算机的一天，每两小时断一次电。它的密钥和待发的内容在文件夹 <code>at-sea/ship</code> 里，办公室自己的那份密钥在 <code>at-sea/office</code> 里：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ship-report files at-sea
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>144 reports in a day, and the computer started 13 times
+messages to pay for: 3
+missing in the office: 0
+numbers that the computer may have left out when it started: 30
+</code></pre></div></figure>
+<p>程序都不会覆盖已有的文件：要再运行一次，先删除 <code>at-sea</code>。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong>在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add ship-report</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的那些 <code>mod</code> 行：本页在那里列出的 <code>use</code> 行要保留。用开发板的话，<code>cookbook take ship-report --board nrf52840</code> 会生成一个独立的项目。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序：速度快好几倍。手动做同样的事，步骤如下：</p>
+<p>船上每有一份报告就调用 <code>add</code>，有卫星经过时调用 <code>send</code>。办公室把每条消息交给 <code>receive</code>，写入自己的数据库，再调用 <code>keep</code>。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/main.rs">main.rs</a> 在一台计算机上模拟两端：先读它。</p>
+<p><strong>1. 写明你要测量什么</strong>，就在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/device.rs">device.rs</a> 的 <code>Report</code> 那一行。船上和办公室用同一个文件：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> alloc::collections::<span class="code-type">VecDeque</span>;
+<span class="code-keyword">use</span> alloc::vec::<span class="code-type">Vec</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_zstd::{<span class="code-type">ChecksumOption</span>, <span class="code-type">CompressionLevel</span>, <span class="code-type">EncoderOptions</span>, compress};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::numbers;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::sealed::{<span class="code-type">ADDED_BYTES</span>, <span class="code-type">Kept</span>, <span class="code-type">NotSealed</span>, <span class="code-type">Saved</span>, <span class="code-type">Sealer</span>};
+
+<span class="code-comment">/// 全部用整数：报告的分钟数（由 GPS 或卫星给出）；纬度和经度，单位为十万分之一度，约合一米；航速，单位 0.1 节；航向，单位为度；风速，单位</span>
+<span class="code-comment">/// 0.1 节；气压，单位为帕。按你的需要改这一行。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">type</span> <span class="code-type">Report</span> = [i32; <span class="code-number">7</span>];
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">Reporter</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-comment">/// `waiting` 是盒子停机时你保存的内容，没有则用 `Waiting::default()`。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;, <span class="code-keyword">mut</span> waiting: <span class="code-type">Waiting</span>) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-comment">// 一次分配全部空间：边用边扩容的内存需要两倍空间。</span>
+        waiting.gathered.reserve_exact(<span class="code-type">MOST_GATHERED</span>.saturating_sub(waiting.gathered.len()));
+        <span class="code-keyword">Self</span> { waiting, started_at: sealer.next_number(), sealer }
+    }
+
+    <span class="code-comment">/// 每次测量时调用。报告攒满一条消息就发出，否则每天发一次。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, report: <span class="code-type">Report</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">self</span>.waiting.gathered.push(report);
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.content().len() + <span class="code-type">ADDED_BYTES</span> &gt; <span class="code-type">LARGEST_MESSAGE_BYTES</span> {
+            <span class="code-comment">// 加上这份就超了：其余的先发，它成为下一条消息的开头。</span>
+            <span class="code-keyword">self</span>.waiting.gathered.pop();
+            <span class="code-keyword">self</span>.close_message()?;
+            <span class="code-keyword">self</span>.waiting.gathered.push(report);
+        }
+        <span class="code-keyword">let</span> first = <span class="code-keyword">self</span>.waiting.gathered.first().map_or(<span class="code-number">0</span>, |first| first[<span class="code-number">0</span>]);
+        <span class="code-comment">// 时钟倒退后，无法得知第一份报告等了多久：直接发出。</span>
+        <span class="code-keyword">let</span> is_recent = (<span class="code-number">0</span>..<span class="code-type">LONGEST_SILENCE_MINUTES</span>).contains(&amp;report[<span class="code-number">0</span>].saturating_sub(first));
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.gathered.len() &gt;= <span class="code-type">MOST_GATHERED</span> || !is_recent {
+            <span class="code-keyword">self</span>.close_message()?;
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 不等消息装满：用于走锚或进水时。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> close_message(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.gathered.is_empty() {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(());
+        }
+        <span class="code-keyword">let</span> message = <span class="code-keyword">self</span>.sealer.seal(&amp;<span class="code-keyword">self</span>.content())?;
+        <span class="code-keyword">self</span>.waiting.gathered.clear();
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.messages.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.messages.pop_front();
+        }
+        <span class="code-keyword">self</span>.waiting.messages.push_back(message);
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 每次调制解调器看到卫星时调用。`send` 说明消息是否已发出；没发出的话，下次还在。返回剩余的消息数。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, <span class="code-keyword">mut</span> send: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; bool) -&gt; usize {
+        <span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.waiting.messages.front() {
+            <span class="code-keyword">if</span> !send(message) {
+                <span class="code-keyword">break</span>;
+            }
+            <span class="code-keyword">self</span>.waiting.messages.pop_front();
+        }
+        <span class="code-keyword">self</span>.waiting.messages.len()
+    }
+
+    <span class="code-comment">/// 此刻断电会丢失的内容。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> waiting(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Waiting</span> {
+        &amp;<span class="code-keyword">self</span>.waiting
+    }
+
+    <span class="code-comment">/// 除待发内容外，小偷能在盒子里找到的东西。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+
+    <span class="code-comment">/// 盒子本次启动后、在这条消息之前封装的消息数，然后是各份报告。盒子重启后会跳过一些编号，办公室靠这个数区分从未存在的消息和丢失的消息。</span>
+    <span class="code-keyword">fn</span> content(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">Vec</span>&lt;u8&gt; {
+        <span class="code-keyword">let</span> since_start = <span class="code-keyword">self</span>.sealer.next_number() - <span class="code-keyword">self</span>.started_at;
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> content = <span class="code-type">Vec</span>::from([u8::try_from(since_start).unwrap_or(u8::<span class="code-type">MAX</span>)]);
+        content.extend(pack(&amp;<span class="code-keyword">self</span>.waiting.gathered));
+        content
+    }
+}
+</code></pre></div></figure>
+<p><strong>2. 在船上</strong>，如果用普通计算机，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/aboard.rs">aboard.rs</a>、<code>device.rs</code>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到 <code>src</code>，并添加这些 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>船上程序的 <code>main.rs</code> 开头：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> aboard;
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> aboard::<span class="code-type">Aboard</span>;
+</code></pre></div></figure>
+<p><code>Aboard</code> 用船的密钥启动，这个密钥由 <a href="/zh/cookbook/small-devices/device-keys/">device-keys</a> 生成，通过数据线传入。待发内容在发出之前，先写入密钥旁边的一个文件。之后每十分钟调用 <code>add</code>，调制解调器看到卫星时调用 <code>send</code>，报告必须马上发出时（比如货舱进水）调用 <code>close_message</code>：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> aboard = <span class="code-type">Aboard</span>::start(<span class="code-type">Path</span>::new(<span class="code-string">&quot;box.key&quot;</span>))?;
+aboard.add([<span class="code-number">10</span>, <span class="code-number">4_329_000</span>, <span class="code-number">537_000</span>, <span class="code-number">0</span>, <span class="code-number">214</span>, <span class="code-number">80</span>, <span class="code-number">101_300</span>])?;
+<span class="code-keyword">let</span> left = aboard.send(|message| modem_sends(message))?;
+</code></pre></div></figure>
+<p><code>modem_sends(message)</code> 由你来写，返回 <code>bool</code>：它把消息交给调制解调器（Iridium 9602 用 <code>AT+SBDWB</code>），并说明是否已发出。<code>left</code> 是还在等待的消息数。</p>
+<p>在开发板上，按<a href="/zh/cookbook/small-devices/#put-one-on-your-board">这些步骤</a>创建 <code>Reporter</code>，它有同样的三个调用。</p>
+<p><strong>3. 在办公室</strong>，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/office.rs">office.rs</a>、<code>device.rs</code>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到 <code>src</code>，crate 相同：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>办公室程序的 <code>main.rs</code> 开头：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> office;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> office::{<span class="code-type">Came</span>, <span class="code-type">Messages</span>, <span class="code-type">Voyage</span>};
+</code></pre></div></figure>
+<p>卫星公司把每条消息发到你的邮箱或服务器，不一定按顺序：晚一小时还是晚一个月，<code>receive</code> 都能接收，你的计算机重启过也不影响。它给出消息的编号、其中的报告，以及是否迟到（<code>is_late</code>）：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 接收一条消息，不管迟到多久，重启之后也行。伪造的、被改过的或已经收到过的，一律拒绝。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, message: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Came</span>&lt;'_&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> number = number_of(message)?;
+    <span class="code-keyword">let</span> is_late = number &lt; <span class="code-keyword">self</span>.opener.next_number();
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> content = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> unpacked = unpack(&amp;content).inspect_err(|_| {
+        <span class="code-comment">// 船上的 `Report` 行与办公室的不同。两边改成一致后，这条消息就能打开。</span>
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before);
+    })?;
+    <span class="code-keyword">self</span>.messages.insert(number, unpacked);
+    <span class="code-type">Ok</span>(<span class="code-type">Came</span> { number, message: &amp;<span class="code-keyword">self</span>.messages[&amp;number], is_late })
+}
+</code></pre></div></figure>
+<p>以这个编号把报告写入数据库，然后调用 <code>keep</code>。<code>Voyage::beside</code> 接收这艘船的密钥和你数据库中的消息，这里的数据库放在内存里。<code>message</code> 是 <code>Vec&lt;u8&gt;</code>：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> database = <span class="code-type">Messages</span>::new();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> voyage = <span class="code-type">Voyage</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;ships/ship-7.key&quot;</span>), database.clone())?;
+<span class="code-keyword">let</span> <span class="code-type">Came</span> { number, message, .. } = voyage.receive(&amp;message)?;
+database.insert(number, message.clone()); <span class="code-comment">// 由你来写：每份报告一行，带上这个编号</span>
+voyage.keep()?;
+</code></pre></div></figure>
+<p><code>reports</code> 按船上生成的顺序给出全部报告，<code>missing</code> 说明要向卫星公司补要多少条消息。完整的一周在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/main.rs">main.rs</a> 里，其中办公室每收一条消息就重启一次。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li><strong>分钟数要取自 GPS</strong>，或取自调制解调器：Iridium 9602 用 <code>AT-MSSTM</code> 给出时间。自己计时的盒子，换电池后又从零开始。即便如此，报告也不会互相覆盖，因为每份都存在所属消息的编号下，<code>clock_went_back</code> 会给出发生这种情况的消息。</li>
+<li>警报与常规报告落在同一分钟时，算作第二份报告：两份都在。</li>
+<li>看不到卫星？这条消息仍然排在最先发出的位置。在计算机上，断电不会丢失任何东西，待发的消息和正在积攒的报告都在。在开发板上，它们存在内存里，断电就没了：<code>waiting()</code> 可以取出它们，存到闪存或存储卡，再由 <code>Reporter::new</code> 读回。消息已经加密封装，正在积攒的报告还没有。</li>
+<li><strong>一天没有消息就是警报</strong>：盒子坏了，或者天线被挡住了。看最后一份报告的分钟数：<code>reports().last()</code>。<code>device.rs</code> 里的 <code>LONGEST_SILENCE_MINUTES</code> 规定风平浪静时最长可以沉默多久。</li>
+<li>超过一周没有卫星，最旧的消息会被丢弃，办公室能看到它们缺失。<code>MOST_WAITING</code> 规定盒子最多保留多少条。</li>
+<li>断电之后，盒子最多跳过十五个编号，以免同一编号用两次。<code>missing</code> 把两种情况分开：<code>messages</code> 是已经离开盒子的消息，可以去补要；<code>at_most_more</code> 统计启动前紧挨着的那些编号，它们可能从未存在过。</li>
+<li>文件 <code>box.key.waiting</code> 坏了一个比特？它会被挪到一边，改名为 <code>box.key.waiting.damaged</code>，盒子继续工作：在海上没人能修它。</li>
+<li>你的仪器用 NMEA 0183？其中的 <code>RMC</code> 语句有时间、位置、航速和航向：以整数填入 <code>Report</code>。这里没有替你解析它的代码。</li>
+<li>你的调制解调器支持的长度不同？改 <code>LARGEST_MESSAGE_BYTES</code>。</li>
+<li>漂流的浮标、沙漠里的卡车、输送管道：程序相同，只换 <code>Report</code> 那一行，其中第一个数是分钟数。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/small-devices/gps-collar/"><img src="/zh/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生动物 GPS 项圈追踪，只回应护林员</strong><span>羱羊的项圈把三周的轨迹交给护林员，偷猎者呼叫时则保持沉默。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/glucose-meter/"><img src="/zh/cookbook/small-devices/glucose-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 32 KB 保存五个月的血糖数据</strong><span>小小的读取器能保存五个月的血糖，而普通数字八周就把它装满，这样医生能看到全部数据。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/smart-meter/"><img src="/zh/cookbook/small-devices/smart-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在经常断线的线路上远程抄电表</strong><span>一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/rescue-messages/"><img src="/zh/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 LoRa 电台发送山地救援队报告</strong><span>救援队用一条加密的无线电消息发出整份报告，有人恶作剧谎称搜救结束，也没人会听到。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/" aria-current=true>小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

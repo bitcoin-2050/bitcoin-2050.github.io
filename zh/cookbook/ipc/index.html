@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 用 Unix socket 实现进程间通信（IPC） | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="同时最多转换三个视频，所有脚本共用内存里的一张表，一项设置在所有窗口里立即生效：由一个程序持有它，其他程序向它请求。它们通过套接字通信，套接字就是一个文件：没有端口，没有密码，除了你谁也打不开。crate bitcoin2050-ipc 负责发起调用和应答，用的是普通的 Rust，一次调用不到 0.1…">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/ipc/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/ipc/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/ipc/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/ipc/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/ipc/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/ipc/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/ipc/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/ipc/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/ipc/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/ipc/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/ipc/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/ipc/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/ipc/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/ipc/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/ipc/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/ipc/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/ipc/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/ipc/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 用 Unix socket 实现进程间通信（IPC） | Bitcoin 2050"><meta property="og:description" content="同时最多转换三个视频，所有脚本共用内存里的一张表，一项设置在所有窗口里立即生效：由一个程序持有它，其他程序向它请求。它们通过套接字通信，套接字就是一个文件：没有端口，没有密码，除了你谁也打不开。crate bitcoin2050-ipc 负责发起调用和应答，用的是普通的 Rust，一次调用不到 0.1…"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/ipc/">
+<meta property="og:image" content="https://bitcoin2050.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rust 用 Unix socket 实现进程间通信（IPC） | Bitcoin 2050"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "让同一台机器上的程序协同工作：用 ipc 写的八个程序", "item": "https://bitcoin2050.org/zh/cookbook/ipc/"}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rust 用 Unix socket 实现进程间通信（IPC） | Bitcoin 2050", "description": "同时最多转换三个视频，所有脚本共用内存里的一张表，一项设置在所有窗口里立即生效：由一个程序持有它，其他程序向它请求。它们通过套接字通信，套接字就是一个文件：没有端口，没有密码，除了你谁也打不开。crate bitcoin2050-ipc 负责发起调用和应答，用的是普通的 Rust，一次调用不到 0.1…", "url": "https://bitcoin2050.org/zh/cookbook/ipc/", "inLanguage": "zh", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/ipc/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/ipc/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/ipc/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/ipc/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/ipc/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/ipc/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/ipc/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/ipc/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/ipc/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/ipc/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/ipc/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/ipc/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/ipc/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/ipc/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/ipc/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/ipc/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li></ol></nav><h1>让同一台机器上的程序协同工作：用 ipc 写的八个程序</h1></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+<p>同时最多转换三个视频，所有脚本共用内存里的一张表，一项设置在所有窗口里立即生效：由一个程序持有它，其他程序向它请求。它们通过套接字通信，套接字就是一个文件：没有端口，没有密码，除了你谁也打不开。crate <a href="https://github.com/bitcoin-2050/ipc"><code>bitcoin2050-ipc</code></a> 负责发起调用和应答，用的是普通的 Rust，一次调用不到 0.1 毫秒。出了错也不会扩散：应答失败的请求，只对请求方是一个错误；发来乱码的程序，只断开它自己的连接；不读数据的程序，会被要求等待；其他程序完全不受影响。</p>
+<p><strong>速度</strong>：在 64 位 ARM 处理器上，一次 32 字节的请求加应答用时 13 µs，比使用同一协议的 <code>capnp-rpc</code> 快 3.5×。在 x86-64 上用时 29 µs，快 1.2×；到 64 KB 时，<code>capnp-rpc</code> 领先二十分之一。对于短文本，手写一行 JSON 还要更快。<a href="/zh/cookbook/ipc/#beside-the-other-ways">全部测量结果</a>。</p>
+<p><strong>面对量子计算机</strong>：这里没有任何内容经过网络，所以没有人能在今天录下数据，等二十年后再解开。没有加密，也没有签名：谁可以连进来，由文件权限决定。两台计算机之间，请用<a href="/zh/cookbook/private-line/private-line/">专为此设计的通话</a>。</p>
+<ul class="recipe-cards" id="recipes"><li class="recipe-card" id="run-three-of-them-at-a-time-and-no-more"><a href="/zh/cookbook/ipc/few-at-a-time/"><img src="/zh/cookbook/ipc/few-at-a-time/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>同时最多运行三个</strong><span>二十个人在同一分钟上传影片；每次转换三部，其余的排队等候，网站保持在线。</span></a></li><li class="recipe-card" id="read-a-large-file-once-for-all-your-scripts"><a href="/zh/cookbook/ipc/ask-table/"><img src="/zh/cookbook/ipc/ask-table/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>大文件只读一次，供所有脚本查询</strong><span>一个程序把大文件读一次并留在内存里，每个订单在四毫秒内就能拿到对应邮政编码的地址。</span></a></li><li class="recipe-card" id="share-settings-between-programs"><a href="/zh/cookbook/ipc/settings-daemon/"><img src="/zh/cookbook/ipc/settings-daemon/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在多个程序之间共享设置</strong><span>有人在一个窗口里选了深色主题，另外四个程序同时生效。</span></a></li><li class="recipe-card" id="run-a-command-at-each-new-block"><a href="/zh/cookbook/ipc/run-on-block/"><img src="/zh/cookbook/ipc/run-on-block/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>每出现新区块就运行一条命令</strong><span>每出现一个新区块，节点就会通知，你的手机随即响起，不再需要每十秒查询一次的脚本。</span></a></li><li class="recipe-card" id="give-any-command-to-a-node"><a href="/zh/cookbook/ipc/node-command/"><img src="/zh/cookbook/ipc/node-command/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>向节点发送任意命令</strong><span>脚本通过本机上的一个文件向节点查询余额，不需要每次启动都会变的密码。</span></a></li><li class="recipe-card" id="know-that-your-node-is-well"><a href="/zh/cookbook/ipc/node-health/"><img src="/zh/cookbook/ipc/node-health/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>监控比特币节点是否正常</strong><span>店铺的节点星期五停了，店主的手机星期五就会提醒，而不是等到星期一由顾客来告知。</span></a></li><li class="recipe-card" id="know-at-once-when-there-is-a-better-block-to-mine"><a href="/zh/cookbook/ipc/follow-work/"><img src="/zh/cookbook/ipc/follow-work/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>有更值得挖的区块时立即得知</strong><span>当更好的区块值得更换任务时，节点会发出通知，矿工不会在旧区块上浪费一秒，也不会为微小的变化而切换。</span></a></li><li class="recipe-card" id="mine-on-the-blocks-that-a-node-prepares"><a href="/zh/cookbook/ipc/solo-miner/"><img src="/zh/cookbook/ipc/solo-miner/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用节点准备的区块挖矿</strong><span>在测试链上，节点准备区块，你自己的电脑找出它的 nonce；如果别的区块抢先出现，就重新开始。</span></a></li></ul></section><section class="article-section"><h2 id="before-you-start">开始之前</h2>
+<p><strong>只想要其中一个？</strong> <a href="/zh/cookbook/#take-one-home"><code>cookbook take few-at-a-time</code></a> 会在你的一个文件夹里把它做成可以直接运行的项目。下面的内容用来在本书里把它们全部试一遍。</p>
+<p>这些程序适用于 Linux 和 macOS。只需构建一次，大约一分钟：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>git clone https://github.com/bitcoin-2050/cookbook
+cd cookbook
+chmod go-w .
+cargo build --release -p cookbook-ipc
+export PATH=<span class="code-string">&quot;$PWD/target/release:$PATH&quot;</span>
+</code></pre></div></figure>
+<p>从这里开始，每个程序都直接用名字调用：<code>few-at-a-time</code>、<code>ask-table</code>。所有命令都在 cookbook 的文件夹里运行。<code>regtest</code> 是用于测试的比特币网络，只在你自己的计算机上，出块不花钱。<code>chmod</code> 让你的用户组不能再写入这个文件夹；有些系统（例如 Ubuntu）默认允许用户组写入你创建的一切：<a href="/zh/cookbook/ipc/#who-can-call">原因在这里</a>。</p>
+</section><section class="article-section"><h2 id="what-do-you-have">你手上有什么？</h2>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>一起运行就会让机器卡死的命令</td><td><a href="/zh/cookbook/ipc/few-at-a-time/">few-at-a-time</a></td></tr>
+<tr><td>每个脚本都要重新读一遍的大文件</td><td><a href="/zh/cookbook/ipc/ask-table/">ask-table</a></td></tr>
+<tr><td>共用设置的多个程序</td><td><a href="/zh/cookbook/ipc/settings-daemon/">settings-daemon</a></td></tr>
+<tr><td>你的两个程序需要通信，不管内容是什么</td><td><a href="/zh/cookbook/ipc/#an-interface-of-your-own">这个 crate 的用语</a></td></tr>
+<tr><td>每出一个新的比特币区块就要做的事</td><td><a href="/zh/cookbook/ipc/run-on-block/">run-on-block</a></td></tr>
+<tr><td>向比特币节点查询的脚本</td><td><a href="/zh/cookbook/ipc/node-command/">node-command</a></td></tr>
+<tr><td>不能在你不知情时停掉的节点</td><td><a href="/zh/cookbook/ipc/node-health/">node-health</a></td></tr>
+<tr><td>需要立刻拿到最佳区块的矿工</td><td><a href="/zh/cookbook/ipc/follow-work/">follow-work</a></td></tr>
+<tr><td>想自己挖出一个区块</td><td><a href="/zh/cookbook/ipc/solo-miner/">solo-miner</a></td></tr>
+</tbody></table>
+</div>
+</section><section class="article-section"><h2 id="how-fast">速度</h2>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>ARM，14 核</th><th>x86-64，8 核</th></tr></thead><tbody>
+<tr><td>在另一个程序持有的一百万行、46 MB 的日志里找出某一个小时</td><td><strong>8 ms</strong>，用 grep 要 0.23 s</td><td><strong>3 ms</strong>，用 grep 要 20 ms</td></tr>
+<tr><td>把一部影片的 3,000 个分块（每块 64 KB）交给另一个程序，再取回来</td><td><strong>0.26 s</strong>，每块用一行 JSON 要 0.70 s</td><td><strong>0.21 s</strong>，每块用一行 JSON 要 1.28 s</td></tr>
+<tr><td>向另一个程序提出 40,000 个短请求，每个 32 个字母，并接收应答</td><td>0.41 s，每个请求用一行 JSON 则为 0.23 s</td><td>1.22 s，每个请求用一行 JSON 则为 0.49 s</td></tr>
+</tbody></table>
+</div>
+<p>每个时间都是五次测量的中位数。这些程序在有用的地方会用上所有处理器核心，常用工具只用一个。要测你自己的计算机：<code>python3 speed.py ipc</code>。它会构建所需的一切。</p>
+<p>常用工具更快的地方：</p>
+<ul>
+<li><strong>向另一个程序提出 40,000 个短请求，每个 32 个字母，并接收应答</strong>：JSON 行是手写的，一次只发一个请求。而这里可以有十个请求同时在途，其中一个慢了，也不会耽误其他请求。</li>
+</ul>
+</section><section class="article-section"><h2 id="beside-the-other-ways">与其他方式的比较</h2>
+<p>一次请求，原样返回，两端各有自己的线程。这些时间来自 <a href="https://github.com/bitcoin-2050/ipc">crate</a> 的测量，它的页面说明了如何重新测量：</p>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th></th><th style="text-align: right">本 crate</th><th style="text-align: right"><code>capnp-rpc</code> 0.25.1</th><th style="text-align: right"></th></tr></thead><tbody>
+<tr><td>64 位 ARM</td><td>32 字节</td><td style="text-align: right"><strong>13 µs</strong></td><td style="text-align: right">45.8 µs</td><td style="text-align: right">快 3.5×</td></tr>
+<tr><td></td><td>64 KB</td><td style="text-align: right"><strong>106 µs</strong></td><td style="text-align: right">167 µs</td><td style="text-align: right">快 1.6×</td></tr>
+<tr><td>x86-64</td><td>32 字节</td><td style="text-align: right"><strong>28.7 µs</strong></td><td style="text-align: right">34.8 µs</td><td style="text-align: right">快 1.2×</td></tr>
+<tr><td></td><td>64 KB</td><td style="text-align: right">64.4 µs</td><td style="text-align: right">61.5 µs</td><td style="text-align: right">慢 1.05×</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>x86-64 上的长文本</strong>在这里稍慢一些：要多唤醒一个线程，即读取应答的那个；而且两端都会检查文本是否为 UTF-8，而不是只查一端。</li>
+<li><strong>每个请求手写一行 JSON</strong>，对短文本更快。这是一种取舍：这里由一个线程读取应答，再分别交给等待它的一方，因此可以有十个请求同时在途，其中一个慢了，也不会耽误其他请求。短请求要为此付出代价：每来一个应答，这个线程都要被唤醒一次。数据块较大时 JSON 落后，因为它必须把字节写成字母。</li>
+<li><strong>D-Bus</strong> 是桌面环境使用的方式，中间有一个程序，每条消息都要经过它。需要和桌面程序通信时用它。而这里只有两个程序，中间隔着一个文件。</li>
+<li><strong><code>127.0.0.1</code> 上的 HTTP</strong> 适合浏览器，或没有 Cap'n Proto 的语言。机器上的任何程序都可以访问端口，而套接字有文件权限。</li>
+</ul>
+<p><code>python3 speed.py ipc</code> 会在你的计算机上测量这个 crate 和 JSON 行。它会构建所需的一切。</p>
+</section><section class="article-section"><h2 id="who-can-call">谁可以调用</h2>
+<p>套接字是文件，所以这里的规则就是文件的规则。前三个程序创建的套接字只供你自己使用，<code>ls -l</code> 可以看到 <code>srw-------</code>：调用方要以同一个用户运行。</p>
+<p>如果有人能写入套接字所在的文件夹，或它的任何一级上层文件夹，就可以换上自己的套接字，你的程序会把一切都告诉它。所以，只要文件夹允许你的用户组或所有人写入，应答的程序和调用的程序都会拒绝使用，并告诉你如何收紧权限：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>few-at-a-time: /home/ana/shop: others can write there, and could answer in the place of your service: chmod go-w &quot;/home/ana/shop&quot;
+</code></pre></div></figure>
+<p><code>/tmp</code> 对所有人开放，也不归你来收紧：请用 <code>mkdir -m 700</code> 在其中或别处新建一个文件夹。</p>
+<p>调用的程序都是你自己的，它们中的任何一个本来也能停掉这个服务：所以服务相信它们说的话，也不限制谁的连接数。如果要给机器上的另一个账户用，就另起一个服务，由那个账户在它自己的文件夹里运行。</p>
+</section><section class="article-section"><h2 id="an-interface-of-your-own">自定义接口</h2>
+<p><strong>场景。</strong> 你的两个程序需要通信：窗口和它背后的服务，或者脚本和持有数据的程序。你知道一方问什么、另一方答什么。下面看 <code>table.rs</code> 如何表达：请求带一段文本，即行的开头；应答以字节形式分块返回。</p>
+<p>两个程序使用同一个文件，这里是 <code>table.rs</code>。它为双方统一规定可以请求什么，以及每个值放在哪里：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 数字可任选，只要两端一致。</span>
+<span class="code-keyword">const</span> <span class="code-type">TABLE</span>: <span class="code-type">InterfaceId</span> = <span class="code-type">InterfaceId</span>(<span class="code-number">0xb7c1_04d2_5e88_0004</span>);
+<span class="code-keyword">const</span> <span class="code-type">FOUND</span>: <span class="code-type">InterfaceId</span> = <span class="code-type">InterfaceId</span>(<span class="code-number">0xb7c1_04d2_5e88_0005</span>);
+<span class="code-comment">/// 发给表：哪些行以这段文本开头？应答是一个持有这些行的对象。</span>
+<span class="code-keyword">const</span> <span class="code-type">FIND</span>: <span class="code-type">Method</span> =
+    <span class="code-type">Method</span> { interface: <span class="code-type">TABLE</span>, ordinal: <span class="code-number">0</span>, name: <span class="code-string">&quot;find&quot;</span>, execution: <span class="code-type">Execution</span>::<span class="code-type">OnEventLoop</span> };
+<span class="code-comment">/// 发给该对象：接下来的行；没有更多行时返回空。</span>
+<span class="code-keyword">const</span> <span class="code-type">NEXT</span>: <span class="code-type">Method</span> =
+    <span class="code-type">Method</span> { interface: <span class="code-type">FOUND</span>, ordinal: <span class="code-number">0</span>, name: <span class="code-string">&quot;next&quot;</span>, execution: <span class="code-type">Execution</span>::<span class="code-type">OnEventLoop</span> };
+
+<span class="code-comment">/// 这里的消息都不含数字，只含一项：文本、对象或行。文件可能包含任意字节，行按原样传送。</span>
+<span class="code-keyword">const</span> <span class="code-type">MESSAGE</span>: <span class="code-type">StructSize</span> = <span class="code-type">StructSize</span>::new(<span class="code-number">0</span>, <span class="code-number">1</span>);
+<span class="code-keyword">const</span> <span class="code-type">TEXT</span>: <span class="code-type">PointerField</span> = <span class="code-type">PointerField</span>::new(<span class="code-number">0</span>);
+<span class="code-keyword">const</span> <span class="code-type">OBJECT</span>: <span class="code-type">PointerField</span> = <span class="code-type">PointerField</span>::new(<span class="code-number">0</span>);
+</code></pre></div></figure>
+<div class="table-scroll book-table"><table><thead><tr><th>用语</th><th>这是什么</th></tr></thead><tbody>
+<tr><td><code>InterfaceId</code></td><td>一类对象的编号。为你的每一类对象随机取一个</td></tr>
+<tr><td><code>Method</code></td><td>可以向它请求的一项操作：在列表中的位置（从 0 开始），以及用于错误信息的名称</td></tr>
+<tr><td><code>Execution::OnEventLoop</code></td><td>它会立即应答。需要等待或长时间工作的，请用 <code>OnItsOwnThread</code></td></tr>
+<tr><td><code>StructSize::new(2, 1)</code></td><td>一条消息，留有两个数字和一段文本的空间</td></tr>
+<tr><td><code>DataField::&lt;u64&gt;::new(1, 0)</code></td><td>它的第二个数字，没有人写入时为 0</td></tr>
+<tr><td><code>PointerField::new(0)</code></td><td>它的第一段文本，或者字节、列表、对象</td></tr>
+</tbody></table>
+</div>
+<p>数字可以是 <code>bool</code>、<code>u8</code>、<code>u16</code>、<code>u32</code>、<code>u64</code>、<code>i32</code>、<code>i64</code> 或 <code>f64</code>。<strong>较小的类型按自身大小计算位置</strong>，所以 <code>DataField::&lt;u32&gt;::new(2, 0)</code> 在第二个数字里面，而不是在它后面。对每种类型来说，空间都是同一个 <code>StructSize::new(2, 0)</code>：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>u64  |           0           |           1           |
+u32  |     0     |     1     |     2     |     3     |
+u16  |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |
+u8   |0 |1 |2 |3 |4 |5 |6 |7 |8 |9 |10|11|12|13|14|15|
+</code></pre></div></figure>
+<p><strong>应答方</strong>有自己的类型，并实现 trait <code>Capability</code>。crate 把每个请求交给它，即 <code>call.params()</code>，并发送它写入 <code>call.results()</code> 的内容：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span> <span class="code-type">Capability</span> <span class="code-keyword">for</span> <span class="code-type">Table</span> {
+    <span class="code-keyword">fn</span> interface(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">InterfaceId</span> {
+        <span class="code-type">TABLE</span>
+    }
+
+    <span class="code-keyword">fn</span> method(&amp;<span class="code-keyword">self</span>, ordinal: u16) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Method</span>&gt; {
+        (ordinal == <span class="code-type">FIND</span>.ordinal).then_some(<span class="code-type">FIND</span>)
+    }
+
+    <span class="code-keyword">fn</span> call(&amp;<span class="code-keyword">self</span>, call: &amp;<span class="code-keyword">mut</span> <span class="code-type">IncomingCall</span>&lt;'_&gt;) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">ExceptionInfo</span>&gt; {
+        <span class="code-keyword">let</span> start = call.params().pointer(<span class="code-type">TEXT</span>).text()?;
+        <span class="code-keyword">let</span> lines = <span class="code-keyword">self</span>.lines();
+        <span class="code-keyword">let</span> places = lines.find(start);
+        <span class="code-keyword">let</span> found = <span class="code-type">Found</span> { lines, places, given: <span class="code-type">Mutex</span>::new(<span class="code-number">0</span>) };
+        <span class="code-keyword">let</span> root = call.results().init_root(<span class="code-type">MESSAGE</span>)?;
+        <span class="code-type">Ok</span>(call.results().set_capability(root, <span class="code-type">OBJECT</span>, <span class="code-type">Arc</span>::new(found))?)
+    }
+}
+</code></pre></div></figure>
+<p>应答可以是一个对象，就像这里：调用方随后向它请求各行，每次一块，对象不再使用时，这些行也随之释放。如果应答是文本，最后一行写 <code>set_text(root, TEXT, "the answer")</code>；如果是数字，写 <code>set(root, COUNT, 42)</code>。要拒绝并说明原因：<code>Err(ExceptionInfo::failed("there is no such customer"))</code>。</p>
+<p>调用方可以在之后的请求里把这个对象交还给你，例如你为它打开的一个账户。它用 <code>params.set_remote(root, OBJECT, &amp;account)</code> 写入。你用 <code>call.capability(&amp;call.params().pointer(OBJECT))?</code> 读取，如果是你自己的对象，得到的就是 <code>ParamCapability::Local(object)</code>。要恢复成你自己的类型，先写 <code>let object: Arc&lt;dyn Any + Send + Sync&gt; = object;</code>，再写 <code>object.downcast::&lt;Account&gt;()</code>。</p>
+<p><strong>请求方</strong>写入请求，并读取应答：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> answer = table.service.call(<span class="code-type">FIND</span>, |params| {
+    <span class="code-keyword">let</span> root = params.init_root(<span class="code-type">MESSAGE</span>)?;
+    params.set_text(root, <span class="code-type">TEXT</span>, start)
+})?;
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> piece = found.call(<span class="code-type">NEXT</span>, |params| params.init_root(<span class="code-type">MESSAGE</span>).map(|_| ()))?;
+<span class="code-keyword">let</span> lines = piece.read(|results| {
+    <span class="code-keyword">let</span> lines = results.pointer(<span class="code-type">LINES</span>).data()?;
+    <span class="code-type">Ok</span>(lines.unwrap_or_default().to_vec())
+})?;
+</code></pre></div></figure>
+<p><strong>一个 <code>PointerField</code> 存放以下各项之一。</strong> 一方在请求或应答中写入的内容，另一方用同一行对应的写法读取：</p>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>写入</th><th>读取，接在 <code>.pointer(FIELD)</code> 之后</th></tr></thead><tbody>
+<tr><td>文本</td><td><code>set_text(root, FIELD, "ana")</code></td><td><code>text()?</code></td></tr>
+<tr><td>字节</td><td><code>set_data(root, FIELD, &amp;bytes)</code></td><td><code>data()?</code>，对方没有写入时为 None</td></tr>
+<tr><td>字节列表，或以字节表示的文本列表</td><td><code>set_data_list(root, FIELD, &amp;items)</code></td><td><code>pointer_list()?</code>，再对每一项调用 <code>data()?</code></td></tr>
+<tr><td>64 位数字的列表</td><td><code>set_eight_byte_list(root, FIELD, &amp;numbers)</code></td><td><code>eight_byte_list()?</code></td></tr>
+</tbody></table>
+</div>
+<p>列表要逐项读取。下面的例子中，有人请求 Ana 的笔记，手里有这些笔记的编号和列表：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 列表的各项，每项为其所含的字节。</span>
+<span class="code-keyword">fn</span> list_in(pointer: &amp;<span class="code-type">PointerReader</span>&lt;'_&gt;) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;, <span class="code-type">WireError</span>&gt; {
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> items = <span class="code-type">Vec</span>::new();
+    <span class="code-comment">// 对方没有写列表时为 None。空列表也是列表。</span>
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(list) = pointer.pointer_list()? {
+        <span class="code-keyword">for</span> item <span class="code-keyword">in</span> (<span class="code-number">0</span>..list.len()).filter_map(|place| list.get(place)) {
+            items.push(item.data()?.unwrap_or_default().to_vec());
+        }
+    }
+    <span class="code-type">Ok</span>(items)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> answer = service.call(<span class="code-type">NOTES_OF</span>, |params| {
+    <span class="code-keyword">let</span> root = params.init_root(<span class="code-type">MESSAGE</span>)?;
+    params.set_text(root, <span class="code-type">NAME</span>, name)
+})?;
+answer.read(|results| <span class="code-type">Ok</span>((results.get(<span class="code-type">COUNT</span>), list_in(&amp;results.pointer(<span class="code-type">LIST</span>))?)))
+</code></pre></div></figure>
+<p>对方写入只用了一行：<code>call.results().set_data_list(root, LIST, &amp;notes)?</code>。两边的完整代码都在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/ipc/tests/lists.rs">lists.rs</a> 中，它从 <code>bitcoin2050_ipc::wire::reader</code> 导入 <code>PointerReader</code>。</p>
+<p><strong>一条消息最大 64 MB</strong>，每天都在变长的列表总有一天会达到这个上限。到那时，请求方会收到错误，连接则继续可用。可能变长的内容，从第一天起就要分段返回，就像 <code>table.rs</code> 用 <code>next</code> 所做的那样。</p>
+<p><strong>在两者之间</strong>，<a href="https://github.com/bitcoin-2050/cookbook/blob/main/ipc/shared/socket.rs">socket.rs</a> 打开 socket，并为每个调用它的程序分配一个线程：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 一直应答，每个调用方程序一个线程。`service` 给出为每个调用方提供的服务。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> serve(door: &amp;<span class="code-type">Door</span>, name: &amp;str, service: <span class="code-keyword">impl</span> <span class="code-type">Fn</span>() -&gt; <span class="code-type">Arc</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Capability</span>&gt;) -&gt; ! {
+    <span class="code-keyword">let</span> room = <span class="code-type">Arc</span>::new(<span class="code-type">Room</span> { free: <span class="code-type">Mutex</span>::new(room_for_callers()), changed: <span class="code-type">Condvar</span>::new() });
+    <span class="code-keyword">loop</span> {
+        <span class="code-comment">// 在接入之前：等在门口的调用方由系统按先后顺序排队。</span>
+        <span class="code-keyword">let</span> place = <span class="code-type">Room</span>::enter(&amp;room);
+        <span class="code-keyword">let</span> <span class="code-type">Ok</span>((stream, _address)) = door.listener.accept() <span class="code-keyword">else</span> {
+            thread::sleep(<span class="code-type">TIME_BETWEEN_CALLS</span>);
+            <span class="code-keyword">continue</span>;
+        };
+        <span class="code-keyword">let</span> (service, settings) = (service(), <span class="code-type">ServerSettings</span>::new(name));
+        <span class="code-keyword">let</span> answer = <span class="code-keyword">move</span> || {
+            <span class="code-keyword">let</span> _ = serve_connection(stream, service, settings); <span class="code-comment">// 出错说明对方程序话没说完就断开了</span>
+            drop(place);
+        };
+        <span class="code-keyword">if</span> thread::<span class="code-type">Builder</span>::new().spawn(answer).is_err() {
+            thread::sleep(<span class="code-type">TIME_BETWEEN_CALLS</span>); <span class="code-comment">// 系统没有更多线程了：调用方会重新调用</span>
+        }
+    }
+}
+</code></pre></div></figure>
+<p>每个调用方程序要占用两个文件，而程序如果不主动申请，系统给的数量很少，在 Mac 上是 256 个。所以 <code>room_for_callers</code> 会申请更多，够一千个程序使用。一千个都连上之后，下一个就在门口等待，<code>Caller::new</code> 不会把满员的服务当成已经退出的服务。</p>
+<p>以后想多加一个值？给它下一个编号，并把消息加大。没有重新编译的程序照常运行：它看不到新增的值，它没有发送的值则为 0 或空文本。绝不要把一个值的编号给另一个值用：两边会互相读错，而且不会报错。</p>
+</section><section class="article-section"><h2 id="before-the-recipes-for-a-bitcoin-node">开始使用比特币节点的示例之前</h2>
+<p>接下来的五个示例通过节点自己打开的 socket 与节点通信。<code>regtest</code> 是只在你自己电脑上运行的比特币网络，其中的区块没有任何价值：请先在那里试用。下面的命令在这个网络上启动一个节点。从版本 30 起，节点的下载包中带有程序 <code>bitcoin</code>，就在你熟悉的那个程序旁边，而后者不接受 <code>-ipcbind</code>：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>bitcoin -m node -regtest -ipcbind=unix -fallbackfee=0.0001
+</code></pre></div></figure>
+<p>在另一个终端中，创建一个钱包，并挖出 101 个向它付款的区块：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>bitcoin rpc -regtest createwallet savings
+bitcoin rpc -regtest -rpcwallet=savings -generate 101
+</code></pre></div></figure>
+<p>socket 的位置因系统而异，下面的命令使用的是 Linux 上的位置：</p>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>在 regtest 上</th><th>在主网上</th></tr></thead><tbody>
+<tr><td>Linux</td><td><code>~/.bitcoin/regtest/node.sock</code></td><td><code>~/.bitcoin/node.sock</code></td></tr>
+<tr><td>macOS</td><td><code>"$HOME/Library/Application Support/Bitcoin/regtest/node.sock"</code>，要带引号：路径中有空格</td><td><code>"$HOME/Library/Application Support/Bitcoin/node.sock"</code></td></tr>
+<tr><td>使用 <code>-datadir=/srv/node</code> 的节点</td><td><code>/srv/node/regtest/node.sock</code></td><td><code>/srv/node/node.sock</code></td></tr>
+</tbody></table>
+</div>
+<p>谁能打开这个 socket，谁就能做节点能做的一切，包括花币：把它留在节点的文件夹里，只供你自己使用。</p>
+</section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#before-you-start">开始之前</a></li><li><a href="#what-do-you-have">你手上有什么？</a></li><li><a href="#how-fast">速度</a></li><li><a href="#beside-the-other-ways">与其他方式的比较</a></li><li><a href="#who-can-call">谁可以调用</a></li><li><a href="#an-interface-of-your-own">自定义接口</a></li><li><a href="#before-the-recipes-for-a-bitcoin-node">开始使用比特币节点的示例之前</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/" aria-current=true>ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

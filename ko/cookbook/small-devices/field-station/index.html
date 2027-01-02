@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust로 센서 측정값을 LoRa 메시지 하나로 보내기 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/small-devices/field-station/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/field-station/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/field-station/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust로 센서 측정값을 LoRa 메시지 하나로 보내기 | Bitcoin 2050"><meta property="og:description" content="과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/small-devices/field-station/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/field-station/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "소형 장치", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "한 시간 치 측정값을 LoRa 메시지 하나로 보내기", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/field-station/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "한 시간 치 측정값을 LoRa 메시지 하나로 보내기", "description": "과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/field-station/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/small-devices/field-station/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/small-devices/field-station/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "field-station", "description": "과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/field-station/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/field-station", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/small-devices/field-station/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/field-station/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/field-station/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/field-station/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/field-station/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/field-station/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/field-station/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/field-station/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/field-station/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/field-station/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/field-station/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/field-station/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/small-devices/field-station/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/field-station/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/field-station/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/field-station/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li></ol></nav><h1>한 시간 치 측정값을 LoRa 메시지 하나로 보내기</h1><p class="book-cover"><img src="/ko/cookbook/small-devices/field-station/cover.svg" alt="과수원의 관측소가 한 시간 치 측정값을 무선 메시지 하나로 보내고, 농장이 정전된 동안에는 보관합니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>살구를 재배하는데, 서리는 하룻밤 사이에 꽃을 죽입니다. 농장에서 3킬로미터 떨어진 과수원에 관측소가 배터리 두 개로 서 있습니다. 토양의 수분과 온도, 공기의 온도와 습도, 기압을 1분마다 잽니다. LoRa는 그 거리까지 닿지만 메시지 하나에 최대 222바이트만 들어가고, 유럽에서는 법에 따라 기기마다 전체 시간의 1%만 송신할 수 있습니다. 측정할 때마다 메시지를 보내면 봄이 오기 전에 배터리가 바닥납니다.</p>
+<p>여기서는 관측소가 한 시간에 메시지 하나를 보내고, 그 안에 측정값 60개를 담습니다. 840바이트가 아니라 봉인까지 해서 221바이트입니다. 서버가 받았다고 알릴 때까지 측정값을 보관하며, 서버가 아닌 누구도 받았다고 알릴 수 없습니다.</p>
+<p><strong>30년 뒤에는</strong>: 키가 내 손에만 있는 한 여전히 닫혀 있습니다. 공개 키는 전파로 나가지 않습니다. 지금까지 알려진 바로는 양자 컴퓨터도 더 빨리 대입해 볼 뿐이며, 32바이트 키 없이 ChaCha20-Poly1305 봉인을 열려면 여전히 터무니없이 많은 시도가 필요합니다.</p>
+<p class="book-drawing"><img src="/ko/cookbook/small-devices/field-station/drawing.svg" alt="밭에 있는 관측 장치의 측정값 60개가 봉인된 LoRa 메시지 하나로 나가고, 하나도 빠지지 않습니다." width="535" height="124" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play field-station
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take field-station
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/small-devices/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/field-station">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<p>하루 동안의 기록입니다. 게이트웨이는 저녁 6시부터 9시까지 전원이 끊기고, 응답 하나가 사라지며, 낯선 이가 대신 응답합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1440 readings of 7 numbers: 20160 bytes
+28 messages, 221 bytes each, sealed
+holes on the server: 0
+at 23:59, soil 27.7 %, air 15.23 °C
+
+a stranger said &quot;received&quot; 3 times: the station kept its readings
+a stranger reads a message: refused, changed on the way, or not from the other end
+they send it again: refused, it came already
+they send a frost of their own: refused, changed on the way, or not from the other end
+they steal the station, and read its memory: it opens 0 of its messages
+</code></pre></div></figure>
+<p>세 시간분을 다시 보냈고, 빠진 것은 없으며, 두 번 온 것은 한 번으로 셉니다.</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add field-station</code></a>을 실행하면 파일을 복사하고, 크레이트를 추가하고, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에서 그 자리에 보이는 <code>use</code> 줄은 그대로 두세요. 보드용으로는 <code>cookbook take field-station --board nrf52840</code>이 별도의 프로젝트를 만듭니다. 그런 다음 호출하는 단계로 가서 <code>cargo run --release</code>로 실행하세요. 몇 배 빠릅니다. 같은 일을 손으로 하면 다음 순서입니다.</p>
+<p>관측 장치는 1분마다 <code>add</code>를, 1시간마다 <code>send_waiting</code>을 호출합니다. 서버는 메시지를 받을 때마다 <code>receive_in_database</code>에 넘기고, 그 결과를 돌려보냅니다. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/main.rs">main.rs</a>는 컴퓨터 한 대에서 양쪽 역할을 모두 합니다. 이 파일부터 읽어 보세요.</p>
+<p><strong>1. 관측 장치에서는</strong> <a href="/ko/cookbook/small-devices/#put-one-on-your-board">이 단계</a>를 따르고, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/device.rs">device.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>를 <code>src</code>에 복사한 뒤, <code>Reading</code> 줄에 어떤 센서가 있는지 적습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> alloc::vec::<span class="code-type">Vec</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_zstd::{<span class="code-type">ChecksumOption</span>, <span class="code-type">CompressionLevel</span>, <span class="code-type">EncoderOptions</span>, compress};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::numbers;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::sealed::{<span class="code-type">ADDED_BYTES</span>, <span class="code-type">Kept</span>, <span class="code-type">NotSealed</span>, <span class="code-type">Saved</span>, <span class="code-type">Sealer</span>};
+
+<span class="code-comment">/// 센서마다 정수 하나: 측정한 분(LoRaWAN에 요청하면 알려 줌), 토양 수분(0.1% 단위), 토양 온도와 기온(0.01도 단위), 습도(0.1% 단위), 기압(파스칼),</span>
+<span class="code-comment">/// 배터리(밀리볼트). 센서가 다르면 이 줄을 바꿀 것.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">type</span> <span class="code-type">Reading</span> = [i32; <span class="code-number">7</span>];
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">FieldStation</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-comment">// 공간을 처음에 전부 확보. 늘어나는 메모리는 하필 게이트웨이가 멈춘 날에 두 배의 공간이 필요해짐.</span>
+        <span class="code-keyword">let</span> waiting = <span class="code-type">Vec</span>::with_capacity(<span class="code-type">MOST_WAITING</span>);
+        <span class="code-keyword">Self</span> {
+            start: sealer.next_number(),
+            waiting,
+            first_place: <span class="code-number">0</span>,
+            in_message: <span class="code-number">0</span>,
+            tries: <span class="code-number">0</span>,
+            sealer,
+        }
+    }
+
+    <span class="code-comment">/// 1분마다.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, reading: <span class="code-type">Reading</span>) {
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.remove(<span class="code-number">0</span>);
+            <span class="code-keyword">self</span>.first_place += <span class="code-number">1</span>;
+            <span class="code-keyword">self</span>.in_message = <span class="code-keyword">self</span>.in_message.saturating_sub(<span class="code-number">1</span>);
+        }
+        <span class="code-keyword">self</span>.waiting.push(reading);
+    }
+
+    <span class="code-comment">/// 1시간마다. `exchange`는 메시지를 무선 모듈에 넘기고, 그 뒤에 수신한 것을 돌려줌. 그것이 서버의 응답이 아니면 측정값은 다음 시간까지</span>
+    <span class="code-comment">/// 대기. 오늘 메시지가 얼마나 길어도 되는지는 무선 모듈이 앎.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send_waiting(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        largest_message_bytes: usize,
+        <span class="code-keyword">mut</span> exchange: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    ) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">while</span> !<span class="code-keyword">self</span>.waiting.is_empty() {
+            <span class="code-keyword">let</span> message = <span class="code-keyword">self</span>.next_message(largest_message_bytes)?;
+            <span class="code-keyword">let</span> heard = exchange(&amp;message);
+            <span class="code-keyword">if</span> heard.is_none_or(|answer| <span class="code-keyword">self</span>.sealer.open_answer(&amp;answer).is_err()) {
+                <span class="code-keyword">break</span>; <span class="code-comment">// 같은 메시지를 다음 시간에 다시 보냄</span>
+            }
+            <span class="code-keyword">self</span>.waiting.drain(..<span class="code-keyword">self</span>.in_message);
+            <span class="code-keyword">self</span>.first_place += <span class="code-keyword">self</span>.in_message <span class="code-keyword">as</span> u32;
+            <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() &lt; <span class="code-type">READINGS_PER_MESSAGE</span> {
+                <span class="code-keyword">break</span>; <span class="code-comment">// 들어가지 못한 몇 개는 다음 시간에 보냄</span>
+            }
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 도둑이 관측 장치에서 찾아낼 수 있는 것. 아직 대기 중인 측정값은 별도.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+
+    <span class="code-comment">/// 응답을 받지 못한 메시지, 또는 새 메시지.</span>
+    <span class="code-keyword">fn</span> next_message(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        largest_message_bytes: usize,
+    ) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">self</span>.tries += <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> may_leave_again = <span class="code-keyword">self</span>.tries &lt;= <span class="code-type">TRIES_OF_A_MESSAGE</span>;
+        <span class="code-keyword">let</span> fits = |message: &amp;&amp;[u8]| may_leave_again &amp;&amp; message.len() &lt;= largest_message_bytes;
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.sealer.unanswered().filter(fits) {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(message.to_vec());
+        }
+        <span class="code-keyword">let</span> (count, packed) = <span class="code-keyword">self</span>.fill(largest_message_bytes.saturating_sub(<span class="code-type">ADDED_BYTES</span>));
+        <span class="code-keyword">self</span>.in_message = count;
+        <span class="code-keyword">self</span>.tries = <span class="code-number">1</span>;
+        <span class="code-keyword">self</span>.sealer.ask(&amp;packed)
+    }
+
+    <span class="code-comment">/// 가장 오래된 측정값부터 들어가는 만큼, 그리고 그 개수.</span>
+    <span class="code-keyword">fn</span> fill(&amp;<span class="code-keyword">self</span>, room_bytes: usize) -&gt; (usize, <span class="code-type">Vec</span>&lt;u8&gt;) {
+        <span class="code-keyword">let</span> messages_since_start = <span class="code-keyword">self</span>.sealer.next_number().wrapping_sub(<span class="code-keyword">self</span>.start);
+        <span class="code-keyword">let</span> name = <span class="code-type">Name</span> { messages_since_start, first_place: <span class="code-keyword">self</span>.first_place };
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> count = <span class="code-keyword">self</span>.waiting.len().min(<span class="code-type">READINGS_PER_MESSAGE</span>);
+        <span class="code-keyword">loop</span> {
+            <span class="code-keyword">let</span> packed = pack(name, <span class="code-keyword">self</span>.waiting.get(..count).unwrap_or_default());
+            <span class="code-keyword">if</span> packed.len() &lt;= room_bytes || count == <span class="code-number">1</span> {
+                <span class="code-keyword">return</span> (count, packed);
+            }
+            count = (count * room_bytes / packed.len()).max(<span class="code-number">1</span>);
+        }
+    }
+}
+</code></pre></div></figure>
+<p>측정값 하나는 정수 한 줄입니다. 21.43도는 2143으로 적습니다. 메시지에 들어가지 못한 몇 개는 다음 메시지로 나갑니다.</p>
+<p>1분마다 <code>add</code>를, 1시간마다 <code>send_waiting</code>을 호출합니다. 클로저는 메시지를 무선 모듈에 넘기고, 2초 동안 수신을 기다린 뒤, 받은 것 또는 <code>None</code>을 돌려줍니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>station.add(reading);
+<span class="code-keyword">if</span> minute % <span class="code-number">60</span> == <span class="code-number">59</span> {
+    station.send_waiting(<span class="code-number">222</span>, |message| radio_sends_then_listens(message))?;
+}
+</code></pre></div></figure>
+<p>메시지가 얼마나 길어도 되는지는 무선 모듈의 드라이버가 압니다. 게이트웨이 근처에서는 222바이트, 멀리서는 51바이트입니다. 응답이 없으면 같은 측정값이 다음 시간에 다시 나갑니다.</p>
+<p><strong>게이트웨이에서 멀면 측정 간격을 늘리세요.</strong> 51바이트에는 측정값 두 개와 그 이름, 봉인이 들어가고, 가장 느린 속도에서는 메시지 하나를 전송하는 데 2.8초가 걸립니다. 다음은 1분마다 측정한 하루와 5분마다 측정한 하루입니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station air 1
+field-station air 5
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1440 readings a day
+SF7, 222 bytes at most: 24 messages, 0.4 s an hour on the air
+SF8, 222 bytes at most: 24 messages, 0.6 s an hour on the air
+SF9, 115 bytes at most: 78 messages, 2.2 s an hour on the air
+SF10, 51 bytes at most: 669 messages, 18.4 s an hour on the air
+SF11, 51 bytes at most: 669 messages, 41.2 s an hour on the air, more than the 36 of the law
+SF12, 51 bytes at most: 669 messages, 73.6 s an hour on the air, more than the 36 of the law
+288 readings a day
+SF7, 222 bytes at most: 24 messages, 0.2 s an hour on the air
+SF8, 222 bytes at most: 24 messages, 0.3 s an hour on the air
+SF9, 115 bytes at most: 24 messages, 0.6 s an hour on the air
+SF10, 51 bytes at most: 93 messages, 2.6 s an hour on the air
+SF11, 51 bytes at most: 93 messages, 5.8 s an hour on the air
+SF12, 51 bytes at most: 93 messages, 10.5 s an hour on the air
+</code></pre></div></figure>
+<p>SF7은 게이트웨이에 신호가 잘 닿는 관측 장치의 속도이고, SF12는 도달 범위 끝에 있는 관측 장치의 속도입니다. 허용된 전송 시간을 다 쓴 무선 모듈은 아무것도 돌려주지 않고, 측정값은 다음 시간을 기다립니다. 너무 많이 쌓이면 하루 뒤에는 가장 오래된 것부터 사라집니다.</p>
+<p><strong>2. 서버에서는</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/station.rs">station.rs</a>, <code>Reading</code> 줄이 있는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/device.rs">device.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>를 <code>src</code>에 복사하고, 다음 크레이트를 추가합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>서버의 <code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> station;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> station::{<span class="code-type">Field</span>, <span class="code-type">Readings</span>};
+</code></pre></div></figure>
+<p><code>Field::beside</code>는 <a href="/ko/cookbook/small-devices/device-keys/">device-keys</a>가 만드는 이 관측 장치의 키와 데이터베이스에 있는 측정값에서 시작합니다. 측정값은 최근 하루분이면 충분합니다. 메시지가 올 때마다 새 측정값을 테이블에 쓰는 코드와 함께 <code>receive_in_database</code>에 넘기고, 그 응답을 곧바로 돌려보내세요. 핵심은 순서입니다. 테이블, 키 옆의 파일, 응답 순입니다. 어느 시점에 전원이 끊겨도, 테이블에 없는 것은 관측 장치에 아직 남아 있습니다. <code>message</code>는 게이트웨이가 주는 <code>Vec&lt;u8&gt;</code>입니다. 여기서는 테이블이 메모리에 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> table = <span class="code-type">Readings</span>::new();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> field = <span class="code-type">Field</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;stations/field-1.key&quot;</span>), table.clone())?;
+<span class="code-keyword">let</span> answer = field.receive_in_database(&amp;message, |new| {
+    table.extend(new);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>receive_in_database</code>는 그것으로 다음 일을 합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 메시지를 받아 바로 돌려보낼 응답을 만든다. 응답이 없으면 스테이션은 이 측정값을 다시 보낸다. 그 전에 `write`가 새 측정값을 데이터베이스에 넣는다.</span>
+<span class="code-comment">/// 디스크가 가득 찬 경우처럼 여기서 오류가 나면 응답은 나가지 않고, 측정값은 스테이션에 그대로 남는다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_database(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    message: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(&amp;<span class="code-type">Readings</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(answer) = <span class="code-keyword">self</span>.opener.answer_again(message) {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(answer.to_vec()); <span class="code-comment">// 응답을 듣지 못했음</span>
+    }
+    <span class="code-keyword">let</span> number = number_of(message)?;
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> content = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> said = unpack(number, &amp;content).map(|said| <span class="code-keyword">self</span>.not_there_yet(said));
+    <span class="code-keyword">let</span> new = said.and_then(|new| write(&amp;new).map(|()| new)).inspect_err(|_| {
+        <span class="code-comment">// 데이터베이스에 들어가지 않았거나, 관측 장치의 `Reading` 줄이 이 서버와 다름. 이 메시지는 다시 오면 다시 열림.</span>
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before);
+    })?;
+    <span class="code-keyword">self</span>.readings.extend(new);
+    <span class="code-comment">// 측정값은 데이터베이스에 있음. 이제 `answer`가 응답을 주기 전에, 측정값이 왔다고 `kept`에 기록.</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer(b<span class="code-string">&quot;&quot;</span>, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p><strong>서버가 Python인가요?</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/station.py">station.py</a>도 같은 일을 합니다. 아무리 늦게 오더라도 메시지를 한 번씩만 받고, 거부한 것을 알려 주고, 받은 것을 키 옆의 같은 파일에 기록합니다. 먼저 필요한 패키지를 설치하세요. 두 번째 패키지는 3.14보다 낮은 Python용입니다. 3.14부터는 zstd를 자체적으로 풉니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 -m pip install cryptography <span class="code-string">&quot;backports.zstd; python_version &lt; '3.14'&quot;</span>
+</code></pre></div></figure>
+<p>위에서 본 하루의 키와 메시지로 시험해 보세요.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>field-station station.key messages.hex
+python3 small-devices/field-station/station.py station.key messages.hex
+</code></pre></div></figure>
+<p>1분에 한 줄씩 1,440줄을 출력합니다: <code>0,0,0,312,1378,1524,640,101325,3918</code>. 앞의 두 숫자는 측정값의 이름이며, 테이블의 키로 씁니다. 다시 실행하면 측정값이 나오지 않습니다. 이미 받은 메시지이기 때문입니다. 어떤 프로그램도 이미 있는 파일을 덮어쓰지 않으므로, 하루를 다시 돌리려면 먼저 <code>station.key</code>와 <code>messages.hex</code>를 지우세요. 전체 프로그램은 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/field-station/main.rs">main.rs</a>에 있습니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li><strong>측정값마다 이름이 있고</strong>, 관측 장치가 그 이름을 알려 줍니다. 몇 번째 시작인지, 그리고 그 시작 이후 몇 번째 측정값인지입니다. <code>Readings</code>처럼 이것을 테이블의 키로 삼고, 분이나 측정한 값은 절대 키로 쓰지 마세요. 배터리를 새로 갈면 분은 다시 0부터 세고, 고요한 밤의 값은 전날 밤과 같을 수 있습니다. 응답이 사라져 다시 보낸 측정값은 이름이 같으므로 한 번으로 셉니다.</li>
+<li><code>holes</code>는 무엇이 빠졌는지 알려 줍니다. 끝내 오지 않은 분과, 관측 장치가 시각을 모른 채 다시 시작한 지점입니다. LoRaWAN은 요청하는 관측 장치에 시각을 알려 줍니다(<code>DeviceTimeReq</code>). 1970년부터의 분으로 세면 배터리를 갈아도 자리를 잃지 않습니다. 그래도 메모리에서 대기하던 것은 사라집니다.</li>
+<li>관측 장치가 응답 세 개를 듣지 못하면 측정값을 다른 메시지에 담아 다시 보내므로, <code>station.py</code>는 그 측정값을 다시 출력합니다. 같은 줄, 같은 이름입니다. 이 키를 쓰는 테이블은 한 번만 받습니다.</li>
+<li>LoRaWAN도 암호화하지만, 네트워크를 운영하는 회사가 키 하나를 갖고 있고, 그 응답은 게이트웨이가 들었다는 뜻일 뿐입니다. 이 봉인은 관측 장치에서 여러분의 서버까지 이어집니다.</li>
+<li>The Things Network와 ChirpStack은 메시지를 base64로 줍니다. 디코딩한 뒤 바이트를 넘기세요. The Things Network에서는 장치 하나가 하루에 응답을 10개까지 받을 수 있습니다. 이 경우 게이트웨이 근처라면 15분마다 측정하고 3시간마다 <code>send_waiting</code>을 호출하세요. 자체 게이트웨이와 ChirpStack을 쓰면 응답 수를 세는 사람이 없습니다.</li>
+<li>관측 장치는 게이트웨이가 조용할 때 하루분의 측정값을 보관합니다. 여기에 필요한 40KB를 시작할 때 확보하므로, 메모리가 모자라면 폭풍 치는 밤이 아니라 작업대 위에서 알게 됩니다.</li>
+<li>대기 중인 측정값은 메모리에 있어서 전원이 끊기면 사라집니다. 한 시간분도 아쉽다면 플래시에 쓰세요.</li>
+<li>서리를 막기에는 1시간이 깁니다. 기온이 2도 아래로 내려가면 곧바로 <code>send_waiting</code>을 호출하세요.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/small-devices/heart-patch/"><img src="/ko/cookbook/small-devices/heart-patch/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>일주일 심전도 기록, 데이터 손실 없이</strong><span>패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/flight-recorder/"><img src="/ko/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>추락 직전 마지막 몇 분의 로그 남기기</strong><span>드론이 호수에 추락했지만, 작은 칩에는 추락 순간까지의 마지막 5분 30초가 남아 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/firmware-update/"><img src="/ko/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>무선 펌웨어 업데이트: 바뀐 부분만 보내기</strong><span>열한 배 작아진 수정본이 무선으로 센서 3,000대에 전달되고, 여러분의 것이 아닌 프로그램은 절대 시작되지 않습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/ship-report/"><img src="/ko/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>바다에서 위치 보고하기, 위성 메시지 요금은 3분의 1로</strong><span>배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/" aria-current=true>소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

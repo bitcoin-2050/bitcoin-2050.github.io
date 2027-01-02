@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust ZeroMQ 센서 데이터 수집 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust ZeroMQ 센서 데이터 수집 | Bitcoin 2050"><meta property="og:description" content="밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "zmtp", "item": "https://bitcoin2050.org/ko/cookbook/zmtp/"}, {"@type": "ListItem", "position": 4, "name": "여러 센서의 측정값을 화면으로 모아 보기", "item": "https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "여러 센서의 측정값을 화면으로 모아 보기", "description": "밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다.", "url": "https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/zmtp/sensor-hub/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sensor-hub", "description": "밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다.", "url": "https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/sensor-hub", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/zmtp/sensor-hub/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/zmtp/sensor-hub/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/zmtp/sensor-hub/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/zmtp/sensor-hub/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/zmtp/sensor-hub/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/zmtp/sensor-hub/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/zmtp/sensor-hub/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/zmtp/sensor-hub/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/zmtp/sensor-hub/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/zmtp/sensor-hub/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/zmtp/sensor-hub/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/zmtp/sensor-hub/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/zmtp/sensor-hub/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/zmtp/sensor-hub/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/zmtp/sensor-hub/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/zmtp/sensor-hub/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li></ol></nav><h1>여러 센서의 측정값을 화면으로 모아 보기</h1><p class="book-cover"><img src="/ko/cookbook/zmtp/sensor-hub/cover.svg" alt="밤에 온실 난방이 멈추자 재배자의 휴대폰에 표시되고, 거짓 측정값을 보내는 이웃은 거부됩니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>상황.</strong> 온실에 센서 열두 개가 있고, 재배자에게는 휴대폰이 있습니다. 어느 날 밤 난방이 멈췄는데 아침까지 아무도 모릅니다. 센서가 Wi-Fi에 측정값을 그냥 뿌리는 것으로도 부족합니다. 장난치고 싶은 이웃이 밤새 "21도"를 보낼 수 있기 때문입니다. 여기서는 장치마다 키가 있고, 가운데의 프로그램 하나가 측정값을 받으며, 화면마다 원하는 측정값을 고릅니다.</p>
+<p><strong>30년 뒤에도</strong>: 센서의 키가 내 손에만 있으면 여전히 닫혀 있습니다. 지하실이나 길가에 있는 센서는 훔치기 쉽습니다. 그 키와 X25519를 깨는 양자 컴퓨터를 둘 다 가진 사람은 센서가 보낸 것 중 녹음해 둔 것을 모두 열어 봅니다. <a href="/ko/cookbook/zmtp/#give-a-key-to-each-machine">해마다 키를 새로 만들면</a> 1년 치만 내주게 됩니다. 허브도 키를 갖고 있으므로, 측정값은 누가 쟀는지를 증명하지 않습니다.</p>
+<p class="book-drawing"><img src="/ko/cookbook/zmtp/sensor-hub/drawing.svg" alt="많은 센서가 프로그램 하나로 보내고, 화면마다 원하는 측정값을 받습니다." width="393" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sensor-hub
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sensor-hub
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/zmtp/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/sensor-hub">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub try
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the screen shows the door: closed
+somebody holds the cable, and looks for &quot;closed&quot;: nothing
+they change a message: the line ends, a message was changed on the way, or is not from the other end
+they send one twice: the line ends, a message came twice
+they take one away: the line ends, a message was taken on the way
+they send one of their own: the line ends, a message was changed on the way, or is not from the other end
+they call with a key of their own: not let in, this is not the key of kitchen
+the sensor called again each time, and the screen shows: open, closed again, open again, closed at last
+</code></pre></div></figure>
+<p>"닫힘"을 녹음해 둔 사람도 문이 열려 있는 동안 그것을 다시 보낼 수 없고, "열림"을 몰래 없앨 수도 없습니다. 이제 실제로, 터미널 세 개에서 해 봅니다. 허브에는 문이 둘 있고, 문마다 키 폴더가 따로 있습니다. 첫 번째 문에서는 센서가 말하고, 두 번째 문에서는 화면이 봅니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub new-key house/sensors kitchen
+sensor-hub new-key house/screens hall
+sensor-hub serve 127.0.0.1:5557 house/sensors 127.0.0.1:5558 house/screens
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub show 127.0.0.1:5558 house/screens/hall.key kitchen/
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub send 127.0.0.1:5557 house/sensors/kitchen.key temperature
+</code></pre></div></figure>
+<p>화면에는 1초에 한 줄씩 나옵니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>kitchen is here
+kitchen/temperature 20.0
+kitchen/temperature 20.3
+kitchen/temperature 20.6
+</code></pre></div></figure>
+<p>허브를 멈췄다가 잠시 뒤 다시 시작해 보세요. 센서는 측정값을 보관하고 있다가 모두 보냅니다. 센서를 멈추면 화면에 <code>kitchen is gone</code>이 나옵니다.</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add sensor-hub</code></a>를 실행하면 파일을 복사하고 크레이트를 추가한 뒤, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에서 그 자리에 나오는 <code>use</code> 줄은 그대로 두세요. 그런 다음 호출하는 단계로 가서 <code>cargo run --release</code>로 프로그램을 실행합니다. 몇 배 빠릅니다. 같은 일을 손으로 하면 다음 순서입니다.</p>
+<p><strong>1. <a href="/ko/cookbook/zmtp/#in-your-project">봉인하는 파일들</a>을 복사하고</strong>, 필요한 크레이트를 추가합니다.</p>
+<p><strong>2. 가운데에는</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">hub.rs</a>와 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">recent.rs</a>를 복사합니다. 두 개의 문은 첫 번째 파일에 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 주소 하나와, 그리로 들어오는 이들의 키.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">struct</span> <span class="code-type">Door</span> {
+    <span class="code-keyword">pub</span> line: <span class="code-type">Line</span>,
+    <span class="code-keyword">pub</span> listener: <span class="code-type">TcpListener</span>,
+    <span class="code-keyword">pub</span> keys: <span class="code-type">PathBuf</span>,
+}
+
+<span class="code-comment">/// 한쪽 문으로 측정값을 받아 다른 쪽 문에서 계속 보여 준다. 센서의 키로는 아무것도 볼 수 없다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> serve(sensors: <span class="code-type">Door</span>, screens: <span class="code-type">Door</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> hub = <span class="code-type">Arc</span>::new(<span class="code-type">Hub</span> { state: <span class="code-type">Mutex</span>::default(), recent: <span class="code-type">Recent</span>::new(<span class="code-type">KEPT_BYTES</span>)? });
+    <span class="code-keyword">let</span> shown = <span class="code-type">Arc</span>::clone(&amp;hub);
+    thread::spawn(<span class="code-keyword">move</span> || {
+        <span class="code-keyword">let</span> <span class="code-type">Door</span> { line, listener, keys } = screens;
+        line.serve(&amp;listener, &amp;keys, <span class="code-keyword">move</span> |_name, link| shown.welcome_a_screen(link))
+    });
+    <span class="code-keyword">let</span> <span class="code-type">Door</span> { line, listener, keys } = sensors;
+    line.serve(&amp;listener, &amp;keys, <span class="code-keyword">move</span> |name, link| {
+        <span class="code-keyword">let</span> visit = hub.arrives(name)?;
+        <span class="code-keyword">let</span> ended = hub.listen_to(name, link);
+        hub.leaves(name, visit)?;
+        ended
+    })
+}
+</code></pre></div></figure>
+<p>가져오는 것은 다음과 같습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::<span class="code-type">BTreeMap</span>;
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+<span class="code-keyword">use</span> std::sync::{<span class="code-type">Arc</span>, <span class="code-type">Mutex</span>, <span class="code-type">MutexGuard</span>};
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::link::{<span class="code-type">Line</span>, <span class="code-type">Link</span>, <span class="code-type">LinkError</span>, <span class="code-type">Report</span>, <span class="code-type">Speaker</span>};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::recent::{<span class="code-type">Place</span>, <span class="code-type">Recent</span>, number_in};
+</code></pre></div></figure>
+<p>허브의 <code>main.rs</code> 맨 위:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> hub::{<span class="code-type">Door</span>, line_of_the_screens, line_of_the_sensors};
+<span class="code-keyword">use</span> link::{<span class="code-type">Report</span>, listen_on};
+</code></pre></div></figure>
+<p><code>sensors</code>와 <code>screens</code>는 키 폴더입니다. 화면마다 전담 스레드가 있어, 느린 화면이 다른 화면을 막지 않습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> report: <span class="code-type">Report</span> = <span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>));
+<span class="code-keyword">let</span> (sensors, screens) = (<span class="code-type">Path</span>::new(<span class="code-string">&quot;sensors&quot;</span>), <span class="code-type">Path</span>::new(<span class="code-string">&quot;screens&quot;</span>));
+<span class="code-keyword">let</span> from_the_sensors = <span class="code-type">Door</span> {
+    line: line_of_the_sensors(<span class="code-type">Arc</span>::clone(&amp;report)),
+    listener: listen_on(<span class="code-string">&quot;0.0.0.0:5557&quot;</span>, sensors)?,
+    keys: sensors.to_owned(),
+};
+<span class="code-keyword">let</span> to_the_screens = <span class="code-type">Door</span> {
+    line: line_of_the_screens(report),
+    listener: listen_on(<span class="code-string">&quot;0.0.0.0:5558&quot;</span>, screens)?,
+    keys: screens.to_owned(),
+};
+hub::serve(from_the_sensors, to_the_screens)?;
+</code></pre></div></figure>
+<p><strong>3. 각 장치에는</strong>, 예를 들어 Raspberry Pi에는, 같은 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">hub.rs</a>와 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">recent.rs</a>에 더해 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/ends.rs">ends.rs</a>와 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">again.rs</a>를 복사합니다.</p>
+<p>장치의 <code>main.rs</code> 맨 위:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> again;
+<span class="code-keyword">mod</span> ends;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> again::for_ever;
+<span class="code-keyword">use</span> ends::<span class="code-type">Sensor</span>;
+<span class="code-keyword">use</span> hub::line_of_the_sensors;
+</code></pre></div></figure>
+<p><code>Sensor</code>를 하나 만듭니다. 스레드 하나가 허브에 접속하고, 연결이 끝날 때마다 다시 접속합니다. 응답이 없는 동안 측정값은 여기서 기다립니다. 측정값은 어디서든 넘길 수 있습니다. <code>temperature()</code>는 직접 만드는 함수이며 <code>String</code>을 돌려줍니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> line = line_of_the_sensors(<span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>)));
+<span class="code-keyword">let</span> sensor = <span class="code-type">Arc</span>::new(<span class="code-type">Sensor</span>::new(&amp;line)?);
+<span class="code-keyword">let</span> calling = <span class="code-type">Arc</span>::clone(&amp;sensor);
+thread::spawn(<span class="code-keyword">move</span> || {
+    <span class="code-keyword">let</span> hub = <span class="code-string">&quot;192.168.1.20:5557&quot;</span>;
+    for_ever(hub, |said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>), || calling.deliver(hub, <span class="code-type">Path</span>::new(<span class="code-string">&quot;door.key&quot;</span>)))
+});
+<span class="code-keyword">loop</span> {
+    sensor.send(<span class="code-string">&quot;temperature&quot;</span>, &amp;temperature())?;
+    thread::sleep(<span class="code-type">Duration</span>::from_secs(<span class="code-number">1</span>));
+}
+</code></pre></div></figure>
+<p><code>send</code>는 측정값을 보관하고 바로 돌아옵니다. 오류는 이 측정값을, 예를 들어 너무 길어서, 거부한다는 뜻이며, 그 뒤의 측정값은 그대로 나갑니다.</p>
+<p><strong>4. 각 화면에는</strong> 같은 네 파일 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">hub.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">recent.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/ends.rs">ends.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">again.rs</a>를 복사합니다.</p>
+<p>화면의 <code>main.rs</code> 맨 위:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> again;
+<span class="code-keyword">mod</span> ends;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> again::for_ever;
+<span class="code-keyword">use</span> ends::<span class="code-type">Screen</span>;
+<span class="code-keyword">use</span> hub::line_of_the_screens;
+</code></pre></div></figure>
+<p><code>Screen</code>은 측정값마다 한 줄을 주고, 그 줄을 출력하든 그리든 경보로 바꾸든 자유입니다. 무엇을 보여 줬는지 기억하므로, 호출이 바뀌어도 계속 갖고 있어야 합니다. 빈 문자열은 모든 측정값을, <code>door</code>는 이름이 door로 시작하는 측정값을 받겠다는 뜻입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> line = line_of_the_screens(<span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>)));
+<span class="code-keyword">let</span> (hub, <span class="code-keyword">mut</span> screen) = (<span class="code-string">&quot;192.168.1.20:5558&quot;</span>, <span class="code-type">Screen</span>::default());
+for_ever(hub, |said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>), || {
+    screen.show(&amp;line, hub, <span class="code-type">Path</span>::new(<span class="code-string">&quot;kitchen.key&quot;</span>), <span class="code-string">&quot;&quot;</span>, |measure| println!(<span class="code-string">&quot;{measure}&quot;</span>))
+});
+</code></pre></div></figure>
+<p>세 프로그램은 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/main.rs">main.rs</a>에 있습니다.</p>
+<p>허브는 <a href="/ko/cookbook/zmtp/#let-it-run-for-months">서비스</a>로 등록합니다. 운영체제가 없는 마이크로컨트롤러라면 <a href="/ko/cookbook/small-devices/">소형 장치</a>를 보세요.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li>장치는 자기 이름으로만 말합니다. <code>kitchen.key</code>의 측정값은 장치가 뭐라고 하든 모두 <code>kitchen/</code>으로 시작합니다. 그리고 말하기만 합니다. 장치를 훔친 사람은 그 키를 지울 때까지 그 이름으로 거짓 측정값을 보낼 수 있지만, 집 안의 일은 아무것도 보지 못하고 다른 장치의 연결도 빼앗지 못합니다.</li>
+<li>센서의 연결이 끊기거나 전원이 나가면, 늦어도 15초 뒤에 화면에 <code>kitchen is gone</code>이 나옵니다. 돌아오면 <code>kitchen is here</code>가 나옵니다.</li>
+<li>허브가 없는 동안 장치는 측정값을 메모리에 10,000개까지 보관합니다. 측정값은 허브가 받았다고 답한 뒤에야 지워집니다. 한도를 넘으면 장치는 가장 오래된 것부터 버리고, 화면은 몇 개인지 알려 줍니다: <code>kitchen/temperature 20.3 (7 lost before)</code>. 장치가 꺼질 때 메모리에 있던 측정값은 아무도 세지 않습니다.</li>
+<li>20초마다 끊기는 무선에서도 장치는 1초 뒤에 다시 접속하고, 측정값은 모두 도착합니다. 연결이 10초를 버티지 못하면 쉬는 시간이 두 배씩 늘어 최대 1분이 됩니다. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">again.rs</a>의 <code>Pauses</code>에서 바꿀 수 있습니다.</li>
+<li>다시 시작된 허브는 모든 것을 잊은 상태입니다. 센서들이 각각 접속해, 종류별로 마지막 측정값을 알려 줍니다.</li>
+<li>새로 들어온 화면은 각 센서의 마지막 측정값을 바로 봅니다. 연결이 끊겼던 화면은 놓친 것을 16 MB까지 모두 받습니다. 센서는 측정값에 번호를 매기고 화면은 그것을 셉니다. 그래도 잃은 것이 있으면 몇 개인지 같은 문구로 알려 줍니다.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/zmtp/price-table/"><img src="/ko/cookbook/zmtp/price-table/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>모든 매장의 가격표를 똑같이 유지하기</strong><span>사무실에서 가격 파일을 저장하면 1초 뒤 매장 열 곳이 같은 파일을 갖습니다. 메일로 보내던 때는 한 매장이 잊어버려 일주일 동안 옛 가격으로 팔았습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/zmtp/collect-logs/"><img src="/ko/cookbook/zmtp/collect-logs/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>모든 서버 로그를 한곳에 모으기</strong><span>로그의 모든 줄이 기록되는 즉시 다른 머신에도 보관되므로, 침입자가 여기서 로그를 지워도 그곳에서는 아무것도 지워지지 않습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/zmtp/stock-service/"><img src="/ko/cookbook/zmtp/stock-service/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>두 곳에서 팔면서 재고 중복 판매 막기</strong><span>매장과 웹사이트가 판매를 확정하기 전에 같은 재고에 물어보므로, 마지막 램프는 한 번만 팔립니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/zmtp/share-work/"><img src="/ko/cookbook/zmtp/share-work/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>밤샘 작업을 여러 컴퓨터에 나눠 분산 처리하기</strong><span>노트북 한 대로는 11시간 걸릴 사진 축소 작업을 컴퓨터 네 대가 밤사이 나눠서 합니다.</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/ko/crates/zmtp/">bitcoin2050-zmtp 크레이트</a></p></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/" aria-current=true>zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

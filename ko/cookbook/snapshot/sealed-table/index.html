@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 테이블 해시로 변경된 셀 감지하기 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 테이블 해시로 변경된 셀 감지하기 | Bitcoin 2050"><meta property="og:description" content="클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "snapshot", "item": "https://bitcoin2050.org/ko/cookbook/snapshot/"}, {"@type": "ListItem", "position": 4, "name": "내 표 봉인하기", "item": "https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "내 표 봉인하기", "description": "클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다.", "url": "https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sealed-table", "description": "클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다.", "url": "https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/snapshot/sealed-table/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/snapshot/sealed-table/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/snapshot/sealed-table/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/snapshot/sealed-table/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/snapshot/sealed-table/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/snapshot/sealed-table/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/snapshot/sealed-table/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/snapshot/sealed-table/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/snapshot/sealed-table/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/snapshot/sealed-table/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/snapshot/sealed-table/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/snapshot/sealed-table/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/snapshot/sealed-table/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/snapshot/sealed-table/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/snapshot/sealed-table/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/snapshot/sealed-table/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li></ol></nav><h1>내 표 봉인하기</h1><p class="book-cover"><img src="/ko/cookbook/snapshot/sealed-table/cover.svg" alt="클럽이 4월에 포인트를 표결하고 표의 봉인을 회의록에 적는다. 9월에 숫자 하나가 바뀐 표는 봉인이 다르다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>상황.</strong> 당신은 회원 300명인 클럽의 회계 담당입니다. 4월 총회에서 회원별 포인트를 표결하고, 표는 당신이 보관합니다. 9월에 누군가 자기 포인트는 80점이 아니라 480점이었다며 파일을 보여 줍니다. 두 파일 중 어느 것이 4월의 표일까요? 총회 회의록에 봉인을 적어 두었다면 명령 한 줄로 답이 나옵니다.</p>
+<p><strong>30년 뒤에는</strong>: 여전히 변경을 드러냅니다. 봉인은 SHA-256에만 의존합니다. 알려진 바로는 양자 컴퓨터도 더 빨리 시도할 수 있을 뿐, 봉인이 같은 다른 표를 만들려면 여전히 감당할 수 없이 많은 시도가 필요합니다. 누가 언제 표를 봉인했는지는 증명하지 않으니, <a href="/ko/cookbook/snapshot/sealed-table/#who-sealed-it-and-when">서명하세요</a>. 이 프로그램을 가진 사람이 아무도 없게 되는 날에도 <a href="/ko/cookbook/snapshot/sealed-table/#make-the-seal-again-without-this-program">프로그램 없이</a> 봉인을 다시 만들 수 있습니다.</p>
+<p class="book-drawing"><img src="/ko/cookbook/snapshot/sealed-table/drawing.svg" alt="표를 저장하면 봉인이 나오고, 나중에 열 때 다른 표로 바뀌어 있으면 거부된다." width="458" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sealed-table
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sealed-table
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/snapshot/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv april.sealed
+sealed-table open april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+card,name,points
+1001,ada,1200
+1002,grace,350
+1003,jean,80
+1004,alan,0
+1005,mary,4075
+</code></pre></div></figure>
+<p>첫 줄이 봉인값입니다. 종이처럼 다른 곳에 적어 두세요. 파일에서 글자 하나만 바뀌어도 아무것도 나오지 않고 <code>this is not the table that was sealed</code>가 표시됩니다. 다음 달의 표는 봉인값이 다르며, 두 표 사이에 무엇이 바뀌었는지는 프로그램이 알려 줍니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv in-april.sealed
+sealed-table save snapshot/sealed-table/members-in-may.csv in-may.sealed
+sealed-table compare in-april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c in-may.sealed 17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+- 1003,jean,80
+- 1004,alan,0
++ 1003,jean,95
++ 1006,&quot;Smith, Ann&quot;,10
+</code></pre></div></figure>
+<p>대장에는 열 제목 위에 표제가 있는 경우가 많습니다. 맨 위에 그대로 둘 줄 수를 지정하면(여기서는 2) 그 아래로 행이 순서대로 놓입니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>echo <span class="code-string">&quot;Register of 2 March;;&quot;</span> &gt; register.csv
+echo <span class="code-string">&quot;ref;object;place&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;2;phone;B&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;1;knife;A&quot;</span> &gt;&gt; register.csv
+sealed-table save register.csv march.sealed 2
+sealed-table open march.sealed 56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+Register of 2 March,,
+ref,object,place
+1,knife,A
+2,phone,B
+</code></pre></div></figure>
+<p>셀 하나로 행을 구별할 수 없는 표도 있습니다. 유전체 변이는 염색체, 위치, 염기 문자까지 셀 네 개로 구별합니다. 맨 위 줄 수 다음에 행을 구별하는 셀 수를 지정하세요. 열 제목에 쉼표가 들어 있으면 셀 구분자도 <code>comma</code>, <code>semicolon</code>, <code>tab</code> 중에서 지정하고, 한 줄이 셀 하나이면 <code>nothing</code>으로 지정합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>printf 'chrom\tpos\tref\talt\treads, all\n' &gt; variants.tsv
+printf 'chr22\t1000\tA\tT\t31\nchr22\t200\tA\tG\t30\nchr22\t200\tA\tC\t29\n' &gt;&gt; variants.tsv
+sealed-table save variants.tsv variants.sealed 1 4 tab
+sealed-table open variants.sealed 009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+chrom,pos,ref,alt,&quot;reads, all&quot;
+chr22,200,A,C,29
+chr22,200,A,G,30
+chr22,1000,A,T,31
+</code></pre></div></figure>
+<h3 id="make-the-seal-again-without-this-program">이 프로그램 없이 봉인값 다시 계산하기</h3>
+<p>CSV는 봉인된 파일 옆에 함께 보관하세요. CSV는 30년 뒤에도 무엇으로든 열 수 있고, 봉인값은 SHA-256만으로 다시 계산할 수 있습니다. 먼저 모든 행을 UTF-8로, 한 가지 형식으로 씁니다.</p>
+<ol>
+<li>행은 줄이 끝나는 곳에서 끝납니다. 단, 따옴표가 열려 있으면 이어집니다. 여러 줄로 된 텍스트는 따옴표로 감싸기 때문입니다. 셀을 감싼 따옴표는 셀 내용이 아니며, 그 안에 연달아 나오는 따옴표 두 개는 하나로 봅니다. 행을 두 가지로 읽을 수 있는 표에는 봉인값이 없습니다. <a href="/ko/cookbook/snapshot/sealed-table/#good-to-know">아래 참고</a>.</li>
+<li>눈에 보이지 않고 Excel이 표 앞에 써 넣는 문자 U+FEFF는 각 행의 앞과 첫 셀의 시작 부분에서 제거합니다. 그 밖의 위치에서는 그대로 둡니다.</li>
+<li>셀 안의 줄바꿈은 바이트 10 하나입니다. 바로 앞에 Windows가 써 넣는 바이트 13은 모두 제거합니다.</li>
+<li>별도 문자로 된 악센트는 앞 글자와 합쳐 유니코드의 NFC 형식으로 만듭니다. 호환용 한자인 U+F900~U+FAFF와 U+2F800~U+2FA1F는 그대로 둡니다.</li>
+<li>쉼표, 세미콜론, 탭, 따옴표, 바이트 10, 바이트 13 중 하나라도 들어 있는 셀은 따옴표로 감싸고, 내용 속의 따옴표는 두 번씩 씁니다.</li>
+<li>행의 셀은 쉼표로 구분합니다. 행 끝의 빈 셀은 생략하고, 모든 셀이 빈 행도 생략합니다.</li>
+</ol>
+<p>그런 다음 행을 해시합니다.</p>
+<ol>
+<li>각 행에는 키가 있습니다. 키는 5단계를 거치기 전 첫 셀의 SHA-256입니다. 여러 셀로 행을 구별하면 6단계를 거친 그 셀들만의 SHA-256입니다. 맨 위 줄들은 바이트 10으로 이어 한 행으로 보며, 키는 0으로 된 32바이트입니다. 행은 키 순서로 놓습니다.</li>
+<li>행은 9,999바이트씩 조각으로 나눕니다. 대부분은 한 조각입니다. 조각마다 키, 0부터 세는 4바이트 조각 번호, 4바이트로 쓴 숫자 2, 0으로 된 8바이트, 길이, 0 한 바이트, 조각을 차례로 이어 붙입니다. 길이는 이 마지막 0과 조각을 합친 값으로, 253 미만이면 1바이트로 쓰고, 그 이상이면 바이트 253 다음에 2바이트로 씁니다. 숫자는 리틀 엔디언입니다.</li>
+<li>봉인값은 이 전체의 SHA-256을 다시 SHA-256한 값이며, 마지막 바이트부터 거꾸로 씁니다.</li>
+</ol>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/make_seal.py">make_seal.py</a>는 Python만으로 이 과정을 수행하며, 이 페이지의 봉인값과 같은 값을 냅니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 snapshot/sealed-table/make_seal.py snapshot/sealed-table/members.csv
+</code></pre></div></figure>
+<p>소스를 공개하지 않는 제품에서 표를 봉인하는 방법이기도 합니다. 크레이트는 GNU AGPL이지만, 이 파일은 Apache License입니다.</p>
+<h3 id="who-sealed-it-and-when">누가 언제 봉인했는지 남기기</h3>
+<p>봉인값은 표가 같다는 사실만 알려 줍니다. 파일은 더 이상 바뀌지 않으니 파일에 서명하세요. <a href="/ko/cookbook/shrincs/sign-files/">sign-files</a>가 이 일을 하며, <code>cargo build --release -p cookbook-shrincs</code>로 빌드합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sign-files keygen treasurer.secret treasurer.public
+sign-files sign treasurer.secret april.sealed april.sig
+</code></pre></div></figure>
+<p><code>sign-files verify treasurer.public april.sealed april.sig</code>는 총무가 이 표를 봉인했음을 알려 줍니다. 날짜는 서명한 사람의 말일 뿐입니다. 모임의 서기도 자기 키로 같은 파일에 서명하게 하세요. 그러면 나중에 둘 중 누구도 그 표가 없었다고 말할 수 없습니다. 매일 바뀌는 표라면 <a href="/ko/cookbook/block-files/sealed-files/">sealed-files</a>로 봉인된 파일을 대장에 기록하세요.</p>
+<p>공증인의 서명처럼 법이 따로 요구하는 서명이 있으면, 이 서명은 그것과 함께 쓰는 것이지 대신하는 것이 아닙니다.</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add sealed-table</code></a>을 실행하면 파일을 복사하고 크레이트를 추가한 뒤, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 한 줄을 알려 줍니다. 이 페이지에 나온 <code>use</code> 줄은 그대로 두세요. 그런 다음 호출하는 단계로 넘어가고, 프로그램은 <code>cargo run --release</code>로 실행하세요. 몇 배 빠릅니다. 직접 하려면 다음 단계를 따르세요.</p>
+<p><strong>1. 크레이트를 추가합니다.</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-snapshot bitcoin2050-primitives unicode-normalization
+</code></pre></div></figure>
+<p><strong>2. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/rows.rs">rows.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/primitives/shared/every_processor.rs">every_processor.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/shared/given_files.rs">given_files.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>를 <code>src</code> 폴더에 복사합니다.</strong> <code>rows.rs</code>는 스프레드시트가 저장한 그대로 CSV를 읽습니다. 따옴표로 감싼 셀에는 쉼표와 여러 줄이 들어갈 수 있고, 구분자는 세미콜론이어도 됩니다. <code>every_processor.rs</code>는 작업을 나눕니다. <code>given_files.rs</code>는 파일이 아닌 것은 열지 않습니다. <code>new_file.rs</code>는 파일이 완성된 뒤에야 이름을 붙이며, 다른 파일을 덮어쓰지 않습니다. 각 행은 항목 하나가 되고, 첫 셀이 키입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> entries = entries_of(<span class="code-type">KEY_ON_TOP</span>, &amp;on_top.join(&amp;b'\n'));
+<span class="code-keyword">let</span> parts: <span class="code-type">Vec</span>&lt;&amp;[&amp;<span class="code-type">Row</span>]&gt; = others.chunks(<span class="code-type">ROWS_AT_ONCE</span>).collect();
+<span class="code-keyword">let</span> entries_of_rows = |rows: &amp;&amp;[&amp;<span class="code-type">Row</span>]| -&gt; <span class="code-type">Vec</span>&lt;<span class="code-type">SnapshotCoin</span>&gt; {
+    rows.iter().flat_map(|row| entries_of(<span class="code-type">Sha256</span>::digest(&amp;row.key), &amp;row.text)).collect()
+};
+entries.extend(on_every_processor(&amp;parts, entries_of_rows).into_iter().flatten());
+</code></pre></div></figure>
+<p>파일은 검증하기 전에 한 번에 전부 읽습니다. 다른 사람의 디스크에서는 두 번째로 읽을 때 검증한 표와 다른 표가 나올 수도 있기 때문입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> bytes = <span class="code-type">Vec</span>::new();
+open_file(file)?.read_to_end(&amp;<span class="code-keyword">mut</span> bytes)?;
+</code></pre></div></figure>
+<p><code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> every_processor;
+<span class="code-keyword">mod</span> given_files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> rows;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::num::<span class="code-type">NonZeroUsize</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> rows::{<span class="code-type">Form</span>, rows_of};
+<span class="code-keyword">use</span> sealed::{open, save};
+</code></pre></div></figure>
+<p><strong>3. 표를 봉인합니다.</strong> 폼은 표가 어떻게 쓰였는지를 나타냅니다. 여기서는 맨 위 한 줄, 키는 첫 셀, 셀 구분자는 쉼표입니다. <code>Form::default()</code>도 맨 위 한 줄을 쓰며, 구분자는 스스로 찾습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> form = <span class="code-type">Form</span> { top_count: <span class="code-type">Some</span>(<span class="code-number">1</span>), key_count: <span class="code-type">NonZeroUsize</span>::<span class="code-type">MIN</span>, separator: <span class="code-type">Some</span>(',') };
+<span class="code-keyword">let</span> rows = rows_of(&amp;std::fs::read(<span class="code-string">&quot;members.csv&quot;</span>)?, &amp;form)?;
+<span class="code-keyword">let</span> seal = save(&amp;rows, <span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>))?;
+println!(<span class="code-string">&quot;{seal}&quot;</span>);
+</code></pre></div></figure>
+<p><strong>4. 그 봉인값으로 엽니다.</strong> 셀 하나라도 바뀐 표는 거부됩니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">for</span> row <span class="code-keyword">in</span> open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>), seal)? {
+    println!(<span class="code-string">&quot;{}&quot;</span>, <span class="code-type">String</span>::from_utf8_lossy(&amp;row.text));
+}
+</code></pre></div></figure>
+<p>종이에 적어 둔 봉인값은 <code>parse()</code>로 되돌립니다. 전체 프로그램은 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/main.rs">main.rs</a>에 있습니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li>
+<p><strong>첫 줄에는 열 제목이 있으며</strong>, 여기서는 <code>card,name,points</code>이고 항상 맨 위에 남습니다. 그 위에 표제가 있으면 <code>2</code>, 열 제목이 없는 표면 <code>0</code>을 지정하세요. 이 숫자도 봉인값에 반영되므로 함께 적어 두세요. 첫 줄에 셀이 하나뿐이면 이 숫자를 지정할 때까지 거부됩니다.</p>
+</li>
+<li>
+<p><strong>첫 셀이 행을 구별합니다.</strong> 카드 번호나 관리 번호 같은 것입니다. 첫 셀이 같은 행이 두 개 있으면 줄 번호와 함께 거부됩니다. 여러 셀을 합쳐 구별한다면 위에서처럼 셀 수를 지정하세요. 이 숫자도 봉인값에 반영됩니다.</p>
+</li>
+<li>
+<p><strong>여러 줄로 된 텍스트는 따옴표로 감쌉니다.</strong> 스프레드시트도 그렇게 저장합니다. 따옴표가 없으면 둘째 줄이 어느 행의 것인지 아무도 알 수 없습니다. 두 행의 메모 뒷부분이 서로 바뀌어도 봉인값이 같을 것입니다. 이런 표는 줄 번호와 함께 거부됩니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>notes.csv, line 3: this row has 1 cell, and line 1 has 3: it may be a piece of the row above or below. Put a text of several lines between quotes, and write what separates the cells even where the last ones are empty
+</code></pre></div></figure>
+<p>한 행이 두 조각으로 나뉘면 두 조각의 셀 수를 합한 값은 원래 행보다 하나 많습니다. 그래서 끝의 빈 셀에 쉼표가 빠진 행은, 셀이 많아 옆 행의 조각일 수 없으면 받아들이고, 조각일 수 있으면 거부합니다. 열이 하나뿐인 표에서는 한 줄이 한 행입니다.</p>
+</li>
+<li>
+<p>같은 표를 가진 두 사람은 봉인값도 같습니다. 한 사람이 행을 다르게 정렬했거나 다른 스프레드시트로 저장했어도 마찬가지입니다. 세미콜론을 썼든, 텍스트마다 따옴표를 둘렀든, Windows에서 저장했든, 짧은 행 뒤에 쉼표가 더 붙었든, 일부 디스크나 PDF에서처럼 <code>é</code>의 악센트가 글자와 따로 쓰였든, Excel이 표 앞에 써 넣는 보이지 않는 문자가 있든 같습니다. 두 파일을 이어 붙여 그 문자가 중간에 있어도 같습니다. 그래서 표를 보내지 않고도 전화로 비교할 수 있습니다. 단, 셀에 적힌 내용은 같아야 합니다. <code>3.5</code>와 <code>3,5</code>는 서로 다른 표입니다.</p>
+</li>
+<li>
+<p><code>open</code>이 보여 주는 것은 이 한 가지 형식입니다. 셀은 쉼표로 구분되고, 위에서 같다고 본 차이는 남지 않습니다. 봉인값은 넘겨준 표와 같습니다. 바이트까지 똑같은 파일이 필요하면 원본도 보관하세요.</p>
+</li>
+<li>
+<p><code>sort members.csv | sha256sum</code>이 더 빠르고, 결과도 똑같이 64자입니다. 하지만 스프레드시트가 같은 표를 세미콜론이나 따옴표를 써서 다시 저장하기만 해도 값이 달라집니다.</p>
+</li>
+<li>
+<p>표는 "CSV UTF-8"로 저장하세요. 다른 형식에서는 악센트가 붙은 글자 때문에 봉인값이 달라지므로, 줄 번호와 함께 거부됩니다.</p>
+</li>
+<li>
+<p>표는 메모리에 다 들어가야 하며, 다른 사람에게 받은 파일도 마찬가지입니다. 파일은 암호화되지 않으므로 가진 사람은 누구나 읽을 수 있습니다.</p>
+</li>
+<li>
+<p>두 표가 같은 이름을 쓰는 일은 없습니다. 동시에 저장해도 두 번째 표는 거부됩니다. 저장 중에 전원이 나가면 <code>april.sealed</code>는 생기지 않습니다. <code>april.sealed.</code> 뒤에 영숫자 16자와 <code>.unfinished</code>가 붙은 파일이 남는데, 쓸모가 없으니 삭제하세요.</p>
+</li>
+<li>
+<p>봉인된 파일은 <code>utxo</code>로 시작하고, 안에는 테스트용 네트워크인 <code>regtest</code>의 것이라고 적혀 있습니다. 코인 파일의 형식을 쓰기 때문이며, 여러분의 데이터는 코인이 아닙니다.</p>
+</li>
+<li>
+<p>보관해 둔 봉인값을 프로그램이 다른 파일에 대해 보여 준 값으로 덮어쓰지 마세요. 그러면 무엇이든 맞는 것이 됩니다.</p>
+</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/snapshot/check-snapshot/"><img src="/ko/cookbook/snapshot/check-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>비트코인 스냅샷을 믿기 전에 검증하기</strong><span>누군가 비트코인의 소유 목록을 건네주는데, 자기 몫으로 코인 하나만 더 넣었어도 사용하기 전에 목록 전체가 거부됩니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/snapshot/receive-snapshot/"><img src="/ko/cookbook/snapshot/receive-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>누가 준 비트코인 스냅샷이든 안전하게 받기</strong><span>9GB 파일이 친구나 모르는 사람에게서 오는데, 받는 동안 검사하고 가짜 파일은 디스크에 아무것도 남기지 않습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/snapshot/load-snapshot/"><img src="/ko/cookbook/snapshot/load-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>2009년부터가 아니라 스냅샷에서 시작하기</strong><span>서버는 코인이 아직 있는지 즉시 답해야 하므로, 9GB 파일을 다른 코인은 읽지 않고도 코인 하나하나를 찾을 수 있는 폴더로 바꿉니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/snapshot/balances/"><img src="/ko/cookbook/snapshot/balances/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>비트코인 주소 여러 개의 잔액 조회</strong><span>한 가족이 오래된 주소 열한 개의 잔액을 집에서 합산합니다. 웹사이트에 물었다면 모두 한 가족의 주소라는 사실이 알려졌을 것입니다.</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/ko/crates/snapshot/">bitcoin2050-snapshot 크레이트</a></p></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#make-the-seal-again-without-this-program">이 프로그램 없이 봉인값 다시 계산하기</a></li><li><a href="#who-sealed-it-and-when">누가 언제 봉인했는지 남기기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li><li><a href="/ko/cookbook/snapshot/" aria-current=true>snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

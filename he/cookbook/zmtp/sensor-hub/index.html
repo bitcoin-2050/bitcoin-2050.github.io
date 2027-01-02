@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<title>איסוף נתונים מחיישנים דרך ZeroMQ ב־Rust | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה.">
+<link rel="canonical" href="https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/zmtp/sensor-hub/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="איסוף נתונים מחיישנים דרך ZeroMQ ב־Rust | Bitcoin 2050"><meta property="og:description" content="החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה."><meta property="og:url" content="https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/zmtp/sensor-hub/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה."><meta property="og:locale" content="he_IL"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://bitcoin2050.org/he/"}, {"@type": "ListItem", "position": 2, "name": "ספר המתכונים", "item": "https://bitcoin2050.org/he/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "zmtp", "item": "https://bitcoin2050.org/he/cookbook/zmtp/"}, {"@type": "ListItem", "position": 4, "name": "איסוף מדידות מחיישנים רבים והצגתן על המסכים", "item": "https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "איסוף מדידות מחיישנים רבים והצגתן על המסכים", "description": "החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה.", "url": "https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/", "inLanguage": "he", "image": "https://bitcoin2050.org/cookbook/zmtp/sensor-hub/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sensor-hub", "description": "החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה.", "url": "https://bitcoin2050.org/he/cookbook/zmtp/sensor-hub/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/sensor-hub", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">דילוג לטקסט</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/he/" aria-label="⁦Bitcoin 2050⁩, דף הבית"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="תפריט"><a href="/he/speed/">מהירות</a><a href="/he/disk/">דיסק</a><a href="/he/mining/">כרייה</a><a href="/he/wallet/">ארנק</a><a href="/he/post-quantum/">פוסט־קוונטי</a><a href="/he/crates/">ספריות ⁦Rust⁩</a><a href="/he/cookbook/" aria-current="true">ספר המתכונים</a><a href="/he/glossary/">מילון מונחים</a></nav><a class="button button-primary top-cta" href="/he/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>הורדה </a><details name="top-menu" class="langs"><summary aria-label="שפה"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">עברית</span><span class="lang-code">HE</span></summary><ul><li><a href="/cookbook/zmtp/sensor-hub/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/zmtp/sensor-hub/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/zmtp/sensor-hub/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/zmtp/sensor-hub/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/zmtp/sensor-hub/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/zmtp/sensor-hub/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/zmtp/sensor-hub/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/zmtp/sensor-hub/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/zmtp/sensor-hub/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/zmtp/sensor-hub/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/zmtp/sensor-hub/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/zmtp/sensor-hub/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/zmtp/sensor-hub/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/zmtp/sensor-hub/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/zmtp/sensor-hub/" hreflang="he" lang="he" aria-current="page">עברית</a></li><li><a href="/hi/cookbook/zmtp/sensor-hub/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="תפריט"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="תפריט"><a class="menu-download" href="/he/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>הורדה</a><a href="/he/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>בית</a><a href="/he/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>מהירות</a><a href="/he/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>הוכחות</a><a href="/he/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>דיסק</a><a href="/he/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>כרייה</a><a href="/he/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ארנק</a><a href="/he/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>פוסט־קוונטי</a><a href="/he/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>קוד המקור</a><a href="/he/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>ספריות ⁦Rust⁩</a><a href="/he/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>ספר המתכונים</a><a href="/he/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>מילון מונחים</a><a href="/he/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>מפת דרכים</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="אתם כאן"><ol><li><a href="/he/">דף הבית</a></li><li><a href="/he/cookbook/">ספר המתכונים</a></li><li><a href="/he/cookbook/zmtp/">⁦zmtp⁩</a></li></ol></nav><h1>איסוף מדידות מחיישנים רבים והצגתן על המסכים</h1><p class="book-cover"><img src="/he/cookbook/zmtp/sensor-hub/cover.svg" alt="החימום בחממה נפסק בלילה והטלפון של הגנן מראה זאת; שכן ששולח מדידות מזויפות נדחה." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>המצב.</strong> בחממה יש שנים עשר חיישנים, ולגנן יש טלפון. לילה אחד החימום נפסק, ואיש לא יודע על כך עד הבוקר. גם חיישן שצועק את המדידות שלו ב־⁦Wi-Fi⁩ לא מספיק: שכן שבא לו לשחק שולח "21 מעלות" כל הלילה. כאן לכל מכשיר יש מפתח, תוכנה אחת באמצע מקבלת את המדידות, וכל מסך אומר אילו מהן הוא רוצה.</p>
+<p><strong>בעוד שלושים שנה</strong>: עדיין סגור, כל עוד המפתח של החיישן נשאר רק אצלכם. חיישן במרתף או ברחוב קל לגנוב: מי שמחזיק במפתח שלו, וגם מחשב קוונטי ששובר את ⁦X25519⁩, יפתחו את כל מה שהוא אמר ושהוקלט. <a href="/he/cookbook/zmtp/#give-a-key-to-each-machine">מפתח חדש בכל שנה</a> משאיר להם שנה אחת. המדידות לא מוכיחות מי מדד אותן, כי המפתח נמצא גם אצל ה־⁦hub⁩.</p>
+<p class="book-drawing"><img src="/he/cookbook/zmtp/sensor-hub/drawing.svg" alt="חיישנים רבים שולחים לתוכנה אחת, וכל מסך מקבל את המדידות שהוא רוצה." width="396" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>הריצו אותה</h2><p>הפקודה הזאת מריצה אותה בתיקייה זמנית שנמחקת בסוף. צריך ⁦Rust⁩ ואת <code>cookbook</code>, <a href="/he/cookbook/#play-one">שמתקינים פעם אחת</a>.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sensor-hub
+</code></pre></div></figure>
+<p>הפקודה הזאת יוצרת ממנה פרויקט, מוכן לבנייה ולשינויים:</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sensor-hub
+</code></pre></div></figure>
+<p>את הפקודות שבעמוד הזה מקלידים בתיקייה של ספר המתכונים, אחרי שהתוכניות שלו נבנו: <a href="/he/cookbook/zmtp/#before-you-start">מה עושים קודם</a>. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/zmtp/sensor-hub">התוכנית המלאה ב־⁦GitHub⁩</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">נסו את זה</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub try
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the screen shows the door: closed
+somebody holds the cable, and looks for &quot;closed&quot;: nothing
+they change a message: the line ends, a message was changed on the way, or is not from the other end
+they send one twice: the line ends, a message came twice
+they take one away: the line ends, a message was taken on the way
+they send one of their own: the line ends, a message was changed on the way, or is not from the other end
+they call with a key of their own: not let in, this is not the key of kitchen
+the sensor called again each time, and the screen shows: open, closed again, open again, closed at last
+</code></pre></div></figure>
+<p>מי שהקליט "סגור" לא יכול להשמיע את זה שוב כשהדלת פתוחה, ואיש לא יכול להעלים את ה"פתוח". עכשיו באמת, בשלושה טרמינלים. ל־⁦hub⁩ יש שתי דלתות, ולכל אחת תיקיית מפתחות: בראשונה החיישנים מדברים, בשנייה המסכים מסתכלים.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub new-key house/sensors kitchen
+sensor-hub new-key house/screens hall
+sensor-hub serve 127.0.0.1:5557 house/sensors 127.0.0.1:5558 house/screens
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub show 127.0.0.1:5558 house/screens/hall.key kitchen/
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sensor-hub send 127.0.0.1:5557 house/sensors/kitchen.key temperature
+</code></pre></div></figure>
+<p>המסך מקבל שורה בשנייה:</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>kitchen is here
+kitchen/temperature 20.0
+kitchen/temperature 20.3
+kitchen/temperature 20.6
+</code></pre></div></figure>
+<p>עצרו את ה־⁦hub⁩, חכו והפעילו אותו שוב: החיישן שמר את המדידות שלו, ושולח את כולן. עצרו את החיישן: המסך אומר <code>kitchen is gone</code>.</p>
+<h3 id="in-your-project">בפרויקט שלכם</h3>
+<p><strong>בפקודה אחת:</strong> <a href="/he/cookbook/#take-one-home"><code>cookbook add sensor-hub</code></a>, בתיקיית הפרויקט שלכם, מעתיקה את הקבצים, מוסיפה את ה־⁦crates⁩ ואומרת לכם איזו שורה באה במקום שורות ה־<code>mod</code> בראש ה־<code>main.rs</code> שלכם: השאירו את שורות ה־<code>use</code> שהעמוד מראה שם. אחר כך עברו לשלב שקורא לקוד, והריצו את התוכנה עם <code>cargo run --release</code>: מהיר פי כמה. אותו הדבר ביד, שלב אחר שלב:</p>
+<p><strong>1. העתיקו את <a href="/he/cookbook/zmtp/#in-your-project">הקבצים שחותמים</a></strong>, והוסיפו את ה־⁦crates⁩ שלהם.</p>
+<p><strong>2. באמצע</strong>, העתיקו את <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">⁦hub.rs⁩</a> ואת <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">⁦recent.rs⁩</a>. בראשון נמצאות שתי הדלתות:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// כתובת אחת, והמפתחות של מי שנכנס בה.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">struct</span> <span class="code-type">Door</span> {
+    <span class="code-keyword">pub</span> line: <span class="code-type">Line</span>,
+    <span class="code-keyword">pub</span> listener: <span class="code-type">TcpListener</span>,
+    <span class="code-keyword">pub</span> keys: <span class="code-type">PathBuf</span>,
+}
+
+<span class="code-comment">/// מקבל את המדידות בדלת אחת ומראה אותן בשנייה, בלי סוף: מפתח של חיישן לא מאפשר לראות דבר.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> serve(sensors: <span class="code-type">Door</span>, screens: <span class="code-type">Door</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> hub = <span class="code-type">Arc</span>::new(<span class="code-type">Hub</span> { state: <span class="code-type">Mutex</span>::default(), recent: <span class="code-type">Recent</span>::new(<span class="code-type">KEPT_BYTES</span>)? });
+    <span class="code-keyword">let</span> shown = <span class="code-type">Arc</span>::clone(&amp;hub);
+    thread::spawn(<span class="code-keyword">move</span> || {
+        <span class="code-keyword">let</span> <span class="code-type">Door</span> { line, listener, keys } = screens;
+        line.serve(&amp;listener, &amp;keys, <span class="code-keyword">move</span> |_name, link| shown.welcome_a_screen(link))
+    });
+    <span class="code-keyword">let</span> <span class="code-type">Door</span> { line, listener, keys } = sensors;
+    line.serve(&amp;listener, &amp;keys, <span class="code-keyword">move</span> |name, link| {
+        <span class="code-keyword">let</span> visit = hub.arrives(name)?;
+        <span class="code-keyword">let</span> ended = hub.listen_to(name, link);
+        hub.leaves(name, visit)?;
+        ended
+    })
+}
+</code></pre></div></figure>
+<p>הוא מייבא:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::<span class="code-type">BTreeMap</span>;
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+<span class="code-keyword">use</span> std::sync::{<span class="code-type">Arc</span>, <span class="code-type">Mutex</span>, <span class="code-type">MutexGuard</span>};
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::link::{<span class="code-type">Line</span>, <span class="code-type">Link</span>, <span class="code-type">LinkError</span>, <span class="code-type">Report</span>, <span class="code-type">Speaker</span>};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::recent::{<span class="code-type">Place</span>, <span class="code-type">Recent</span>, number_in};
+</code></pre></div></figure>
+<p>בראש ה־<code>main.rs</code> של ה־⁦hub⁩:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> hub::{<span class="code-type">Door</span>, line_of_the_screens, line_of_the_sensors};
+<span class="code-keyword">use</span> link::{<span class="code-type">Report</span>, listen_on};
+</code></pre></div></figure>
+<p><code>sensors</code> ו־<code>screens</code> הן תיקיות המפתחות. לכל מסך יש ⁦thread⁩ משלו, כך שמסך איטי לא מעכב אף אחד:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> report: <span class="code-type">Report</span> = <span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>));
+<span class="code-keyword">let</span> (sensors, screens) = (<span class="code-type">Path</span>::new(<span class="code-string">&quot;sensors&quot;</span>), <span class="code-type">Path</span>::new(<span class="code-string">&quot;screens&quot;</span>));
+<span class="code-keyword">let</span> from_the_sensors = <span class="code-type">Door</span> {
+    line: line_of_the_sensors(<span class="code-type">Arc</span>::clone(&amp;report)),
+    listener: listen_on(<span class="code-string">&quot;0.0.0.0:5557&quot;</span>, sensors)?,
+    keys: sensors.to_owned(),
+};
+<span class="code-keyword">let</span> to_the_screens = <span class="code-type">Door</span> {
+    line: line_of_the_screens(report),
+    listener: listen_on(<span class="code-string">&quot;0.0.0.0:5558&quot;</span>, screens)?,
+    keys: screens.to_owned(),
+};
+hub::serve(from_the_sensors, to_the_screens)?;
+</code></pre></div></figure>
+<p><strong>3. בכל מכשיר</strong>, למשל ⁦Raspberry Pi⁩, העתיקו את אותם <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">⁦hub.rs⁩</a> ו־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">⁦recent.rs⁩</a>, עם <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/ends.rs">⁦ends.rs⁩</a> ו־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">⁦again.rs⁩</a>.</p>
+<p>בראש ה־<code>main.rs</code> של המכשיר:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> again;
+<span class="code-keyword">mod</span> ends;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+<span class="code-keyword">use</span> std::thread;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Duration</span>;
+
+<span class="code-keyword">use</span> again::for_ever;
+<span class="code-keyword">use</span> ends::<span class="code-type">Sensor</span>;
+<span class="code-keyword">use</span> hub::line_of_the_sensors;
+</code></pre></div></figure>
+<p>צרו <code>Sensor</code> אחד. ⁦thread⁩ מתקשר ל־⁦hub⁩, ומתקשר שוב בכל פעם שהקו נופל: כל עוד איש לא עונה, המדידות מחכות כאן. את המדידות אפשר למסור מכל מקום בקוד. <code>temperature()</code> היא פונקציה שלכם, ומחזירה <code>String</code>:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> line = line_of_the_sensors(<span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>)));
+<span class="code-keyword">let</span> sensor = <span class="code-type">Arc</span>::new(<span class="code-type">Sensor</span>::new(&amp;line)?);
+<span class="code-keyword">let</span> calling = <span class="code-type">Arc</span>::clone(&amp;sensor);
+thread::spawn(<span class="code-keyword">move</span> || {
+    <span class="code-keyword">let</span> hub = <span class="code-string">&quot;192.168.1.20:5557&quot;</span>;
+    for_ever(hub, |said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>), || calling.deliver(hub, <span class="code-type">Path</span>::new(<span class="code-string">&quot;door.key&quot;</span>)))
+});
+<span class="code-keyword">loop</span> {
+    sensor.send(<span class="code-string">&quot;temperature&quot;</span>, &amp;temperature())?;
+    thread::sleep(<span class="code-type">Duration</span>::from_secs(<span class="code-number">1</span>));
+}
+</code></pre></div></figure>
+<p><code>send</code> שומרת את המדידה וחוזרת מיד. שגיאה פירושה שהיא דוחה את המדידה הזאת, למשל כי היא ארוכה מדי, והבאות אחריה יוצאות בכל זאת.</p>
+<p><strong>4. בכל מסך</strong>, העתיקו את אותם ארבעה קבצים, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/hub.rs">⁦hub.rs⁩</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/recent.rs">⁦recent.rs⁩</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/ends.rs">⁦ends.rs⁩</a> ו־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">⁦again.rs⁩</a>.</p>
+<p>בראש ה־<code>main.rs</code> של המסך:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> again;
+<span class="code-keyword">mod</span> ends;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> hub;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> link;
+<span class="code-keyword">mod</span> recent;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> again::for_ever;
+<span class="code-keyword">use</span> ends::<span class="code-type">Screen</span>;
+<span class="code-keyword">use</span> hub::line_of_the_screens;
+</code></pre></div></figure>
+<p><code>Screen</code> נותן שורה לכל מדידה, ואתם מדפיסים אותה, מציירים אותה או הופכים אותה לאזעקה. שמרו אותו מקריאה לקריאה: הוא יודע מה כבר הראה. טקסט ריק מבקש את כל המדידות, ו־<code>door</code> את אלה ששמן מתחיל כך:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> line = line_of_the_screens(<span class="code-type">Arc</span>::new(|said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>)));
+<span class="code-keyword">let</span> (hub, <span class="code-keyword">mut</span> screen) = (<span class="code-string">&quot;192.168.1.20:5558&quot;</span>, <span class="code-type">Screen</span>::default());
+for_ever(hub, |said| eprintln!(<span class="code-string">&quot;{said}&quot;</span>), || {
+    screen.show(&amp;line, hub, <span class="code-type">Path</span>::new(<span class="code-string">&quot;kitchen.key&quot;</span>), <span class="code-string">&quot;&quot;</span>, |measure| println!(<span class="code-string">&quot;{measure}&quot;</span>))
+});
+</code></pre></div></figure>
+<p>שלוש התוכנות נמצאות ב־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/sensor-hub/main.rs">⁦main.rs⁩</a>.</p>
+<p>תנו ל־⁦hub⁩ <a href="/he/cookbook/zmtp/#let-it-run-for-months">שירות</a>. למיקרו־בקר בלי מערכת הפעלה, ראו <a href="/he/cookbook/small-devices/">מכשירים קטנים</a>.</p>
+<h3 id="good-to-know">כדאי לדעת</h3>
+<ul>
+<li>מכשיר מדבר רק בשם עצמו: המדידות של <code>kitchen.key</code> מתחילות כולן ב־<code>kitchen/</code>, לא משנה מה הוא אומר. והוא רק מדבר: מי שגונב אותו יכול לשלוח מדידות מזויפות בשמו עד שתסירו את המפתח שלו. הוא לא רואה דבר מהבית, ולא תופס את הקו של אף מכשיר אחר.</li>
+<li>כשהקו של חיישן נקטע, או שהחשמל שלו נופל, המסכים אומרים <code>kitchen is gone</code>, לכל היותר חמש עשרה שניות אחר כך. כשהוא חוזר, <code>kitchen is here</code>.</li>
+<li>מכשיר שומר בזיכרון 10,000 מדידות כשה־⁦hub⁩ לא זמין. מדידה נמחקת רק אחרי שה־⁦hub⁩ אישר שהיא אצלו. מעבר לזה המכשיר מוותר על הישנות ביותר, והמסכים אומרים כמה: <code>kitchen/temperature 20.3 (7 lost before)</code>. את אלה שהיו בזיכרון כשהמכשיר כובה, איש לא סופר.</li>
+<li>ברדיו שמאבד את הקו כל עשרים שניות, המכשיר מתקשר שוב כעבור שנייה, וכל המדידות שלו מגיעות. כשקו לא מחזיק עשר שניות, ההפסקה מוכפלת, עד דקה: את <code>Pauses</code>, ב־<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zmtp/shared/again.rs">⁦again.rs⁩</a>, אפשר לשנות כרצונכם.</li>
+<li>⁦hub⁩ שהופעל מחדש שכח הכול. כל חיישן מתקשר אליו, ומוסר לו את המדידה האחרונה מכל סוג.</li>
+<li>מסך שמתחבר רואה מיד את המדידה האחרונה של כל חיישן. מסך שהקו שלו נקטע מקבל את כל מה שהחמיץ, עד ⁦16 MB⁩. החיישן ממספר את המדידות שלו, והמסך סופר אותן: אם בכל זאת אבדו כמה, הוא אומר כמה, באותן מילים.</li>
+</ul>
+</section><section class="article-links"><h2>באותו נושא</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/he/cookbook/zmtp/price-table/"><img src="/he/cookbook/zmtp/price-table/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>אותם מחירים בכל הסניפים: סנכרון מחירון</strong><span>המשרד שומר את קובץ המחירים, וכעבור שנייה הוא זהה בעשר חנויות; כשנשלח במייל, חנות אחת שכחה אותו ומכרה שבוע במחיר הישן.</span></a></li><li class="recipe-card"><a href="/he/cookbook/zmtp/collect-logs/"><img src="/he/cookbook/zmtp/collect-logs/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>ריכוז לוגים מכל השרתים במקום אחד</strong><span>כל שורה בלוג נשמרת במכונה אחרת ברגע שהיא נכתבת, ולכן פורץ שמוחק את הלוג כאן לא מוחק דבר שם.</span></a></li><li class="recipe-card"><a href="/he/cookbook/zmtp/stock-service/"><img src="/he/cookbook/zmtp/stock-service/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>למכור בשני מקומות בלי למכור פעמיים</strong><span>החנות והאתר שואלים את אותו מלאי לפני שהם מאשרים, ולכן המנורה האחרונה נמכרת פעם אחת.</span></a></li><li class="recipe-card"><a href="/he/cookbook/zmtp/share-work/"><img src="/he/cookbook/zmtp/share-work/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>לחלק עבודה של לילה בין המחשבים שלכם</strong><span>ארבעה מחשבים מתחלקים בלילה בתמונות שצריך להקטין, במקום מחשב נייד אחד שצריך אחת עשרה שעות.</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/he/crates/zmtp/">הספרייה ⁦bitcoin2050-zmtp⁩</a></p></div><aside class="book-menu"><nav aria-label="בעמוד הזה"><h2>בעמוד הזה</h2><ol><li><a href="#try-it">נסו את זה</a></li><li><a href="#in-your-project">בפרויקט שלכם</a></li><li><a href="#good-to-know">כדאי לדעת</a></li></ol></nav><nav aria-label="לפי מקצוע"><h2>לפי מקצוע</h2><ul><li><a href="/he/cookbook/health/">בריאות ומחקר</a></li><li><a href="/he/cookbook/transport/">מטוסים, רכבות, אוניות ומכוניות</a></li><li><a href="/he/cookbook/energy/">אנרגיה, מים ומפעלים</a></li><li><a href="/he/cookbook/defence/">חלל, ביטחון והצלה</a></li><li><a href="/he/cookbook/law/">משפט, נוטריונים ובחירות</a></li><li><a href="/he/cookbook/shops/">בנקים וחנויות</a></li><li><a href="/he/cookbook/farms/">חקלאות, מזון וטבע</a></li><li><a href="/he/cookbook/servers/">שרתים, תקשורת ואבטחה</a></li><li><a href="/he/cookbook/media/">מדיה ומשחקים</a></li><li><a href="/he/cookbook/bitcoin/">ביטקוין</a></li></ul></nav><nav aria-label="כל ספר המתכונים"><h2>כל ספר המתכונים</h2><ul><li><a href="/he/cookbook/block-codec/">⁦block-codec⁩</a></li><li><a href="/he/cookbook/block-files/">⁦block-files⁩</a></li><li><a href="/he/cookbook/block-template/">⁦block-template⁩</a></li><li><a href="/he/cookbook/compact-encoding/">⁦compact-encoding⁩</a></li><li><a href="/he/cookbook/consensus/">⁦consensus⁩</a></li><li><a href="/he/cookbook/ipc/">⁦ipc⁩</a></li><li><a href="/he/cookbook/mempool-cluster/">⁦mempool-cluster⁩</a></li><li><a href="/he/cookbook/obfuscation/">⁦obfuscation⁩</a></li><li><a href="/he/cookbook/p2p/">⁦p2p⁩</a></li><li><a href="/he/cookbook/p521-schnorr/">⁦p521-schnorr⁩</a></li><li><a href="/he/cookbook/partial-archives/">⁦partial-archives⁩</a></li><li><a href="/he/cookbook/primitives/">⁦primitives⁩</a></li><li><a href="/he/cookbook/private-line/">⁦private-line⁩</a></li><li><a href="/he/cookbook/script/">⁦script⁩</a></li><li><a href="/he/cookbook/shrincs/">⁦shrincs⁩</a></li><li><a href="/he/cookbook/small-devices/">התקנים קטנים</a></li><li><a href="/he/cookbook/snapshot/">⁦snapshot⁩</a></li><li><a href="/he/cookbook/swiftsync/">⁦swiftsync⁩</a></li><li><a href="/he/cookbook/together/">כמה ספריות יחד</a></li><li><a href="/he/cookbook/trades/">מתכונים למקצוע אחד</a></li><li><a href="/he/cookbook/all/">כל התוכניות</a></li><li><a href="/he/cookbook/utxo-store/">⁦utxo-store⁩</a></li><li><a href="/he/cookbook/validation/">⁦validation⁩</a></li><li><a href="/he/cookbook/zmtp/" aria-current=true>⁦zmtp⁩</a></li><li><a href="/he/cookbook/zstd/">⁦zstd⁩</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/he/" aria-label="⁦Bitcoin 2050⁩, דף הבית"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>צומת ⁦Bitcoin 2050⁩: ⁦AGPL-3.0⁩ ומעלה. ⁦Copyright (C) 2026 Mounir R'Quiba⁩.</p><p>פרויקט עצמאי.</p></div><nav class="foot-nav" aria-label="תפריט"><ul><li><a href="/he/">בית</a></li><li><a href="/he/speed/">מהירות</a></li><li><a href="/he/proofs/">הוכחות</a></li><li><a href="/he/disk/">דיסק</a></li><li><a href="/he/mining/">כרייה</a></li><li><a href="/he/wallet/">ארנק</a></li><li><a href="/he/post-quantum/">פוסט־קוונטי</a></li><li><a href="/he/open-source/">קוד המקור</a></li><li><a href="/he/crates/">ספריות ⁦Rust⁩</a></li><li><a href="/he/cookbook/" aria-current="true">ספר המתכונים</a></li><li><a href="/he/glossary/">מילון מונחים</a></li><li><a href="/he/roadmap/">מפת דרכים</a></li><li><a href="/he/download/">הורדה</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>⁦Bitcoin 2050⁩ ב־⁦GitHub⁩</a></li></ul></nav></div></footer>
+</body></html>

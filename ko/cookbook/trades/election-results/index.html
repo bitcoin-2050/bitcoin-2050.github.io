@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust로 검증 가능한 투표소별 선거 결과 만들기 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/trades/election-results/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/trades/election-results/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/trades/election-results/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/trades/election-results/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/trades/election-results/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/trades/election-results/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/trades/election-results/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/trades/election-results/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/trades/election-results/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/trades/election-results/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/trades/election-results/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/trades/election-results/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/trades/election-results/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/trades/election-results/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/trades/election-results/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/trades/election-results/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/trades/election-results/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/trades/election-results/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust로 검증 가능한 투표소별 선거 결과 만들기 | Bitcoin 2050"><meta property="og:description" content="투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/trades/election-results/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/trades/election-results/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "한 직업을 위한 레시피", "item": "https://bitcoin2050.org/ko/cookbook/trades/"}, {"@type": "ListItem", "position": 4, "name": "누구나 다시 집계할 수 있는 선거 개표 결과 공개", "item": "https://bitcoin2050.org/ko/cookbook/trades/election-results/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "누구나 다시 집계할 수 있는 선거 개표 결과 공개", "description": "투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다.", "url": "https://bitcoin2050.org/ko/cookbook/trades/election-results/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/trades/election-results/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/trades/election-results/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "election-results", "description": "투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다.", "url": "https://bitcoin2050.org/ko/cookbook/trades/election-results/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/trades/election-results", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/trades/election-results/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/trades/election-results/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/trades/election-results/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/trades/election-results/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/trades/election-results/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/trades/election-results/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/trades/election-results/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/trades/election-results/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/trades/election-results/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/trades/election-results/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/trades/election-results/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/trades/election-results/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/trades/election-results/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/trades/election-results/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/trades/election-results/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/trades/election-results/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li></ol></nav><h1>누구나 다시 집계할 수 있는 선거 개표 결과 공개</h1><p class="book-cover"><img src="/ko/cookbook/trades/election-results/cover.svg" alt="투표소 52곳이 저마다 개표 결과에 서명하고, 누구나 집에서 다시 합산하며, 다음 날 아침에 바뀐 숫자는 믿지 않습니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>상황.</strong> 인구 40,000명의 도시가 투표소 52곳에서 투표합니다. 저녁 8시에 투표소마다 표를 세고, 투표소 책임자가 전화로 시청에 숫자를 불러 줍니다. 다음 날 아침 한 정당이 12번 투표소의 201표가 문에 붙어 있던 개표 결과지에는 251표였다고 주장하는데, 누가 옳은지 아무도 보여 줄 수 없습니다. 결과지는 사라졌고, 시청의 집계표는 그곳의 누구든 고칠 수 있는 스프레드시트입니다. 여기서는 투표소마다 집계한 결과에 서명하고, 시청은 52개의 신고서를 장부에 넣은 뒤 마지막 봉인 값 64자를 소리 내어 읽습니다. 장부와 투표소 목록이 있는 사람은 누구나 집에서 전부 다시 집계하고 봉인 값을 비교할 수 있습니다.</p>
+<p><strong>작동 방식.</strong> 투표소마다 자기 키가 있고, 모든 투표소의 공개 키 목록을 선거 전에 인쇄해 둡니다. 개표 신고는 투표소 번호, 등록 유권자 수, 선택지별 득표수로 이루어지며, 해당 투표소가 그 선거에 대해 서명합니다. 장부에는 투표소마다 한 쪽이 있고, 여기에 신고 내용과 앞쪽의 봉인이 들어갑니다. 한 쪽의 숫자를 바꾸면 서명이 맞지 않고, 한 쪽을 통째로 다시 쓰면 그 뒤의 봉인이 모두 바뀝니다.</p>
+<p><strong>30년 뒤에도</strong> 집계 결과는 같고, 누가 서명했는지도 그대로 보여 줍니다. 투표소는 SHRINCS로 서명하는데 이 서명은 SHA-256에만 기반하고, 각 쪽도 SHA-256으로 다른 쪽과 이어집니다. 알려진 바로는 양자 컴퓨터도 시도 속도가 빨라질 뿐, 서명을 위조하거나 쪽을 바꾸려면 여전히 감당할 수 없이 많은 시도가 필요합니다. SHRINCS는 아직 초안인 BIP 363을 따르므로, 서명에 쓴 프로그램 버전을 보관하세요. 여기에는 숨긴 것이 없고 숨길 필요도 없습니다. 개표 결과는 투표소 문에 게시됩니다.</p>
+<p class="book-drawing"><img src="/ko/cookbook/trades/election-results/drawing.svg" alt="투표소마다 개표 결과에 서명하고, 장부에는 투표소별로 앞쪽의 봉인이 담긴 쪽이 하나씩 있어 누구나 다시 집계할 수 있습니다." width="493" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play election-results
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take election-results
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/trades/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/trades/election-results">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<p>투표소 세 곳이 키를 만들고, 그중 두 곳이 신고하면 시청이 이를 장부에 추가합니다. 1번 투표소에서는 첫 번째 선택지가 312표, 두 번째가 201표이고, 이어서 백지 투표 5표와 무효표 3표가 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>election-results new-station town 1
+election-results new-station town 2
+election-results new-station town 3
+election-results declare town/station-1.secret 1 <span class="code-string">&quot;town council 2027&quot;</span> 800 312,201,5,3 station-1.results
+election-results declare town/station-2.secret 2 <span class="code-string">&quot;town council 2027&quot;</span> 650 198,240,2,0 station-2.results
+election-results add town/register town/stations <span class="code-string">&quot;town council 2027&quot;</span> station-1.results station-2.results
+election-results recount town/register town/stations <span class="code-string">&quot;town council 2027&quot;</span>
+</code></pre></div></figure>
+<p>출력은 다음과 같고, 봉인은 다르게 나옵니다. 키가 여러분의 것이기 때문입니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>town/station-1.secret: for station 1 alone
+town/stations: station 1 is in the list, for everybody
+…
+station-1.results: station 1, 521 ballots, signed
+station-2.results: station 2, 440 ballots, signed
+bf5c9947a47d9eb78f09d67374789a4774b0d4fd206f3b0d99823e11d4fd984f station-1.results
+ce4d94b085aeb991eabdb753b295c8b47e945486aec151ba866fc642f2474322 station-2.results
+2 stations of 3 are in the register
+2 stations of 3 have a page
+1450 registered voters, 961 ballots
+choice 1: 510
+choice 2: 441
+choice 3: 7
+choice 4: 3
+last seal: ce4d94b085aeb991eabdb753b295c8b47e945486aec151ba866fc642f2474322
+</code></pre></div></figure>
+<p>이제 다른 결과를 원하는 사람이 되어 봅시다. 3번 투표소가 1번 투표소 대신 서명하면서 두 번째 선택지를 501표로 적고, 작년 주민투표의 개표 결과도 보냅니다. 또 누군가는 1번 투표소의 진짜 신고를 한 번 더 보냅니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>election-results declare town/station-3.secret 1 <span class="code-string">&quot;town council 2027&quot;</span> 800 12,501,5,3 false.results
+election-results declare town/station-3.secret 3 <span class="code-string">&quot;referendum 2026&quot;</span> 700 400,90,1,1 old.results
+election-results add town/register town/stations <span class="code-string">&quot;town council 2027&quot;</span> false.results old.results station-1.results
+</code></pre></div></figure>
+<p>시청은 세 건 모두 거부합니다.</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>false.results: station 1, 521 ballots, signed
+old.results: station 3, 492 ballots, signed
+REFUSED false.results: this is not what station 1 signed for this election: this signature is not that of this message, in this context, by this key
+REFUSED old.results: this is not what station 3 signed for this election: this signature is not that of this message, in this context, by this key
+REFUSED station-1.results: station 1 has a page already
+2 stations of 3 are in the register
+election-results: declarations that were refused: 3
+</code></pre></div></figure>
+<p>명령이 오류로 끝나므로 스크립트도 이를 알 수 있고, 장부는 그대로입니다. 이번에는 시청의 누군가가 장부 자체의 1바이트를 바꿉니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cp town/register changed.register
+printf 'X' | dd of=changed.register bs=1 seek=100 conv=notrunc
+election-results recount changed.register town/stations <span class="code-string">&quot;town council 2027&quot;</span>
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>election-results: changed.register: page 1: it was changed
+</code></pre></div></figure>
+<p>9시에 소리 내어 읽은 봉인을 <code>recount</code>의 마지막 인수로 주세요. 그 봉인이 몇 쪽까지 보증하는지 알려 주거나, 그런 봉인을 가진 쪽이 없다고 알려 줍니다: "the register was written again, or it is another one".</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add election-results</code></a>를 실행하면 파일을 복사하고 크레이트를 추가한 뒤, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에서 그 자리에 보이는 <code>use</code> 줄은 그대로 두세요. 그런 다음 호출하는 단계로 넘어가, 프로그램을 <code>cargo run --release</code>로 실행하세요. 몇 배 빠릅니다. 직접 하려면 다음 순서를 따르세요.</p>
+<p><strong>1. 크레이트를 추가합니다.</strong> 서명, 장부의 쪽, 쪽의 SHA-256과 헤더, 적은 바이트로 쓰는 숫자, 그리고 키에 쓸 시스템의 무작위 바이트를 맡습니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-shrincs bitcoin2050-block-files bitcoin2050-primitives bitcoin2050-compact-encoding getrandom
+</code></pre></div></figure>
+<p>64비트 ARM 프로세서에서는 <code>cargo add bitcoin2050-shrincs --features arm-sha2</code>로 서명이 7배 빨라집니다. x86-64에서는 <code>--features x86-avx2</code>를 쓰세요.</p>
+<p><strong>2. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/election-results/results.rs">results.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/compact-encoding/shared/counted.rs">counted.rs</a>를 <code>src</code> 폴더에 복사합니다.</strong> 두 번째 파일은 파일을 온전히 쓰거나 아예 쓰지 않으며, 한 번에 한 프로그램만 파일을 바꾸게 합니다. 첫 번째 파일은 이렇게 시작합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::{<span class="code-type">BTreeMap</span>, <span class="code-type">BTreeSet</span>};
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::fs::{<span class="code-keyword">self</span>, <span class="code-type">File</span>};
+<span class="code-keyword">use</span> std::io::{<span class="code-type">ErrorKind</span>, <span class="code-type">Read</span>, <span class="code-type">Write</span>};
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_block_files::{
+    <span class="code-type">BlockFileNumber</span>, <span class="code-type">BlockHash</span>, <span class="code-type">FileEnd</span>, <span class="code-type">IndexedBlock</span>, <span class="code-type">NetworkMagic</span>, <span class="code-type">ObfuscationKey</span>, <span class="code-type">ScanErrorKind</span>,
+    encode_record, scan_file,
+};
+<span class="code-keyword">use</span> bitcoin2050_compact_encoding::{<span class="code-type">StreamCursor</span>, open_container, write_container, write_leb128};
+<span class="code-keyword">use</span> bitcoin2050_primitives::{<span class="code-type">BlockHeader</span>, <span class="code-type">Hash256</span>, <span class="code-type">MerkleRoot</span>, <span class="code-type">Sha256</span>, hex};
+<span class="code-keyword">use</span> bitcoin2050_shrincs::{
+    <span class="code-type">FxmssStructure</span>, <span class="code-type">SecretKey</span>, <span class="code-type">Sha256Engine</span>, <span class="code-type">TreeShape</span>, generate_keys, sign_stateless, verify, wipe,
+};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::counted::counted;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::new_file::{<span class="code-type">Held</span>, <span class="code-type">NewFile</span>, hold, refuse_if_others_read, with_ending};
+</code></pre></div></figure>
+<p>신고는 반드시 이 순서로만 검증합니다. 바이트를 읽고, 투표소를 찾고, 서명을 검사한 다음에야 득표수를 봅니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 신고에 적힌 투표소가 이 선거에 대해 한 서명이고 득표수가 있을 수 있는 값일 때만 신고를 인정한다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> read_declaration(
+    signed: &amp;[u8],
+    stations: &amp;<span class="code-type">Stations</span>,
+    election: &amp;str,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Declaration</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> [counts, signature] = open_container(signed, <span class="code-type">DECLARATION_VERSION</span>)?;
+    <span class="code-keyword">let</span> declaration = <span class="code-type">Declaration</span>::decode(counts)?;
+    <span class="code-keyword">let</span> station = declaration.station;
+    <span class="code-keyword">let</span> public_key =
+        stations.get(&amp;station).ok_or_else(|| format!(<span class="code-string">&quot;station {station} is not in the list&quot;</span>))?;
+    verify(counts, signature, &amp;context_of(election)?, public_key).map_err(|error| {
+        format!(
+            <span class="code-string">&quot;this is not what station {station} signed for this election: {}&quot;</span>,
+            error.explanation()
+        )
+    })?;
+    declaration.check()?;
+    <span class="code-type">Ok</span>(declaration)
+}
+</code></pre></div></figure>
+<p>쪽은 비트코인 블록과 같은 구조이므로 <code>block-files</code> 크레이트로 쓰고 다시 찾습니다. 앞쪽의 봉인과 신고의 SHA-256이 담긴 80바이트가 먼저 오고, 그다음에 신고가 옵니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 신고가 인정되면 투표소의 쪽을 추가한다. `keep` 전에는 디스크에 아무것도 없다. `now`는 1970년부터의 초.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    signed: &amp;[u8],
+    stations: &amp;<span class="code-type">Stations</span>,
+    election: &amp;str,
+    now: u32,
+) -&gt; <span class="code-type">Result</span>&lt;&amp;<span class="code-type">Page</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> declaration = read_declaration(signed, stations, election)?;
+    <span class="code-keyword">let</span> header = <span class="code-type">BlockHeader</span> {
+        version: <span class="code-type">PAGE_VERSION</span>,
+        previous_block_hash: <span class="code-keyword">self</span>.last_seal,
+        merkle_root: fingerprint_of(signed),
+        time: now,
+        bits: <span class="code-type">LEAST_WORK_BITS</span>,
+        nonce: <span class="code-number">0</span>,
+    };
+    <span class="code-keyword">let</span> record = encode_record(<span class="code-type">RESULT_PAGES</span>, &amp;[&amp;header.encode(), signed].concat())?;
+    <span class="code-keyword">self</span>.take(<span class="code-type">Page</span> { seal: header.block_hash(), time: now, declaration })?;
+    <span class="code-keyword">self</span>.bytes.extend(record);
+    <span class="code-keyword">self</span>.pages.last().ok_or_else(|| <span class="code-string">&quot;the page that was just added is gone&quot;</span>.into())
+}
+</code></pre></div></figure>
+<p><code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> counted;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> results;
+
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::time::{<span class="code-type">SystemTime</span>, <span class="code-type">UNIX_EPOCH</span>};
+
+<span class="code-keyword">use</span> results::{<span class="code-type">Register</span>, read_declaration_file, read_stations};
+</code></pre></div></figure>
+<p><strong>3. 호출합니다.</strong> 시청에서 신고가 들어올 때마다 호출합니다. <code>add</code>가 신고를 검사하고 <code>keep</code>이 장부를 디스크에 저장합니다. 봉인은 저장하기 전이 아니라 저장한 뒤에 알려 주세요. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/election-results/main.rs">main.rs</a>는 여러 신고를 같은 방식으로 처리하며, 하나가 거부되어도 나머지는 계속 처리합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> (election, register_file) = (<span class="code-string">&quot;town council 2027&quot;</span>, <span class="code-type">Path</span>::new(<span class="code-string">&quot;town/register&quot;</span>));
+<span class="code-keyword">let</span> stations = read_stations(<span class="code-type">Path</span>::new(<span class="code-string">&quot;town/stations&quot;</span>))?;
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> register = <span class="code-type">Register</span>::open_to_add(register_file, &amp;stations, election)?;
+
+<span class="code-keyword">let</span> now = u32::try_from(<span class="code-type">SystemTime</span>::now().duration_since(<span class="code-type">UNIX_EPOCH</span>)?.as_secs())?;
+<span class="code-keyword">let</span> signed = read_declaration_file(<span class="code-type">Path</span>::new(<span class="code-string">&quot;station-1.results&quot;</span>))?;
+<span class="code-keyword">let</span> seal = register.add(&amp;signed, &amp;stations, election, now)?.seal;
+register.keep(register_file)?;
+println!(<span class="code-string">&quot;{seal}&quot;</span>);
+</code></pre></div></figure>
+<p>집에서 다시 집계하는 사람은 이렇게 합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> (election, register_file) = (<span class="code-string">&quot;town council 2027&quot;</span>, <span class="code-type">Path</span>::new(<span class="code-string">&quot;town/register&quot;</span>));
+<span class="code-keyword">let</span> stations = read_stations(<span class="code-type">Path</span>::new(<span class="code-string">&quot;town/stations&quot;</span>))?;
+
+<span class="code-comment">// 없는 장부에는 쪽도 없다. 이름을 한 글자만 틀려도 0표로 나올 것이다.</span>
+fs::metadata(register_file)?;
+<span class="code-keyword">let</span> register = <span class="code-type">Register</span>::open(register_file, &amp;stations, election)?;
+<span class="code-keyword">for</span> (choice, count) <span class="code-keyword">in</span> (<span class="code-number">1</span>..).zip(&amp;register.totals.counts) {
+    println!(<span class="code-string">&quot;choice {choice}: {count}&quot;</span>);
+}
+</code></pre></div></figure>
+<p><code>register.totals</code>에는 투표소 수, 등록 유권자 수, 투표수도 있습니다. 저녁 9시에 누군가에게서 봉인을 받았나요? <code>register.pages_under(&amp;seal.parse()?)</code>는 그 봉인이 몇 쪽까지 보증하는지 알려 주고, 그 뒤 장부가 다시 쓰였으면 <code>None</code>을 돌려줍니다.</p>
+<p><strong>4. 선거 전에</strong> 각 투표소는 자기 컴퓨터에서 <code>new-station</code>을 실행해 <code>.secret</code> 파일을 보관하고, 명령이 만든 목록용 줄을 제출합니다. 목록을 인쇄하고 그 SHA-256을 소리 내어 읽으세요(<code>sha256sum town/stations</code>). 누군가 자기 키를 끼워 넣은 목록은 다른 선거가 됩니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li>저녁 동안 매시간 <strong>봉인을 밖으로 알리세요</strong>. 전화로, 벽보로, 신문으로 알리면 됩니다. 장부를 가진 사람은 여전히 쪽을 추가할 수 있지만, 이미 봉인이 보증하는 쪽은 바꿀 수 없습니다. 쪽에 적힌 시각은 시청의 말일 뿐이지만, 9시에 다른 사람들이 들은 봉인은 그렇지 않습니다.</li>
+<li>서명은 5,777바이트이므로 한 쪽은 5,882바이트, 이 도시의 투표소 52곳은 306KB입니다. 투표소 500곳이면 2.9MB이고, 다시 집계하는 데 100분의 1초가 걸립니다. 서명에는 프로세서 전용 명령어를 쓰면 20분의 1초, 쓰지 않으면 3분의 1초가 걸립니다.</li>
+<li>선거 이름도 득표수와 함께 서명되므로, 다른 선거나 예행연습의 신고는 거부됩니다. 이름에 몇 차 투표인지도 적으세요: "town council 2027, second round".</li>
+<li>투표소의 득표수는 고칠 수 없습니다. 투표소마다 한 쪽뿐이기 때문입니다. 수작업 재검표에서 다른 숫자가 나오면 "town council 2027, recount"처럼 선거 이름을 달리해 두 번째 장부에 넣고, 둘 다 공개합니다.</li>
+<li>장부는 투표소가 무엇에 서명했는지를 말해 줄 뿐, 개표가 정확했는지는 말해 주지 않습니다. 이를 확인하려면 아무도 고르지 않은 숫자로 <a href="/ko/cookbook/consensus/public-draw/">public-draw</a>를 써서 수작업으로 재검표할 투표소를 추첨하세요.</li>
+<li>선거 전에 키를 도난당했나요? 새 키를 만들고 목록을 다시 인쇄하세요. 선거 뒤라면 그 투표소의 쪽은 아무것도 증명하지 못합니다. 문에 붙인 개표 결과와 투표소 기록이 증거입니다.</li>
+<li>두 프로그램이 동시에 추가할 수는 없습니다. 두 번째 프로그램은 "another program holds it"라며 거부되고, 첫 번째가 끝난 뒤에 추가할 수 있습니다.</li>
+<li>개표 결과를 내보내기 전에 세 사람이 동의해야 하는 투표소라면 먼저 함께 서명합니다. <a href="/ko/cookbook/script/release-gate/">release-gate</a>를 참고하세요.</li>
+<li>신고는 비밀이 아니므로 USB 메모리, 메일, <a href="/ko/cookbook/private-line/send-file/">send-file</a> 등 어떤 방법으로 보내도 됩니다. 도중에 누가 바꾸면 거부되고, 두 번 보내도 추가되는 것은 없습니다.</li>
+<li>여기에는 누가 누구에게 투표했는지를 숨기는 기능이 없고, 그것을 아는 부분도 없습니다. 신고에 담긴 것은 투표지가 아니라 집계한 숫자입니다.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/trades/trial-draw/"><img src="/ko/cookbook/trades/trial-draw/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>임상시험 무작위 배정과 아무도 고르지 않았다는 증명</strong><span>임상시험 환자마다 치료가 무작위로 배정되고, 외과 의사는 다음 배정을 짐작할 수 없으며, 끝나면 누구나 목록을 다시 추첨할 수 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/lot-inspection/"><img src="/ko/cookbook/trades/lot-inspection/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>설치업체에 미리 알리지 않고 검사할 계량기 추첨하기</strong><span>시험할 수도 계량기를 방문 당일 아침에 추첨하므로, 아무도 고르지 않았고 아무도 미리 듣지 못했습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/account-statements/"><img src="/ko/cookbook/trades/account-statements/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>10년 치 거래 내역서를 보관하고 어느 달이든 바로 꺼내기</strong><span>은행 계좌의 1년 치 내역이 2 KB에 들어가고, 어느 달이든 글자 하나 다르지 않게 나오며, 금액 하나가 바뀐 표는 거부됩니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/trades/test-bench/"><img src="/ko/cookbook/trades/test-bench/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>부품별 시험대 측정값을 재시험까지 모두 기록하기</strong><span>브레이크 밸브의 시험은 매번 판정이 나오기 전에 기록됩니다. 완성차 업체는 세 번의 시험을 모두 읽고, 나중에 바꾼 측정값은 드러납니다.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/" aria-current=true>한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

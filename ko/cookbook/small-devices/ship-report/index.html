@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust로 위성 위치 보고 압축하고 암호화하기 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/ship-report/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/ship-report/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust로 위성 위치 보고 압축하고 암호화하기 | Bitcoin 2050"><meta property="og:description" content="배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/ship-report/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "소형 장치", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "바다에서 위치 보고하기, 위성 메시지 요금은 3분의 1로", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "바다에서 위치 보고하기, 위성 메시지 요금은 3분의 1로", "description": "배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/small-devices/ship-report/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ship-report", "description": "배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/ship-report/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/ship-report", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/small-devices/ship-report/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/ship-report/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/ship-report/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/ship-report/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/ship-report/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/ship-report/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/ship-report/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/ship-report/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/ship-report/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/ship-report/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/ship-report/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/ship-report/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/small-devices/ship-report/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/ship-report/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/ship-report/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/ship-report/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li></ol></nav><h1>바다에서 위치 보고하기, 위성 메시지 요금은 3분의 1로</h1><p class="book-cover"><img src="/ko/cookbook/small-devices/ship-report/cover.svg" alt="배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>화물선 한 척이 리스본에서 남서쪽으로 떠납니다. 사무실은 10분마다 배의 위치와 속력, 주변 날씨를 알고 싶어 합니다. 먼바다에서 통하는 것은 위성뿐입니다. 메시지 하나에는 최대 340바이트가 들어가고, 꽉 찼든 아니든 건마다 요금이 붙습니다. 숫자를 그대로 쓰면 보고 17건에 메시지 하나가 차고, 일주일에 60개가 듭니다. 메시지는 사무실 메일로 들어오는데, 비밀번호를 아는 해적은 배가 어디 있는지 매일 알 수 있습니다.</p>
+<p>여기서는 메시지가 꽉 찼을 때, 보고가 50건쯤 모였을 때 나가고, 일주일에 21개면 됩니다. 문제가 생기면 기다리지 않습니다. 부두에 있을 때는 변하는 것이 없어 메시지가 차지 않지만, 그래도 하루에 하나는 나갑니다. 메일에는 잡음만 보입니다. 배에 싣는 단말은 작은 보드여도 되고, Raspberry Pi나 선교의 PC 같은 일반 컴퓨터여도 됩니다.</p>
+<p><strong>30년 뒤에는</strong>: 키가 내 손에만 있는 한 여전히 닫혀 있습니다. 공개 키는 전파로 나가지 않습니다. 지금까지 알려진 바로는 양자 컴퓨터도 더 빨리 대입해 볼 뿐이며, 32바이트 키 없이 ChaCha20-Poly1305 봉인을 열려면 여전히 터무니없이 많은 시도가 필요합니다.</p>
+<p class="book-drawing"><img src="/ko/cookbook/small-devices/ship-report/drawing.svg" alt="배의 보고가 위성 메시지 하나가 꽉 찰 때까지 모여, 요금을 낼 메시지가 60개에서 21개로 줄어듭니다." width="562" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play ship-report
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take ship-report
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/small-devices/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/ship-report">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<p>바다에서 보내는 일주일입니다. 배가 흔들려 안테나가 위성을 놓치므로 세 번에 한 번은 전송에 실패합니다. 해적은 사무실 메일을 읽고, 거기에 가짜 메시지도 써 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ship-report
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>1008 reports in 7 days
+messages to pay for: 60 as they are, 86 in protobuf, 21 packed and sealed
+tries that the satellite did not take: 10
+missing in the office, where the last one came first: 0
+after three days: 27.355, -23.705
+
+a pirate looks for the position: refused, changed on the way, or not from the other end
+they send an old message again: refused, it came already
+they say that the ship is in the harbour: refused, changed on the way, or not from the other end
+again, after the office has started again: refused, it came already
+they board the ship, and read the memory of the box: it opens 0 of its messages
+</code></pre></div></figure>
+<p>다음은 일반 컴퓨터를 실은 배의 하루로, 두 시간마다 전원이 끊깁니다. 배의 키와 대기 중인 데이터는 <code>at-sea/ship</code> 폴더에 있고, 사무실은 키 사본을 <code>at-sea/office</code>에 따로 갖고 있습니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>ship-report files at-sea
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>144 reports in a day, and the computer started 13 times
+messages to pay for: 3
+missing in the office: 0
+numbers that the computer may have left out when it started: 30
+</code></pre></div></figure>
+<p>어떤 프로그램도 이미 있는 파일을 덮어쓰지 않습니다. 다시 실행하려면 먼저 <code>at-sea</code>를 지우세요.</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add ship-report</code></a>를 실행하면 파일을 복사하고, 크레이트를 추가하고, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에 나오는 <code>use</code> 줄은 그대로 두세요. 보드용이라면 <code>cookbook take ship-report --board nrf52840</code>이 별도 프로젝트를 만들어 줍니다. 그런 다음 호출하는 단계로 넘어가고, 프로그램은 몇 배 빠른 <code>cargo run --release</code>로 실행하세요. 직접 하려면 다음 순서를 따르세요.</p>
+<p>배는 보고마다 <code>add</code>를, 위성이 지나갈 때 <code>send</code>를 호출합니다. 사무실은 메시지마다 <code>receive</code>에 넘기고, 데이터베이스에 쓴 다음 <code>keep</code>을 호출합니다. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/main.rs">main.rs</a>는 컴퓨터 한 대에서 양쪽 역할을 모두 합니다. 이것부터 읽어 보세요.</p>
+<p><strong>1. 무엇을 측정하는지 정하기.</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/device.rs">device.rs</a>의 <code>Report</code> 줄에 적습니다. 배와 사무실이 같은 파일을 씁니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> alloc::collections::<span class="code-type">VecDeque</span>;
+<span class="code-keyword">use</span> alloc::vec::<span class="code-type">Vec</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_zstd::{<span class="code-type">ChecksumOption</span>, <span class="code-type">CompressionLevel</span>, <span class="code-type">EncoderOptions</span>, compress};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::numbers;
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::sealed::{<span class="code-type">ADDED_BYTES</span>, <span class="code-type">Kept</span>, <span class="code-type">NotSealed</span>, <span class="code-type">Saved</span>, <span class="code-type">Sealer</span>};
+
+<span class="code-comment">/// 모두 정수: 보고 시각(분, GPS나 위성에서 받음), 위도와 경도(10만분의 1도, 약 1미터), 속력(0.1노트), 침로(도), 풍속(0.1노트),</span>
+<span class="code-comment">/// 기압(파스칼). 이 줄을 용도에 맞게 바꿀 것.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">type</span> <span class="code-type">Report</span> = [i32; <span class="code-number">7</span>];
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">Reporter</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-comment">/// `waiting`은 단말이 멈출 때 보관해 둔 것, 없으면 `Waiting::default()`.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;, <span class="code-keyword">mut</span> waiting: <span class="code-type">Waiting</span>) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-comment">// 공간을 한 번에 모두 확보한다. 늘어나는 메모리는 두 배의 공간이 필요하다.</span>
+        waiting.gathered.reserve_exact(<span class="code-type">MOST_GATHERED</span>.saturating_sub(waiting.gathered.len()));
+        <span class="code-keyword">Self</span> { waiting, started_at: sealer.next_number(), sealer }
+    }
+
+    <span class="code-comment">/// 측정할 때마다 호출. 보고는 메시지 하나가 차거나 하루가 지나면 나간다.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, report: <span class="code-type">Report</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">self</span>.waiting.gathered.push(report);
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.content().len() + <span class="code-type">ADDED_BYTES</span> &gt; <span class="code-type">LARGEST_MESSAGE_BYTES</span> {
+            <span class="code-comment">// 이 보고까지는 들어가지 않는다. 나머지를 내보내고, 이 보고로 다음 메시지를 시작한다.</span>
+            <span class="code-keyword">self</span>.waiting.gathered.pop();
+            <span class="code-keyword">self</span>.close_message()?;
+            <span class="code-keyword">self</span>.waiting.gathered.push(report);
+        }
+        <span class="code-keyword">let</span> first = <span class="code-keyword">self</span>.waiting.gathered.first().map_or(<span class="code-number">0</span>, |first| first[<span class="code-number">0</span>]);
+        <span class="code-comment">// 시계가 뒤로 가면 첫 보고가 얼마나 기다렸는지 알 수 없다. 모두 내보낸다.</span>
+        <span class="code-keyword">let</span> is_recent = (<span class="code-number">0</span>..<span class="code-type">LONGEST_SILENCE_MINUTES</span>).contains(&amp;report[<span class="code-number">0</span>].saturating_sub(first));
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.gathered.len() &gt;= <span class="code-type">MOST_GATHERED</span> || !is_recent {
+            <span class="code-keyword">self</span>.close_message()?;
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 메시지가 찰 때까지 기다리지 않는다. 닻이 끌리거나 물이 들어올 때 쓴다.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> close_message(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.gathered.is_empty() {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(());
+        }
+        <span class="code-keyword">let</span> message = <span class="code-keyword">self</span>.sealer.seal(&amp;<span class="code-keyword">self</span>.content())?;
+        <span class="code-keyword">self</span>.waiting.gathered.clear();
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.messages.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.messages.pop_front();
+        }
+        <span class="code-keyword">self</span>.waiting.messages.push_back(message);
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 모뎀이 위성을 잡을 때마다 호출. `send`는 메시지가 나갔는지 알려 준다. 못 나갔으면 다음번까지 그대로 남는다. 남은 메시지 수를 반환한다.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, <span class="code-keyword">mut</span> send: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; bool) -&gt; usize {
+        <span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.waiting.messages.front() {
+            <span class="code-keyword">if</span> !send(message) {
+                <span class="code-keyword">break</span>;
+            }
+            <span class="code-keyword">self</span>.waiting.messages.pop_front();
+        }
+        <span class="code-keyword">self</span>.waiting.messages.len()
+    }
+
+    <span class="code-comment">/// 지금 전원이 끊기면 잃을 것.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> waiting(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Waiting</span> {
+        &amp;<span class="code-keyword">self</span>.waiting
+    }
+
+    <span class="code-comment">/// 대기 중인 것 외에 도둑이 단말에서 찾을 수 있는 것.</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+
+    <span class="code-comment">/// 단말이 켜진 뒤 이 메시지 전에 봉인한 메시지 수, 그다음 보고들. 다시 켜진 단말은 번호를 몇 개 건너뛰므로, 사무실은 이 값으로 애초에 없던</span>
+    <span class="code-comment">/// 번호와 잃어버린 번호를 구별한다.</span>
+    <span class="code-keyword">fn</span> content(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">Vec</span>&lt;u8&gt; {
+        <span class="code-keyword">let</span> since_start = <span class="code-keyword">self</span>.sealer.next_number() - <span class="code-keyword">self</span>.started_at;
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> content = <span class="code-type">Vec</span>::from([u8::try_from(since_start).unwrap_or(u8::<span class="code-type">MAX</span>)]);
+        content.extend(pack(&amp;<span class="code-keyword">self</span>.waiting.gathered));
+        content
+    }
+}
+</code></pre></div></figure>
+<p><strong>2. 배에서.</strong> 일반 컴퓨터라면 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/aboard.rs">aboard.rs</a>, <code>device.rs</code>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>를 <code>src</code>에 복사하고 다음 크레이트를 추가합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>배 쪽 <code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> aboard;
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> aboard::<span class="code-type">Aboard</span>;
+</code></pre></div></figure>
+<p><code>Aboard</code>는 <a href="/ko/cookbook/small-devices/device-keys/">device-keys</a>로 만들어 케이블로 옮겨 온 배의 키로 시작합니다. 대기 중인 데이터는 무엇이든 나가기 전에 키 옆의 파일에 먼저 기록됩니다. 그다음 10분마다 <code>add</code>를, 모뎀이 위성을 잡으면 <code>send</code>를, 선창에 물이 들어왔을 때처럼 보고가 당장 나가야 하면 <code>close_message</code>를 호출합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> aboard = <span class="code-type">Aboard</span>::start(<span class="code-type">Path</span>::new(<span class="code-string">&quot;box.key&quot;</span>))?;
+aboard.add([<span class="code-number">10</span>, <span class="code-number">4_329_000</span>, <span class="code-number">537_000</span>, <span class="code-number">0</span>, <span class="code-number">214</span>, <span class="code-number">80</span>, <span class="code-number">101_300</span>])?;
+<span class="code-keyword">let</span> left = aboard.send(|message| modem_sends(message))?;
+</code></pre></div></figure>
+<p><code>modem_sends(message)</code>는 직접 작성할 함수로, <code>bool</code>을 반환합니다. 메시지를 모뎀에 넘기고(Iridium 9602라면 <code>AT+SBDWB</code>) 전송됐는지 알려 줍니다. <code>left</code>는 아직 대기 중인 메시지 수입니다.</p>
+<p>보드에서는 <a href="/ko/cookbook/small-devices/#put-one-on-your-board">이 단계들</a>을 따라 <code>Reporter</code>를 만듭니다. 호출은 똑같이 세 가지입니다.</p>
+<p><strong>3. 사무실에서.</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/office.rs">office.rs</a>, <code>device.rs</code>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>를 <code>src</code>에 복사하고 같은 크레이트를 추가합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>사무실 쪽 <code>main.rs</code> 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> office;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> office::{<span class="code-type">Came</span>, <span class="code-type">Messages</span>, <span class="code-type">Voyage</span>};
+</code></pre></div></figure>
+<p>위성 회사는 메시지를 메일이나 서버로 하나씩 보내 주는데, 순서가 늘 맞지는 않습니다. <code>receive</code>는 한 시간 늦은 것도, 한 달 늦은 것도, 컴퓨터를 다시 켠 뒤에 온 것도 받습니다. 메시지 번호와 보고들, 그리고 늦게 왔는지(<code>is_late</code>)를 알려 줍니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 아무리 늦은 메시지도, 재시작한 뒤에도 받는다. 누가 지어내거나 바꾼 것, 이미 온 것은 거부한다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, message: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Came</span>&lt;'_&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> number = number_of(message)?;
+    <span class="code-keyword">let</span> is_late = number &lt; <span class="code-keyword">self</span>.opener.next_number();
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> content = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> unpacked = unpack(&amp;content).inspect_err(|_| {
+        <span class="code-comment">// 배의 `Report` 줄이 이 사무실의 것과 다르다. 둘을 맞추면 이 메시지가 열린다.</span>
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before);
+    })?;
+    <span class="code-keyword">self</span>.messages.insert(number, unpacked);
+    <span class="code-type">Ok</span>(<span class="code-type">Came</span> { number, message: &amp;<span class="code-keyword">self</span>.messages[&amp;number], is_late })
+}
+</code></pre></div></figure>
+<p>이 번호로 데이터베이스에 쓴 다음 <code>keep</code>을 호출하세요. <code>Voyage::beside</code>는 이 배의 키와 데이터베이스의 메시지들을 받습니다. 여기서는 데이터베이스가 메모리에 있습니다. <code>message</code>는 <code>Vec&lt;u8&gt;</code>입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> database = <span class="code-type">Messages</span>::new();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> voyage = <span class="code-type">Voyage</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;ships/ship-7.key&quot;</span>), database.clone())?;
+<span class="code-keyword">let</span> <span class="code-type">Came</span> { number, message, .. } = voyage.receive(&amp;message)?;
+database.insert(number, message.clone()); <span class="code-comment">// 직접 작성: 보고마다 한 행, 이 번호와 함께</span>
+voyage.keep()?;
+</code></pre></div></figure>
+<p><code>reports</code>는 모든 보고를 배에서 작성한 순서대로 주고, <code>missing</code>은 위성 회사에 요청할 메시지가 몇 개인지 알려 줍니다. 일주일 전체는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/ship-report/main.rs">main.rs</a>에 있으며, 거기서 사무실은 메시지를 받을 때마다 다시 시작합니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li><strong>시각은 GPS에서 받으세요.</strong> 모뎀에서 받아도 됩니다. Iridium 9602는 <code>AT-MSSTM</code>으로 시각을 알려 줍니다. 스스로 시간을 세는 단말은 배터리를 갈면 0부터 다시 시작합니다. 그래도 보고는 저마다 메시지 번호 아래 보관되므로 서로 덮어쓰지 않으며, 그런 일이 생긴 메시지는 <code>clock_went_back</code>이 알려 줍니다.</li>
+<li>정기 보고와 같은 분에 발생한 경보는 별개의 보고입니다. 둘 다 남습니다.</li>
+<li>위성이 보이지 않나요? 그 메시지는 여전히 가장 먼저 나갑니다. 컴퓨터에서는 전원이 끊겨도 메시지도, 모이는 중인 보고도 잃지 않습니다. 보드에서는 둘 다 메모리에 있어 전원과 함께 사라집니다. <code>waiting()</code>이 내주는 것을 플래시나 메모리 카드에 저장해 두면 <code>Reporter::new</code>가 다시 받아들입니다. 메시지는 이미 봉인되어 있지만, 모이는 중인 보고는 그렇지 않습니다.</li>
+<li><strong>하루 동안 메시지가 없으면 경보입니다.</strong> 단말이 죽었거나 하늘이 가려진 것입니다. 마지막 보고의 시각을 <code>reports().last()</code>로 확인하세요. 바다가 잔잔할 때 얼마나 오래 조용해도 되는지는 <code>device.rs</code>의 <code>LONGEST_SILENCE_MINUTES</code>로 정합니다.</li>
+<li>위성 없이 일주일이 넘으면 가장 오래된 메시지부터 버려지고, 사무실은 그것이 빠졌음을 알 수 있습니다. 단말이 몇 개를 보관할지는 <code>MOST_WAITING</code>으로 정합니다.</li>
+<li>전원이 끊겼다 돌아오면 단말은 같은 번호를 두 번 쓰지 않으려고 번호를 최대 15개 건너뜁니다. <code>missing</code>은 이를 구별해 줍니다. <code>messages</code>는 단말에서 나간 것이므로 요청할 수 있고, <code>at_most_more</code>는 시작 직전의 번호로, 애초에 없었을 수도 있는 것의 개수입니다.</li>
+<li><code>box.key.waiting</code> 파일의 비트 하나가 깨졌나요? 파일은 <code>box.key.waiting.damaged</code>로 옮겨지고 단말은 계속 돌아갑니다. 바다에서는 고칠 사람이 없으니까요.</li>
+<li>계기가 NMEA 0183을 쓰나요? <code>RMC</code> 문장에 시각, 위치, 속력, 침로가 있습니다. 정수로 바꿔 <code>Report</code>에 넣으세요. 여기에는 이를 읽어 주는 코드가 없습니다.</li>
+<li>모뎀의 메시지 길이가 다른가요? <code>LARGEST_MESSAGE_BYTES</code>를 바꾸세요.</li>
+<li>표류하는 부이, 사막의 트럭, 송유관에도 같은 프로그램을 씁니다. <code>Report</code> 줄만 바꾸고, 첫 숫자는 분으로 두면 됩니다.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/small-devices/gps-collar/"><img src="/ko/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>야생동물을 추적하고 관리원에게만 응답하기</strong><span>아이벡스의 목걸이가 관리원에게는 3주 치 이동 경로를 건네고, 밀렵꾼이 부르면 침묵합니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/glucose-meter/"><img src="/ko/cookbook/small-devices/glucose-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>5개월 치 혈당 기록을 32 KB에 저장하기</strong><span>숫자를 그대로 쓰면 8주 만에 차는 작은 측정기에 5개월 치 혈당이 들어가, 의사가 모두 볼 수 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/smart-meter/"><img src="/ko/cookbook/small-devices/smart-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>자주 끊기는 회선으로 전력량계 원격 검침하기</strong><span>마을의 계량기들이 한 달치 전력 사용량을 절반도 안 되는 크기로 보내고, 가짜 한 달치는 거부됩니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/rescue-messages/"><img src="/ko/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>구조대 보고를 LoRa 무전으로 보내기</strong><span>구조대가 보고 전체를 봉인된 무전 메시지 하나로 보내고, 수색이 끝났다고 말하는 장난꾼의 말은 아무에게도 들리지 않습니다.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/" aria-current=true>소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

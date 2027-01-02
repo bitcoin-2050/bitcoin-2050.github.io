@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustで2台のコンピュータ間でファイルを暗号化して送る | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/private-line/send-file/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/private-line/send-file/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/private-line/send-file/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/private-line/send-file/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/private-line/send-file/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/private-line/send-file/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/private-line/send-file/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/private-line/send-file/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/private-line/send-file/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/private-line/send-file/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/private-line/send-file/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/private-line/send-file/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/private-line/send-file/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/private-line/send-file/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/private-line/send-file/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/private-line/send-file/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/private-line/send-file/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/private-line/send-file/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustで2台のコンピュータ間でファイルを暗号化して送る | Bitcoin 2050"><meta property="og:description" content="給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/private-line/send-file/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/private-line/send-file/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "private-line", "item": "https://bitcoin2050.org/ja/cookbook/private-line/"}, {"@type": "ListItem", "position": 4, "name": "ファイルを暗号化して送る", "item": "https://bitcoin2050.org/ja/cookbook/private-line/send-file/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "ファイルを暗号化して送る", "description": "給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。", "url": "https://bitcoin2050.org/ja/cookbook/private-line/send-file/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/private-line/send-file/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/private-line/send-file/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "send-file", "description": "給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。", "url": "https://bitcoin2050.org/ja/cookbook/private-line/send-file/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/private-line/send-file", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/private-line/send-file/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/private-line/send-file/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/private-line/send-file/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/private-line/send-file/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/private-line/send-file/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/private-line/send-file/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/private-line/send-file/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/private-line/send-file/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/private-line/send-file/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/private-line/send-file/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/private-line/send-file/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/private-line/send-file/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/private-line/send-file/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/private-line/send-file/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/private-line/send-file/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/private-line/send-file/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li></ol></nav><h1>ファイルを暗号化して送る</h1><p class="book-cover"><img src="/ja/cookbook/private-line/send-file/cover.svg" alt="給与明細が自分のコンピュータから会計士のコンピュータへ暗号化されて送られ、どの会社にもコピーが残らない。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>状況。</strong> Benはあなたの会計士です。毎月、銀行の明細と給与明細を送りますが、200 MBあり、メールには大きすぎます。ファイル転送サイトなら送れますが、コピーが残ります。11人分の給与が、どちらが選んだわけでもない会社のディスクに載るのです。ここでは、ファイルはあなたのコンピュータから彼のコンピュータへ直接送られ、ほかのどこにも存在しません。</p>
+<p><strong>仕組み。</strong> Benのコンピュータは接続を待ち、鍵を登録した相手だけを入れます。あなたが接続すると、互いに身元を証明し、ファイルが細かく分けて送られます。180 MBで回線が切れたら、もう一度送ってください。残りの20 MBだけが送られます。最後の最後で切れて、Benにすべて届いていた場合は、そう表示されます。</p>
+<p><strong>30年後も</strong>、閉じたままです。記録された通信を開くには、ML-KEMとX25519の両方を破るか、通信中に2台のどちらかから秘密を奪うしかありません。署名はSHA-256だけに基づいています。知られている限り、量子コンピュータにできるのは試行を速めることだけで、一つ偽造するにも、なお途方もない回数の試行が必要です。</p>
+<p class="book-drawing"><img src="/ja/cookbook/private-line/send-file/drawing.svg" alt="ファイルが自分のコンピュータから友人のコンピュータへ暗号化されて送られ、知らない人の接続は拒否される。" width="492" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play send-file
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take send-file
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/private-line/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/private-line/send-file">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<p>1台のコンピュータで、2つのターミナルを使って両方の役を試します。それぞれが鍵を持ち、Benはあなたの公開鍵をフォルダに入れ、あなたはBenの公開鍵を持ちます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir -p friends
+send-file new-keys ana
+send-file new-keys ben
+cp ana.public friends
+send-file receive 127.0.0.1:7100 ben.secret friends inbox
+</code></pre></div></figure>
+<p>もう一方のターミナルで：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>send-file send 127.0.0.1:7100 ana.secret ben.public sample/access.log
+</code></pre></div></figure>
+<p>ファイルが相手のディスクに完全に揃うと、こう表示されます。保存先は、あなたから届いたものを入れるフォルダです。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sample/access.log: ben has it, as access.log
+</code></pre></div></figure>
+<p>Benの画面にはこう出ます。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>waiting for files on 127.0.0.1:7100
+inbox/ana/access.log has arrived
+</code></pre></div></figure>
+<p>今度は別人になってみます。知らない人が自分の鍵を作り、Benに接続します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>send-file new-keys stranger
+send-file send 127.0.0.1:7100 stranger.secret ben.public sample/chain.txt
+</code></pre></div></figure>
+<p>何も送り込めず、理由も知らされません。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sample/chain.txt: the other end does not let us in: is our public key in its list, and are the two clocks right?
+</code></pre></div></figure>
+<p><a href="/ja/cookbook/private-line/attack-a-call/">attack-a-call</a>はさらに手荒です。回線を盗聴し、1ビットを書き換え、通信を再送し、間に割り込みます。</p>
+<h3 id="between-two-homes">自宅と相手の家の間で送る</h3>
+<p><strong>1. 両側にインストールします。</strong> Rustは<a href="https://rustup.rs">rustup.rs</a>から入れます。続いて：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-private-line --bin send-file
+</code></pre></div></figure>
+<p><strong>2. 公開鍵を交換し</strong>、<a href="/ja/cookbook/private-line/#who-is-at-the-other-end">電話で</a>確かめます。</p>
+<p><strong>3. Benへの経路を開けます。</strong> Benのルーターで、1つのポート（たとえば7100）に届いたものを彼のコンピュータへ送るようにします。設定画面では「ポートフォワーディング」や「ポート開放」と呼ばれています。そのうえで、外からの接続を待ちます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>send-file receive 0.0.0.0:7100 ben.secret friends inbox
+</code></pre></div></figure>
+<p><strong>4. 送ります。</strong> 宛先はBenの自宅のアドレスで、自分のIPアドレスを表示するサイトならどこでもわかります。<code>ben.example:7100</code>のような名前でもかまいません。</p>
+<p>サーバーで動かし続けるには、<code>/etc/systemd/system/send-file.service</code>に次のように書きます。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>[Unit]
+Description=Files from my clients
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/send-file receive 0.0.0.0:7100 /home/ben/ben.secret /home/ben/friends /home/ben/inbox
+User=ben
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sudo cp ~/.cargo/bin/send-file /usr/local/bin/
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now send-file
+</code></pre></div></figure>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド1つで：</strong> プロジェクトのフォルダで<a href="/ja/cookbook/#take-one-home"><code>cookbook add send-file</code></a>を実行すると、ファイルをコピーし、クレートを追加し、<code>main.rs</code>の先頭にある<code>mod</code>の行と置き換える行を表示します。このページでそこに書かれている<code>use</code>の行は残してください。あとは呼び出しの手順に進み、<code>cargo run --release</code>で実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p><strong>1. クレートを追加します。</strong> 最後の1つはWindows専用で、2つの名前が同じファイルを指しているかを見分けます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-primitives
+cargo add bitcoin2050-private-line --features fast-signatures
+cargo add --target 'cfg(windows)' winapi-util
+</code></pre></div></figure>
+<p><strong>2. 3つのファイルを<code>src</code>フォルダにコピーします</strong>：ファイルを運ぶ<a href="https://github.com/bitcoin-2050/cookbook/blob/main/private-line/send-file/transfer.rs">transfer.rs</a>と、画面を乱す文字を名前から取り除く<a href="https://github.com/bitcoin-2050/cookbook/blob/main/private-line/shared/on_screen.rs">on_screen.rs</a>です。この2つには<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>も必要です。ファイルを送り出す部分はこうなっています。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send(<span class="code-keyword">mut</span> friend: <span class="code-type">KnownPeer</span>, path: &amp;<span class="code-type">Path</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">String</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> (<span class="code-keyword">mut</span> file, name) = open_to_send(path)?;
+    <span class="code-keyword">let</span> offered = file.metadata()?;
+    <span class="code-keyword">let</span> size = offered.len();
+    friend.say(<span class="code-string">&quot;file&quot;</span>, &amp;[&amp;size.to_le_bytes(), name.as_bytes()].concat())?;
+
+    <span class="code-comment">// 切れた通信で、先頭部分または全体が相手に届いていることがある。手元と同じなら残りだけ送る。</span>
+    friend.set_patience(<span class="code-type">PATIENCE</span>);
+    <span class="code-keyword">let</span> (there, their_hash) = read_place(&amp;friend.hear(<span class="code-string">&quot;have&quot;</span>)?).ok_or(<span class="code-string">&quot;a strange answer&quot;</span>)?;
+    <span class="code-keyword">let</span> (<span class="code-keyword">mut</span> sent, <span class="code-keyword">mut</span> hasher) = at_work(&amp;<span class="code-keyword">mut</span> friend, || hashed(&amp;<span class="code-keyword">mut</span> (&amp;file).take(there)))??;
+    <span class="code-keyword">if</span> sent != there || hasher.clone().finalize() != their_hash {
+        (sent, hasher) = (file.seek(<span class="code-type">SeekFrom</span>::<span class="code-type">Start</span>(<span class="code-number">0</span>))?, <span class="code-type">Sha256</span>::new());
+    }
+    friend.say(<span class="code-string">&quot;from&quot;</span>, &amp;sent.to_le_bytes())?;
+
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> window = <span class="code-type">Window</span>::from(sent);
+    <span class="code-keyword">while</span> sent &lt; size {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> piece = <span class="code-type">Vec</span>::new();
+        (&amp;file).take(<span class="code-type">PIECE_BYTES</span>.min(size - sent)).read_to_end(&amp;<span class="code-keyword">mut</span> piece)?;
+        <span class="code-keyword">if</span> piece.is_empty() {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">CHANGED</span>.into());
+        }
+        hasher.update(&amp;piece);
+        friend.say(<span class="code-string">&quot;piece&quot;</span>, &amp;piece)?;
+        sent += piece.len() <span class="code-keyword">as</span> u64;
+        window.has_left_at(sent, <span class="code-type">Instant</span>::now());
+        <span class="code-keyword">while</span> window.is_full() {
+            window.has_arrived(read_number(&amp;friend.hear(<span class="code-string">&quot;arrived&quot;</span>)?).ok_or(<span class="code-string">&quot;a strange answer&quot;</span>)?);
+        }
+    }
+    <span class="code-keyword">while</span> window.arrived &lt; size {
+        window.has_arrived(read_number(&amp;friend.hear(<span class="code-string">&quot;arrived&quot;</span>)?).ok_or(<span class="code-string">&quot;a strange answer&quot;</span>)?);
+    }
+    <span class="code-keyword">if</span> has_changed(&amp;offered, &amp;file.metadata()?) {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">CHANGED</span>.into()); <span class="code-comment">// この最後の一言がなければ、相手のディスクでは名前が付かない</span>
+    }
+    friend.say(<span class="code-string">&quot;end&quot;</span>, &amp;hasher.finalize())?;
+    <span class="code-keyword">let</span> name = friend.hear(<span class="code-string">&quot;kept&quot;</span>)?;
+    <span class="code-comment">// 相手のディスクに全部ある。終了のやり取り中に回線が落ちても、何も失われない。</span>
+    friend.hang_up().or_else(|error| <span class="code-keyword">if</span> error.is_a_cut() { <span class="code-type">Ok</span>(()) } <span class="code-keyword">else</span> { <span class="code-type">Err</span>(error) })?;
+    <span class="code-type">Ok</span>(on_screen(name))
+}
+</code></pre></div></figure>
+<p><strong>3. 送ります。</strong> こちらは送信側です。<code>Caller</code>は自分の鍵を持ち、<code>call</code>は鍵を確認済みの相手を返し、<code>send</code>はそれ以外の相手を受け付けません。</p>
+<p>送信側の<code>main.rs</code>の先頭：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> on_screen;
+<span class="code-keyword">mod</span> transfer;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Caller</span>, <span class="code-type">OwnKey</span>, read_person};
+
+<span class="code-keyword">use</span> transfer::send;
+
+<span class="code-comment">/// 両側で同じ名前を使う。</span>
+<span class="code-keyword">const</span> <span class="code-type">PURPOSE</span>: &amp;str = <span class="code-string">&quot;send-file v3&quot;</span>;
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> caller = <span class="code-type">Caller</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;ana.secret&quot;</span>)?);
+<span class="code-keyword">let</span> friend = caller.call(<span class="code-string">&quot;203.0.113.7:7200&quot;</span>, &amp;read_person(<span class="code-type">Path</span>::new(<span class="code-string">&quot;ben.public&quot;</span>))?)?;
+<span class="code-keyword">let</span> kept = send(friend, <span class="code-type">Path</span>::new(<span class="code-string">&quot;holidays.mp4&quot;</span>))?;
+println!(<span class="code-string">&quot;they have it, as {kept}&quot;</span>);
+</code></pre></div></figure>
+<p><strong>4. 受け取ります。</strong> こちらは受信側です。<code>serve</code>が接続ごとに1つのスレッドで受け付け、入ることを許された相手をあなたのコードに渡します。</p>
+<p>受信側の<code>main.rs</code>の先頭：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> on_screen;
+<span class="code-keyword">mod</span> transfer;
+
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Door</span>, <span class="code-type">OwnKey</span>, <span class="code-type">PeopleInFolder</span>, serve};
+
+<span class="code-keyword">use</span> transfer::{<span class="code-type">Received</span>, receive};
+
+<span class="code-comment">/// 両側で同じ名前を使う。</span>
+<span class="code-keyword">const</span> <span class="code-type">PURPOSE</span>: &amp;str = <span class="code-string">&quot;send-file v3&quot;</span>;
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> friends = <span class="code-type">PeopleInFolder</span>::new(<span class="code-type">Path</span>::new(<span class="code-string">&quot;friends&quot;</span>))?;
+<span class="code-keyword">let</span> door = <span class="code-type">Door</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;ben.secret&quot;</span>)?, friends)?;
+<span class="code-keyword">let</span> listener = <span class="code-type">TcpListener</span>::bind(<span class="code-string">&quot;0.0.0.0:7200&quot;</span>)?;
+serve(&amp;listener, &amp;<span class="code-type">Arc</span>::new(door), |caller, friend| <span class="code-keyword">match</span> friend {
+    <span class="code-type">Ok</span>(<span class="code-keyword">mut</span> friend) =&gt; {
+        <span class="code-keyword">match</span> receive(&amp;<span class="code-keyword">mut</span> friend, <span class="code-type">Path</span>::new(<span class="code-string">&quot;inbox&quot;</span>)) {
+            <span class="code-type">Ok</span>(<span class="code-type">Received</span>::<span class="code-type">Now</span>(path)) =&gt; println!(<span class="code-string">&quot;{} has arrived&quot;</span>, path.display()),
+            <span class="code-type">Ok</span>(<span class="code-type">Received</span>::<span class="code-type">Before</span>(path)) =&gt; println!(<span class="code-string">&quot;{} was there already&quot;</span>, path.display()),
+            <span class="code-type">Err</span>(error) =&gt; println!(<span class="code-string">&quot;{}: {error}&quot;</span>, friend.person().name),
+        }
+        friend.hang_up().ok(); <span class="code-comment">// この後通信がどうなっても、結果は確定済み</span>
+    }
+    <span class="code-type">Err</span>(refusal) =&gt; println!(<span class="code-string">&quot;{caller}: {refusal}&quot;</span>),
+})?;
+</code></pre></div></figure>
+<p>どちらも<a href="https://github.com/bitcoin-2050/cookbook/blob/main/private-line/send-file/main.rs">main.rs</a>にあります。</p>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li>届いたものを読めるのは、Benのアカウントだけです。同じコンピュータを使うほかの人は給与明細を読めません。Windowsではフォルダの権限に従うので、<code>inbox</code>を<code>C:\Users\ben</code>の下に置いてください。</li>
+<li>次のような名前は、Benに接続する前に、理由を示して拒否されます。ピリオドで始まる名前（Benから見えない隠しファイルになるため）、Windowsで使えない<code>:</code>や<code>\</code>を含む名前、200バイトを超える名前、そして文字の並びを逆に見せる記号を含む名前です。最後の場合、<code>invoice&lt;U+202E&gt;fdp.exe</code>は<code>invoiceexe.pdf</code>のように見えてしまいます。別の名前を付けてください。</li>
+<li>既存のファイルが上書きされることはありません。同じ名前の別のファイルがすでにあれば、それが残り、送ったほうが拒否されます。送信中に同じ名前のファイルが現れた場合は、そちらが名前を保ち、送ったほうは<code>access-2.log</code>になります。</li>
+<li>今日のログのように、まだ書き込み中のファイルは、最後のバイトで拒否されます：<code>it changed while it was sent: send it again once nobody writes in it, or send a copy of it</code>。届いた分は取り置かれ、次の接続はそこから続きます。</li>
+<li>完全に揃うまで、ファイルの名前は<code>access.log.unfinished</code>です。SHA-256で元のファイルと照合してから、本来の名前になります。Benのディスクがいっぱいになると、この途中のファイルは削除され、もっと小さいファイルならまだ受け取れます。そのことは両方に表示されます。</li>
+<li>途中で回線が切れたら、1分間応答がなければ、プログラムはそう表示して終了します。ファイルをもう一度送ってください。90 GBの前半を読み直すなど、時間のかかる処理をしている側は、続行中であることを20秒ごとに伝えます。</li>
+<li>送る量は、毎秒2 KBからディスクの速度まで、回線に合わせて変わります。速く届くときは、一度に送る量を増やします。</li>
+<li>最初の通信がまだ続いているのに、スクリプトが同じファイルをもう一度送ったら？2つが混ざることはありません。2回目には、Benがファイルを受け取り済みであること、または<code>another call is still sending access.log: try again in a minute</code>と伝えられます。</li>
+<li><code>ana.secret</code>の隣に<code>ana.day-….secret</code>ができます。プログラムが1日に1、2回署名する鍵です。署名にかかる時間は、プロセッサの専用命令を使うフィーチャー<code>fast-signatures</code>を有効にすれば0.1秒、なければその5〜7倍です。どちらのファイルもバックアップに含めないでください。2つ目のファイルを持つ人は、その日が終わるまでAnaになりすませます。</li>
+<li>送れるのは、ディスク上のファイルを一度に1つ、100 GBまでです。フォルダやパイプの出力は、先に<a href="/ja/cookbook/zstd/tar-archive/">1つのファイルにまとめて</a>ください。</li>
+<li>回線を見張っている人には、あなたがBenに接続したこと、その時刻、送った量がわかります。中身はわかりません。</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/private-line/private-chat/"><img src="/ja/cookbook/private-line/private-chat/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>暗号化チャットで内密に話す</strong><span>2人が他人のネットワークを通して話し、盗聴する人は今日も30年後も何も読めない。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/private-line/private-line/"><img src="/ja/cookbook/private-line/private-line/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>自分の2つのプログラムだけで通信する</strong><span>店のレジがインターネット越しに倉庫へ問い合わせ、回線上の誰かは何も読めず、返事ももらえない。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#between-two-homes">自宅と相手の家の間で送る</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/" aria-current=true>private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

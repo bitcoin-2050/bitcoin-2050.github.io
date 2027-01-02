@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 无线差分固件升级（OTA）与签名验证 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/firmware-update/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/firmware-update/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 无线差分固件升级（OTA）与签名验证 | Bitcoin 2050"><meta property="og:description" content="一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/firmware-update/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型设备", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "通过无线电为设备做差分固件升级（OTA）", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "通过无线电为设备做差分固件升级（OTA）", "description": "一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/small-devices/firmware-update/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "firmware-update", "description": "一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/firmware-update/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/firmware-update", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/small-devices/firmware-update/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/firmware-update/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/firmware-update/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/firmware-update/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/firmware-update/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/firmware-update/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/firmware-update/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/firmware-update/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/firmware-update/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/firmware-update/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/firmware-update/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/firmware-update/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/firmware-update/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/small-devices/firmware-update/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/firmware-update/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/firmware-update/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li></ol></nav><h1>通过无线电为设备做差分固件升级（OTA）</h1><p class="book-cover"><img src="/zh/cookbook/small-devices/firmware-update/cover.svg" alt="一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>你卖出了三千个漏水传感器，其中一个报告了并不存在的漏水：是个 bug。没有人会开车跑三千个地下室。新版本有 291 KB，要通过每秒只能发几百字节的无线电传输，而设备的内存放不下它。如果某个设备用半个程序启动，它就报废了。如果陌生人发来他自己的程序，那更糟。如果他把你去年的版本再发回来，带着你后来已修补的漏洞，也一样糟。</p>
+<p>这里发送的是与设备现有版本的差异，加上你的签名：总共 26 KB。首先是 5.8 KB 的要约：版本号、长度和 SHA-256，由你签名。设备在验证它之前不会擦除任何东西。然后是各个块，共 20.6 KB，每块对应 4 KB 的程序，也就是闪存芯片一次擦除的大小，所以设备在内存中最多只放一块。只有当新版本全部到齐，并且正是你签名的内容时，设备才会用它启动。</p>
+<p><strong>三十年后</strong>：依然能证明是谁签的名。签名采用 SHRINCS，它只依赖 SHA-256；就目前所知，量子计算机只是试得更快，要伪造一个签名，需要尝试的次数仍然多得无法完成。传输的内容与<a href="/zh/cookbook/small-devices/drone-telemetry/">无人机</a>的通信采用同样的加密方式。</p>
+<p class="book-drawing"><img src="/zh/cookbook/small-devices/firmware-update/drawing.svg" alt="只有改动的部分通过无线电发送；只有它来自你并且更新，设备才会用它启动。" width="667" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play firmware-update
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take firmware-update
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/small-devices/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/firmware-update">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>每十条消息丢一条，中途还断了电。然后一个陌生人来尝试，先是没有设备的密钥，再是有密钥：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>firmware-update
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the new version: 290830 bytes
+the update: 26411 bytes in 73 messages, sealed
+of which 5837 are the offer, with your signature, and 20574 what changed
+after 2 cuts of power, the device starts on version 3
+
+a stranger offers a program of their own, without the key: the device calls, and gets no answer
+the same, by one who copied the pairing key: refused, it is not signed by you
+they offer your version 1, that you signed: refused, it is not newer than the version that runs
+they say that it is version 9: refused, it is not signed by you
+the device is stolen, and you forget it: the device calls, and gets no answer
+</code></pre></div></figure>
+<p>再用你自己程序的两个版本试试，要用它们在闪存中的形式。编译器生成的文件包含更多内容：对于 ARM 芯片，用 <code>arm-none-eabi-objcopy -O binary &lt;program&gt; old.bin</code> 生成；对于 ESP32，用<a href="/zh/cookbook/small-devices/firmware-update/#in-your-project">下文</a>的 <code>espflash save-image</code>：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>firmware-update measure old.bin new.bin
+</code></pre></div></figure>
+<p>用于 ESP32-C3 的<a href="/zh/cookbook/small-devices/field-station/">气象站</a>程序有 569 KB。改动其中一个常量的数值，更新需要 12 到 18 KB，包含你的签名。多加一行代码，使其后的所有内容都移位，需要 18 KB。换新的编译器会让一切都移位：两个版本之间请使用同一个编译器。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong> 在你的项目文件夹中运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add firmware-update</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 顶部的那些 <code>mod</code> 行：页面在那里列出的 <code>use</code> 行要保留。用于开发板时，<code>cookbook take firmware-update --board nrf52840</code> 会生成一个独立的项目。然后跳到调用它的那一步，用 <code>cargo run --release</code> 运行程序：速度快好几倍。手动完成同样的事，步骤如下：</p>
+<p>服务器为每个版本制作一次 <code>release</code>，并把设备发来的每条消息交给 <code>receive</code>。设备发送 <code>call</code> 返回的内容，把收到的内容交给 <code>hear</code>，什么都收不到时调用 <code>ask_again</code>。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/main.rs">main.rs</a> 在一台电脑上模拟两端：先读它。</p>
+<p>这里有两种密钥。配对密钥每个设备一把，说明是谁在说话。签名密钥所有设备共用一把，说明程序是你的：它的私密部分从不离开你的办公桌。</p>
+<p><strong>1. 在你这边，只做一次</strong>：生成签名密钥，并在出厂时把公开部分写入每个设备。<a href="/zh/cookbook/shrincs/#before-you-start">sign-files</a> 说明了如何生成和保管它。</p>
+<p><strong>2. 对于每个版本</strong>，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/server.rs">server.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/session.rs">session.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到服务器的 <code>src</code> 文件夹，再复制读取签名密钥的 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/shrincs/shared/keys.rs">keys.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/shrincs/shared/files.rs">files.rs</a>。如果你是用命令获取本程序的，<code>cookbook add sign-files</code> 会带来后面这两个文件。手动操作时，添加这些 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-shrincs bitcoin2050-primitives bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+cargo add curve25519-dalek@5.1 --features zeroize
+cargo add hkdf@0.13 sha2@0.11
+</code></pre></div></figure>
+<p>服务器 <code>main.rs</code> 的开头：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> keys;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> server;
+<span class="code-keyword">mod</span> session;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> key_files::read_key;
+<span class="code-keyword">use</span> keys::{read_secret_key, structure_of_keys};
+<span class="code-keyword">use</span> server::{<span class="code-type">Server</span>, numbered, release};
+</code></pre></div></figure>
+<p>用 <code>numbered</code> 给每个版本编号，它会把编号放在程序末尾。然后 <code>release</code> 一次性为所有设备制作更新。告诉它你的设备上半个闪存有多大空间：放不下的版本在这里就会被拒绝，而不是等到了三千个地下室才发现。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// `older` 和 `newer` 是两个带编号的程序，`room` 是设备上半个闪存的容量。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> release(
+    older: &amp;[u8],
+    newer: &amp;[u8],
+    room: usize,
+    secret_key: &amp;<span class="code-type">SecretKey</span>,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Release</span>, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> (older_version, version) =
+        version_of(older).zip(version_of(newer)).ok_or(<span class="code-string">&quot;a version without a number&quot;</span>)?;
+    <span class="code-keyword">if</span> version &lt;= older_version {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(format!(<span class="code-string">&quot;version {version} is not newer than {older_version}&quot;</span>).into());
+    }
+    <span class="code-keyword">if</span> newer.len() &gt; room {
+        <span class="code-keyword">let</span> length = newer.len();
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(format!(
+            <span class="code-string">&quot;version {version} has {length} bytes, and a device has room for {room}&quot;</span>
+        )
+        .into());
+    }
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> offer = version.to_be_bytes().to_vec();
+    offer.extend(u32::try_from(newer.len())?.to_be_bytes());
+    offer.extend(<span class="code-type">Sha256</span>::digest(newer));
+    <span class="code-keyword">let</span> offer = sign(&amp;offer, secret_key)?;
+    <span class="code-type">Ok</span>(<span class="code-type">Release</span> { older_version, offer, blocks: blocks(older, newer)?, length: newer.len() })
+}
+</code></pre></div></figure>
+<p>这里 262,144 字节是半个闪存，<code>my.secret</code> 是第 1 步的密钥：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> older = numbered(&amp;std::fs::read(<span class="code-string">&quot;older.bin&quot;</span>)?, <span class="code-number">2</span>);
+<span class="code-keyword">let</span> newer = numbered(&amp;std::fs::read(<span class="code-string">&quot;newer.bin&quot;</span>)?, <span class="code-number">3</span>);
+<span class="code-keyword">let</span> secret_key = read_secret_key(<span class="code-type">Path</span>::new(<span class="code-string">&quot;my.secret&quot;</span>), structure_of_keys()?)?;
+<span class="code-keyword">let</span> release = release(&amp;older, &amp;newer, <span class="code-number">262_144</span>, &amp;secret_key)?;
+</code></pre></div></figure>
+<p>然后服务器用每个设备各自的密钥来应答。<code>message</code> 是一个 <code>Vec&lt;u8&gt;</code>，由设备 42 刚刚发来，返回的内容要按顺序发给它：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> server = <span class="code-type">Server</span>::new(release);
+server.pair(<span class="code-number">42</span>, read_key(<span class="code-type">Path</span>::new(<span class="code-string">&quot;devices/pump-42.key&quot;</span>))?);
+<span class="code-keyword">let</span> answers = server.receive(<span class="code-number">42</span>, &amp;message)?;
+</code></pre></div></figure>
+<p><strong>3. 在设备中</strong>，按照<a href="/zh/cookbook/small-devices/#put-one-on-your-board">这些步骤</a>操作，并添加这些 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd --no-default-features --features decompress
+cargo add bitcoin2050-shrincs sha2 --no-default-features
+</code></pre></div></figure>
+<p>复制 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/device.rs">device.rs</a>、<code>sealed.rs</code> 和 <code>session.rs</code>。你的闪存分为两半：正在运行的版本在其中一半，新版本写入另一半。通过七个函数访问它：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 闪存中未在运行的那一半。用你的芯片驱动编写这七个函数。</span>
+<span class="code-comment">///</span>
+<span class="code-comment">/// 程序需要它的所有扇区，磨损的扇区也不能跳过。这里不用处理：整体的 SHA-256 会以 `NotWhole` 报告，设备继续使用正在运行的版本。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">trait</span> <span class="code-type">Spare</span> {
+    <span class="code-keyword">type</span> <span class="code-type">Error</span>;
+
+    <span class="code-comment">/// 版本的最大长度。这一半之后的内容（例如密钥）不归它使用。</span>
+    <span class="code-keyword">fn</span> room(&amp;<span class="code-keyword">self</span>) -&gt; usize;
+    <span class="code-comment">/// 擦除一个块的位置，然后写入该块。</span>
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, block: u16, bytes: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// 这一半的开头若干字节。微控制器把闪存当作内存读取：不做任何复制。</span>
+    <span class="code-keyword">fn</span> bytes(&amp;<span class="code-keyword">self</span>, length: usize) -&gt; &amp;[u8];
+    <span class="code-comment">/// 单独的一个扇区：正在接收的版本号，然后每个块四个字节，块写入后变为零。</span>
+    <span class="code-keyword">fn</span> mark(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, block: u16) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> is_marked(&amp;<span class="code-keyword">self</span>, block: u16) -&gt; bool;
+    <span class="code-comment">/// 这些标记所对应的版本。</span>
+    <span class="code-keyword">fn</span> version(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">Option</span>&lt;u32&gt;;
+    <span class="code-comment">/// 擦除标记，并写入另一个版本的编号。</span>
+    <span class="code-keyword">fn</span> start(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, version: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+}
+</code></pre></div></figure>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/firmware.rs">firmware.rs</a> 中有这些函数，适用于驱动实现了 <code>NorFlash</code> trait 的任何闪存。</p>
+<p><strong>4. 每天一次</strong>，发送 <code>call</code>，并把收到的一切交给 <code>hear</code>。它会告诉你下一步做什么：等待、发送消息，或从另一半启动。一段时间什么都没收到时，调用 <code>ask_again</code>，五次之后调用 <code>call</code>：你的服务器可能重启过。已经写入的块会保留：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 把收到的一切都交给它。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, message: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Next</span>, <span class="code-type">NotTaken</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">match</span> <span class="code-keyword">self</span>.line.open(message).map_err(<span class="code-type">NotTaken</span>::<span class="code-type">Refused</span>)? {
+        <span class="code-type">Heard</span>::<span class="code-type">Ready</span> =&gt; <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.ask(&amp;[])),
+        <span class="code-type">Heard</span>::<span class="code-type">Message</span>(content) <span class="code-keyword">if</span> <span class="code-keyword">self</span>.offer.is_none() =&gt; <span class="code-keyword">self</span>.take_offer(&amp;content)?,
+        <span class="code-type">Heard</span>::<span class="code-type">Message</span>(content) =&gt; {
+            <span class="code-keyword">self</span>.take_block(&amp;content)?;
+            <span class="code-keyword">self</span>.asked = <span class="code-keyword">self</span>.asked.saturating_sub(<span class="code-number">1</span>);
+            <span class="code-keyword">if</span> <span class="code-keyword">self</span>.asked &gt; <span class="code-number">0</span> {
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">Next</span>::<span class="code-type">Wait</span>);
+            }
+        }
+    }
+    <span class="code-keyword">self</span>.ask_or_start()
+}
+</code></pre></div></figure>
+<p>版本就是在这里被接受的，此时还没有擦除任何东西。复制了配对密钥的人在这里可以随便说，但他没有你的签名：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> take_offer(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, content: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotTaken</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> (signed, signature) =
+        content.split_first_chunk::&lt;<span class="code-type">OFFER_BYTES</span>&gt;().ok_or(<span class="code-type">NotTaken</span>::<span class="code-type">NotExpected</span>)?;
+    <span class="code-keyword">let</span> (numbers, _) = signed.as_chunks();
+    <span class="code-keyword">let</span> [version, length] = [numbers[<span class="code-number">0</span>], numbers[<span class="code-number">1</span>]].map(u32::from_be_bytes);
+    <span class="code-keyword">let</span> digest = *signed.last_chunk().ok_or(<span class="code-type">NotTaken</span>::<span class="code-type">NotExpected</span>)?;
+    <span class="code-keyword">if</span> version_of(<span class="code-keyword">self</span>.running).is_none_or(|running| version &lt;= running) {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotTaken</span>::<span class="code-type">OldVersion</span>);
+    }
+    <span class="code-keyword">if</span> signature.len() &gt; <span class="code-type">LONGEST_SIGNATURE_BYTES</span> {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotTaken</span>::<span class="code-type">NotSigned</span>);
+    }
+    <span class="code-keyword">let</span> public_key = <span class="code-keyword">self</span>.public_key.to_bytes();
+    verify(signed, signature, <span class="code-type">PURPOSE</span>, &amp;public_key).map_err(|_| <span class="code-type">NotTaken</span>::<span class="code-type">NotSigned</span>)?;
+    <span class="code-keyword">let</span> length = length <span class="code-keyword">as</span> usize;
+    <span class="code-keyword">if</span> length &gt; <span class="code-keyword">self</span>.spare.room() {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotTaken</span>::<span class="code-type">TooLong</span>);
+    }
+    <span class="code-comment">// 从这里开始，它是你的版本，比正在运行的新，而且放得下。</span>
+    <span class="code-keyword">if</span> <span class="code-keyword">self</span>.spare.version() != <span class="code-type">Some</span>(version) {
+        <span class="code-keyword">self</span>.spare.start(version).map_err(<span class="code-type">NotTaken</span>::<span class="code-type">Flash</span>)?;
+    }
+    <span class="code-keyword">self</span>.offer = <span class="code-type">Some</span>(<span class="code-type">Offer</span> { version, length, digest });
+    <span class="code-type">Ok</span>(())
+}
+</code></pre></div></figure>
+<p>完整的过程，包括断电和陌生人，在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/firmware-update/main.rs">main.rs</a> 中。</p>
+<p><strong>5. 在 ESP32-C3 上试试。</strong> 它的引导加载程序在闪存的两半之间选择，每半 640 KB，<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/boards/esp32c3/src/chip.rs">它的项目</a>说明了如何告诉它选哪一半。烧录程序，然后制作它的两个版本，连同末尾的编号正好填满一半：</p>
+<p>这在<a href="/zh/cookbook/">本书的仓库</a>中，从中取出的项目里没有：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cd small-devices/boards/esp32c3
+cargo build --release --bin firmware-update
+espflash save-image --chip esp32c3 --flash-size 4mb target/riscv32imc-unknown-none-elf/release/firmware-update older.bin
+cargo build --release --bin firmware-update --features next-version
+espflash save-image --chip esp32c3 --flash-size 4mb target/riscv32imc-unknown-none-elf/release/firmware-update newer.bin
+firmware-update fill older.bin 655360 2 older.half
+firmware-update fill newer.bin 655360 3 newer.half
+</code></pre></div></figure>
+<p>第一个版本通过数据线烧录，在 <code>cargo run --release --bin firmware-update</code> 之后进行，该命令会写入引导加载程序和分区。第二个版本通过无线电发送，由电脑模拟：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>espflash write-bin 0x10000 older.half
+firmware-update board /dev/ttyUSB0 older.half newer.half
+</code></pre></div></figure>
+<p>在模拟器上，传输了 13 KB，包含你的签名，开发板最后显示：</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>you offer your version 3: the device starts on it
+the board runs version 3: no leak: the pump was running
+</code></pre></div></figure>
+<p>nRF52840 没有这样的引导加载程序：找一个来用，例如 <code>embassy-boot-nrf</code>。要在没有它的情况下试用更新，先把正在运行的版本放进闪存：<code>firmware-update running running.bin</code>，然后 <code>probe-rs download --chip nRF52840_xxAA --binary-format bin --base-address 0x38000 running.bin</code>。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>签名的设计能抵御量子计算机：它只依赖 SHA-256；就目前所知，这样的计算机只是试得更快，要伪造一个签名，需要尝试的次数仍然多得无法完成。该方案是 BIP 363，仍是草案。无线电链路则是另一回事：参见<a href="/zh/cookbook/small-devices/#who-can-listen-who-can-speak">谁能监听</a>。</li>
+<li>正在运行的版本只会被读取。直到最后一刻，设备都可以退回到它。</li>
+<li>两个程序共用一个编号会让所有人混乱，首先是你自己：设备已有其中一个的若干块，收到另一个时就得从头开始。每个离开你办公桌的程序都要给一个新编号。</li>
+<li>签名占 5,777 字节，每个版本一次。如果你的无线电很慢，用 <a href="/zh/cookbook/shrincs/sign-with-state/">sign-with-state</a> 签名：548 字节，设备无需改动也能接受。设备自己用于呼叫和请求的发送量不到 500 字节。无线电丢失的部分另计。</li>
+<li>断电之后，设备会重新呼叫，并且只请求它还没有的块。你的服务器重启时，需要配对密钥和 release，除此之外什么都不需要。</li>
+<li>内容全新的块最多占 4 KB。如果你的无线电一次传不了这么多，就让它的协议拆分消息，蓝牙和 LoRaWAN 的文件传输就是这样做的。</li>
+<li>如果设备运行的不是那个旧版本，它什么也收不到：为每个仍在外使用的版本各制作一个 release。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/small-devices/ship-report/"><img src="/zh/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从海上报告船位，卫星消息费用降到三分之一</strong><span>一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/gps-collar/"><img src="/zh/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生动物 GPS 项圈追踪，只回应护林员</strong><span>羱羊的项圈把三周的轨迹交给护林员，偷猎者呼叫时则保持沉默。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/glucose-meter/"><img src="/zh/cookbook/small-devices/glucose-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 32 KB 保存五个月的血糖数据</strong><span>小小的读取器能保存五个月的血糖，而普通数字八周就把它装满，这样医生能看到全部数据。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/smart-meter/"><img src="/zh/cookbook/small-devices/smart-meter/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在经常断线的线路上远程抄电表</strong><span>一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/" aria-current=true>小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 开源示例程序大全：完整列表 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="先按关键词查，再按你手头有什么查。你的行业有一份更短的清单。知道程序名后，cookbook play 演示它的运行，cookbook take 用它建一个项目：用法。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/all/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/all/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/all/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/all/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/all/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/all/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/all/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/all/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/all/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/all/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/all/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/all/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/all/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/all/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/all/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/all/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/all/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/all/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 开源示例程序大全：完整列表 | Bitcoin 2050"><meta property="og:description" content="先按关键词查，再按你手头有什么查。你的行业有一份更短的清单。知道程序名后，cookbook play 演示它的运行，cookbook take 用它建一个项目：用法。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/all/">
+<meta property="og:image" content="https://bitcoin2050.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rust 开源示例程序大全：完整列表 | Bitcoin 2050"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "本书全部程序", "item": "https://bitcoin2050.org/zh/cookbook/all/"}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rust 开源示例程序大全：完整列表 | Bitcoin 2050", "description": "先按关键词查，再按你手头有什么查。你的行业有一份更短的清单。知道程序名后，cookbook play 演示它的运行，cookbook take 用它建一个项目：用法。", "url": "https://bitcoin2050.org/zh/cookbook/all/", "inLanguage": "zh", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/all/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/all/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/all/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/all/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/all/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/all/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/all/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/all/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/all/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/all/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/all/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/all/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/all/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/all/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/all/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/all/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li></ol></nav><h1>本书全部程序</h1></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+<p>先按关键词查，再按你手头有什么查。<a href="/zh/cookbook/#what-do-you-do">你的行业</a>有一份更短的清单。知道程序名后，<code>cookbook play</code> 演示它的运行，<code>cookbook take</code> 用它建一个项目：<a href="/zh/cookbook/#play-one">用法</a>。</p>
+<p>星号表示该程序用到的某个 crate 采用 GNU AGPL 许可：包含它的程序在交给他人时，须<a href="/zh/cookbook/#license">附上源代码</a>。</p>
+</section><section class="article-section"><h2 id="find-it-by-a-word">按关键词查找</h2>
+<div class="table-scroll book-table"><table><thead><tr><th>你要找的</th><th>请看</th></tr></thead><tbody>
+<tr><td>告警、限值、阈值、遥测</td><td><a href="/zh/cookbook/trades/site-alarms/">site-alarms</a>、<a href="/zh/cookbook/trades/test-bench/">test-bench</a>、<a href="/zh/cookbook/script/user-rules/">user-rules</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/small-devices/drone-telemetry/">drone-telemetry</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>秒级告警、通知、发布/订阅（pub/sub）、broker</td><td><a href="/zh/cookbook/zmtp/publish/">publish</a>、<a href="/zh/cookbook/trades/night-alerts/">night-alerts</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/zh/cookbook/zmtp/price-table/">price-table</a>、<a href="/zh/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>API、REST、JSON</td><td><a href="/zh/cookbook/zstd/serve-pages/">serve-pages</a>、<a href="/zh/cookbook/zstd/zstd-proxy/">zstd-proxy</a>、<a href="/zh/cookbook/p521-schnorr/api-tokens/">api-tokens</a></td></tr>
+<tr><td>档案、契约、公证、核证副本、登记簿</td><td><a href="/zh/cookbook/trades/flight-vault/">flight-vault</a>、<a href="/zh/cookbook/trades/deeds-register/">deeds-register</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/zh/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a>、<a href="/zh/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/zh/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>天文、天文台、望远镜、一夜拍摄的图像、FITS</td><td><a href="/zh/cookbook/trades/night-alerts/">night-alerts</a>、<a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/zh/cookbook/partial-archives/spread-file/">spread-file</a></td></tr>
+<tr><td>选票、投票、选举、计票、重新计票、投票站</td><td><a href="/zh/cookbook/trades/election-results/">election-results</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/script/release-gate/">release-gate</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/zh/cookbook/consensus/public-draw/">public-draw</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>账单、资费、可证明的抄表读数</td><td><a href="/zh/cookbook/trades/bill-to-check/">bill-to-check</a></td></tr>
+<tr><td>二进制文件、文件格式、解析器</td><td><a href="/zh/cookbook/compact-encoding/plugin-needs/">plugin-needs</a>、<a href="/zh/cookbook/compact-encoding/sensor-readings/">sensor-readings</a>、<a href="/zh/cookbook/compact-encoding/payments-file/">payments-file</a></td></tr>
+<tr><td>预订、预约、日历</td><td><a href="/zh/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/zmtp/stock-service/">stock-service</a></td></tr>
+<tr><td>暴力破解、垃圾信息、验证码（captcha）</td><td><a href="/zh/cookbook/consensus/form-guard/">form-guard</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>卡片黑名单、拒绝名单、每台机器名单一致、夜间同步、车场</td><td><a href="/zh/cookbook/trades/night-sync/">night-sync</a>、<a href="/zh/cookbook/zmtp/price-table/">price-table</a>、<a href="/zh/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>公交、验票机、闸机、票价、条形码、NFC、防重复进站（anti-passback）</td><td><a href="/zh/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/night-sync/">night-sync</a>、<a href="/zh/cookbook/zmtp/price-table/">price-table</a>、<a href="/zh/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>缓存</td><td><a href="/zh/cookbook/zstd/keep-in-memory/">keep-in-memory</a>、<a href="/zh/cookbook/ipc/ask-table/">ask-table</a></td></tr>
+<tr><td>标定、ECU、汽车电子、控制器、C 语言固件</td><td><a href="/zh/cookbook/trades/calibration-gate/">calibration-gate</a></td></tr>
+<tr><td>通话记录、CDR、每天发给合作方的文件</td><td><a href="/zh/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>聊天、端到端加密</td><td><a href="/zh/cookbook/private-line/private-chat/">private-chat</a>、<a href="/zh/cookbook/private-line/private-line/">private-line</a></td></tr>
+<tr><td>临床试验、随机化、随机分组、区组、分层、试验组</td><td><a href="/zh/cookbook/trades/trial-draw/">trial-draw</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>冷链、冷藏车、温度、HACCP、疫苗</td><td><a href="/zh/cookbook/trades/cold-chain/">cold-chain</a></td></tr>
+<tr><td>配置、设置</td><td><a href="/zh/cookbook/ipc/settings-daemon/">settings-daemon</a>、<a href="/zh/cookbook/zmtp/price-table/">price-table</a></td></tr>
+<tr><td>多块磁盘或多台服务器上的副本（RAID 1）、把文件拆分到多台计算机、分片</td><td><a href="/zh/cookbook/trades/sealed-posts/">sealed-posts</a>、<a href="/zh/cookbook/partial-archives/spread-file/">spread-file</a>、<a href="/zh/cookbook/partial-archives/keep-logs/">keep-logs</a>、<a href="/zh/cookbook/partial-archives/share-records/">share-records</a></td></tr>
+<tr><td>优惠券、代金券、储值余额</td><td><a href="/zh/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/till-closing/">till-closing</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>CSV、TSV、列、测量数据表</td><td><a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/zstd/export-table/">export-table</a>、<a href="/zh/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>压缩、大文件、TB 级数据</td><td><a href="/zh/cookbook/zstd/compress-files/">compress-files</a>、<a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/zh/cookbook/zstd/choose-level/">choose-level</a></td></tr>
+<tr><td>cron 定时任务、每晚执行</td><td><a href="/zh/cookbook/zstd/pack-old-logs/">pack-old-logs</a>、<a href="/zh/cookbook/zstd/backup-folder/">backup-folder</a>、<a href="/zh/cookbook/validation/validate-each-night/">validate-each-night</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>仪表盘、实时、推送、server-sent events（SSE）</td><td><a href="/zh/cookbook/zmtp/live-page/">live-page</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/zh/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>数据库、键值存储</td><td><a href="/zh/cookbook/utxo-store/load-parts/">load-parts</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/utxo-store/seen-before/">seen-before</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>去重、恰好一次（exactly once）、幂等</td><td><a href="/zh/cookbook/trades/meter-readings/">meter-readings</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/till-closing/">till-closing</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/utxo-store/seen-before/">seen-before</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/primitives/find-duplicates/">find-duplicates</a></td></tr>
+<tr><td>增量、diff、补丁</td><td><a href="/zh/cookbook/zstd/send-update/">send-update</a>、<a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a>、<a href="/zh/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>依赖、优先级、计划、排期、维护、拓扑排序</td><td><a href="/zh/cookbook/mempool-cluster/order-tasks/">order-tasks</a>、<a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/mempool-cluster/fail-fast/">fail-fast</a></td></tr>
+<tr><td>心电图（ECG）、心率、可穿戴设备</td><td><a href="/zh/cookbook/small-devices/heart-patch/">heart-patch</a></td></tr>
+<tr><td>事件记录仪、黑匣子、调查、事故</td><td><a href="/zh/cookbook/trades/train-recorder/">train-recorder</a></td></tr>
+<tr><td>证据、防篡改日志、证据保管链、取证、法庭</td><td><a href="/zh/cookbook/trades/custody-log/">custody-log</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/zh/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>飞行数据、机载记录、从长表中取十分钟</td><td><a href="/zh/cookbook/trades/flight-vault/">flight-vault</a></td></tr>
+<tr><td>全文搜索</td><td><a href="/zh/cookbook/compact-encoding/search-files/">search-files</a>、<a href="/zh/cookbook/zstd/search-logs/">search-logs</a></td></tr>
+<tr><td>电、燃气、水、智能电网</td><td><a href="/zh/cookbook/trades/bill-to-check/">bill-to-check</a>、<a href="/zh/cookbook/small-devices/smart-meter/">smart-meter</a>、<a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a>、<a href="/zh/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/shrincs/device-update/">device-update</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>游戏、背包、刷物品（复制漏洞）、玩家间交易</td><td><a href="/zh/cookbook/trades/trade-items/">trade-items</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>基因组、FASTQ、VCF、bgzip、测序、实验室</td><td><a href="/zh/cookbook/trades/send-run/">send-run</a>、<a href="/zh/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>健康、患者、医院、血糖</td><td><a href="/zh/cookbook/small-devices/heart-patch/">heart-patch</a>、<a href="/zh/cookbook/small-devices/glucose-meter/">glucose-meter</a></td></tr>
+<tr><td>HMAC、webhook</td><td><a href="/zh/cookbook/primitives/signed-webhooks/">signed-webhooks</a>、<a href="/zh/cookbook/utxo-store/seen-before/">seen-before</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>智能家居、车库门</td><td><a href="/zh/cookbook/together/remote-switch/">remote-switch</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>IBAN、对账、名单筛查</td><td><a href="/zh/cookbook/compact-encoding/shared-ids/">shared-ids</a>、<a href="/zh/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/swiftsync/check-stock/">check-stock</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>完整性、校验和、md5、md5sum、比特腐烂（bit rot）、确认交付的文件完整无缺</td><td><a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/zh/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>入侵检测、文件完整性、机群</td><td><a href="/zh/cookbook/trades/watch-a-fleet/">watch-a-fleet</a></td></tr>
+<tr><td>发票、PDF、合同</td><td><a href="/zh/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/zh/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>物联网（IoT）、LoRa、单片机</td><td><a href="/zh/cookbook/small-devices/field-station/">field-station</a>、<a href="/zh/cookbook/small-devices/device-keys/">device-keys</a>、<a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>JWT、会话、登录链接</td><td><a href="/zh/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/zh/cookbook/utxo-store/invitations/">invitations</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>背包问题、装得下哪些</td><td><a href="/zh/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/zh/cookbook/mempool-cluster/offline-pack/">offline-pack</a>、<a href="/zh/cookbook/mempool-cluster/fill-block/">fill-block</a></td></tr>
+<tr><td>账本、余额、透支</td><td><a href="/zh/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/till-closing/">till-closing</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/account-statements/">account-statements</a>、<a href="/zh/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/swiftsync/check-stock/">check-stock</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>许可证、序列号、激活</td><td><a href="/zh/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>一小时后失效的链接</td><td><a href="/zh/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/zh/cookbook/utxo-store/invitations/">invitations</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/obfuscation/serve-videos/">serve-videos</a></td></tr>
+<tr><td>彩票、抽奖、随机抽查</td><td><a href="/zh/cookbook/trades/trial-draw/">trial-draw</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/consensus/public-draw/">public-draw</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>默克尔树、证明、谁也改不了的日志</td><td><a href="/zh/cookbook/trades/deeds-register/">deeds-register</a>、<a href="/zh/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>消息队列、ZeroMQ、MQTT 的替代方案</td><td><a href="/zh/cookbook/zmtp/publish/">publish</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>抄表、集中器、DLMS、计费数据</td><td><a href="/zh/cookbook/trades/meter-readings/">meter-readings</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>监控、心跳、设备是否还在线</td><td><a href="/zh/cookbook/trades/watch-a-fleet/">watch-a-fleet</a>、<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/zh/cookbook/ipc/node-health/">node-health</a></td></tr>
+<tr><td>多重签名、法定人数、多人签署的会议纪要、双人审批、命令、指令、处方</td><td><a href="/zh/cookbook/trades/ward-orders/">ward-orders</a>、<a href="/zh/cookbook/script/release-gate/">release-gate</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/p521-schnorr/two-of-three/">two-of-three</a>、<a href="/zh/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>离线、重试、存储转发</td><td><a href="/zh/cookbook/trades/ship-to-port/">ship-to-port</a>、<a href="/zh/cookbook/trades/site-alarms/">site-alarms</a>、<a href="/zh/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/zh/cookbook/together/weather-stations/">weather-stations</a>、<a href="/zh/cookbook/private-line/send-file/">send-file</a>、<a href="/zh/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>抗量子、量子计算机、ML-KEM</td><td><a href="/zh/cookbook/private-line/private-line/">private-line</a>、<a href="/zh/cookbook/private-line/send-file/">send-file</a>、<a href="/zh/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/zh/cookbook/script/release-gate/">release-gate</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>处方、麻醉药品、药房、病房</td><td><a href="/zh/cookbook/trades/ward-orders/">ward-orders</a></td></tr>
+<tr><td>POS、收银机、结账、日结、小票、退款、作废</td><td><a href="/zh/cookbook/trades/till-closing/">till-closing</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/zh/cookbook/zmtp/stock-service/">stock-service</a>、<a href="/zh/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>二维码、短签名</td><td><a href="/zh/cookbook/shrincs/sign-with-state/">sign-with-state</a></td></tr>
+<tr><td>队列、任务、worker</td><td><a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/zmtp/share-work/">share-work</a>、<a href="/zh/cookbook/ipc/few-at-a-time/">few-at-a-time</a>、<a href="/zh/cookbook/partial-archives/my-part/">my-part</a></td></tr>
+<tr><td>随机访问、读取压缩文件的中间部分、索引、区域</td><td><a href="/zh/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>排名、排行榜、最高分</td><td><a href="/zh/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>远程控制、遥控指令</td><td><a href="/zh/cookbook/together/remote-switch/">remote-switch</a>、<a href="/zh/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td></tr>
+<tr><td>渲染农场、转码、格式转换、批处理</td><td><a href="/zh/cookbook/zmtp/share-work/">share-work</a>、<a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/ipc/few-at-a-time/">few-at-a-time</a></td></tr>
+<tr><td>重放攻击、欺诈、真实消息被再次发送</td><td><a href="/zh/cookbook/private-line/attack-a-call/">attack-a-call</a>、<a href="/zh/cookbook/private-line/private-line/">private-line</a>、<a href="/zh/cookbook/primitives/signed-webhooks/">signed-webhooks</a>、<a href="/zh/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/p521-schnorr/sign-messages/">sign-messages</a></td></tr>
+<tr><td>断点续传、只下载缺少的部分</td><td><a href="/zh/cookbook/trades/send-run/">send-run</a></td></tr>
+<tr><td>续传、在差网络上传大文件</td><td><a href="/zh/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>吊销、轮换密钥、密钥被盗</td><td><a href="/zh/cookbook/small-devices/device-keys/">device-keys</a>、<a href="/zh/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/zh/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>抽样、验收、质量控制、批次、AQL、ISO 2859</td><td><a href="/zh/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/trades/test-bench/">test-bench</a>、<a href="/zh/cookbook/consensus/public-draw/">public-draw</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>卫星、立方星（CubeSat）、下行链路、遥测、CCSDS</td><td><a href="/zh/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/zh/cookbook/small-devices/drone-telemetry/">drone-telemetry</a>、<a href="/zh/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>调度器、信号量、限制并发数</td><td><a href="/zh/cookbook/ipc/few-at-a-time/">few-at-a-time</a>、<a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>SSH、隧道、mTLS</td><td><a href="/zh/cookbook/private-line/private-line/">private-line</a>、<a href="/zh/cookbook/together/remote-switch/">remote-switch</a></td></tr>
+<tr><td>对账单、银行流水导出、记账、需保存十年的 CSV</td><td><a href="/zh/cookbook/trades/account-statements/">account-statements</a>、<a href="/zh/cookbook/zstd/export-table/">export-table</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>同步、rsync、镜像、两地之间的副本、两块磁盘上的相同文件</td><td><a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/zh/cookbook/partial-archives/spread-file/">spread-file</a>、<a href="/zh/cookbook/private-line/send-file/">send-file</a>、<a href="/zh/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>syslog、多台机器的日志</td><td><a href="/zh/cookbook/zmtp/collect-logs/">collect-logs</a></td></tr>
+<tr><td>遥控指令、卫星、上行链路、向远方设备下达指令</td><td><a href="/zh/cookbook/trades/satellite-orders/">satellite-orders</a></td></tr>
+<tr><td>测试台、校准、工厂、可追溯性</td><td><a href="/zh/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/zh/cookbook/p521-schnorr/signed-readings/">signed-readings</a>、<a href="/zh/cookbook/p521-schnorr/two-of-three/">two-of-three</a>、<a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>时间序列、传感器历史数据</td><td><a href="/zh/cookbook/compact-encoding/sensor-readings/">sensor-readings</a>、<a href="/zh/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/zh/cookbook/together/weather-stations/">weather-stations</a></td></tr>
+<tr><td>时间戳、审计轨迹、无人能改的投票</td><td><a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>可追溯性、产线终检（EOL）、测试台、零件序列号</td><td><a href="/zh/cookbook/trades/test-bench/">test-bench</a>、<a href="/zh/cookbook/p521-schnorr/signed-readings/">signed-readings</a></td></tr>
+<tr><td>双因素认证、TOTP、身份验证器</td><td><a href="/zh/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>机器更新、固件、安全启动、PLC、代码签名、供应链</td><td><a href="/zh/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/zh/cookbook/shrincs/device-update/">device-update</a>、<a href="/zh/cookbook/script/release-gate/">release-gate</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>视频、电影、拍摄素材、当日样片、毛片、磁带、LTO、MHL、MXF、DPX</td><td><a href="/zh/cookbook/trades/rushes-shuttle/">rushes-shuttle</a><a href="/zh/cookbook/#license">*</a>、<a href="/zh/cookbook/obfuscation/serve-videos/">serve-videos</a>、<a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/zh/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>病毒、杀毒软件、隔离</td><td><a href="/zh/cookbook/obfuscation/keep-uploads/">keep-uploads</a>、<a href="/zh/cookbook/obfuscation/shared-log/">shared-log</a></td></tr>
+<tr><td>航行数据记录仪（VDR）、航海日志、值班、NMEA</td><td><a href="/zh/cookbook/trades/ship-to-port/">ship-to-port</a></td></tr>
+<tr><td>VPN、TLS、防窃听通信</td><td><a href="/zh/cookbook/private-line/private-line/">private-line</a>、<a href="/zh/cookbook/private-line/private-chat/">private-chat</a>、<a href="/zh/cookbook/private-line/send-file/">send-file</a></td></tr>
+</tbody></table>
+</div>
+</section><section class="article-section"><h2 id="what-do-you-have">你手上有什么？</h2>
+<ul>
+<li><a href="/zh/cookbook/all/#files-and-folders">文件与文件夹</a>：18 个程序</li>
+<li><a href="/zh/cookbook/all/#logs-measures-and-tables">日志、测量数据与表格</a>：23 个程序</li>
+<li><a href="/zh/cookbook/all/#sites-servers-and-messages">网站、服务器与消息</a>：32 个程序</li>
+<li><a href="/zh/cookbook/all/#small-devices-and-radios">小型设备与无线电</a>：13 个程序</li>
+<li><a href="/zh/cookbook/all/#signatures-keys-and-logins">签名、密钥与登录</a>：22 个程序</li>
+<li><a href="/zh/cookbook/all/#things-to-count-to-share-or-to-decide">计数、分配与决策</a>：24 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-payments-addresses-and-vaults">比特币：付款、地址与保险库</a>：14 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-test-your-program-without-the-real-network">比特币：不用真实网络测试你的程序</a>：3 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-the-blocks-of-a-node">比特币：节点的区块</a>：15 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-the-coins">比特币：链上的币</a>：13 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-check-the-chain-yourself">比特币：自己验证区块链</a>：8 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-talk-to-a-node-and-to-the-network">比特币：与节点和网络通信</a>：9 个程序</li>
+<li><a href="/zh/cookbook/all/#bitcoin-mining">比特币：挖矿</a>：7 个程序</li>
+</ul>
+<h3 id="files-and-folders">文件与文件夹</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>要压缩的文件</td><td><a href="/zh/cookbook/zstd/compress-files/">compress-files</a></td></tr>
+<tr><td>拿不准压缩级别</td><td><a href="/zh/cookbook/zstd/choose-level/">choose-level</a></td></tr>
+<tr><td>要把文件夹或数据库备份到别人的磁盘上</td><td><a href="/zh/cookbook/zstd/backup-folder/">backup-folder</a></td></tr>
+<tr><td>必须保存三十年的备份</td><td><a href="/zh/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>在自己的程序里打包或解包归档文件</td><td><a href="/zh/cookbook/zstd/tar-archive/">tar-archive</a></td></tr>
+<tr><td>几千个文件要合成一个来分发</td><td><a href="/zh/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>要把新版本发给已有旧版本的人</td><td><a href="/zh/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>一个不该有变动的文件夹</td><td><a href="/zh/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a></td></tr>
+<tr><td>一个文件，要经得起坏一两块硬盘，也要防小偷</td><td><a href="/zh/cookbook/partial-archives/spread-file/">spread-file</a></td></tr>
+<tr><td>不能改动的文件和照片</td><td><a href="/zh/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>陌生人发来的文件</td><td><a href="/zh/cookbook/obfuscation/keep-uploads/">keep-uploads</a></td></tr>
+<tr><td>陌生人发来的压缩文件</td><td><a href="/zh/cookbook/zstd/receive-uploads/">receive-uploads</a></td></tr>
+<tr><td>两个加了掩码的文件夹，各有一个密钥</td><td><a href="/zh/cookbook/obfuscation/join-folders/">join-folders</a></td></tr>
+<tr><td>一个需要搜索的文本文件夹</td><td><a href="/zh/cookbook/compact-encoding/search-files/">search-files</a></td></tr>
+<tr><td>存了两三份的照片</td><td><a href="/zh/cookbook/primitives/find-duplicates/">find-duplicates</a></td></tr>
+<tr><td>一天的拍摄素材，要交给另一家制作公司</td><td><a href="/zh/cookbook/trades/rushes-shuttle/">rushes-shuttle</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一份经得起一场火灾和两次盗窃的档案</td><td><a href="/zh/cookbook/trades/sealed-posts/">sealed-posts</a></td></tr>
+<tr><td>发给客户的大文件：一个字节都不能少，也只能是他自己的</td><td><a href="/zh/cookbook/trades/send-run/">send-run</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="logs-measures-and-tables">日志、测量数据与表格</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>旧日志占满磁盘</td><td><a href="/zh/cookbook/zstd/pack-old-logs/">pack-old-logs</a></td></tr>
+<tr><td>写日志的服务器</td><td><a href="/zh/cookbook/zstd/compressed-log/">compressed-log</a></td></tr>
+<tr><td>要在压缩日志里查找内容</td><td><a href="/zh/cookbook/zstd/search-logs/">search-logs</a></td></tr>
+<tr><td>要在一整年的日志里找出某一小时</td><td><a href="/zh/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a></td></tr>
+<tr><td>日志分散在十台机器上，没有一处能统一查看</td><td><a href="/zh/cookbook/zmtp/collect-logs/">collect-logs</a></td></tr>
+<tr><td>四台写满的服务器上存着同样的旧日志</td><td><a href="/zh/cookbook/partial-archives/keep-logs/">keep-logs</a></td></tr>
+<tr><td>含有陌生人输入内容的日志</td><td><a href="/zh/cookbook/obfuscation/shared-log/">shared-log</a></td></tr>
+<tr><td>每分钟发送一个数值的传感器</td><td><a href="/zh/cookbook/compact-encoding/sensor-readings/">sensor-readings</a></td></tr>
+<tr><td>许多设备在测量，多块屏幕在显示</td><td><a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>网络时断时续的传感器</td><td><a href="/zh/cookbook/together/weather-stations/">weather-stations</a></td></tr>
+<tr><td>几百万行的表</td><td><a href="/zh/cookbook/zstd/export-table/">export-table</a></td></tr>
+<tr><td>CSV 文件里几百万条记录的清单</td><td><a href="/zh/cookbook/utxo-store/load-parts/">load-parts</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>两份各有数百万客户的名单</td><td><a href="/zh/cookbook/compact-encoding/shared-ids/">shared-ids</a></td></tr>
+<tr><td>一张表的两份副本</td><td><a href="/zh/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一张谁都不许改动的表格</td><td><a href="/zh/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>法律要求保存二十年的读数</td><td><a href="/zh/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>每个投票站的计票结果，任何人都可以重新加总</td><td><a href="/zh/cookbook/trades/election-results/">election-results</a></td></tr>
+<tr><td>要保存十年的账户对账单</td><td><a href="/zh/cookbook/trades/account-statements/">account-statements</a></td></tr>
+<tr><td>生产线末端的零件，和一位对测试台存疑的客户</td><td><a href="/zh/cookbook/trades/test-bench/">test-bench</a></td></tr>
+<tr><td>一辆列车的事件记录，和互不信任的三方</td><td><a href="/zh/cookbook/trades/train-recorder/">train-recorder</a></td></tr>
+<tr><td>必须保持低温的货物，和一位拒收的客户</td><td><a href="/zh/cookbook/trades/cold-chain/">cold-chain</a></td></tr>
+<tr><td>12 年后事故调查要调取的记录</td><td><a href="/zh/cookbook/trades/flight-vault/">flight-vault</a></td></tr>
+<tr><td>三方都要的一份记录，两小时内就得交出</td><td><a href="/zh/cookbook/trades/ship-to-port/">ship-to-port</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="sites-servers-and-messages">网站、服务器与消息</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>用 Nginx、Apache 或 Caddy 搭建的网站</td><td><a href="/zh/cookbook/zstd/pack-site/">pack-site</a></td></tr>
+<tr><td>用 PHP、Python 或 Node 写的服务器</td><td><a href="/zh/cookbook/zstd/zstd-proxy/">zstd-proxy</a></td></tr>
+<tr><td>要用 Rust 写一个 Web 服务器，提供网页或 API</td><td><a href="/zh/cookbook/zstd/serve-pages/">serve-pages</a></td></tr>
+<tr><td>只给指定的人看的视频</td><td><a href="/zh/cookbook/obfuscation/serve-videos/">serve-videos</a></td></tr>
+<tr><td>要实时推送的价格、位置或游戏数据</td><td><a href="/zh/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>每家门店都必须有的价目表</td><td><a href="/zh/cookbook/zmtp/price-table/">price-table</a></td></tr>
+<tr><td>同一台机器上用不同语言写的多个程序</td><td><a href="/zh/cookbook/zmtp/publish/">publish</a></td></tr>
+<tr><td>别人的消息队列里成千上万条小消息</td><td><a href="/zh/cookbook/zstd/small-messages/">small-messages</a></td></tr>
+<tr><td>多年间不断变化的小记录</td><td><a href="/zh/cookbook/zstd/change-dictionary/">change-dictionary</a></td></tr>
+<tr><td>两个需要互相通信的程序</td><td><a href="/zh/cookbook/compact-encoding/message-server/">message-server</a></td></tr>
+<tr><td>你在两台计算机上的两个程序</td><td><a href="/zh/cookbook/private-line/private-line/">private-line</a></td></tr>
+<tr><td>一个监听的程序，和一点怀疑</td><td><a href="/zh/cookbook/private-line/attack-a-call/">attack-a-call</a></td></tr>
+<tr><td>需要保密的对话</td><td><a href="/zh/cookbook/private-line/private-chat/">private-chat</a></td></tr>
+<tr><td>只给某个人的文件</td><td><a href="/zh/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>发布者在一台机器上，订阅者在另一台上</td><td><a href="/zh/cookbook/zmtp/carry-news/">carry-news</a></td></tr>
+<tr><td>要在网页上显示正在发生的事</td><td><a href="/zh/cookbook/zmtp/live-page/">live-page</a></td></tr>
+<tr><td>需要远程控制的门、水泵或机器</td><td><a href="/zh/cookbook/together/remote-switch/">remote-switch</a></td></tr>
+<tr><td>两个互相听不懂的程序</td><td><a href="/zh/cookbook/p2p/record-messages/">record-messages</a></td></tr>
+<tr><td>四百辆公交车上的验票机，和一个 Wi-Fi 信号很差的车场</td><td><a href="/zh/cookbook/trades/night-sync/">night-sync</a></td></tr>
+<tr><td>一台望远镜，和三个须在一分钟内通知到的站点</td><td><a href="/zh/cookbook/trades/night-alerts/">night-alerts</a></td></tr>
+<tr><td>门店和网站共卖同一份库存</td><td><a href="/zh/cookbook/zmtp/stock-service/">stock-service</a></td></tr>
+<tr><td>游戏，或任何所有人都能看到彼此移动的场景</td><td><a href="/zh/cookbook/zmtp/game-server/">game-server</a></td></tr>
+<tr><td>一千个文件要转换，有好几台电脑可用</td><td><a href="/zh/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>一台接收其他服务器、GitHub 或 Stripe 消息的服务器</td><td><a href="/zh/cookbook/primitives/signed-webhooks/">signed-webhooks</a></td></tr>
+<tr><td>表单被机器人灌满</td><td><a href="/zh/cookbook/consensus/form-guard/">form-guard</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>内存里放不下的缓存</td><td><a href="/zh/cookbook/zstd/keep-in-memory/">keep-in-memory</a></td></tr>
+<tr><td>每个脚本都要重新读一遍的大文件</td><td><a href="/zh/cookbook/ipc/ask-table/">ask-table</a></td></tr>
+<tr><td>要在多台服务器之间分配的客户或订单</td><td><a href="/zh/cookbook/partial-archives/share-records/">share-records</a></td></tr>
+<tr><td>共用设置的多个程序</td><td><a href="/zh/cookbook/ipc/settings-daemon/">settings-daemon</a></td></tr>
+<tr><td>来自许多站点的警报，经由一条会中断的线路</td><td><a href="/zh/cookbook/trades/site-alarms/">site-alarms</a></td></tr>
+<tr><td>客户现场的机器，其中一台今晚被人动过</td><td><a href="/zh/cookbook/trades/watch-a-fleet/">watch-a-fleet</a></td></tr>
+<tr><td>10,000 块表要抄，一个月内要出账单</td><td><a href="/zh/cookbook/trades/meter-readings/">meter-readings</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="small-devices-and-radios">小型设备与无线电</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>一架无人机，和一个别人也在用的无线电频段</td><td><a href="/zh/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td></tr>
+<tr><td>田间的监测站，每小时一条消息</td><td><a href="/zh/cookbook/small-devices/field-station/">field-station</a></td></tr>
+<tr><td>病人心口的传感器和手机，一次心跳都不丢</td><td><a href="/zh/cookbook/small-devices/heart-patch/">heart-patch</a></td></tr>
+<tr><td>一台必须说清故障前发生了什么的机器</td><td><a href="/zh/cookbook/small-devices/flight-recorder/">flight-recorder</a></td></tr>
+<tr><td>需要通过无线电更新的设备</td><td><a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>一艘船或一个浮标，和按条计费的卫星</td><td><a href="/zh/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>一只要跟踪几个月的野生动物</td><td><a href="/zh/cookbook/small-devices/gps-collar/">gps-collar</a></td></tr>
+<tr><td>几个月的测量数据，和 32 KB 的存储器</td><td><a href="/zh/cookbook/small-devices/glucose-meter/">glucose-meter</a></td></tr>
+<tr><td>要抄读的电表，线路按字节计费</td><td><a href="/zh/cookbook/small-devices/smart-meter/">smart-meter</a></td></tr>
+<tr><td>山里的一支队伍，和一个无线 mesh 网络</td><td><a href="/zh/cookbook/small-devices/rescue-messages/">rescue-messages</a></td></tr>
+<tr><td>需要配对的设备，其中一台被盗</td><td><a href="/zh/cookbook/small-devices/device-keys/">device-keys</a></td></tr>
+<tr><td>只有几分钟可见的卫星、气球或浮标</td><td><a href="/zh/cookbook/trades/satellite-pass/">satellite-pass</a></td></tr>
+<tr><td>一台再也没人能碰到的设备，以及发给它的指令</td><td><a href="/zh/cookbook/trades/satellite-orders/">satellite-orders</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="signatures-keys-and-logins">签名、密钥与登录</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>供别人下载的文件</td><td><a href="/zh/cookbook/shrincs/sign-files/">sign-files</a></td></tr>
+<tr><td>要保存多年的档案</td><td><a href="/zh/cookbook/shrincs/signed-folder/">signed-folder</a></td></tr>
+<tr><td>任何人都不得改写的记录</td><td><a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>需要远程更新的设备</td><td><a href="/zh/cookbook/shrincs/device-update/">device-update</a></td></tr>
+<tr><td>要出售的程序，无需网络即可使用</td><td><a href="/zh/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>可能被盗的密钥，而用到它的产品你已经接触不到</td><td><a href="/zh/cookbook/shrincs/safe-key/">safe-key</a></td></tr>
+<tr><td>空间太小，放不下 5,777 字节的签名</td><td><a href="/zh/cookbook/shrincs/sign-with-state/">sign-with-state</a></td></tr>
+<tr><td>要签名的消息或文件</td><td><a href="/zh/cookbook/p521-schnorr/sign-messages/">sign-messages</a></td></tr>
+<tr><td>API、需要登录的网站、一小时后必须失效的链接</td><td><a href="/zh/cookbook/p521-schnorr/api-tokens/">api-tokens</a></td></tr>
+<tr><td>发送测量数据的设备，数据人人可验证</td><td><a href="/zh/cookbook/p521-schnorr/signed-readings/">signed-readings</a></td></tr>
+<tr><td>两人或多人之间的合同</td><td><a href="/zh/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>重要到不能只交给一个人的密钥</td><td><a href="/zh/cookbook/p521-schnorr/two-of-three/">two-of-three</a></td></tr>
+<tr><td>这把密钥不能托付给任何人，哪怕一刻</td><td><a href="/zh/cookbook/p521-schnorr/make-key-together/">make-key-together</a></td></tr>
+<tr><td>要卖给陌生人的文件</td><td><a href="/zh/cookbook/p521-schnorr/sell-a-file/">sell-a-file</a></td></tr>
+<tr><td>一个要证明的文件，同批的其他文件不想公开</td><td><a href="/zh/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a></td></tr>
+<tr><td>只靠密码的登录</td><td><a href="/zh/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>程序要上线，须经几个人同意</td><td><a href="/zh/cookbook/script/release-gate/">release-gate</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一件多次转手的物证，和一个要查明谁经手过的法庭</td><td><a href="/zh/cookbook/trades/custody-log/">custody-log</a></td></tr>
+<tr><td>须经两位医生一致同意的药物</td><td><a href="/zh/cookbook/trades/ward-orders/">ward-orders</a></td></tr>
+<tr><td>一张客户不相信的账单</td><td><a href="/zh/cookbook/trades/bill-to-check/">bill-to-check</a></td></tr>
+<tr><td>一个给机器用的文件，须由两位工程师放行</td><td><a href="/zh/cookbook/trades/calibration-gate/">calibration-gate</a></td></tr>
+<tr><td>100 年后还会有人来查的契据</td><td><a href="/zh/cookbook/trades/deeds-register/">deeds-register</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="things-to-count-to-share-or-to-decide">计数、分配与决策</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>重复送达的事件，或重发的日志</td><td><a href="/zh/cookbook/utxo-store/seen-before/">seen-before</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>礼品卡、代金券、可分次使用的余额</td><td><a href="/zh/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>门票，以及多个入口</td><td><a href="/zh/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>所有人在同一秒涌入的抢购</td><td><a href="/zh/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>邀请、登录链接、会过期的会话</td><td><a href="/zh/cookbook/utxo-store/invitations/">invitations</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一年后过期的会员积分</td><td><a href="/zh/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>要盘点的库存，以及入库和出库记录</td><td><a href="/zh/cookbook/swiftsync/check-stock/">check-stock</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>要保存多年的号码列表</td><td><a href="/zh/cookbook/swiftsync/who-came/">who-came</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>办抽奖，有人怀疑不公</td><td><a href="/zh/cookbook/consensus/public-draw/">public-draw</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一个项目，和一个可能叫停的日期</td><td><a href="/zh/cookbook/mempool-cluster/order-tasks/">order-tasks</a></td></tr>
+<tr><td>两个计划，一个团队</td><td><a href="/zh/cookbook/mempool-cluster/compare-plans/">compare-plans</a></td></tr>
+<tr><td>构建跑了半小时，才告诉你失败了</td><td><a href="/zh/cookbook/mempool-cluster/fail-fast/">fail-fast</a></td></tr>
+<tr><td>内容太多，手机装不下，缓存也留不住</td><td><a href="/zh/cookbook/mempool-cluster/offline-pack/">offline-pack</a></td></tr>
+<tr><td>相互依赖的任务，以及 worker</td><td><a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一起运行就会让机器卡死的命令</td><td><a href="/zh/cookbook/ipc/few-at-a-time/">few-at-a-time</a></td></tr>
+<tr><td>一长串测试或文件，以及几台机器</td><td><a href="/zh/cookbook/partial-archives/my-part/">my-part</a></td></tr>
+<tr><td>用户想自己写规则</td><td><a href="/zh/cookbook/script/user-rules/">user-rules</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>别人写的 WebAssembly 插件</td><td><a href="/zh/cookbook/compact-encoding/plugin-needs/">plugin-needs</a></td></tr>
+<tr><td>由志愿者共同保存的档案</td><td><a href="/zh/cookbook/partial-archives/rescue-parts/">rescue-parts</a></td></tr>
+<tr><td>要随机分到两种治疗方案的患者</td><td><a href="/zh/cookbook/trades/trial-draw/">trial-draw</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>要抽检的电表、焊缝或发票，且不能由任何人挑选</td><td><a href="/zh/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>每位客户一个余额，分行却有好几家</td><td><a href="/zh/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一家有好几个收银台、礼品卡和积分的店，每天都要日结</td><td><a href="/zh/cookbook/trades/till-closing/">till-closing</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>两个互换物品的玩家</td><td><a href="/zh/cookbook/trades/trade-items/">trade-items</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-payments-addresses-and-vaults">比特币：付款、地址与保险库</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>一个让客户填写比特币地址的输入框</td><td><a href="/zh/cookbook/primitives/payment-form/">payment-form</a></td></tr>
+<tr><td>顾客说自己已经付款</td><td><a href="/zh/cookbook/consensus/was-i-paid/">was-i-paid</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>接受比特币的商店</td><td><a href="/zh/cookbook/together/shop-watch/">shop-watch</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一个地址和一些区块</td><td><a href="/zh/cookbook/primitives/payments-to/">payments-to</a></td></tr>
+<tr><td>一笔你看不懂的交易</td><td><a href="/zh/cookbook/primitives/read-transaction/">read-transaction</a></td></tr>
+<tr><td>一笔你想知道手续费的交易</td><td><a href="/zh/cookbook/primitives/fee-of/">fee-of</a></td></tr>
+<tr><td>一笔被节点拒绝的交易</td><td><a href="/zh/cookbook/script/verify-transaction/">verify-transaction</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一笔提现即将发出</td><td><a href="/zh/cookbook/script/check-withdrawal/">check-withdrawal</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>密钥在保险设备里，而设备对比特币一无所知</td><td><a href="/zh/cookbook/script/sign-elsewhere/">sign-elsewhere</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一个有多把密钥和延迟期的金库</td><td><a href="/zh/cookbook/script/who-can-spend/">who-can-spend</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>现在签名、日后才生效的付款</td><td><a href="/zh/cookbook/consensus/dated-payment/">dated-payment</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一笔没有矿工打包的交易</td><td><a href="/zh/cookbook/mempool-cluster/free-a-transaction/">free-a-transaction</a></td></tr>
+<tr><td>一笔要提高手续费重新发送的交易</td><td><a href="/zh/cookbook/mempool-cluster/replace-a-transaction/">replace-a-transaction</a></td></tr>
+<tr><td>许多区块的付款</td><td><a href="/zh/cookbook/compact-encoding/payments-file/">payments-file</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-test-your-program-without-the-real-network">比特币：不用真实网络测试你的程序</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>要测试的钱包或商店</td><td><a href="/zh/cookbook/block-template/private-chain/">private-chain</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>需要读取一条链的程序</td><td><a href="/zh/cookbook/block-template/chain-simulator/">chain-simulator</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>regtest 上的节点，需要出块</td><td><a href="/zh/cookbook/block-template/mine-next-block/">mine-next-block</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-the-blocks-of-a-node">比特币：节点的区块</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>要在整条链上做统计</td><td><a href="/zh/cookbook/block-files/list-chain/">list-chain</a></td></tr>
+<tr><td>要取出一个区块</td><td><a href="/zh/cookbook/block-files/save-block/">save-block</a></td></tr>
+<tr><td>有一笔交易，但不知道在哪个区块</td><td><a href="/zh/cookbook/block-files/find-transaction/">find-transaction</a></td></tr>
+<tr><td>要在链上查找一段文字</td><td><a href="/zh/cookbook/block-files/search-chain/">search-chain</a></td></tr>
+<tr><td>要按天把手续费填进电子表格</td><td><a href="/zh/cookbook/block-files/fees-by-day/">fees-by-day</a></td></tr>
+<tr><td>每出一个新区块就要做点什么</td><td><a href="/zh/cookbook/block-files/follow-node/">follow-node</a></td></tr>
+<tr><td>节点所在的磁盘快坏了</td><td><a href="/zh/cookbook/block-files/rescue-blocks/">rescue-blocks</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>比特币节点的区块文件</td><td><a href="/zh/cookbook/obfuscation/readable-copy/">readable-copy</a></td></tr>
+<tr><td>大量区块，偶尔要找出其中一个</td><td><a href="/zh/cookbook/block-codec/one-file/">one-file</a></td></tr>
+<tr><td>要存放多年的区块</td><td><a href="/zh/cookbook/block-codec/block-archive/">block-archive</a></td></tr>
+<tr><td>要通过慢速线路复制到另一台计算机的区块</td><td><a href="/zh/cookbook/block-codec/send-blocks/">send-blocks</a></td></tr>
+<tr><td>一个整天打开同一批区块的区块浏览器</td><td><a href="/zh/cookbook/block-codec/blocks-in-memory/">blocks-in-memory</a></td></tr>
+<tr><td>需要保存多年的新区块</td><td><a href="/zh/cookbook/together/archive-new-blocks/">archive-new-blocks</a></td></tr>
+<tr><td>一个比特币节点，磁盘很小</td><td><a href="/zh/cookbook/partial-archives/blocks-to-keep/">blocks-to-keep</a></td></tr>
+<tr><td>要找一个比特币区块，有多个对等节点可问</td><td><a href="/zh/cookbook/partial-archives/who-has/">who-has</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-the-coins">比特币：链上的币</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>一个别人给的币文件</td><td><a href="/zh/cookbook/snapshot/check-snapshot/">check-snapshot</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>向你提供快照的陌生人</td><td><a href="/zh/cookbook/snapshot/receive-snapshot/">receive-snapshot</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一台今天就需要全部币的服务器</td><td><a href="/zh/cookbook/snapshot/load-snapshot/">load-snapshot</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一些地址，不知道里面有多少币</td><td><a href="/zh/cookbook/snapshot/balances/">balances</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>想知道谁持有的币最多</td><td><a href="/zh/cookbook/snapshot/richest-scripts/">richest-scripts</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>想了解沉睡多年的币</td><td><a href="/zh/cookbook/snapshot/coins-by-age/">coins-by-age</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>两个相隔几天的快照</td><td><a href="/zh/cookbook/snapshot/what-moved/">what-moved</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一张要填入币数据的电子表格</td><td><a href="/zh/cookbook/snapshot/coins-to-csv/">coins-to-csv</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>有一个比特币节点，需要用到它的币数据</td><td><a href="/zh/cookbook/utxo-store/follow-chain/">follow-chain</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>要查询某一枚币</td><td><a href="/zh/cookbook/utxo-store/is-it-spent/">is-it-spent</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>一个节点，以及想快速检查其链的人</td><td><a href="/zh/cookbook/swiftsync/make-hints/">make-hints</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>提示数据，以及要用所有处理器核心检查的链</td><td><a href="/zh/cookbook/swiftsync/check-in-any-order/">check-in-any-order</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>只有区块，其余数据由别人出借</td><td><a href="/zh/cookbook/swiftsync/check-with-lent-coins/">check-with-lent-coins</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-check-the-chain-yourself">比特币：自己验证区块链</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>有一个节点，怀疑它的磁盘有问题</td><td><a href="/zh/cookbook/validation/validate-node-files/">validate-node-files</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>别人给你的区块文件</td><td><a href="/zh/cookbook/validation/validate-blocks/">validate-blocks</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>全年运行的节点</td><td><a href="/zh/cookbook/validation/validate-each-night/">validate-each-night</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>节点的备份</td><td><a href="/zh/cookbook/validation/compare-backup/">compare-backup</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>你不想轻信的节点</td><td><a href="/zh/cookbook/validation/second-opinion/">second-opinion</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>你自己构建的区块，或被拒绝的区块</td><td><a href="/zh/cookbook/validation/check-candidate/">check-candidate</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>来自一个或多个来源的区块头</td><td><a href="/zh/cookbook/consensus/check-headers/">check-headers</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>区块头整天不断到来，分支互相冲突</td><td><a href="/zh/cookbook/consensus/follow-branches/">follow-branches</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-talk-to-a-node-and-to-the-network">比特币：与节点和网络通信</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>一个比特币节点</td><td><a href="/zh/cookbook/zmtp/watch-node/">watch-node</a></td></tr>
+<tr><td>每出一个新的比特币区块就要做的事</td><td><a href="/zh/cookbook/ipc/run-on-block/">run-on-block</a></td></tr>
+<tr><td>向比特币节点查询的脚本</td><td><a href="/zh/cookbook/ipc/node-command/">node-command</a></td></tr>
+<tr><td>不能在你不知情时停掉的节点</td><td><a href="/zh/cookbook/ipc/node-health/">node-health</a></td></tr>
+<tr><td>有一个节点，想认识其他节点</td><td><a href="/zh/cookbook/p2p/find-nodes/">find-nodes</a></td></tr>
+<tr><td>需要逐个区块读取整条链</td><td><a href="/zh/cookbook/p2p/get-headers/">get-headers</a></td></tr>
+<tr><td>要读取一个区块，手里只有它的哈希</td><td><a href="/zh/cookbook/p2p/fetch-block/">fetch-block</a></td></tr>
+<tr><td>一块显示新区块的屏幕</td><td><a href="/zh/cookbook/p2p/watch-blocks/">watch-blocks</a></td></tr>
+<tr><td>要测试钱包，却没有节点</td><td><a href="/zh/cookbook/p2p/serve-chain/">serve-chain</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-mining">比特币：挖矿</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>你有</th><th>选用</th></tr></thead><tbody>
+<tr><td>想弄懂挖矿，或者教别人</td><td><a href="/zh/cookbook/block-template/mine-by-hand/">mine-by-hand</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>想自己挖出一个区块</td><td><a href="/zh/cookbook/ipc/solo-miner/">solo-miner</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>需要立刻拿到最佳区块的矿工</td><td><a href="/zh/cookbook/ipc/follow-work/">follow-work</a></td></tr>
+<tr><td>要装满一个区块</td><td><a href="/zh/cookbook/mempool-cluster/fill-block/">fill-block</a></td></tr>
+<tr><td>一个矿池，要给一百名矿工付款</td><td><a href="/zh/cookbook/block-template/pool-payouts/">pool-payouts</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>想知道下一次减半的情况</td><td><a href="/zh/cookbook/consensus/next-halving/">next-halving</a><a href="/zh/cookbook/#license">*</a></td></tr>
+<tr><td>想知道矿工离开会怎样</td><td><a href="/zh/cookbook/consensus/miners-leave/">miners-leave</a><a href="/zh/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+</section><section class="article-section"><h2 id="what-is-not-here">这里没有的内容</h2>
+<p>针对 API 每个客户端的限流、用密码加密的文件、发送电子邮件、支持 SQL 查询的数据库、在两台电脑之间双向同步的文件夹、文档的历史版本、排班表、给别人的程序用的隧道、隐藏谁选了什么的无记名投票、FITS 或 HDF5 之类的科学数据格式、非接触式卡的协议，以及 Modbus、DLMS 或 IEC 61850 之类的行业协议。这些已有其他 crate 做得很好。要防范机器人试密码，可以用 <a href="/zh/cookbook/consensus/form-guard/">form-guard</a><a href="/zh/cookbook/#license">*</a>。</p>
+</section><section class="article-section"><h2 id="which-one-of-these">该选哪一个？</h2>
+<p>有四个程序可以把内容同时发给多个接收方：<a href="/zh/cookbook/zmtp/price-table/">price-table</a> 让各处的表保持一致，<a href="/zh/cookbook/zmtp/sensor-hub/">sensor-hub</a> 汇集测量数据并显示出来，<a href="/zh/cookbook/zmtp/publish/">publish</a> 向同一台机器上的程序发布消息，<a href="/zh/cookbook/zstd/live-prices/">live-prices</a> 把数据流发给你选定的接收方。</p>
+<p>有三个程序用来分配工作：<a href="/zh/cookbook/block-template/job-queue/">job-queue</a><a href="/zh/cookbook/#license">*</a> 给出价值最高的任务，并把它依赖的任务排在前面；<a href="/zh/cookbook/zmtp/share-work/">share-work</a> 逐个分发文件夹里的文件；<a href="/zh/cookbook/mempool-cluster/order-tasks/">order-tasks</a> 排出顺序，供人照着做。</p>
+</section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#find-it-by-a-word">按关键词查找</a></li><li><a href="#what-do-you-have">你手上有什么？</a></li><li><a href="#what-is-not-here">这里没有的内容</a></li><li><a href="#which-one-of-these">该选哪一个？</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/" aria-current=true>全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

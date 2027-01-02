@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustでテーブルをハッシュ化しセルの変更を検出する | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/snapshot/sealed-table/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/snapshot/sealed-table/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustでテーブルをハッシュ化しセルの変更を検出する | Bitcoin 2050"><meta property="og:description" content="クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "snapshot", "item": "https://bitcoin2050.org/ja/cookbook/snapshot/"}, {"@type": "ListItem", "position": 4, "name": "自分の表を封印する", "item": "https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "自分の表を封印する", "description": "クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。", "url": "https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/snapshot/sealed-table/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sealed-table", "description": "クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。", "url": "https://bitcoin2050.org/ja/cookbook/snapshot/sealed-table/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/snapshot/sealed-table/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/snapshot/sealed-table/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/snapshot/sealed-table/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/snapshot/sealed-table/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/snapshot/sealed-table/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/snapshot/sealed-table/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/snapshot/sealed-table/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/snapshot/sealed-table/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/snapshot/sealed-table/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/snapshot/sealed-table/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/snapshot/sealed-table/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/snapshot/sealed-table/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/snapshot/sealed-table/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/snapshot/sealed-table/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/snapshot/sealed-table/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/snapshot/sealed-table/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li></ol></nav><h1>自分の表を封印する</h1><p class="book-cover"><img src="/ja/cookbook/snapshot/sealed-table/cover.svg" alt="クラブが4月に点数を議決し、表の封印を議事録に書く。9月に出てきた、数字が1つだけ違う表は、封印が異なる。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>状況。</strong> あなたは会員300人のクラブの会計係です。4月の総会で各会員の点数を議決し、その表をあなたが保管しています。9月になって、ある会員が自分の点数は80点ではなく480点だったと言い、ファイルを見せます。4月の表はどちらでしょうか。総会の議事録に封印が書いてあれば、コマンド1行で答えが出ます。</p>
+<p><strong>30年後</strong>：変更があれば、やはりわかります。封印の土台はSHA-256だけです。知られているかぎり、量子コンピュータでも試行が速くなるだけで、同じ封印を持つ別の表を作るには、やはり途方もない回数の試行が必要です。誰がいつ表を封印したかは証明しません。それには<a href="/ja/cookbook/snapshot/sealed-table/#who-sealed-it-and-when">署名してください</a>。このプログラムを誰も持っていない日が来ても、封印は<a href="/ja/cookbook/snapshot/sealed-table/#make-the-seal-again-without-this-program">プログラムなしで</a>計算し直せます。</p>
+<p class="book-drawing"><img src="/ja/cookbook/snapshot/sealed-table/drawing.svg" alt="表を保存すると封印が得られ、開く日に別の表とすり替わっていれば拒否される。" width="467" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sealed-table
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sealed-table
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/snapshot/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/snapshot/sealed-table">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv april.sealed
+sealed-table open april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+card,name,points
+1001,ada,1200
+1002,grace,350
+1003,jean,80
+1004,alan,0
+1005,mary,4075
+</code></pre></div></figure>
+<p>最初の行が封印です。紙など、別の場所に書き留めておいてください。ファイルの文字が1つでも変わると何も出力されず、<code>this is not the table that was sealed</code> と表示されます。翌月の表には別の封印が付き、2つの表の間で何が変わったかをプログラムが示します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sealed-table save snapshot/sealed-table/members.csv in-april.sealed
+sealed-table save snapshot/sealed-table/members-in-may.csv in-may.sealed
+sealed-table compare in-april.sealed 01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c in-may.sealed 17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>01fee3f9847f30be26d5bce15a592387b42158096d49d84e946d27e3ee8c631c
+17b55b94bb31989b801f4dbf81a24329c53642a6f55178385200873466ca35d4
+- 1003,jean,80
+- 1004,alan,0
++ 1003,jean,95
++ 1006,&quot;Smith, Ann&quot;,10
+</code></pre></div></figure>
+<p>名簿では、列名の上に見出しが付いていることがよくあります。先頭に残す行数を指定してください。ここでは2行です。その下に、残りの行が順に並びます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>echo <span class="code-string">&quot;Register of 2 March;;&quot;</span> &gt; register.csv
+echo <span class="code-string">&quot;ref;object;place&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;2;phone;B&quot;</span> &gt;&gt; register.csv
+echo <span class="code-string">&quot;1;knife;A&quot;</span> &gt;&gt; register.csv
+sealed-table save register.csv march.sealed 2
+sealed-table open march.sealed 56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>56932ef6daaf7c1bc1e94fd480d70e9d596923b45f2c86d989c2b76968169d73
+Register of 2 March,,
+ref,object,place
+1,knife,A
+2,phone,B
+</code></pre></div></figure>
+<p>1つのセルだけで行を特定できない表もあります。ゲノムのバリアントなら、染色体、位置、2つの塩基配列の4セルです。先頭に残す行数の後に、行を特定するセルの数を指定します。列名にカンマが含まれる場合は、セルの区切りも <code>comma</code>、<code>semicolon</code>、<code>tab</code> のどれかで指定します。1行が1セルなら <code>nothing</code> です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>printf 'chrom\tpos\tref\talt\treads, all\n' &gt; variants.tsv
+printf 'chr22\t1000\tA\tT\t31\nchr22\t200\tA\tG\t30\nchr22\t200\tA\tC\t29\n' &gt;&gt; variants.tsv
+sealed-table save variants.tsv variants.sealed 1 4 tab
+sealed-table open variants.sealed 009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>009ae9cb3be46a90df36ae3ce8782cb1777a3ea15030b0411f97a4c166149a62
+chrom,pos,ref,alt,&quot;reads, all&quot;
+chr22,200,A,C,29
+chr22,200,A,G,30
+chr22,1000,A,T,31
+</code></pre></div></figure>
+<h3 id="make-the-seal-again-without-this-program">このプログラムを使わずに封印を計算し直す</h3>
+<p>CSVは封印したファイルと一緒に保管してください。CSVなら30年後でも何でも開けますし、封印はSHA-256だけで計算し直せます。まず、すべての行をUTF-8で同じ形式に書き直します。</p>
+<ol>
+<li>行は改行で終わります。ただし、引用符が開いている間は続きます。複数行のテキストは引用符で囲むからです。セルを囲む引用符はセルの内容に含めず、その中で2つ続く引用符は1つとみなします。行の読み方が2通りある表には封印がありません（<a href="/ja/cookbook/snapshot/sealed-table/#good-to-know">後述</a>）。</li>
+<li>目に見えず、Excelが表の前に書き込む文字U+FEFFは、各行の前と、行の最初のセルの先頭から取り除きます。それ以外の場所では残します。</li>
+<li>セル内の改行はバイト10だけにします。Windowsがその直前に書くバイト13は取り除きます。</li>
+<li>独立した文字になっているアクセント記号は、直前の文字と合成します。UnicodeでNFCと呼ばれる形式です。互換漢字（U+F900～U+FAFFとU+2F800～U+2FA1F）はそのまま残します。</li>
+<li>カンマ、セミコロン、タブ、引用符、バイト10、バイト13のどれかを含むセルは引用符で囲み、テキスト中の引用符は2つ重ねて書きます。</li>
+<li>行のセルはカンマで区切ります。行末の空のセルは省き、すべてのセルが空の行も省きます。</li>
+</ol>
+<p>次に、行をハッシュします。</p>
+<ol>
+<li>各行にはキーがあります。最初のセルの、手順5を行う前の内容のSHA-256です。複数のセルで行を特定する場合は、それらのセルだけを手順6のとおりにつないだもののSHA-256です。先頭に残す行は、間にバイト10を挟んで1つの行とし、キーは32バイトのゼロです。行はキーの順に並べます。</li>
+<li>行は9,999バイトごとに分割します。ほとんどの行は1つで収まります。分割した断片ごとに、キー、断片の番号（4バイト、0から）、数値の2（4バイト）、8バイトのゼロ、長さ、1バイトのゼロ、断片を順につなぎます。長さは、この最後のゼロと断片を合わせたものです。253未満なら1バイト、それ以外はバイト253に続けて2バイトで書きます。数値はリトルエンディアンです。</li>
+<li>封印は、この全体のSHA-256をもう一度SHA-256にかけ、最後のバイトから逆順に書いたものです。</li>
+</ol>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/make_seal.py">make_seal.py</a>はこれをPythonだけで行い、このページの封印と同じ値を出します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 snapshot/sealed-table/make_seal.py snapshot/sealed-table/members.csv
+</code></pre></div></figure>
+<p>ソースを公開しない製品で表を封印する方法にもなります。クレートはGNU AGPLですが、このファイルはApache Licenseです。</p>
+<h3 id="who-sealed-it-and-when">誰がいつ封印したか</h3>
+<p>封印が示すのは、表が同じだということだけです。ファイルに署名してください。もう変わることのないファイルです。署名には<a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>を使います。<code>cargo build --release -p cookbook-shrincs</code> でビルドできます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sign-files keygen treasurer.secret treasurer.public
+sign-files sign treasurer.secret april.sealed april.sig
+</code></pre></div></figure>
+<p><code>sign-files verify treasurer.public april.sealed april.sig</code> で、会計係がこの表を封印したことがわかります。日付は、署名した人の申告にすぎません。クラブの書記にも、本人の鍵で同じファイルに署名してもらってください。そうすれば、表は存在しなかったと後からどちらも言えなくなります。毎日変わる表なら、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>で封印済みファイルを台帳に登録します。</p>
+<p>公証人の署名など、法律が特定の署名を求める場合、この署名はそれに添えるもので、代わりにはなりません。</p>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド1つで：</strong> プロジェクトのフォルダで<a href="/ja/cookbook/#take-one-home"><code>cookbook add sealed-table</code></a>を実行すると、ファイルをコピーし、クレートを追加し、<code>main.rs</code> の先頭にある <code>mod</code> の行と置き換える行を表示します。このページでそこに示している <code>use</code> の行は残してください。その後、呼び出しの手順に進み、プログラムを <code>cargo run --release</code> で実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p><strong>1. クレートを追加します。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-snapshot bitcoin2050-primitives unicode-normalization
+</code></pre></div></figure>
+<p><strong>2. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/rows.rs">rows.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/primitives/shared/every_processor.rs">every_processor.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/shared/given_files.rs">given_files.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/new_file.rs">new_file.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>を <code>src</code> フォルダにコピーします。</strong> <code>rows.rs</code> は、表計算ソフトが書き出す形のCSVを読みます。引用符で囲んだセルにはカンマや複数行を入れられ、区切りはセミコロンでもかまいません。<code>every_processor.rs</code> は処理を分担させます。<code>given_files.rs</code> はファイル以外を開きません。<code>new_file.rs</code> は、ファイルが完全に書き終わってから名前を付け、既存のファイルを決して上書きしません。各行が1つのエントリになり、最初のセルがそのキーになります。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> entries = entries_of(<span class="code-type">KEY_ON_TOP</span>, &amp;on_top.join(&amp;b'\n'));
+<span class="code-keyword">let</span> parts: <span class="code-type">Vec</span>&lt;&amp;[&amp;<span class="code-type">Row</span>]&gt; = others.chunks(<span class="code-type">ROWS_AT_ONCE</span>).collect();
+<span class="code-keyword">let</span> entries_of_rows = |rows: &amp;&amp;[&amp;<span class="code-type">Row</span>]| -&gt; <span class="code-type">Vec</span>&lt;<span class="code-type">SnapshotCoin</span>&gt; {
+    rows.iter().flat_map(|row| entries_of(<span class="code-type">Sha256</span>::digest(&amp;row.key), &amp;row.text)).collect()
+};
+entries.extend(on_every_processor(&amp;parts, entries_of_rows).into_iter().flatten());
+</code></pre></div></figure>
+<p>ファイルは検証の前に、一度で全体を読み込みます。他人のディスク上では、2回目に読んだ表が、検証した表と違うこともありえます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> bytes = <span class="code-type">Vec</span>::new();
+open_file(file)?.read_to_end(&amp;<span class="code-keyword">mut</span> bytes)?;
+</code></pre></div></figure>
+<p><code>main.rs</code>の先頭に:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> every_processor;
+<span class="code-keyword">mod</span> given_files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> new_file;
+<span class="code-keyword">mod</span> rows;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::num::<span class="code-type">NonZeroUsize</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> rows::{<span class="code-type">Form</span>, rows_of};
+<span class="code-keyword">use</span> sealed::{open, save};
+</code></pre></div></figure>
+<p><strong>3. 表を封印します。</strong> 表の書き方はFormで指定します。先頭に残す行は1行、キーは最初のセル、セルの区切りはカンマです。<code>Form::default()</code> も先頭の1行を残し、区切りは自動で判別します。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> form = <span class="code-type">Form</span> { top_count: <span class="code-type">Some</span>(<span class="code-number">1</span>), key_count: <span class="code-type">NonZeroUsize</span>::<span class="code-type">MIN</span>, separator: <span class="code-type">Some</span>(',') };
+<span class="code-keyword">let</span> rows = rows_of(&amp;std::fs::read(<span class="code-string">&quot;members.csv&quot;</span>)?, &amp;form)?;
+<span class="code-keyword">let</span> seal = save(&amp;rows, <span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>))?;
+println!(<span class="code-string">&quot;{seal}&quot;</span>);
+</code></pre></div></figure>
+<p><strong>4. その封印で開きます。</strong> セルが1つでも変わった表は拒否されます。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">for</span> row <span class="code-keyword">in</span> open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;april.sealed&quot;</span>), seal)? {
+    println!(<span class="code-string">&quot;{}&quot;</span>, <span class="code-type">String</span>::from_utf8_lossy(&amp;row.text));
+}
+</code></pre></div></figure>
+<p>紙に控えた封印は <code>parse()</code> で読み込めます。プログラム全体は<a href="https://github.com/bitcoin-2050/cookbook/blob/main/snapshot/sealed-table/main.rs">main.rs</a>にあります。</p>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li>
+<p><strong>最初の行は列名です。</strong> ここでは <code>card,name,points</code> で、常に先頭に残ります。その上に見出しがあれば <code>2</code>、列名のない表なら <code>0</code> を指定します。この数は封印の一部なので、一緒に書き留めてください。最初の行にセルが1つしかない場合、行数を指定しないかぎり拒否されます。</p>
+</li>
+<li>
+<p><strong>最初のセルが行を特定します。</strong> カード番号や整理番号などです。同じセルで始まる行が2つあると、行番号を示して拒否します。複数のセルで特定する場合は、上のようにその数を指定します。この数も封印の一部です。</p>
+</li>
+<li>
+<p><strong>複数行のテキストは引用符で囲みます。</strong> 表計算ソフトが書き出す形です。引用符がないと、2行目がどの行のものか誰にもわかりません。2つの行の備考の後半が入れ替わっても、封印は同じになってしまいます。そのような表は、行番号を示して拒否します。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>notes.csv, line 3: this row has 1 cell, and line 1 has 3: it may be a piece of the row above or below. Put a text of several lines between quotes, and write what separates the cells even where the last ones are empty
+</code></pre></div></figure>
+<p>行が2つに割れると、セルの数は合わせて元の行より1つ多くなります。そのため、末尾の空セルのカンマが省かれた行は、セルが多くて隣の行の断片ではありえない場合は受け入れ、断片かもしれない場合は拒否します。1列だけの表では、1行がそのまま表の1行です。</p>
+</li>
+<li>
+<p>同じ表を持つ2人の封印は同じになります。一方が行を並べ替えていても、別の表計算ソフトで保存していてもかまいません。セミコロン区切り、すべてのテキストを囲む引用符、Windowsでの保存、短い行の後ろの余分なカンマ、一部のディスクやPDFに見られる、<code>é</code> のアクセントが文字から分かれた書き方、Excelが表の前に書き込む見えない文字（2つのファイルをつないで途中に入ったものも含む）があっても同じです。だから、表を送らずに電話で照合できます。ただし、セルの内容は同じでなければなりません。<code>3.5</code> と <code>3,5</code> は別の表です。</p>
+</li>
+<li>
+<p><code>open</code> が表示するのは、この統一した形式です。セルの区切りはカンマで、上で同じとみなした違いは残りません。封印は、渡した表と同じです。バイト単位で元のままのファイルが必要なら、手元のファイルも保管してください。</p>
+</li>
+<li>
+<p><code>sort members.csv | sha256sum</code> のほうが速く、同じく64文字が得られます。ただし、表計算ソフトが同じ表をセミコロン区切りや引用符付きで保存し直すと、その値は変わります。</p>
+</li>
+<li>
+<p>表は「CSV UTF-8」で保存してください。ほかの形式では、アクセント付きの文字によって封印が変わってしまうため、行番号を示して拒否します。</p>
+</li>
+<li>
+<p>表はメモリに収まる必要があります。人から受け取るファイルも同じです。ファイルは暗号化されないので、持っている人は誰でも読めます。</p>
+</li>
+<li>
+<p>2つの表が同じ名前になることはありません。同時に保存しても、2つ目は拒否されます。途中で電源が切れた場合、<code>april.sealed</code> は作られません。残るのは、<code>april.sealed.</code> に英数字16文字と <code>.unfinished</code> が続く名前のファイルです。使い道はないので削除してください。</p>
+</li>
+<li>
+<p>封印したファイルは <code>utxo</code> で始まり、中にはテスト用ネットワーク <code>regtest</code> のものと書かれています。コインのファイルと同じ形式だからで、あなたの表にコインは入っていません。</p>
+</li>
+<li>
+<p>保管している封印を、プログラムが別のファイルについて表示した封印で上書きしないでください。どんなファイルでも正しいことになってしまいます。</p>
+</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/snapshot/check-snapshot/"><img src="/ja/cookbook/snapshot/check-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>スナップショットを信用する前に検証する</strong><span>ビットコインの所有者の一覧を受け取っても、渡した人が自分用のコインを1枚足していれば、使う前に一覧全体が拒否される。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/snapshot/receive-snapshot/"><img src="/ja/cookbook/snapshot/receive-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>誰からでもスナップショットを受け取る</strong><span>9 GBのファイルが友人や見知らぬ人から届く。受信しながら検証し、偽物はディスクに何も残さない。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/snapshot/load-snapshot/"><img src="/ja/cookbook/snapshot/load-snapshot/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>2009年からではなく、スナップショットから始める</strong><span>コインがまだあるかをサーバーが即座に答えられるよう、9 GBのファイルを、ほかのコインを読まずに目的のコインが見つかるフォルダに変える。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/snapshot/balances/"><img src="/ja/cookbook/snapshot/balances/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>アドレスの残高を調べる</strong><span>ある家族が古い11件のアドレスの残高を自宅で合計する。ウェブサイトで調べれば、同じ持ち主のものだと知られていた。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/ja/crates/snapshot/">クレートbitcoin2050-snapshot</a></p></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#make-the-seal-again-without-this-program">このプログラムを使わずに封印を計算し直す</a></li><li><a href="#who-sealed-it-and-when">誰がいつ封印したか</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/" aria-current=true>snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

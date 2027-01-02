@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>智能电表数据压缩：适应差线路的 Rust 程序 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/smart-meter/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/smart-meter/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="智能电表数据压缩：适应差线路的 Rust 程序 | Bitcoin 2050"><meta property="og:description" content="一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/smart-meter/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型设备", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "在经常断线的线路上远程抄电表", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "在经常断线的线路上远程抄电表", "description": "一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/small-devices/smart-meter/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "smart-meter", "description": "一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/smart-meter/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/smart-meter", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/small-devices/smart-meter/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/smart-meter/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/smart-meter/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/smart-meter/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/smart-meter/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/smart-meter/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/smart-meter/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/smart-meter/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/smart-meter/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/smart-meter/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/smart-meter/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/smart-meter/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/smart-meter/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/small-devices/smart-meter/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/smart-meter/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/smart-meter/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li></ol></nav><h1>在经常断线的线路上远程抄电表</h1><p class="book-cover"><img src="/zh/cookbook/small-devices/smart-meter/cover.svg" alt="一个村庄的电表上传一个月的用电数据，占用空间不到原来的一半，伪造的月份会被拒绝。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>你负责一个远离电网的村庄的太阳能板和蓄电池：400 户人家，每户一块电表，全村共用一台按 KB 计费的卫星调制解调器。要规划蓄电池，你需要每 15 分钟的用电量，也就是每户每月 5.8 KB：总共要为 2.3 MB 付费。线路每隔几分钟就断一次。同一线路上，窃贼想知道谁家没人，也有用户想少交电费。</p>
+<p>在这里，一户一个月的数据加密封装后占 2.3 KB：全村 0.9 MB。线路断开后，报告从中断处继续发送。出账单之前，先由电表、再由服务器核实：每 15 分钟的用电量加起来，与电表示数一致。</p>
+<p><strong>30 年后</strong>：只要密钥仍在你手里，数据就依然是封好的。空中不传输任何公钥；就目前所知，量子计算机只是试得更快，没有那 32 字节的密钥，要解开 ChaCha20-Poly1305 的密封，需要尝试的次数仍然多得无法完成。它不能作为对你不利的证据：供电公司也有密钥，这个月的数据完全可能是它自己写的。</p>
+<p class="book-drawing"><img src="/zh/cookbook/small-devices/smart-meter/drawing.svg" alt="一个月的用电数据加密后分段通过时断时续的线路，总和对得上才能出账单。" width="534" height="124" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play smart-meter
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take smart-meter
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/small-devices/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/smart-meter">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>一户人家一个月的数据，经过一条会丢段的线路，邻居还有一台调制解调器：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>smart-meter
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2880 quarters of an hour, 2 bytes each: 5760 bytes
+sent: 2312 bytes in 5 pieces, sealed
+and 3 of them again, that the line had lost
+month 12: 303.925 kWh, and the quarters add up to it
+at night: 24.200 kWh
+
+a neighbour listens to the line: refused, changed on the way, or not from the other end
+they send December again in January: refused, it came already
+again, after the server has started again: refused, it came already
+they send a month of 1 Wh: refused, changed on the way, or not from the other end
+they answer in the place of the server: refused, changed on the way, or not from the other end
+they open the meter, and read its keys: they open 0 of the 8 pieces
+</code></pre></div></figure>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong>在项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add smart-meter</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的那些 <code>mod</code> 行：页面上在那里列出的 <code>use</code> 行要保留。如果用于开发板，<code>cookbook take smart-meter --board nrf52840</code> 会生成一个独立的项目。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序：速度快好几倍。下面是手动完成同样操作的步骤：</p>
+<p>电表每月 1 日调用 <code>close_month</code>，然后每小时调用一次 <code>send</code>，直到它返回 <code>true</code>。供电公司把每一段交给 <code>receive_in_database</code>，并把它返回的内容发回去。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/main.rs">main.rs</a> 在一台电脑上同时扮演两端：请先读它。</p>
+<p><strong>1. 在电表里</strong>，按<a href="/zh/cookbook/small-devices/#put-one-on-your-board">这些步骤</a>操作，并把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a> 复制到 <code>src</code>。配对密钥只在接线缆那天使用一次。之后，<code>Sealer</code> 从<a href="/zh/cookbook/small-devices/#5-what-the-flash-keeps">闪存里保存的内容</a>启动：如果又从配对密钥开始，它会从 0 计数，服务器就会拒绝这个月的数据。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">impl</span>&lt;<span class="code-type">K</span>: <span class="code-type">Kept</span>&gt; <span class="code-type">Meter</span>&lt;<span class="code-type">K</span>&gt; {
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> new(sealer: <span class="code-type">Sealer</span>&lt;<span class="code-type">K</span>&gt;) -&gt; <span class="code-keyword">Self</span> {
+        <span class="code-keyword">Self</span> { sealer, waiting: <span class="code-type">VecDeque</span>::new(), received: <span class="code-number">0</span>, tries: <span class="code-number">0</span> }
+    }
+
+    <span class="code-comment">/// 每月 1 日调用：月份编号、上个月开始和结束时的电表示数（单位 Wh），以及每 15 分钟的用电量。各时段之和与示数对不上的月份不会发出，错误信息会说</span>
+    <span class="code-comment">/// 明原因。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> close_month(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        month: u16,
+        first_index: i64,
+        last_index: i64,
+        quarters: &amp;[i32],
+    ) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotClosed</span>&gt; {
+        <span class="code-keyword">let</span> numbers = quarters.iter().copied().map(i64::from);
+        <span class="code-keyword">let</span> content = numbers::large_to_bytes([first_index, last_index].into_iter().chain(numbers));
+        <span class="code-keyword">if</span> content.len() &gt; <span class="code-type">MOST_REPORT_BYTES</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotClosed</span>::<span class="code-type">TooLong</span>);
+        }
+        consumed(first_index, last_index, quarters.iter().copied())
+            .map_err(<span class="code-type">NotClosed</span>::<span class="code-type">DoesNotAddUp</span>)?;
+        <span class="code-keyword">let</span> level = <span class="code-type">CompressionLevel</span>::new(<span class="code-type">LEVEL</span>).unwrap_or(<span class="code-type">CompressionLevel</span>::<span class="code-type">DEFAULT</span>);
+        <span class="code-comment">// 认证标签覆盖全部内容：无需再加校验和。</span>
+        <span class="code-keyword">let</span> options = <span class="code-type">EncoderOptions</span>::new(level).with_checksum(<span class="code-type">ChecksumOption</span>::<span class="code-type">Omitted</span>);
+        <span class="code-keyword">let</span> bytes = compress(&amp;content, &amp;options).split_off(<span class="code-type">MAGIC_BYTES</span>);
+        <span class="code-comment">// Noise 会让消息变长几个字节，发出内容的长度用其中 2 个字节表示。</span>
+        <span class="code-keyword">if</span> bytes.len() &gt; <span class="code-type">MOST_REPORT_BYTES</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">NotClosed</span>::<span class="code-type">TooLong</span>);
+        }
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.len() == <span class="code-type">MOST_WAITING</span> {
+            <span class="code-keyword">self</span>.waiting.pop_front();
+            (<span class="code-keyword">self</span>.received, <span class="code-keyword">self</span>.tries) = (<span class="code-number">0</span>, <span class="code-number">0</span>);
+        }
+        <span class="code-keyword">self</span>.waiting.push_back(<span class="code-type">Report</span> { month, bytes });
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 月份封存后调用，之后每小时一次，直到返回 `true`：服务器已全部收到。`exchange` 把一段交给调制解调器，并返回随后收到的内容。线路在哪里断开都可</span>
+    <span class="code-comment">/// 以：报告从中断处继续。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> send(
+        &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+        <span class="code-keyword">mut</span> exchange: <span class="code-keyword">impl</span> <span class="code-type">FnMut</span>(&amp;[u8]) -&gt; <span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    ) -&gt; <span class="code-type">Result</span>&lt;bool, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> silences = <span class="code-number">0</span>;
+        <span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.next_message()? {
+            <span class="code-keyword">let</span> answer = exchange(&amp;message);
+            <span class="code-keyword">if</span> answer.is_some_and(|answer| <span class="code-keyword">self</span>.hear(&amp;answer).is_ok()) {
+                silences = <span class="code-number">0</span>;
+                <span class="code-keyword">continue</span>;
+            }
+            silences += <span class="code-number">1</span>;
+            <span class="code-keyword">if</span> silences == <span class="code-type">MOST_SILENCES</span> {
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-keyword">false</span>);
+            }
+        }
+        <span class="code-type">Ok</span>(<span class="code-keyword">true</span>)
+    }
+
+    <span class="code-comment">/// 下一段；没有收到应答时，仍是同一段。服务器已全部收到时为 None。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> next_message(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Option</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;&gt;, <span class="code-type">NotSealed</span>&lt;<span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+        <span class="code-keyword">let</span> <span class="code-type">Some</span>(<span class="code-type">Report</span> { month, bytes }) = <span class="code-keyword">self</span>.waiting.front() <span class="code-keyword">else</span> {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">None</span>);
+        };
+        <span class="code-keyword">self</span>.tries += <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> may_leave_again = (<span class="code-number">2</span>..=<span class="code-type">TRIES_OF_A_MESSAGE</span>).contains(&amp;<span class="code-keyword">self</span>.tries);
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(message) = <span class="code-keyword">self</span>.sealer.unanswered().filter(|_| may_leave_again) {
+            <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">Some</span>(message.to_vec()));
+        }
+        <span class="code-keyword">self</span>.tries = <span class="code-number">1</span>;
+        <span class="code-keyword">let</span> <span class="code-keyword">mut</span> piece = <span class="code-type">Vec</span>::with_capacity(<span class="code-type">LARGEST_PIECE_BYTES</span>);
+        <span class="code-keyword">for</span> number <span class="code-keyword">in</span> [*month, bytes.len() <span class="code-keyword">as</span> u16, <span class="code-keyword">self</span>.received <span class="code-keyword">as</span> u16] {
+            piece.extend(number.to_be_bytes());
+        }
+        <span class="code-keyword">let</span> left = bytes.iter().skip(<span class="code-keyword">self</span>.received);
+        piece.extend(left.take(<span class="code-type">LARGEST_PIECE_BYTES</span> - <span class="code-type">ADDED_BYTES</span> - <span class="code-type">HEADER_BYTES</span>));
+        <span class="code-keyword">self</span>.sealer.ask(&amp;piece).map(<span class="code-type">Some</span>)
+    }
+
+    <span class="code-comment">/// 服务器的应答说明它已有多少字节：电表从那里继续。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Refusal</span>&gt; {
+        <span class="code-keyword">let</span> received = <span class="code-keyword">self</span>.sealer.open_salted_answer(answer)?;
+        <span class="code-keyword">let</span> received = received.as_slice().try_into().map_err(|_| <span class="code-type">Refusal</span>::<span class="code-type">TooShort</span>)?;
+        <span class="code-keyword">self</span>.received = usize::from(u16::from_be_bytes(received));
+        <span class="code-keyword">self</span>.tries = <span class="code-number">0</span>;
+        <span class="code-keyword">if</span> <span class="code-keyword">self</span>.waiting.front().is_some_and(|report| report.bytes.len() &lt;= <span class="code-keyword">self</span>.received) {
+            <span class="code-keyword">self</span>.waiting.pop_front();
+            <span class="code-keyword">self</span>.received = <span class="code-number">0</span>;
+        }
+        <span class="code-type">Ok</span>(())
+    }
+
+    <span class="code-comment">/// 服务器尚未收到的月份。它们只在内存里：请把各时段的用电量存入闪存，断电后重新封存这些月份。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> waiting(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-keyword">impl</span> <span class="code-type">Iterator</span>&lt;<span class="code-type">Item</span> = u16&gt; + '_ {
+        <span class="code-keyword">self</span>.waiting.iter().map(|report| report.month)
+    }
+
+    <span class="code-comment">/// 除了等待发送的月份，窃贼在电表里能找到的内容。</span>
+    <span class="code-keyword">pub</span> <span class="code-keyword">fn</span> memory(&amp;<span class="code-keyword">self</span>) -&gt; &amp;<span class="code-type">Saved</span> {
+        <span class="code-keyword">self</span>.sealer.saved()
+    }
+}
+</code></pre></div></figure>
+<p><strong>逐段发送。</strong>每月 1 日调用 <code>close_month</code>，然后每小时调用一次 <code>send</code>，直到它返回 <code>true</code>。<code>close_month</code> 会拒绝无法出账单的月份，这时各时段的数据还在电表里："the quarters add up to 90 Wh, and the meter says 100"。可能是停电使某个时段少记了：把缺少的电量计入恢复供电时所在的时段，再重新封存这个月。服务器的应答说明它已有多少字节，电表接着发送后面的内容。没有应答？电表把同一条消息再发 2 次，然后把同一段放进一条新消息里发送，因为服务器可能丢失了已准备好的应答。此后才到的对第一条消息的应答会被拒绝，这一段要再付一次费。总共发送 5 次后，调制解调器休眠到下一个小时：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> has_everything = meter.send(|message| modem_exchanges(message))?;
+</code></pre></div></figure>
+<p><code>modem_exchanges</code> 由你编写：它把消息交给调制解调器，并返回随后收到的内容，或者 <code>None</code>。</p>
+<p><strong>2. 在供电公司</strong>，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/server.rs">server.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到 <code>src</code>，并加入这些 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+</code></pre></div></figure>
+<p>在供电公司端 <code>main.rs</code> 的开头：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> sealed;
+<span class="code-keyword">mod</span> server;
+
+<span class="code-keyword">use</span> std::collections::<span class="code-type">BTreeMap</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> server::{<span class="code-type">Month</span>, <span class="code-type">Receiving</span>, <span class="code-type">Report</span>};
+</code></pre></div></figure>
+<p><code>Receiving::beside</code> 启动时需要电表的密钥（由 <a href="/zh/cookbook/small-devices/device-keys/">device-keys</a> 生成），以及数据库里最近的一份报告，或者 <code>Report::default()</code>。把每一段连同写入数据表的代码交给 <code>receive_in_database</code>，并立即发回它的应答。这里的数据表放在内存里：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 供电公司为一块电表保存的内容：这里放在内存里，实际使用时放在你的数据表里。</span>
+#[derive(<span class="code-type">Default</span>)]
+<span class="code-keyword">struct</span> <span class="code-type">Database</span> {
+    <span class="code-comment">/// 按月份编号存放，每份报告保存到已收到的位置。打不开的报告留在这里，供人检查。</span>
+    reports: <span class="code-type">BTreeMap</span>&lt;u16, <span class="code-type">Vec</span>&lt;u8&gt;&gt;,
+    months: <span class="code-type">BTreeMap</span>&lt;u16, <span class="code-type">Month</span>&gt;,
+}
+
+<span class="code-keyword">impl</span> <span class="code-type">Database</span> {
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, report: &amp;<span class="code-type">Report</span>) {
+        <span class="code-keyword">self</span>.reports.insert(report.month, report.to_bytes());
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Ok</span>(month) = report.open() {
+            <span class="code-keyword">self</span>.months.insert(month.number, month);
+        }
+    }
+
+    <span class="code-comment">/// 服务器启动时，供 `Receiving::beside` 使用。</span>
+    <span class="code-keyword">fn</span> last_report(&amp;<span class="code-keyword">self</span>) -&gt; <span class="code-type">Report</span> {
+        <span class="code-keyword">let</span> last = <span class="code-keyword">self</span>.reports.values().next_back();
+        last.and_then(|bytes| <span class="code-type">Report</span>::from_bytes(bytes)).unwrap_or_default()
+    }
+}
+</code></pre></div></figure>
+<p><code>message</code> 是一个 <code>Vec&lt;u8&gt;</code>，即电表发来的一段：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> database = <span class="code-type">Database</span>::default();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> meter = <span class="code-type">Receiving</span>::beside(<span class="code-type">Path</span>::new(<span class="code-string">&quot;meters/12-oak-street.key&quot;</span>), database.last_report())?;
+<span class="code-keyword">let</span> answer = meter.receive_in_database(&amp;message, |report| {
+    database.write(report);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>report.to_bytes()</code> 放得进一个字段；所有字节到齐且各时段之和对得上时，<code>report.open()</code> 给出这个月的数据。<code>receive_in_database</code> 的顺序是：先写你的数据表，再写密钥旁边的文件，最后给出应答。无论在哪一步断电，你的表里缺少的内容，电表里都还有：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 接收一段，返回要立即发回的应答：这里已有多少字节。在此之前，`write` 把已收到的报告部分写入数据库，收齐后再写入整月数据。如果它返回错误，例如磁盘已满，</span>
+<span class="code-comment">/// 就没有应答，电表会重发这一段。陌生人伪造或篡改的段同样得不到应答。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_database(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    message: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(&amp;<span class="code-type">Report</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// 电表没有收到应答。丢失了报告的服务器不会声称报告在这里。</span>
+    <span class="code-keyword">let</span> has_a_report = <span class="code-keyword">self</span>.report.length &gt; <span class="code-number">0</span>;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(answer) = <span class="code-keyword">self</span>.opener.answer_again(message).filter(|_| has_a_report) {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(answer.to_vec());
+    }
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> piece = <span class="code-keyword">self</span>.opener.open(message)?;
+    <span class="code-keyword">let</span> report = <span class="code-keyword">self</span>.report_with(&amp;piece)?;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = write(&amp;report) {
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before); <span class="code-comment">// 再次到达时仍能打开</span>
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(error);
+    }
+    <span class="code-keyword">self</span>.report = report;
+    <span class="code-comment">// 服务器磁盘恢复到旧状态的那天，这一段会再次到来，而计数已经不同。</span>
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> salt = [<span class="code-number">0</span>; <span class="code-type">SALT_BYTES</span>];
+    getrandom::fill(&amp;<span class="code-keyword">mut</span> salt)?;
+    <span class="code-keyword">let</span> received = u16::try_from(<span class="code-keyword">self</span>.report.bytes.len())?.to_be_bytes();
+    <span class="code-comment">// 报告已在数据库里。现在先在 `kept` 里记下这一段已收到，再给出应答。</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer_salted(salt, &amp;received, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p>整个月的完整过程在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/smart-meter/main.rs">main.rs</a> 里。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li><strong>400 块电表</strong>：电表发来消息时，用 <code>Receiving::beside</code> 打开它的线路，应答之后就释放。每条保持打开的线路都占用一个文件，也就是它的锁；一个程序在 Mac 上最多能打开 256 个文件，在 Linux 上是 1,024 个，除非用 <code>ulimit -n</code> 调高。</li>
+<li><strong>计数器到 99,999 后归零</strong>，这个月的数据仍然有效：此时期末示数小于期初示数，而 <code>consumed</code> 给出的用电量是正确的。任何位数的计数器都适用，32 位二进制计数器也可以。示数用 64 位存储，所以一个城镇的馈线也放得下。</li>
+<li>调制解调器双向计费：服务器的每个应答占 25 字节，这个月共 125 字节；丢失的段要再付一次费。</li>
+<li>服务器的磁盘坏了，你恢复了昨晚的备份？请把运行服务器的账户的 <code>~/.local/state</code> 也一并恢复，否则它的线路会被当作<a href="/zh/cookbook/small-devices/device-keys/">旧副本</a>拒绝，错误信息会说明该删除哪个文件。某一段可能会再次到来，而这时服务器上的报告比之前少。应答以 7 个随机字节开头，就是为了应对这一天：录下两次应答的邻居，无法伪造出第三个声称 "I have everything" 的应答。对于正在传输的月份，电表从服务器已有的位置继续。备份之后才结束的月份已经不在电表里了：下一个月会暴露这一点，因为它的期初示数与你手里最后的示数不符。如果电表闪存里还有各时段的数据，就在电表里重新封存这个月；另外，每次有月份结束时都要备份数据库。</li>
+<li>线路整个季度都不通？电表保留最近 3 个月的数据，线路恢复后逐月发送。它们在内存里等待，断电就会清空。所以只要 <code>waiting</code> 还列出某个月，就把它各时段的数据留在电表的闪存里，断电后重新封存这些月份：同一个月到达两次，只计一次。</li>
+<li>空房子的月度报告更短，而长度在线路上看得见。如果不能接受，就用 0 把报告填充到 3 KB。</li>
+<li>月份要从第一个月起连续编号，不要用 1 到 12：否则在你的数据库里，明年 12 月会覆盖今年 12 月。</li>
+<li>水、燃气、热力、电动汽车：任何累加计数的表都可以照此使用。</li>
+<li>电表时钟请使用协调世界时（UTC）。否则夏令时切换的那天会有 92 个或 100 个时段。</li>
+<li><strong>用户可以自行核对的账单</strong>需要电表的签名，而且供电公司无法伪造：每月一个<a href="/zh/cookbook/shrincs/sign-with-state/">短签名</a>，覆盖两个示数和各时段数据的 SHA-256，公钥印在电表上。一把密钥可以签 256 次，够用 21 年。</li>
+<li>从一户的用电量能看出家里人什么时候睡觉。数据保存时间不要超过需要。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/small-devices/rescue-messages/"><img src="/zh/cookbook/small-devices/rescue-messages/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用 LoRa 电台发送山地救援队报告</strong><span>救援队用一条加密的无线电消息发出整份报告，有人恶作剧谎称搜救结束，也没人会听到。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/device-keys/"><img src="/zh/cookbook/small-devices/device-keys/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>为每台设备分配密钥，并可随时收回</strong><span>每架无人机都有自己的密钥：周日有一架被盗，它的密钥被忘记，其余的周一照常飞行。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/drone-telemetry/"><img src="/zh/cookbook/small-devices/drone-telemetry/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>让一台电台带更多无人机</strong><span>原本三架就占满的电台上，有八架无人机在通信，陌生人的指令被拒绝。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/field-station/"><img src="/zh/cookbook/small-devices/field-station/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>用一条 LoRa 消息发送一小时的传感器读数</strong><span>果园里的监测站用一条无线电消息发送一小时的读数，农场停电时会把读数保存下来。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/" aria-current=true>小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

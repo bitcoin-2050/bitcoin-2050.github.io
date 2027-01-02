@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 可穿戴心电贴的心脏数据加密记录 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 可穿戴心电贴的心脏数据加密记录 | Bitcoin 2050"><meta property="og:description" content="贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "小型设备", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "连续一周记录心电，数据不丢失", "item": "https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "连续一周记录心电，数据不丢失", "description": "贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "heart-patch", "description": "贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。", "url": "https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/small-devices/heart-patch/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/heart-patch/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/heart-patch/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/heart-patch/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/heart-patch/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/heart-patch/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/heart-patch/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/heart-patch/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/heart-patch/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/heart-patch/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/heart-patch/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/heart-patch/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/small-devices/heart-patch/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/small-devices/heart-patch/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/heart-patch/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/heart-patch/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li></ol></nav><h1>连续一周记录心电，数据不丢失</h1><p class="book-cover"><img src="/zh/cookbook/small-devices/heart-patch/cover.svg" alt="贴片连续一周记录心电，手机回来后自动补传，捡到它的人什么也读不出来。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>医生怀疑患者有一种心律失常，每周出现两次，每次三十秒。于是患者在胸前佩戴贴片七天，贴片每秒测量心电 250 次，通过蓝牙发到患者的手机。患者在花园里时，手机留在厨房，而发作偏偏就在花园里。十秒的空缺，可能正是关键的那十秒。而且心电数据属于隐私，保险公司和雇主都无权过问。</p>
+<p>贴片每十秒打一个包：普通心电 1,925 字节，平稳心电 1,627 字节，而原本是 5,000 字节。无线电的开启时间减少到原来的二分之五分之一到三分之一，而最耗电的正是无线电。患者跑步时噪声更多，数据包也更大。每个包立即封装，所用密钥贴片随即忘掉；包一直保留到手机确认收到为止。</p>
+<p><strong>三十年后</strong>：只要密钥还在你手里，就依然打不开。空中不传输任何公钥；就目前所知，量子计算机只是尝试得更快，没有那 32 字节，要打开 ChaCha20-Poly1305 的封印，所需的尝试次数仍然多得不可行。它不能证明是谁测量的，因为两端都有密钥；也不能证明是什么时候测量的：在每天的记录里写上时间，回家后用 <a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a> 签名。</p>
+<p class="book-drawing"><img src="/zh/cookbook/small-devices/heart-patch/drawing.svg" alt="贴片封装每个数据包，并保留到手机收到为止；捡到贴片的人什么也读不出来。" width="559" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play heart-patch
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take heart-patch
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/small-devices/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>一小时的心电。手机有二十分钟在另一个房间，系统关闭了应用，无线电不时损坏数据包或丢失应答，芯片有两个磨损的扇区，一个电极脱落了一分钟，同一房间里还有陌生人在尝试：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>heart-patch
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>900000 measures of 2 bytes: 1800 KB
+ten seconds, sealed: 1627 bytes for this calm heart, 1925 for one whose rhythm varies
+395 packets sent, 652 KB, sealed
+sent again: 30, of which 18 damaged on the way
+a new battery while 60 packets waited
+worn sectors in the chip, that the patch went past: 2
+the application of the phone was closed, and started again
+an electrode was off for a minute: its noise took 12 packets, and each says when it began
+missing on the phone: from 30:00 to 30:10, when the battery was changed
+
+a stranger answered 120 times in the place of the phone: the patch kept its packets
+a stranger made 3 packets of their own: the phone answers 0
+a stranger recorded the 395 packets: they open 0
+a stranger steals the patch, and reads its memory: they open 0
+</code></pre></div></figure>
+<p>最后一行是有人在泳池更衣室捡到的贴片：就连里面还在等待发送的数据也打不开。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong>在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add heart-patch</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 顶部的那些 <code>mod</code> 行；本页在那里列出的 <code>use</code> 行要保留。如果用开发板，<code>cookbook take heart-patch --board nrf52840</code> 会新建一个独立的项目。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序，速度会快好几倍。下面是手动完成同样操作的步骤：</p>
+<p>贴片用测量值调用 <code>add</code>，发送 <code>to_send</code> 给出的内容，再把应答交给 <code>hear</code>。手机把每个数据包交给 <code>receive_in_file</code>，再把它返回的内容发回去。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a> 在一台电脑上模拟两端，建议先读它。</p>
+<p><strong>1. 在贴片上</strong>，按<a href="/zh/cookbook/small-devices/#put-one-on-your-board">这些步骤</a>操作，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a> 复制到 <code>src</code>。数据包在闪存芯片里等待发送，通过七个函数访问芯片：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 数据包等待手机的地方：一块闪存芯片，每个包占一个 4 KB 扇区。</span>
+<span class="code-comment">///</span>
+<span class="code-comment">/// 扇区会陆续磨损。这里不用处理：驱动报错就把错误返回；驱动不报错时，读回的字节不对，贴片会发现。它会回读每个包，不完整的就写到下一个扇区。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">trait</span> <span class="code-type">Store</span> {
+    <span class="code-keyword">type</span> <span class="code-type">Error</span>;
+
+    <span class="code-comment">/// 能存多少个包。16 MB 的芯片有 4,096 个扇区：没有手机也能撑十一个多小时。</span>
+    <span class="code-keyword">fn</span> packets(&amp;<span class="code-keyword">self</span>) -&gt; u32;
+    <span class="code-comment">/// 能放下的最长的包。</span>
+    <span class="code-keyword">fn</span> packet_bytes(&amp;<span class="code-keyword">self</span>) -&gt; usize;
+    <span class="code-comment">/// 先写包，之后才写它的编号：因断电而残缺的包没有编号。</span>
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32, number: u32, packet: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> read(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// 手机已收到这个包。用编号旁边的几个零标记：闪存无需擦除就能写入零。</span>
+    <span class="code-keyword">fn</span> mark_received(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// 这个扇区已磨损：用零覆盖编号来标记，断电后仍然有效。</span>
+    <span class="code-keyword">fn</span> mark_worn_out(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> find(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Found</span>, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 扇区里的内容。</span>
+#[derive(<span class="code-type">Debug</span>, <span class="code-type">Clone</span>, <span class="code-type">Copy</span>, <span class="code-type">PartialEq</span>, <span class="code-type">Eq</span>)]
+<span class="code-keyword">pub</span> <span class="code-keyword">enum</span> <span class="code-type">Found</span> {
+    <span class="code-comment">/// 没有完整的包：已擦除，或写到一半断电。</span>
+    <span class="code-type">Nothing</span>,
+    <span class="code-type">Packet</span> {
+        number: u32,
+        is_received: bool,
+    },
+    <span class="code-type">WornOut</span>,
+}
+</code></pre></div></figure>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/firmware.rs">firmware.rs</a> 提供了这些函数，适用于驱动实现了 <code>NorFlash</code> trait 的任何闪存。</p>
+<p>贴片只需三个调用：<code>add</code> 用于传感器的测量值，<code>to_send</code> 给出无线电要发送的包，<code>hear</code> 处理应答。手机用回执应答，这十六个字节别人无法伪造。贴片立即忘掉每个包的密钥，只保留它所期待的回执：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 每十秒一次，传入传感器的测量值。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, measures: &amp;[i16]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> content = content_of(<span class="code-keyword">self</span>.next_number, <span class="code-keyword">self</span>.measured, measures);
+    <span class="code-keyword">let</span> packed = pack(&amp;content);
+    <span class="code-keyword">let</span> fits = packed.len() + <span class="code-type">ADDED_BYTES</span> + <span class="code-type">BEHIND_BYTES</span> &lt;= <span class="code-keyword">self</span>.store.packet_bytes()
+        &amp;&amp; content.len() &lt;= <span class="code-type">MOST_OPENED_BYTES</span>;
+    <span class="code-keyword">if</span> !fits &amp;&amp; measures.len() &gt; <span class="code-number">1</span> {
+        <span class="code-comment">// 脱落的电极测到的是噪声，噪声压缩不了：要用两个包。</span>
+        <span class="code-keyword">let</span> (first, second) = measures.split_at(measures.len() / <span class="code-number">2</span>);
+        <span class="code-keyword">let</span> first = <span class="code-keyword">self</span>.add(first);
+        <span class="code-keyword">return</span> <span class="code-keyword">self</span>.add(second).and(first);
+    }
+    <span class="code-keyword">let</span> number = <span class="code-keyword">self</span>.next_number;
+    <span class="code-keyword">self</span>.next_number = number.saturating_add(<span class="code-number">1</span>); <span class="code-comment">// 1,300 年后</span>
+    <span class="code-keyword">self</span>.measured += measures.len() <span class="code-keyword">as</span> u64;
+    <span class="code-keyword">self</span>.keep(number, &amp;packed)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 把包写入下一个能写的扇区。</span>
+<span class="code-keyword">fn</span> keep(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, number: u32, packed: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// 包没能完整保存的扇区会重新使用。</span>
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Ok</span>(oldest) = <span class="code-keyword">self</span>.oldest_whole() {
+        <span class="code-keyword">self</span>.oldest = oldest.map(|whole| whole.waiting);
+    }
+    <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+    <span class="code-keyword">let</span> (<span class="code-keyword">mut</span> packet, receipt) =
+        <span class="code-keyword">self</span>.sealer.seal_with_receipt(packed).map_err(<span class="code-type">NotKept</span>::<span class="code-type">NotSealed</span>)?;
+    <span class="code-comment">// 回执留在这里，跟在包后面：贴片靠它辨认手机的应答。</span>
+    packet.extend(receipt.<span class="code-number">0</span>);
+    packet.extend(<span class="code-keyword">self</span>.measured.to_be_bytes());
+    packet.extend(check_of(&amp;packet));
+
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> refused = <span class="code-type">NotKept</span>::<span class="code-type">WornOut</span>;
+    <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> <span class="code-number">0</span>..<span class="code-type">SECTORS_PER_PACKET</span> {
+        <span class="code-keyword">let</span> step = <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+        <span class="code-keyword">let</span> place = (<span class="code-keyword">self</span>.next_place + step) % <span class="code-keyword">self</span>.store.packets();
+        <span class="code-keyword">match</span> <span class="code-keyword">self</span>.write_and_read_back(place, number, &amp;packet) {
+            <span class="code-type">Ok</span>(()) =&gt; {
+                <span class="code-keyword">self</span>.oldest.get_or_insert(<span class="code-type">Waiting</span> { number, place });
+                (<span class="code-keyword">self</span>.next_place, <span class="code-keyword">self</span>.passed) = ((place + <span class="code-number">1</span>) % <span class="code-keyword">self</span>.store.packets(), <span class="code-number">0</span>);
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(());
+            }
+            <span class="code-type">Err</span>(reason) =&gt; refused = reason,
+        }
+        <span class="code-keyword">self</span>.passed = step + <span class="code-number">1</span>;
+        <span class="code-comment">// 如果芯片连这个也拒绝，扇区就没有标记，轮到它时会再试。</span>
+        <span class="code-keyword">self</span>.store.mark_worn_out(place).ok();
+    }
+    <span class="code-type">Err</span>(refused)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 手机的应答。最早那个包的回执表示它已妥善保存。其他内容不改变任何状态。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotHeard</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> sent = <span class="code-keyword">self</span>.oldest_whole().map_err(<span class="code-type">NotHeard</span>::<span class="code-type">Store</span>)?;
+    <span class="code-keyword">let</span> sent = sent.filter(|sent| sent.receipt.is(answer)).ok_or(<span class="code-type">NotHeard</span>::<span class="code-type">NoReceipt</span>)?.waiting;
+    <span class="code-comment">// 芯片拒绝写这个标记也不会丢数据：下一个包的标记说明手机也有这个包。</span>
+    <span class="code-keyword">self</span>.store.mark_received(sent.place).ok();
+    <span class="code-keyword">self</span>.oldest = <span class="code-keyword">self</span>.behind(sent);
+    <span class="code-type">Ok</span>(())
+}
+</code></pre></div></figure>
+<p><code>add</code> 返回错误，表示这十秒丢失了：点亮指示灯，继续处理后面的数据。这十秒有编号和时间，所以手机能发现它们缺失。</p>
+<p>每个包都写明自贴片戴上以来，在它之前有多少次测量。这就是它的时间：编号不能说明时间，因为脱落的电极会产生噪声，而十秒的噪声要占两个包。传感器不是每秒测量 250 次？修改 <code>MEASURES_PER_SECOND</code>。</p>
+<p>在主循环里每十秒调用一次：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>patch.add(&amp;measures)?;
+<span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(packet) = patch.to_send()? {
+    <span class="code-keyword">let</span> answer = bluetooth_exchange(&amp;packet);
+    <span class="code-keyword">if</span> answer.is_none_or(|answer| patch.hear(&amp;answer).is_err()) {
+        <span class="code-keyword">break</span>; <span class="code-comment">// 没有应答，或是陌生人的应答：十秒后重发同一个包</span>
+    }
+}
+</code></pre></div></figure>
+<p><code>bluetooth_exchange</code> 由你实现：它发送数据包并等待回执，例如等十分之一秒。没有收到，或收到别的内容？无线电休眠，十秒后重发同一个包：手机不在身边，也不会耗尽电池。</p>
+<p><strong>2. 在手机上</strong>，把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/phone.rs">phone.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a> 复制到 <code>src</code>，并添加这些 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+cargo add sha2@0.11
+</code></pre></div></figure>
+<p>在手机端 <code>main.rs</code> 的顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> phone;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+
+<span class="code-keyword">use</span> device::<span class="code-type">MESSAGES_PER_KEY</span>;
+<span class="code-keyword">use</span> key_files::{<span class="code-type">KeptFile</span>, read_key};
+<span class="code-keyword">use</span> phone::{<span class="code-type">Heart</span>, <span class="code-type">Phone</span>};
+<span class="code-keyword">use</span> sealed::<span class="code-type">Direction</span>;
+</code></pre></div></figure>
+<p>应用启动时，无论是不是第一次，都有贴片的密钥和自己上次写下的内容。<code>files</code> 是一个 <code>PathBuf</code>，即你的应用的文件夹：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> key = read_key(&amp;files.join(<span class="code-string">&quot;patch.key&quot;</span>))?;
+<span class="code-keyword">let</span> first = key.start(<span class="code-type">Direction</span>::<span class="code-type">FromDevice</span>, <span class="code-type">MESSAGES_PER_KEY</span>).ok_or(<span class="code-string">&quot;no first key&quot;</span>)?;
+<span class="code-keyword">let</span> mark = key.mark().ok_or(<span class="code-string">&quot;no mark for this key&quot;</span>)?;
+<span class="code-keyword">let</span> kept = <span class="code-type">KeptFile</span>(files.join(<span class="code-string">&quot;patch.line&quot;</span>));
+<span class="code-keyword">let</span> saved = kept.saved()?.unwrap_or(first);
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> phone = <span class="code-type">Phone</span>::new(mark, saved, kept, <span class="code-type">Heart</span>::of(mark))?;
+</code></pre></div></figure>
+<p>之后每收到一个包，就立即发回一个回执：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> receipt = phone.receive_in_file(&amp;packet, |number, packet| {
+    <span class="code-comment">// 在你的表里，每个包一行就够了：这四项。</span>
+    println!(<span class="code-string">&quot;{number}, {}, {}, {:?}&quot;</span>, packet.start, packet.count, packet.measures);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>packet</code> 是一个 <code>Vec&lt;u8&gt;</code>。无论收到什么，<code>receive_in_file</code> 都会给出要发回的回执，或者拒绝，拒绝时就不用发送任何内容。在此之前，它把测量值交给你写入，自己一个也不保留：一周的数据有 300 MB。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 同上，用于一整周，即 300 MB。`write` 把测量值写入你的文件，以所属包的编号标识，不留在内存里。如果它返回错误（例如磁盘已满），就没有回执，贴片会重发这个包。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_file(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">self</span>.receive_with(packet, |number, packet| {
+        write(number, packet)?;
+        packet.measures = <span class="code-type">Vec</span>::new();
+        <span class="code-type">Ok</span>(())
+    })
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> take(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    keep: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-keyword">mut</span> <span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> (number, <span class="code-keyword">mut</span> packet) = unpack(&amp;<span class="code-keyword">self</span>.opener.open(packet)?)?;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = keep(number, &amp;<span class="code-keyword">mut</span> packet) {
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before); <span class="code-comment">// 再次到达时仍能打开</span>
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(error);
+    }
+    <span class="code-keyword">self</span>.heart.packets.insert(number, packet);
+    <span class="code-comment">// 测量值已在你的文件里。`answer` 先在 `kept` 中记下它们已收到，再给出回执。</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer(b<span class="code-string">&quot;&quot;</span>, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p>系统随时可能关闭应用，患者会再次打开它。<code>Phone::new</code> 根据 <code>kept</code> 写下的内容和一个 <code>Heart</code> 继续：用你表里的行填充它的 <code>packets</code>，不含测量值；用你不时写入的一个文件填充它的 <code>receipts</code>。从表里取，最后一个包也在其中，哪怕应用在收到它之后马上被关闭；如果用较旧的 heart 副本，医生就会看到一个并不存在的空缺。下周患者会换新贴片，包的编号从零开始：给它的 heart 用一个新文件。heart 里有所属贴片的标记，由 <code>PairingKey::mark</code> 给出；遇到另一块贴片的 heart，<code>Phone::new</code> 会拒绝，而不是覆盖它。</p>
+<p>如果用电脑代替手机，同一个 <code>key_files.rs</code> 里的 <code>KeptLine::beside(key_file, Direction::FromDevice, MESSAGES_PER_KEY)</code> 会同时给出 <code>saved</code> 和 <code>kept</code>，并拒绝旧副本。完整的一小时见 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a>，其中也有两端如何从配对密钥启动。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li><code>Packet::began</code> 给出每个包的开始时间，从贴片戴上算起；<code>holes</code> 给出没有记录的时段：空间不足、芯片丢了包、换了电池。两者都要给医生看：“在 50 分 10 秒处”就是答案的一半。旁边写上贴片戴上的时刻。</li>
+<li>换电池造成的空缺，可能比显示的更长：贴片以传感器为时钟，不知道自己断电了多久。换电池时，重新记下时刻。<code>missing</code> 统计从未收到的包。</li>
+<li>断电之后，贴片从芯片里读出自己有哪些包、手机已有哪些包，然后继续工作，一个包也不丢。丢失的只有当时正在测量的那十秒。</li>
+<li>芯片的扇区磨损不会丢数据：包写入下一个扇区，并留下标记，不再使用这个扇区。如果扇区是在包等待发送期间才磨损的，只丢失这十秒。</li>
+<li>16 MB 的芯片在没有手机时能存十一个多小时。存满后，<code>add</code> 返回 <code>NoRoom</code>：点亮指示灯，提醒患者把手机拿回身边。</li>
+<li>脱落的电极测到的是噪声，噪声压缩不了：十秒的噪声分成两个包，每个五秒。</li>
+<li>一周的测量值有 300 MB，空中传输 98 到 116 MB。<code>receive</code> 把测量值留在内存里，适合几个小时的数据；<code>receive_in_file</code> 则把它们交给你的文件。</li>
+<li>新手机如果只有配对密钥，就从那时起接收后面的数据。<code>missing</code> 给出它从未收到的包数：把这个数告诉医生。</li>
+<li>数据包的长度会透露一点心脏的情况：心跳快时，压缩效果较差。如果连这点也不能泄露，就在加封之前用零把每个数据包填充到 2 KB。</li>
+<li>这段代码是示例，不是经过认证的医疗器械：<a href="/zh/cookbook/small-devices/heart-patch/#for-a-medical-device">还需要做什么</a>。</li>
+</ul>
+<h3 id="for-a-medical-device">用于医疗器械</h3>
+<p>这些程序负责传输测量数据并将其加密。给患者使用的设备还需要更多，由制造商编写，并交主管机构审查：</p>
+<ul>
+<li><strong>收不到数据时报警。</strong> 手机会显示 <code>holes</code>，并在一分钟后提示贴片没有信号：松脱、离得太远或电池没电。</li>
+<li><strong>真实时间。</strong> 贴片从贴上的那一刻开始计时。手机记下这个时间，每次换电池后再记一次。</li>
+<li><strong>运行的是哪个版本。</strong> 把版本号写进每位患者的记录：<a href="/zh/cookbook/small-devices/firmware-update/">firmware-update</a> 会给每个版本一个编号。</li>
+<li><strong>谁，在什么时候。</strong> 用 <a href="/zh/cookbook/shrincs/signed-journal/">signed-journal</a> 给每天的记录签名：封装本身对这两点都不作说明。</li>
+<li><strong>哪些是标准，哪些不是。</strong> ChaCha20-Poly1305 是 RFC 8439，X25519 是 RFC 7748，HKDF 是 RFC 5869。<code>sealed.rs</code> 中密钥向前更替的方式是我们自己设计的，SHRINCS 是 BIP 363，仍是草案。如果认证机构只接受 FIPS，就把加密算法换成 AES-256-GCM，把签名换成 ML-DSA（FIPS 204）。</li>
+<li><strong>自己的测试</strong>，在自己的电路板上，用自己的电池。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/small-devices/flight-recorder/"><img src="/zh/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>保留坠毁前最后几分钟的日志</strong><span>一架无人机坠入湖中，它的小芯片里仍保存着直到坠毁那一刻的最后五分半钟。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/firmware-update/"><img src="/zh/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>通过无线电为设备做差分固件升级（OTA）</strong><span>一个修复通过无线电发给三千个传感器，体积缩小到十一分之一，而不是你发布的程序绝不会启动。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/ship-report/"><img src="/zh/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>从海上报告船位，卫星消息费用降到三分之一</strong><span>一艘船用 21 条卫星消息而不是 60 条报告了整整一周的船位，偷看消息的海盗什么也得不到。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/small-devices/gps-collar/"><img src="/zh/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>野生动物 GPS 项圈追踪，只回应护林员</strong><span>羱羊的项圈把三周的轨迹交给护林员，偷猎者呼叫时则保持沉默。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li><li><a href="#for-a-medical-device">用于医疗器械</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/" aria-current=true>小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

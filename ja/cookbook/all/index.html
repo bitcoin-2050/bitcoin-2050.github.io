@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustのサンプルプログラム一覧（オープンソース） | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="まず言葉から、次に手元にあるものから探せます。職業別の一覧はもっと短くなっています。どのプログラムも、名前を付けてcookbook playを実行すれば動く様子が見られ、cookbook takeならプロジェクトになります（使い方）。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/all/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/all/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/all/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/all/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/all/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/all/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/all/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/all/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/all/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/all/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/all/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/all/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/all/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/all/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/all/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/all/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/all/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/all/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustのサンプルプログラム一覧（オープンソース） | Bitcoin 2050"><meta property="og:description" content="まず言葉から、次に手元にあるものから探せます。職業別の一覧はもっと短くなっています。どのプログラムも、名前を付けてcookbook playを実行すれば動く様子が見られ、cookbook takeならプロジェクトになります（使い方）。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/all/">
+<meta property="og:image" content="https://bitcoin2050.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rustのサンプルプログラム一覧（オープンソース） | Bitcoin 2050"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "この本の全プログラム一覧", "item": "https://bitcoin2050.org/ja/cookbook/all/"}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rustのサンプルプログラム一覧（オープンソース） | Bitcoin 2050", "description": "まず言葉から、次に手元にあるものから探せます。職業別の一覧はもっと短くなっています。どのプログラムも、名前を付けてcookbook playを実行すれば動く様子が見られ、cookbook takeならプロジェクトになります（使い方）。", "url": "https://bitcoin2050.org/ja/cookbook/all/", "inLanguage": "ja", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/all/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/all/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/all/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/all/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/all/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/all/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/all/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/all/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/all/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/all/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/all/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/all/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/all/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/all/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/all/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/all/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li></ol></nav><h1>この本の全プログラム一覧</h1></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+<p>まず言葉から、次に手元にあるものから探せます。<a href="/ja/cookbook/#what-do-you-do">職業別</a>の一覧はもっと短くなっています。どのプログラムも、名前を付けて<code>cookbook play</code>を実行すれば動く様子が見られ、<code>cookbook take</code>ならプロジェクトになります（<a href="/ja/cookbook/#play-one">使い方</a>）。</p>
+<p>星印は、使っているクレートのどれかがGNU AGPLであることを示します。それを含むプログラムを人に渡すときは、<a href="/ja/cookbook/#license">ソースも一緒に</a>渡します。</p>
+</section><section class="article-section"><h2 id="find-it-by-a-word">言葉から探す</h2>
+<div class="table-scroll book-table"><table><thead><tr><th>探しているもの</th><th>見るプログラム</th></tr></thead><tbody>
+<tr><td>警報、上限と下限、しきい値、テレメトリ</td><td><a href="/ja/cookbook/trades/site-alarms/">site-alarms</a>、<a href="/ja/cookbook/trades/test-bench/">test-bench</a>、<a href="/ja/cookbook/script/user-rules/">user-rules</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/small-devices/drone-telemetry/">drone-telemetry</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>1秒以内のアラート、通知、pub/sub、ブローカー</td><td><a href="/ja/cookbook/zmtp/publish/">publish</a>、<a href="/ja/cookbook/trades/night-alerts/">night-alerts</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/ja/cookbook/zmtp/price-table/">price-table</a>、<a href="/ja/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>API、REST、JSON</td><td><a href="/ja/cookbook/zstd/serve-pages/">serve-pages</a>、<a href="/ja/cookbook/zstd/zstd-proxy/">zstd-proxy</a>、<a href="/ja/cookbook/p521-schnorr/api-tokens/">api-tokens</a></td></tr>
+<tr><td>アーカイブ、証書、公証人、認証謄本、登記簿</td><td><a href="/ja/cookbook/trades/flight-vault/">flight-vault</a>、<a href="/ja/cookbook/trades/deeds-register/">deeds-register</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/ja/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a>、<a href="/ja/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/ja/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>天文学、天文台、望遠鏡、一晩分の画像、FITS</td><td><a href="/ja/cookbook/trades/night-alerts/">night-alerts</a>、<a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/ja/cookbook/partial-archives/spread-file/">spread-file</a></td></tr>
+<tr><td>投票用紙、投票、選挙、集計、再集計、投票所</td><td><a href="/ja/cookbook/trades/election-results/">election-results</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/script/release-gate/">release-gate</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/ja/cookbook/consensus/public-draw/">public-draw</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>請求書、料金表、証明できる検針値</td><td><a href="/ja/cookbook/trades/bill-to-check/">bill-to-check</a></td></tr>
+<tr><td>バイナリファイル、ファイル形式、パーサー</td><td><a href="/ja/cookbook/compact-encoding/plugin-needs/">plugin-needs</a>、<a href="/ja/cookbook/compact-encoding/sensor-readings/">sensor-readings</a>、<a href="/ja/cookbook/compact-encoding/payments-file/">payments-file</a></td></tr>
+<tr><td>予約、座席や部屋の確保、カレンダー</td><td><a href="/ja/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/zmtp/stock-service/">stock-service</a></td></tr>
+<tr><td>ブルートフォース（総当たり）、スパム、CAPTCHA</td><td><a href="/ja/cookbook/consensus/form-guard/">form-guard</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>利用停止カード、拒否リスト、全端末で同じリスト、夜間同期、車庫</td><td><a href="/ja/cookbook/trades/night-sync/">night-sync</a>、<a href="/ja/cookbook/zmtp/price-table/">price-table</a>、<a href="/ja/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>バス、カードリーダー、改札機、運賃、バーコード、NFC、アンチパスバック</td><td><a href="/ja/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/night-sync/">night-sync</a>、<a href="/ja/cookbook/zmtp/price-table/">price-table</a>、<a href="/ja/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>キャッシュ</td><td><a href="/ja/cookbook/zstd/keep-in-memory/">keep-in-memory</a>、<a href="/ja/cookbook/ipc/ask-table/">ask-table</a></td></tr>
+<tr><td>キャリブレーション、ECU、車載、コントローラー、C言語のファームウェア</td><td><a href="/ja/cookbook/trades/calibration-gate/">calibration-gate</a></td></tr>
+<tr><td>通話記録、CDR、提携先に毎日渡すファイル</td><td><a href="/ja/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>チャット、エンドツーエンド暗号化</td><td><a href="/ja/cookbook/private-line/private-chat/">private-chat</a>、<a href="/ja/cookbook/private-line/private-line/">private-line</a></td></tr>
+<tr><td>臨床試験、ランダム化、無作為割付、ブロック、層、群</td><td><a href="/ja/cookbook/trades/trial-draw/">trial-draw</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>コールドチェーン、冷蔵車、温度、HACCP、ワクチン</td><td><a href="/ja/cookbook/trades/cold-chain/">cold-chain</a></td></tr>
+<tr><td>構成、設定</td><td><a href="/ja/cookbook/ipc/settings-daemon/">settings-daemon</a>、<a href="/ja/cookbook/zmtp/price-table/">price-table</a></td></tr>
+<tr><td>複数のディスクやサーバーへの複製（RAID 1）、ファイルを複数のコンピュータに分割、シャーディング</td><td><a href="/ja/cookbook/trades/sealed-posts/">sealed-posts</a>、<a href="/ja/cookbook/partial-archives/spread-file/">spread-file</a>、<a href="/ja/cookbook/partial-archives/keep-logs/">keep-logs</a>、<a href="/ja/cookbook/partial-archives/share-records/">share-records</a></td></tr>
+<tr><td>クーポン、商品券、クレジット</td><td><a href="/ja/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/till-closing/">till-closing</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>CSV、TSV、列、測定値の表</td><td><a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/zstd/export-table/">export-table</a>、<a href="/ja/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>圧縮、大きなファイル、テラバイト</td><td><a href="/ja/cookbook/zstd/compress-files/">compress-files</a>、<a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/ja/cookbook/zstd/choose-level/">choose-level</a></td></tr>
+<tr><td>cronジョブ、毎晩の処理</td><td><a href="/ja/cookbook/zstd/pack-old-logs/">pack-old-logs</a>、<a href="/ja/cookbook/zstd/backup-folder/">backup-folder</a>、<a href="/ja/cookbook/validation/validate-each-night/">validate-each-night</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ダッシュボード、リアルタイム、プッシュ、Server-Sent Events</td><td><a href="/ja/cookbook/zmtp/live-page/">live-page</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/ja/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>データベース、キーバリューストア</td><td><a href="/ja/cookbook/utxo-store/load-parts/">load-parts</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/utxo-store/seen-before/">seen-before</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>重複排除、exactly once、冪等</td><td><a href="/ja/cookbook/trades/meter-readings/">meter-readings</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/till-closing/">till-closing</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/utxo-store/seen-before/">seen-before</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/primitives/find-duplicates/">find-duplicates</a></td></tr>
+<tr><td>差分、diff、パッチ</td><td><a href="/ja/cookbook/zstd/send-update/">send-update</a>、<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a>、<a href="/ja/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>依存関係、優先度、計画、スケジュール、保守、トポロジカルソート</td><td><a href="/ja/cookbook/mempool-cluster/order-tasks/">order-tasks</a>、<a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/mempool-cluster/fail-fast/">fail-fast</a></td></tr>
+<tr><td>心電図、心拍数、ウェアラブル</td><td><a href="/ja/cookbook/small-devices/heart-patch/">heart-patch</a></td></tr>
+<tr><td>イベントレコーダー、ブラックボックス、調査、事故</td><td><a href="/ja/cookbook/trades/train-recorder/">train-recorder</a></td></tr>
+<tr><td>証拠、改ざんを検知できるログ、証拠保全の連鎖、フォレンジック、裁判所</td><td><a href="/ja/cookbook/trades/custody-log/">custody-log</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/ja/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>フライトデータ、航空機の記録、長い表のうち10分間</td><td><a href="/ja/cookbook/trades/flight-vault/">flight-vault</a></td></tr>
+<tr><td>全文検索</td><td><a href="/ja/cookbook/compact-encoding/search-files/">search-files</a>、<a href="/ja/cookbook/zstd/search-logs/">search-logs</a></td></tr>
+<tr><td>電気、ガス、水道、スマートグリッド</td><td><a href="/ja/cookbook/trades/bill-to-check/">bill-to-check</a>、<a href="/ja/cookbook/small-devices/smart-meter/">smart-meter</a>、<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a>、<a href="/ja/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/shrincs/device-update/">device-update</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>ゲーム、インベントリ、アイテムの複製、プレイヤー間のトレード</td><td><a href="/ja/cookbook/trades/trade-items/">trade-items</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ゲノム、FASTQ、VCF、bgzip、シーケンシング、研究室</td><td><a href="/ja/cookbook/trades/send-run/">send-run</a>、<a href="/ja/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>医療、患者、病院、血糖値</td><td><a href="/ja/cookbook/small-devices/heart-patch/">heart-patch</a>、<a href="/ja/cookbook/small-devices/glucose-meter/">glucose-meter</a></td></tr>
+<tr><td>HMAC、Webhook</td><td><a href="/ja/cookbook/primitives/signed-webhooks/">signed-webhooks</a>、<a href="/ja/cookbook/utxo-store/seen-before/">seen-before</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ホームオートメーション、ガレージのドア</td><td><a href="/ja/cookbook/together/remote-switch/">remote-switch</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>IBAN、突合、リストのスクリーニング</td><td><a href="/ja/cookbook/compact-encoding/shared-ids/">shared-ids</a>、<a href="/ja/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/swiftsync/check-stock/">check-stock</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>完全性、チェックサム、md5、md5sum、ビット腐敗、欠けなく届いた納品データ</td><td><a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/ja/cookbook/shrincs/signed-folder/">signed-folder</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>侵入検知、ファイルの完全性、多数のマシンの管理</td><td><a href="/ja/cookbook/trades/watch-a-fleet/">watch-a-fleet</a></td></tr>
+<tr><td>請求書、PDF、契約書</td><td><a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/ja/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>IoT、LoRa、マイコン</td><td><a href="/ja/cookbook/small-devices/field-station/">field-station</a>、<a href="/ja/cookbook/small-devices/device-keys/">device-keys</a>、<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>JWT、セッション、ログイン用リンク</td><td><a href="/ja/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/ja/cookbook/utxo-store/invitations/">invitations</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>ナップサック問題、容量に収まるもの</td><td><a href="/ja/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/ja/cookbook/mempool-cluster/offline-pack/">offline-pack</a>、<a href="/ja/cookbook/mempool-cluster/fill-block/">fill-block</a></td></tr>
+<tr><td>台帳、残高、残高不足</td><td><a href="/ja/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/till-closing/">till-closing</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/account-statements/">account-statements</a>、<a href="/ja/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/swiftsync/check-stock/">check-stock</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ライセンス、シリアル番号、アクティベーション</td><td><a href="/ja/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>1時間で切れるリンク</td><td><a href="/ja/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/ja/cookbook/utxo-store/invitations/">invitations</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/obfuscation/serve-videos/">serve-videos</a></td></tr>
+<tr><td>抽選、プレゼント企画、無作為検査</td><td><a href="/ja/cookbook/trades/trial-draw/">trial-draw</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/consensus/public-draw/">public-draw</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>マークルツリー、証明、誰にも変更できないログ</td><td><a href="/ja/cookbook/trades/deeds-register/">deeds-register</a>、<a href="/ja/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>メッセージキュー、ZeroMQ、MQTTの代わり</td><td><a href="/ja/cookbook/zmtp/publish/">publish</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>検針、コンセントレーター、DLMS、請求データ</td><td><a href="/ja/cookbook/trades/meter-readings/">meter-readings</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>監視、ハートビート、死活監視</td><td><a href="/ja/cookbook/trades/watch-a-fleet/">watch-a-fleet</a>、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a>、<a href="/ja/cookbook/ipc/node-health/">node-health</a></td></tr>
+<tr><td>マルチシグ、定足数、複数人が署名する議事録、2人による承認、コマンド、指示、処方箋</td><td><a href="/ja/cookbook/trades/ward-orders/">ward-orders</a>、<a href="/ja/cookbook/script/release-gate/">release-gate</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/p521-schnorr/two-of-three/">two-of-three</a>、<a href="/ja/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>オフライン、再試行、ストアアンドフォワード</td><td><a href="/ja/cookbook/trades/ship-to-port/">ship-to-port</a>、<a href="/ja/cookbook/trades/site-alarms/">site-alarms</a>、<a href="/ja/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/ja/cookbook/together/weather-stations/">weather-stations</a>、<a href="/ja/cookbook/private-line/send-file/">send-file</a>、<a href="/ja/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>耐量子、量子コンピュータ、ML-KEM</td><td><a href="/ja/cookbook/private-line/private-line/">private-line</a>、<a href="/ja/cookbook/private-line/send-file/">send-file</a>、<a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/ja/cookbook/script/release-gate/">release-gate</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>処方箋、麻薬、薬局、病棟</td><td><a href="/ja/cookbook/trades/ward-orders/">ward-orders</a></td></tr>
+<tr><td>POS、レジ、レジ締め、一日の終わり、レシート、返金、取消</td><td><a href="/ja/cookbook/trades/till-closing/">till-closing</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/ja/cookbook/zmtp/stock-service/">stock-service</a>、<a href="/ja/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>QRコード、短い署名</td><td><a href="/ja/cookbook/shrincs/sign-with-state/">sign-with-state</a></td></tr>
+<tr><td>キュー、ジョブ、ワーカー</td><td><a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/zmtp/share-work/">share-work</a>、<a href="/ja/cookbook/ipc/few-at-a-time/">few-at-a-time</a>、<a href="/ja/cookbook/partial-archives/my-part/">my-part</a></td></tr>
+<tr><td>ランダムアクセス、圧縮ファイルの途中を読む、インデックス、領域</td><td><a href="/ja/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>ランキング、リーダーボード、上位スコア</td><td><a href="/ja/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>遠隔操作、テレコマンド</td><td><a href="/ja/cookbook/together/remote-switch/">remote-switch</a>、<a href="/ja/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td></tr>
+<tr><td>レンダーファーム、トランスコード、変換、バッチ</td><td><a href="/ja/cookbook/zmtp/share-work/">share-work</a>、<a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/ipc/few-at-a-time/">few-at-a-time</a></td></tr>
+<tr><td>リプレイ、不正、再送された本物のメッセージ</td><td><a href="/ja/cookbook/private-line/attack-a-call/">attack-a-call</a>、<a href="/ja/cookbook/private-line/private-line/">private-line</a>、<a href="/ja/cookbook/primitives/signed-webhooks/">signed-webhooks</a>、<a href="/ja/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/p521-schnorr/sign-messages/">sign-messages</a></td></tr>
+<tr><td>ダウンロードの再開、足りない分だけ</td><td><a href="/ja/cookbook/trades/send-run/">send-run</a></td></tr>
+<tr><td>再開、不安定な回線での大きなファイル</td><td><a href="/ja/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>失効、鍵のローテーション、盗まれた鍵</td><td><a href="/ja/cookbook/small-devices/device-keys/">device-keys</a>、<a href="/ja/cookbook/p521-schnorr/api-tokens/">api-tokens</a>、<a href="/ja/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>抜取検査、合格判定、品質管理、ロット、AQL、ISO 2859</td><td><a href="/ja/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/trades/test-bench/">test-bench</a>、<a href="/ja/cookbook/consensus/public-draw/">public-draw</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>衛星、CubeSat、ダウンリンク、テレメトリ、CCSDS</td><td><a href="/ja/cookbook/trades/satellite-pass/">satellite-pass</a>、<a href="/ja/cookbook/small-devices/drone-telemetry/">drone-telemetry</a>、<a href="/ja/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>スケジューラー、セマフォ、同時実行数の制限</td><td><a href="/ja/cookbook/ipc/few-at-a-time/">few-at-a-time</a>、<a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>SSH、トンネル、mTLS</td><td><a href="/ja/cookbook/private-line/private-line/">private-line</a>、<a href="/ja/cookbook/together/remote-switch/">remote-switch</a></td></tr>
+<tr><td>取引明細、銀行データの出力、簿記、10年間保存するCSV</td><td><a href="/ja/cookbook/trades/account-statements/">account-statements</a>、<a href="/ja/cookbook/zstd/export-table/">export-table</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>同期、rsync、ミラー、2拠点間のコピー、2台のディスクにある同じファイル</td><td><a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/ja/cookbook/partial-archives/spread-file/">spread-file</a>、<a href="/ja/cookbook/private-line/send-file/">send-file</a>、<a href="/ja/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>syslog、多数のマシンのログ</td><td><a href="/ja/cookbook/zmtp/collect-logs/">collect-logs</a></td></tr>
+<tr><td>テレコマンド、衛星、アップリンク、遠くの機器への指令</td><td><a href="/ja/cookbook/trades/satellite-orders/">satellite-orders</a></td></tr>
+<tr><td>テストベンチ、校正、工場、トレーサビリティ</td><td><a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/ja/cookbook/p521-schnorr/signed-readings/">signed-readings</a>、<a href="/ja/cookbook/p521-schnorr/two-of-three/">two-of-three</a>、<a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>時系列、センサーの履歴</td><td><a href="/ja/cookbook/compact-encoding/sensor-readings/">sensor-readings</a>、<a href="/ja/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a>、<a href="/ja/cookbook/together/weather-stations/">weather-stations</a></td></tr>
+<tr><td>タイムスタンプ、証跡、誰にも変えられない投票</td><td><a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a>、<a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a>、<a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>トレーサビリティ、ライン最終検査、テストベンチ、部品のシリアル番号</td><td><a href="/ja/cookbook/trades/test-bench/">test-bench</a>、<a href="/ja/cookbook/p521-schnorr/signed-readings/">signed-readings</a></td></tr>
+<tr><td>二要素認証、TOTP、認証アプリ</td><td><a href="/ja/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>機器の更新、ファームウェア、セキュアブート、PLC、コード署名、サプライチェーン</td><td><a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>、<a href="/ja/cookbook/shrincs/device-update/">device-update</a>、<a href="/ja/cookbook/script/release-gate/">release-gate</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>動画、映画、撮影素材、デイリー、ラッシュ、テープ、LTO、MHL、MXF、DPX</td><td><a href="/ja/cookbook/trades/rushes-shuttle/">rushes-shuttle</a><a href="/ja/cookbook/#license">*</a>、<a href="/ja/cookbook/obfuscation/serve-videos/">serve-videos</a>、<a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a>、<a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a>、<a href="/ja/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>ウイルス、ウイルス対策、隔離</td><td><a href="/ja/cookbook/obfuscation/keep-uploads/">keep-uploads</a>、<a href="/ja/cookbook/obfuscation/shared-log/">shared-log</a></td></tr>
+<tr><td>航海情報記録装置（VDR）、航海日誌、当直、NMEA</td><td><a href="/ja/cookbook/trades/ship-to-port/">ship-to-port</a></td></tr>
+<tr><td>VPN、TLS、盗聴されない通信</td><td><a href="/ja/cookbook/private-line/private-line/">private-line</a>、<a href="/ja/cookbook/private-line/private-chat/">private-chat</a>、<a href="/ja/cookbook/private-line/send-file/">send-file</a></td></tr>
+</tbody></table>
+</div>
+</section><section class="article-section"><h2 id="what-do-you-have">手元にあるもので選ぶ</h2>
+<ul>
+<li><a href="/ja/cookbook/all/#files-and-folders">ファイルとフォルダー</a>：プログラム18本</li>
+<li><a href="/ja/cookbook/all/#logs-measures-and-tables">ログ、測定値、表</a>：プログラム23本</li>
+<li><a href="/ja/cookbook/all/#sites-servers-and-messages">サイト、サーバー、メッセージ</a>：プログラム32本</li>
+<li><a href="/ja/cookbook/all/#small-devices-and-radios">小型機器と無線</a>：プログラム13本</li>
+<li><a href="/ja/cookbook/all/#signatures-keys-and-logins">署名、鍵、ログイン</a>：プログラム22本</li>
+<li><a href="/ja/cookbook/all/#things-to-count-to-share-or-to-decide">数える、分ける、決める</a>：プログラム24本</li>
+<li><a href="/ja/cookbook/all/#bitcoin-payments-addresses-and-vaults">ビットコイン：支払い、アドレス、金庫</a>：14本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-test-your-program-without-the-real-network">ビットコイン：本物のネットワークを使わずにプログラムをテストする</a>：3本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-the-blocks-of-a-node">ビットコイン：ノードのブロック</a>：15本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-the-coins">ビットコイン：コイン</a>：13本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-check-the-chain-yourself">ビットコイン：チェーンを自分で検証する</a>：8本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-talk-to-a-node-and-to-the-network">ビットコイン：ノードやネットワークと通信する</a>：9本のプログラム</li>
+<li><a href="/ja/cookbook/all/#bitcoin-mining">ビットコイン：マイニング</a>：7本のプログラム</li>
+</ul>
+<h3 id="files-and-folders">ファイルとフォルダー</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>小さくしたいファイル</td><td><a href="/ja/cookbook/zstd/compress-files/">compress-files</a></td></tr>
+<tr><td>圧縮レベルの迷い</td><td><a href="/ja/cookbook/zstd/choose-level/">choose-level</a></td></tr>
+<tr><td>他人のディスクにバックアップするフォルダーやデータベース</td><td><a href="/ja/cookbook/zstd/backup-folder/">backup-folder</a></td></tr>
+<tr><td>30年もたせるバックアップ</td><td><a href="/ja/cookbook/together/safe-backup/">safe-backup</a></td></tr>
+<tr><td>自分のプログラムの中で作る、または開くアーカイブ</td><td><a href="/ja/cookbook/zstd/tar-archive/">tar-archive</a></td></tr>
+<tr><td>一つにまとめて配布する数千個のファイル</td><td><a href="/ja/cookbook/zstd/many-files-in-one/">many-files-in-one</a></td></tr>
+<tr><td>旧版を持っている人に送る新版</td><td><a href="/ja/cookbook/zstd/send-update/">send-update</a></td></tr>
+<tr><td>変わってはいけないフォルダ</td><td><a href="/ja/cookbook/primitives/folder-fingerprints/">folder-fingerprints</a></td></tr>
+<tr><td>ディスクが1台や2台壊れても、泥棒に遭っても守りたいファイル</td><td><a href="/ja/cookbook/partial-archives/spread-file/">spread-file</a></td></tr>
+<tr><td>変わってはならない書類や写真</td><td><a href="/ja/cookbook/block-files/sealed-files/">sealed-files</a></td></tr>
+<tr><td>知らない人から届くファイル</td><td><a href="/ja/cookbook/obfuscation/keep-uploads/">keep-uploads</a></td></tr>
+<tr><td>見知らぬ人から送られてくる圧縮ファイル</td><td><a href="/ja/cookbook/zstd/receive-uploads/">receive-uploads</a></td></tr>
+<tr><td>鍵が別々の、マスクされた2つのフォルダー</td><td><a href="/ja/cookbook/obfuscation/join-folders/">join-folders</a></td></tr>
+<tr><td>検索したいテキストのフォルダー</td><td><a href="/ja/cookbook/compact-encoding/search-files/">search-files</a></td></tr>
+<tr><td>二重、三重にある写真</td><td><a href="/ja/cookbook/primitives/find-duplicates/">find-duplicates</a></td></tr>
+<tr><td>別のスタジオに渡す、一日分のラッシュ</td><td><a href="/ja/cookbook/trades/rushes-shuttle/">rushes-shuttle</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>1度の火災と2度の盗難に耐えなければならない機密書類</td><td><a href="/ja/cookbook/trades/sealed-posts/">sealed-posts</a></td></tr>
+<tr><td>全バイトを、しかも自分の分だけを受け取るべき顧客への大きなファイル</td><td><a href="/ja/cookbook/trades/send-run/">send-run</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="logs-measures-and-tables">ログ、計測値、表</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>ディスクを埋める古いログ</td><td><a href="/ja/cookbook/zstd/pack-old-logs/">pack-old-logs</a></td></tr>
+<tr><td>ログを書くサーバー</td><td><a href="/ja/cookbook/zstd/compressed-log/">compressed-log</a></td></tr>
+<tr><td>圧縮されたログの中の探し物</td><td><a href="/ja/cookbook/zstd/search-logs/">search-logs</a></td></tr>
+<tr><td>1年分のログから探す1時間</td><td><a href="/ja/cookbook/zstd/hour-of-a-log/">hour-of-a-log</a></td></tr>
+<tr><td>10台のマシンに散らばり、まとめて読む場所がないログ</td><td><a href="/ja/cookbook/zmtp/collect-logs/">collect-logs</a></td></tr>
+<tr><td>満杯のサーバー4台にある、同じ古いログ</td><td><a href="/ja/cookbook/partial-archives/keep-logs/">keep-logs</a></td></tr>
+<tr><td>知らない人の入力が入るログ</td><td><a href="/ja/cookbook/obfuscation/shared-log/">shared-log</a></td></tr>
+<tr><td>毎分、値を送るセンサー</td><td><a href="/ja/cookbook/compact-encoding/sensor-readings/">sensor-readings</a></td></tr>
+<tr><td>計測する多数の機器と、それを表示する画面</td><td><a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a></td></tr>
+<tr><td>ネットワークが途切れがちな場所のセンサー</td><td><a href="/ja/cookbook/together/weather-stations/">weather-stations</a></td></tr>
+<tr><td>数百万行の表</td><td><a href="/ja/cookbook/zstd/export-table/">export-table</a></td></tr>
+<tr><td>CSVファイルに入った数百万件の一覧</td><td><a href="/ja/cookbook/utxo-store/load-parts/">load-parts</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>数百万人分の顧客リスト二つ</td><td><a href="/ja/cookbook/compact-encoding/shared-ids/">shared-ids</a></td></tr>
+<tr><td>1つの表のコピーが2つある</td><td><a href="/ja/cookbook/swiftsync/compare-tables/">compare-tables</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>誰にも書き換えられたくない表</td><td><a href="/ja/cookbook/snapshot/sealed-table/">sealed-table</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>法律で20年間の保存が義務づけられた測定記録</td><td><a href="/ja/cookbook/trades/sealed-readings/">sealed-readings</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>誰でも集計し直せる、全投票所の得票数</td><td><a href="/ja/cookbook/trades/election-results/">election-results</a></td></tr>
+<tr><td>10年間保存する口座の取引明細書</td><td><a href="/ja/cookbook/trades/account-statements/">account-statements</a></td></tr>
+<tr><td>ライン終端の部品と、試験装置を疑う顧客</td><td><a href="/ja/cookbook/trades/test-bench/">test-bench</a></td></tr>
+<tr><td>車両のイベント記録と、互いを信用しない三者</td><td><a href="/ja/cookbook/trades/train-recorder/">train-recorder</a></td></tr>
+<tr><td>低温を保つべき荷物と、受け取りを拒む取引先</td><td><a href="/ja/cookbook/trades/cold-chain/">cold-chain</a></td></tr>
+<tr><td>12年後に事故調査で求められる記録</td><td><a href="/ja/cookbook/trades/flight-vault/">flight-vault</a></td></tr>
+<tr><td>三者が求める記録と、渡すまでの2時間</td><td><a href="/ja/cookbook/trades/ship-to-port/">ship-to-port</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="sites-servers-and-messages">サイト、サーバー、メッセージ</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>Nginx、Apache、Caddyで動くサイト</td><td><a href="/ja/cookbook/zstd/pack-site/">pack-site</a></td></tr>
+<tr><td>PHP、Python、Nodeのサーバー</td><td><a href="/ja/cookbook/zstd/zstd-proxy/">zstd-proxy</a></td></tr>
+<tr><td>Rustで書く、ページ用またはAPI用のWebサーバー</td><td><a href="/ja/cookbook/zstd/serve-pages/">serve-pages</a></td></tr>
+<tr><td>選んだ人にだけ見せる動画</td><td><a href="/ja/cookbook/obfuscation/serve-videos/">serve-videos</a></td></tr>
+<tr><td>発生するそばから配信する価格、位置、ゲームの動き</td><td><a href="/ja/cookbook/zstd/live-prices/">live-prices</a></td></tr>
+<tr><td>全店舗に行き渡らせる価格表</td><td><a href="/ja/cookbook/zmtp/price-table/">price-table</a></td></tr>
+<tr><td>1台のマシンで動く、複数の言語で書かれたプログラム</td><td><a href="/ja/cookbook/zmtp/publish/">publish</a></td></tr>
+<tr><td>他者のキューに入れる数千件の小さなメッセージ</td><td><a href="/ja/cookbook/zstd/small-messages/">small-messages</a></td></tr>
+<tr><td>年月とともに形が変わる小さなレコード</td><td><a href="/ja/cookbook/zstd/change-dictionary/">change-dictionary</a></td></tr>
+<tr><td>通信が必要な二つのプログラム</td><td><a href="/ja/cookbook/compact-encoding/message-server/">message-server</a></td></tr>
+<tr><td>2台のコンピュータで動く、自分の2つのプログラム</td><td><a href="/ja/cookbook/private-line/private-line/">private-line</a></td></tr>
+<tr><td>通信を待ち受けるプログラムと、その安全性への疑問</td><td><a href="/ja/cookbook/private-line/attack-a-call/">attack-a-call</a></td></tr>
+<tr><td>人に知られたくない会話</td><td><a href="/ja/cookbook/private-line/private-chat/">private-chat</a></td></tr>
+<tr><td>特定の相手だけに渡すファイル</td><td><a href="/ja/cookbook/private-line/send-file/">send-file</a></td></tr>
+<tr><td>別々のマシンにいる配信側と受信側</td><td><a href="/ja/cookbook/zmtp/carry-news/">carry-news</a></td></tr>
+<tr><td>Webページに表示したい、いま起きていること</td><td><a href="/ja/cookbook/zmtp/live-page/">live-page</a></td></tr>
+<tr><td>遠くから操作する扉、ポンプ、機械</td><td><a href="/ja/cookbook/together/remote-switch/">remote-switch</a></td></tr>
+<tr><td>話が通じない二つのプログラム</td><td><a href="/ja/cookbook/p2p/record-messages/">record-messages</a></td></tr>
+<tr><td>400台のバスの券売改札機と、Wi-Fiの弱い車庫</td><td><a href="/ja/cookbook/trades/night-sync/">night-sync</a></td></tr>
+<tr><td>1台の望遠鏡と、1分以内に知らせる3つの観測拠点</td><td><a href="/ja/cookbook/trades/night-alerts/">night-alerts</a></td></tr>
+<tr><td>店舗とWebサイトの両方で売る一つの在庫</td><td><a href="/ja/cookbook/zmtp/stock-service/">stock-service</a></td></tr>
+<tr><td>ゲームなど、全員の動きが全員に見えるもの</td><td><a href="/ja/cookbook/zmtp/game-server/">game-server</a></td></tr>
+<tr><td>変換する1,000個のファイルと、複数のコンピュータ</td><td><a href="/ja/cookbook/zmtp/share-work/">share-work</a></td></tr>
+<tr><td>別のサーバーや、GitHub、Stripeからメッセージを受け取るサーバー</td><td><a href="/ja/cookbook/primitives/signed-webhooks/">signed-webhooks</a></td></tr>
+<tr><td>ロボットが書き込んでくるフォーム</td><td><a href="/ja/cookbook/consensus/form-guard/">form-guard</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>メモリに収まらなくなったキャッシュ</td><td><a href="/ja/cookbook/zstd/keep-in-memory/">keep-in-memory</a></td></tr>
+<tr><td>どのスクリプトも毎回読み直す大きなファイル</td><td><a href="/ja/cookbook/ipc/ask-table/">ask-table</a></td></tr>
+<tr><td>サーバー間で分担する顧客や注文</td><td><a href="/ja/cookbook/partial-archives/share-records/">share-records</a></td></tr>
+<tr><td>設定を共有するプログラム</td><td><a href="/ja/cookbook/ipc/settings-daemon/">settings-daemon</a></td></tr>
+<tr><td>切れやすい回線で届く、多数の拠点からの警報</td><td><a href="/ja/cookbook/trades/site-alarms/">site-alarms</a></td></tr>
+<tr><td>客先に置いた多数の機械と、昨夜誰かに変更された1台</td><td><a href="/ja/cookbook/trades/watch-a-fleet/">watch-a-fleet</a></td></tr>
+<tr><td>検針するメーター1万台と、請求までの1か月</td><td><a href="/ja/cookbook/trades/meter-readings/">meter-readings</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="small-devices-and-radios">小型機器と無線</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>ドローンと、他の人も使う無線</td><td><a href="/ja/cookbook/small-devices/drone-telemetry/">drone-telemetry</a></td></tr>
+<tr><td>畑の観測機と、1時間に1通のメッセージ</td><td><a href="/ja/cookbook/small-devices/field-station/">field-station</a></td></tr>
+<tr><td>患者の心臓のセンサーとそのスマートフォン。1拍も失わない</td><td><a href="/ja/cookbook/small-devices/heart-patch/">heart-patch</a></td></tr>
+<tr><td>壊れる前に何が起きたかを伝えるべき機械</td><td><a href="/ja/cookbook/small-devices/flight-recorder/">flight-recorder</a></td></tr>
+<tr><td>無線でアップデートするデバイス</td><td><a href="/ja/cookbook/small-devices/firmware-update/">firmware-update</a></td></tr>
+<tr><td>船やブイと、1通ごとに課金される衛星</td><td><a href="/ja/cookbook/small-devices/ship-report/">ship-report</a></td></tr>
+<tr><td>何か月も追跡する野生動物</td><td><a href="/ja/cookbook/small-devices/gps-collar/">gps-collar</a></td></tr>
+<tr><td>数か月分の測定値と、32 KBのメモリ</td><td><a href="/ja/cookbook/small-devices/glucose-meter/">glucose-meter</a></td></tr>
+<tr><td>バイト単位で課金される回線で検針するメーター</td><td><a href="/ja/cookbook/small-devices/smart-meter/">smart-meter</a></td></tr>
+<tr><td>山岳のチームと、無線メッシュ</td><td><a href="/ja/cookbook/small-devices/rescue-messages/">rescue-messages</a></td></tr>
+<tr><td>ペアリングするデバイスと、盗まれた1台</td><td><a href="/ja/cookbook/small-devices/device-keys/">device-keys</a></td></tr>
+<tr><td>数分間だけ見える衛星、気球、ブイ</td><td><a href="/ja/cookbook/trades/satellite-pass/">satellite-pass</a></td></tr>
+<tr><td>もう誰も触れることのない装置と、そこへ送る指令</td><td><a href="/ja/cookbook/trades/satellite-orders/">satellite-orders</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="signatures-keys-and-logins">署名、鍵、ログイン</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>ほかの人がダウンロードするファイル</td><td><a href="/ja/cookbook/shrincs/sign-files/">sign-files</a></td></tr>
+<tr><td>何年も保管するアーカイブ</td><td><a href="/ja/cookbook/shrincs/signed-folder/">signed-folder</a></td></tr>
+<tr><td>誰にも書き換えさせない記録</td><td><a href="/ja/cookbook/shrincs/signed-journal/">signed-journal</a></td></tr>
+<tr><td>遠隔でアップデートする機器</td><td><a href="/ja/cookbook/shrincs/device-update/">device-update</a></td></tr>
+<tr><td>ネットワークなしで動く、販売用のプログラム</td><td><a href="/ja/cookbook/shrincs/license-keys/">license-keys</a></td></tr>
+<tr><td>もう手の届かない製品に入っていて、盗まれるおそれのある鍵</td><td><a href="/ja/cookbook/shrincs/safe-key/">safe-key</a></td></tr>
+<tr><td>5,777バイトの署名では長すぎるほど狭い場所</td><td><a href="/ja/cookbook/shrincs/sign-with-state/">sign-with-state</a></td></tr>
+<tr><td>署名したいメッセージやファイル</td><td><a href="/ja/cookbook/p521-schnorr/sign-messages/">sign-messages</a></td></tr>
+<tr><td>API、ログインのあるサイト、1時間で切れるリンク</td><td><a href="/ja/cookbook/p521-schnorr/api-tokens/">api-tokens</a></td></tr>
+<tr><td>誰でも検証できる測定値を送る機器</td><td><a href="/ja/cookbook/p521-schnorr/signed-readings/">signed-readings</a></td></tr>
+<tr><td>2人以上で結ぶ契約</td><td><a href="/ja/cookbook/p521-schnorr/sign-together/">sign-together</a></td></tr>
+<tr><td>1人に任せるには重要すぎる鍵</td><td><a href="/ja/cookbook/p521-schnorr/two-of-three/">two-of-three</a></td></tr>
+<tr><td>その鍵を一瞬でも預けられる人がいない</td><td><a href="/ja/cookbook/p521-schnorr/make-key-together/">make-key-together</a></td></tr>
+<tr><td>知らない相手に売るファイル</td><td><a href="/ja/cookbook/p521-schnorr/sell-a-file/">sell-a-file</a></td></tr>
+<tr><td>ほかのファイルは見せずに証明したい1つのファイル</td><td><a href="/ja/cookbook/primitives/file-in-a-batch/">file-in-a-batch</a></td></tr>
+<tr><td>パスワードだけのログイン</td><td><a href="/ja/cookbook/primitives/login-codes/">login-codes</a></td></tr>
+<tr><td>公開するプログラムと、同意が必要な複数の人</td><td><a href="/ja/cookbook/script/release-gate/">release-gate</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>人の手から手へ渡る証拠品と、誰が持っていたかを問う裁判所</td><td><a href="/ja/cookbook/trades/custody-log/">custody-log</a></td></tr>
+<tr><td>2人の医師の同意が必要な薬</td><td><a href="/ja/cookbook/trades/ward-orders/">ward-orders</a></td></tr>
+<tr><td>顧客が納得しない請求書</td><td><a href="/ja/cookbook/trades/bill-to-check/">bill-to-check</a></td></tr>
+<tr><td>2人の技術者の承認が必要な、機械用のファイル</td><td><a href="/ja/cookbook/trades/calibration-gate/">calibration-gate</a></td></tr>
+<tr><td>100年後に誰かが求める証書</td><td><a href="/ja/cookbook/trades/deeds-register/">deeds-register</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="things-to-count-to-share-or-to-decide">数える、分ける、決める</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>二重に届くイベントや、再送されたログ</td><td><a href="/ja/cookbook/utxo-store/seen-before/">seen-before</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ギフトカード、商品券、少しずつ使う残高</td><td><a href="/ja/cookbook/utxo-store/gift-cards/">gift-cards</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>チケットと、複数の入口</td><td><a href="/ja/cookbook/utxo-store/ticket-doors/">ticket-doors</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>全員が同じ瞬間に押し寄せる販売</td><td><a href="/ja/cookbook/utxo-store/sell-seats/">sell-seats</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>招待、ログイン用リンク、期限付きのセッション</td><td><a href="/ja/cookbook/utxo-store/invitations/">invitations</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>1年で失効するポイント</td><td><a href="/ja/cookbook/utxo-store/loyalty-points/">loyalty-points</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>入庫と出庫の記録があり、在庫を確かめたい</td><td><a href="/ja/cookbook/swiftsync/check-stock/">check-stock</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>何年も保管する番号の一覧がある</td><td><a href="/ja/cookbook/swiftsync/who-came/">who-came</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>抽選と、それを疑う人たち</td><td><a href="/ja/cookbook/consensus/public-draw/">public-draw</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>途中で打ち切られるかもしれないプロジェクトと、その期日</td><td><a href="/ja/cookbook/mempool-cluster/order-tasks/">order-tasks</a></td></tr>
+<tr><td>二つの計画と一つのチーム</td><td><a href="/ja/cookbook/mempool-cluster/compare-plans/">compare-plans</a></td></tr>
+<tr><td>失敗したと分かるまでに30分かかるビルド</td><td><a href="/ja/cookbook/mempool-cluster/fail-fast/">fail-fast</a></td></tr>
+<tr><td>スマートフォンやキャッシュに収まりきらないコンテンツ</td><td><a href="/ja/cookbook/mempool-cluster/offline-pack/">offline-pack</a></td></tr>
+<tr><td>依存し合うジョブとワーカー</td><td><a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>同時に走るとマシンが固まるコマンド</td><td><a href="/ja/cookbook/ipc/few-at-a-time/">few-at-a-time</a></td></tr>
+<tr><td>テストやファイルの長い一覧と、複数のマシン</td><td><a href="/ja/cookbook/partial-archives/my-part/">my-part</a></td></tr>
+<tr><td>自分でルールを書きたいユーザー</td><td><a href="/ja/cookbook/script/user-rules/">user-rules</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>他人が作ったWebAssemblyプラグイン</td><td><a href="/ja/cookbook/compact-encoding/plugin-needs/">plugin-needs</a></td></tr>
+<tr><td>ボランティアが共同で保管するアーカイブ</td><td><a href="/ja/cookbook/partial-archives/rescue-parts/">rescue-parts</a></td></tr>
+<tr><td>2つの治療に無作為に割り付ける患者</td><td><a href="/ja/cookbook/trades/trial-draw/">trial-draw</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>誰かが選んだものであってはならない、検査対象のメーター、溶接部、請求書</td><td><a href="/ja/cookbook/trades/lot-inspection/">lot-inspection</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>顧客ごとに一つの残高と、複数の支店</td><td><a href="/ja/cookbook/trades/branch-ledger/">branch-ledger</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>レジが数台、ギフトカードとポイントもある店の、一日の締め</td><td><a href="/ja/cookbook/trades/till-closing/">till-closing</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>持ち物を交換する2人のプレイヤー</td><td><a href="/ja/cookbook/trades/trade-items/">trade-items</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-payments-addresses-and-vaults">ビットコイン：支払い、アドレス、金庫</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>顧客がビットコインアドレスを入力する欄</td><td><a href="/ja/cookbook/primitives/payment-form/">payment-form</a></td></tr>
+<tr><td>支払ったと言う客</td><td><a href="/ja/cookbook/consensus/was-i-paid/">was-i-paid</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ビットコインを受け取る店</td><td><a href="/ja/cookbook/together/shop-watch/">shop-watch</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>アドレスとブロック</td><td><a href="/ja/cookbook/primitives/payments-to/">payments-to</a></td></tr>
+<tr><td>読めないトランザクション</td><td><a href="/ja/cookbook/primitives/read-transaction/">read-transaction</a></td></tr>
+<tr><td>手数料を知りたいトランザクション</td><td><a href="/ja/cookbook/primitives/fee-of/">fee-of</a></td></tr>
+<tr><td>ノードに拒否されるトランザクション</td><td><a href="/ja/cookbook/script/verify-transaction/">verify-transaction</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>これから送られる出金</td><td><a href="/ja/cookbook/script/check-withdrawal/">check-withdrawal</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ビットコインを知らない金庫の中の鍵</td><td><a href="/ja/cookbook/script/sign-elsewhere/">sign-elsewhere</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>複数の鍵と待ち時間を備えた保管庫</td><td><a href="/ja/cookbook/script/who-can-spend/">who-can-spend</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>先の日付で署名された支払い</td><td><a href="/ja/cookbook/consensus/dated-payment/">dated-payment</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>誰もマイニングしてくれないトランザクション</td><td><a href="/ja/cookbook/mempool-cluster/free-a-transaction/">free-a-transaction</a></td></tr>
+<tr><td>手数料を上げて送り直すトランザクション</td><td><a href="/ja/cookbook/mempool-cluster/replace-a-transaction/">replace-a-transaction</a></td></tr>
+<tr><td>多数のブロックの支払い</td><td><a href="/ja/cookbook/compact-encoding/payments-file/">payments-file</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-test-your-program-without-the-real-network">ビットコイン：本物のネットワークを使わずにプログラムをテストする</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>テストしたいウォレットや店</td><td><a href="/ja/cookbook/block-template/private-chain/">private-chain</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>読み込むチェーンが必要なプログラム</td><td><a href="/ja/cookbook/block-template/chain-simulator/">chain-simulator</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>regtestのノードと、作りたいブロック</td><td><a href="/ja/cookbook/block-template/mine-next-block/">mine-next-block</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-the-blocks-of-a-node">ビットコイン：ノードのブロック</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>チェーン全体で数えたいもの</td><td><a href="/ja/cookbook/block-files/list-chain/">list-chain</a></td></tr>
+<tr><td>取り出したいブロック</td><td><a href="/ja/cookbook/block-files/save-block/">save-block</a></td></tr>
+<tr><td>どのブロックにあるかわからないトランザクション</td><td><a href="/ja/cookbook/block-files/find-transaction/">find-transaction</a></td></tr>
+<tr><td>チェーンの中で探したい文字列</td><td><a href="/ja/cookbook/block-files/search-chain/">search-chain</a></td></tr>
+<tr><td>日ごとの手数料を入れたい表計算シート</td><td><a href="/ja/cookbook/block-files/fees-by-day/">fees-by-day</a></td></tr>
+<tr><td>新しいブロックのたびに行いたい処理</td><td><a href="/ja/cookbook/block-files/follow-node/">follow-node</a></td></tr>
+<tr><td>壊れかけたディスクにあるノード</td><td><a href="/ja/cookbook/block-files/rescue-blocks/">rescue-blocks</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ビットコインノードのブロックファイル</td><td><a href="/ja/cookbook/obfuscation/readable-copy/">readable-copy</a></td></tr>
+<tr><td>多数のブロック。ときどき1つを探す</td><td><a href="/ja/cookbook/block-codec/one-file/">one-file</a></td></tr>
+<tr><td>何年も保管するブロック</td><td><a href="/ja/cookbook/block-codec/block-archive/">block-archive</a></td></tr>
+<tr><td>遅い回線で別のコンピュータにコピーするブロック</td><td><a href="/ja/cookbook/block-codec/send-blocks/">send-blocks</a></td></tr>
+<tr><td>同じブロックを一日中開くエクスプローラー</td><td><a href="/ja/cookbook/block-codec/blocks-in-memory/">blocks-in-memory</a></td></tr>
+<tr><td>何年も保存する新しいブロック</td><td><a href="/ja/cookbook/together/archive-new-blocks/">archive-new-blocks</a></td></tr>
+<tr><td>ビットコインノードと小さなディスク</td><td><a href="/ja/cookbook/partial-archives/blocks-to-keep/">blocks-to-keep</a></td></tr>
+<tr><td>探したいビットコインのブロックと、複数のピア</td><td><a href="/ja/cookbook/partial-archives/who-has/">who-has</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-the-coins">ビットコイン：コイン</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>他人から受け取ったコインのファイル</td><td><a href="/ja/cookbook/snapshot/check-snapshot/">check-snapshot</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>スナップショットを提供してくる見知らぬ相手</td><td><a href="/ja/cookbook/snapshot/receive-snapshot/">receive-snapshot</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>今日中にすべてのコインが必要なサーバー</td><td><a href="/ja/cookbook/snapshot/load-snapshot/">load-snapshot</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>残高のわからないアドレス</td><td><a href="/ja/cookbook/snapshot/balances/">balances</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>最も多く持っているのは誰かという疑問</td><td><a href="/ja/cookbook/snapshot/richest-scripts/">richest-scripts</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>何年も眠っているコインについての疑問</td><td><a href="/ja/cookbook/snapshot/coins-by-age/">coins-by-age</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>数日違いの2つのスナップショット</td><td><a href="/ja/cookbook/snapshot/what-moved/">what-moved</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>コインの一覧を入れたい表計算シート</td><td><a href="/ja/cookbook/snapshot/coins-to-csv/">coins-to-csv</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ビットコインのノードと、そのコインのデータが必要な用途</td><td><a href="/ja/cookbook/utxo-store/follow-chain/">follow-chain</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>調べたい1枚のコイン</td><td><a href="/ja/cookbook/utxo-store/is-it-spent/">is-it-spent</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ノードがあり、そのチェーンを速く検証したい人がいる</td><td><a href="/ja/cookbook/swiftsync/make-hints/">make-hints</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ヒントがあり、チェーンを全プロセッサで検証したい</td><td><a href="/ja/cookbook/swiftsync/check-in-any-order/">check-in-any-order</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>手元にはブロックだけがあり、残りを貸してくれる人がいる</td><td><a href="/ja/cookbook/swiftsync/check-with-lent-coins/">check-with-lent-coins</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-check-the-chain-yourself">ビットコイン：チェーンを自分で検証する</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>ディスクの破損が疑われるノード</td><td><a href="/ja/cookbook/validation/validate-node-files/">validate-node-files</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>人からもらったブロックのファイル</td><td><a href="/ja/cookbook/validation/validate-blocks/">validate-blocks</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>一年中動いているノード</td><td><a href="/ja/cookbook/validation/validate-each-night/">validate-each-night</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>ノードのバックアップ</td><td><a href="/ja/cookbook/validation/compare-backup/">compare-backup</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>うのみにしたくないノード</td><td><a href="/ja/cookbook/validation/second-opinion/">second-opinion</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>自分で組み立てたブロック、または拒否されたブロック</td><td><a href="/ja/cookbook/validation/check-candidate/">check-candidate</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>一つまたは複数の提供元から得たヘッダー</td><td><a href="/ja/cookbook/consensus/check-headers/">check-headers</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>一日中届くヘッダーと、食い違う枝</td><td><a href="/ja/cookbook/consensus/follow-branches/">follow-branches</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-talk-to-a-node-and-to-the-network">ビットコイン：ノードやネットワークと通信する</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>ビットコインのノード</td><td><a href="/ja/cookbook/zmtp/watch-node/">watch-node</a></td></tr>
+<tr><td>ビットコインの新しいブロックごとに行う処理</td><td><a href="/ja/cookbook/ipc/run-on-block/">run-on-block</a></td></tr>
+<tr><td>ビットコインノードに問い合わせるスクリプト</td><td><a href="/ja/cookbook/ipc/node-command/">node-command</a></td></tr>
+<tr><td>知らないうちに止まっては困るノード</td><td><a href="/ja/cookbook/ipc/node-health/">node-health</a></td></tr>
+<tr><td>ノードが一つあり、ほかのノードも知りたい</td><td><a href="/ja/cookbook/p2p/find-nodes/">find-nodes</a></td></tr>
+<tr><td>チェーン全体をブロックごとに取得したい</td><td><a href="/ja/cookbook/p2p/get-headers/">get-headers</a></td></tr>
+<tr><td>読みたいブロックがあり、ハッシュしか分からない</td><td><a href="/ja/cookbook/p2p/fetch-block/">fetch-block</a></td></tr>
+<tr><td>新しいブロックを表示する画面</td><td><a href="/ja/cookbook/p2p/watch-blocks/">watch-blocks</a></td></tr>
+<tr><td>テストするウォレットはあるが、ノードがない</td><td><a href="/ja/cookbook/p2p/serve-chain/">serve-chain</a></td></tr>
+</tbody></table>
+</div>
+<h3 id="bitcoin-mining">ビットコイン：マイニング</h3>
+<div class="table-scroll book-table"><table><thead><tr><th>手元にあるもの</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>マイニングを理解する、または教える</td><td><a href="/ja/cookbook/block-template/mine-by-hand/">mine-by-hand</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>自分でブロックをマイニングしてみたい</td><td><a href="/ja/cookbook/ipc/solo-miner/">solo-miner</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>最良のブロックをすぐに知りたいマイナー</td><td><a href="/ja/cookbook/ipc/follow-work/">follow-work</a></td></tr>
+<tr><td>中身を詰めるブロック</td><td><a href="/ja/cookbook/mempool-cluster/fill-block/">fill-block</a></td></tr>
+<tr><td>プールと、支払い先の100人のマイナー</td><td><a href="/ja/cookbook/block-template/pool-payouts/">pool-payouts</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>次の半減期についての質問</td><td><a href="/ja/cookbook/consensus/next-halving/">next-halving</a><a href="/ja/cookbook/#license">*</a></td></tr>
+<tr><td>マイナーの撤退についての質問</td><td><a href="/ja/cookbook/consensus/miners-leave/">miners-leave</a><a href="/ja/cookbook/#license">*</a></td></tr>
+</tbody></table>
+</div>
+</section><section class="article-section"><h2 id="what-is-not-here">ここにないもの</h2>
+<p>APIのクライアントごとのレート制限、パスワードで保護したファイル、メールの送信、SQLに答えるデータベース、どちらで変更しても2台のコンピュータで同じ内容に保たれるフォルダー、文書の過去の版、勤務シフト表、自作でないプログラムのためのトンネル、誰が何を選んだかを隠す投票の秘密、FITSやHDF5などの科学データ形式、非接触カードのプロトコル、Modbus、DLMS、IEC 61850など業界のプロトコル。これらは、ほかのクレートがうまくこなします。パスワードを次々に試すボットには、<a href="/ja/cookbook/consensus/form-guard/">form-guard</a><a href="/ja/cookbook/#license">*</a>があります。</p>
+</section><section class="article-section"><h2 id="which-one-of-these">どれを使うか</h2>
+<p>一度に多数へ送るプログラムは四つあります。<a href="/ja/cookbook/zmtp/price-table/">price-table</a>は同じ表をどこでも同じ内容に保ち、<a href="/ja/cookbook/zmtp/sensor-hub/">sensor-hub</a>は計測値を集めて表示し、<a href="/ja/cookbook/zmtp/publish/">publish</a>は1台のマシンの中のプログラムに知らせ、<a href="/ja/cookbook/zstd/live-prices/">live-prices</a>は選んだ相手にストリームを送ります。</p>
+<p>仕事を分担させるプログラムは三つあります。<a href="/ja/cookbook/block-template/job-queue/">job-queue</a><a href="/ja/cookbook/#license">*</a>は最も価値の高いジョブを、先に必要なジョブとともに渡し、<a href="/ja/cookbook/zmtp/share-work/">share-work</a>はフォルダーのファイルを一つずつ渡し、<a href="/ja/cookbook/mempool-cluster/order-tasks/">order-tasks</a>は人が従う作業の順序を書き出します。</p>
+</section></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#find-it-by-a-word">言葉から探す</a></li><li><a href="#what-do-you-have">手元にあるもので選ぶ</a></li><li><a href="#what-is-not-here">ここにないもの</a></li><li><a href="#which-one-of-these">どれを使うか</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/" aria-current=true>すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

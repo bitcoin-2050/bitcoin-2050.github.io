@@ -1,0 +1,848 @@
+{
+  "LANG_NAME": "中文",
+  "META": {
+    "SHARE_IMAGE_ALT": "Bitcoin 2050：更快、更轻巧的比特币节点",
+    "HOME": {
+      "TITLE": "Bitcoin 2050：更快、更轻巧的比特币节点",
+      "DESCRIPTION": "Bitcoin 2050 是用 Rust 编写的比特币节点，更快、更轻巧，支持 Linux、macOS 和 Windows：检查完整条链之后，一个全节点占用的磁盘不到 10 GB。"
+    },
+    "SPEED": {
+      "TITLE": "快速同步的比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 节点在 mainnet 上有多快：从第一个区块同步到网络链尖的用时，与同一台服务器上的另一个比特币节点对比，并说明测量方法。"
+    },
+    "PROOFS": {
+      "TITLE": "自己检查 Bitcoin 2050 节点 | Bitcoin 2050",
+      "DESCRIPTION": "如何自己检查 Bitcoin 2050 节点是否遵守比特币的规则：整条链、脚本、bitcoinfuzz 和节点的测试，并附上需要输入的每一条命令，你可以在自己的机器上重做。"
+    },
+    "DISK": {
+      "TITLE": "不到 10 GB 的完整比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 让完整的比特币节点在检查完整条链之后，占用磁盘不到 10 GB：存储币的文件很小，默认修剪旧区块，也可以选择保留整条区块链。"
+    },
+    "MINERS": {
+      "TITLE": "为矿工打造的比特币节点 | Bitcoin 2050",
+      "DESCRIPTION": "为矿工打造的比特币节点：按挖矿软件期望的方式提供 getblocktemplate 与 submitblock，支持 Stratum V1 矿池、Stratum V2 模板提供方和 ZMQ 通知。"
+    },
+    "WALLET": {
+      "TITLE": "内置于节点的比特币钱包 | Bitcoin 2050",
+      "DESCRIPTION": "Bitcoin 2050 节点内置自己的比特币钱包：采用标准描述符，支持四种标准地址类型、硬件钱包和 PSBT，付款发送之后仍可以提高手续费。"
+    },
+    "QUANTUM": {
+      "TITLE": "比特币抗量子地址 | Bitcoin 2050",
+      "DESCRIPTION": "Waystone 为比特币提出的抗量子地址（BIP-360、BIP-363）：我们实现了 P-521 上的 Schnorr 与 SHRINCS，均有 C 和 Rust 版本，采用 MIT 许可证。"
+    },
+    "OPEN": {
+      "TITLE": "Bitcoin 2050 节点的 Rust 源代码",
+      "DESCRIPTION": "Bitcoin 2050 比特币节点的源代码已在 GitHub 上公开，采用 AGPL-3.0 许可证。代码用 Rust 编写，以规范为依据，每一项改动都附带五类测试。"
+    },
+    "ROADMAP": {
+      "TITLE": "Bitcoin 2050 节点路线图",
+      "DESCRIPTION": "Bitcoin 2050 比特币节点的路线图：从实现比特币的规则，到发布推荐用于生产环境的 1.0.1 版，列出已经完成的每一个步骤，以及接下来要做的事。"
+    },
+    "DOWNLOAD": {
+      "TITLE": "下载 Bitcoin 2050 节点",
+      "DESCRIPTION": "下载适用于 Linux、macOS、Windows 或 Docker 的 Bitcoin 2050 节点：包含哪些程序、需要什么条件、如何启动、有哪些设置、如何使用 Tor，以及数据存放在哪里。"
+    }
+  },
+  "HEADER": {
+    "SKIP": "跳到正文",
+    "HOME": "Bitcoin 2050，首页",
+    "LANGUAGE": "语言",
+    "MENU": "菜单"
+  },
+  "NAV": {
+    "HOME": "首页",
+    "SPEED": "速度",
+    "PROOFS": "验证",
+    "DISK": "磁盘",
+    "MINERS": "挖矿",
+    "WALLET": "钱包",
+    "QUANTUM": "抗量子",
+    "OPEN": "源代码",
+    "CRATES": "Rust 库",
+    "COOKBOOK": "实例手册",
+    "GLOSSARY": "术语表",
+    "ROADMAP": "路线图",
+    "DOWNLOAD": "下载"
+  },
+  "ACTIONS": {
+    "DOWNLOAD": "下载",
+    "SEE_SPEED": "查看速度",
+    "GITHUB": "GitHub 上的 Bitcoin 2050",
+    "DOWNLOAD_PAGE": "前往下载页面",
+    "SEE_DISK": "查看磁盘占用",
+    "SEE_ROADMAP": "查看路线图",
+    "SEE_CODE": "查看编写方法",
+    "FOLLOW_GITHUB": "在 GitHub 上关注项目"
+  },
+  "HOME": {
+    "PILL": "用 Rust 编写",
+    "TITLE": "更快、更轻巧的比特币节点。",
+    "SUB": "它自己检查每个区块。它更早到达 mainnet 链尖。检查完整条链之后，一个全节点占用的磁盘不到 10 GB。它可以在 Linux、macOS 和 Windows 上运行。",
+    "PROOFS_TITLE": "规则相同，币也相同",
+    "SPEEDS_TITLE": "更快，更轻巧",
+    "PROOFS_LINK": "自己检查",
+    "STATS": {
+      "MAINNET": "更快从第一个区块到达网络链尖",
+      "SNAPSHOT": "更快加载 mainnet 快照",
+      "DISK": "mainnet 上的完整比特币节点",
+      "UTXO": "mainnet 上的 UTXO 状态更小",
+      "VERSUS": "{{ours}} 对 {{theirs}}",
+      "DISK_DETAIL": "默认修剪，检查完整条链之后"
+    },
+    "COMPARE_LINK": "查看逐项对比",
+    "TOPICS_TITLE": "了解更多",
+    "TERMINAL_LABEL": "用一条命令启动节点，以及它从第一个区块到最后一个区块的部分日志"
+  },
+  "SPEED": {
+    "TITLE": "同步更快的比特币节点",
+    "TEXT": "从第一个区块开始，Bitcoin 2050 接收并检查整条链，更早到达网络链尖。",
+    "CARD": "从第一个区块开始，更早到达网络链尖。",
+    "TABLE": {
+      "TITLE": "逐项对比",
+      "TEXT": "Bitcoin 2050 与 Bitcoin Core 32.1 对比，每行一个测量项目。≈ 号表示估计值。",
+      "MEASURE": "测量项目",
+      "RESULT": "结果",
+      "FASTER": "快 {{value}}",
+      "SMALLER": "小 {{value}}",
+      "SMALLER_ONLY": "更小"
+    },
+    "FIRST_TITLE": "从第一个区块开始，在三台服务器上",
+    "FIRST_TEXT": "不使用快照时，节点接收并检查整条链。",
+    "WHY": {
+      "TITLE": "新节点的工作",
+      "P1": "新节点先找到其他节点，接收约 800 GB 的链，并检查从第一个起的每个区块。接收整条链要多久取决于你的网络连接，这往往是最耗时的部分。其余时间用于检查签名，以及查找每笔付款所花费的币。",
+      "P2": "默认情况下，节点只省略一件事：旧区块中的脚本。这些区块位于程序指定的一个区块之下，而该区块的历史已知有效。把 assumevalid 设为零，节点就会运行所有脚本，用时也更长。"
+    },
+    "SNAPSHOT": {
+      "TITLE": "从快照启动",
+      "P1": "快照是一个文件，包含某个区块处存在的所有币。程序知道其中几个快照的哈希，每个对应一个指定的区块。节点读取文件并计算哈希，只要有一枚币不同，就拒绝这个文件。所以文件可以来自任何地方。",
+      "P2": "随后节点跟随网络，并在后台从第一个区块起检查更早的区块。检查结束时，它已经自己计算出了同样的币。"
+    },
+    "SAVED": {
+      "TITLE": "速度的来源",
+      "CORES_TITLE": "并行检查",
+      "CORES_TEXT": "多个区块同时检查。只有币需要排队，因为一个区块会花费前一个区块产生的币。",
+      "AHEAD_TITLE": "提前读取",
+      "AHEAD_TEXT": "节点提前知道接下来的区块。它一边处理当前区块，一边读取后面要用的币。",
+      "WRITES_TITLE": "减少写入",
+      "WRITES_TEXT": "大多数币产生后不久就被花费。在此之前它们留在内存里，许多从不写入磁盘。",
+      "SCRIPTS_TITLE": "直接检查常见付款",
+      "SCRIPTS_TEXT": "几乎每一笔付款都属于少数几种形式，这些形式直接检查，其余的交给解释器。"
+    },
+    "MEASURED": {
+      "TITLE": "测量方法",
+      "MACHINE": "计时从程序启动开始，到网络的最后一个区块为止，从第一个区块同步，不使用快照。两个节点先后在同一台 Linux 服务器上运行，服务器有 {{cores}} 个 x86-64 核心和 {{memory}} 内存，测量时间为 {{first_day}} 至 {{last_day}}。每个节点自己寻找对等节点。",
+      "PRUNING": "两个节点都保留 {{kept_blocks}} 的区块。这是我们的默认设置。另一个节点默认保留整条链，保留得少会让它向磁盘写入更多数据。不用这项设置，或者磁盘非常快时，差距可能会小一些：我们没有测量过。",
+      "SCRIPTS": "两个节点都假定区块 {{assumed_height}} 之前的区块脚本有效，这也是它们各自的默认做法。其余内容都从第一个区块起检查。",
+      "ONE_RUN": "每个各运行一次。",
+      "RUNS": "运行次数：我们的节点 {{ours_runs}} 次，另一个节点 {{core_runs}} 次。显示的用时是中位数。",
+      "OTHERS": "快照加载是单独计时的，两个程序轮流运行。数字因机器而异，取决于磁盘、核心、内存和网络连接。"
+    }
+  },
+  "PROOFS": {
+    "TITLE": "自己检查我们的比特币节点",
+    "TEXT": "四项证据表明它与网络中的其他节点遵守相同的规则，以及如何在你自己的机器上得到这些证据。",
+    "CHAIN": {
+      "HEADLINE": "{{blocks}}",
+      "LABEL": "个 mainnet 区块已检查，包括每一个签名",
+      "SUMMARY": "得到的币与 Bitcoin Core 32.1 相同",
+      "TITLE": "整条链，每一个签名",
+      "SHORTCUT": "默认情况下，节点会跳过旧区块的脚本。我们运行自己的节点时没有走这条捷径。从第一个区块到区块 {{blocks}}，它检查了每一个脚本和每一个签名，接受的链与网络相同。",
+      "COINS": "在那个区块，它有 {{coins}} 枚币。Bitcoin Core 32.1 为自己的币给出了相同的哈希。它从区块 {{snapshot}} 的快照开始，并检查了之后的区块。",
+      "RUN": "从第一个区块起执行每一个脚本，并保存每个区块处币的哈希",
+      "ASK": "整条链检查完后，查询区块 {{blocks}} 的哈希",
+      "ANSWER": "返回的结果中有这个哈希",
+      "OTHERS": "向任何其他保存这个索引（coinstatsindex）的节点提出同样的问题。无论在这个区块还是其他任何区块，哈希都相同。检查每一个签名比普通启动要久得多。"
+    },
+    "SCRIPTS": {
+      "HEADLINE": "{{spends}}",
+      "LABEL": "笔随机生成的花费，每一笔的判断都与 Bitcoin Core 的库相同",
+      "SUMMARY": "还有该库自带的测试用例",
+      "TITLE": "每一笔花费，判断都相同",
+      "BESIDE": "一个程序把我们的脚本库与 Bitcoin Core 用 C++ 编写的库放在一起。两者判断 {{spends}} 笔随机生成的花费，有完好的，也有损坏的，然后判断 Bitcoin Core 的库自带的用例。只要有一处不同，程序就会报错并停止。",
+      "GET": "源代码",
+      "COMPARE": "比较两者",
+      "DRAW": "生成另一批花费，数量更多",
+      "NEEDS": "你需要 Rust、C++ 编译器、CMake 和 Boost 的头文件。"
+    },
+    "FUZZING": {
+      "HEADLINE": "{{amount}} 亿",
+      "LABEL": "个 bitcoinfuzz 输入，与 Bitcoin Core 和其他库作比较",
+      "SUMMARY": "脚本、区块、密钥、PSBT",
+      "TITLE": "bitcoinfuzz",
+      "PROJECT": "bitcoinfuzz 是一个公开项目。它把同一个输入交给多个比特币库，一旦两个答案不同就停止。我们的库在其中处理了 {{inputs}} 个输入：脚本、交易、区块、地址、密钥、描述符和 PSBT。",
+      "OTHERS": "参与比较的其他库是 Bitcoin Core 的库、rust-bitcoin、rust-miniscript、rust-psbt、btcd、libbitcoin 和 libwally。",
+      "MODULE": "我们的模块已提交给该项目，先从脚本开始："
+    },
+    "TESTS": {
+      "HEADLINE": "{{tests}}+",
+      "LABEL": "项测试在每个系统上都通过，节点版本为 {{version}}",
+      "SUMMARY": "Linux、macOS 和 Windows",
+      "TITLE": "节点的测试",
+      "COUNT": "在 {{version}} 版上，Linux 通过 {{linux}} 项测试，macOS 通过 {{macos}} 项，Windows 通过 {{windows}} 项。每次改动后，GitHub 都会运行这些测试，并向所有人公开结果。",
+      "GET": "源代码",
+      "FILES": "在 macOS 和 Linux 上，让测试可以打开足够多的文件",
+      "RUN": "运行所有测试",
+      "ONLINE": "GitHub 上的结果："
+    }
+  },
+  "DISK": {
+    "TITLE": "不到 10 GB 的完整比特币节点",
+    "TEXT": "检查完整条链之后，紧凑的 UTXO 状态、共享的脚本表和默认修剪让节点保持很小的体积。首次启动时把 prune 设为零，节点就会保留整条链。",
+    "CARD": "检查完整条链之后，全节点不到 10 GB。",
+    "FIGURES_TITLE": "磁盘实测",
+    "KEEPS": {
+      "TITLE": "数据目录的内容",
+      "P1": "一切都在一个文件夹里，也就是数据目录，其中有：",
+      "COINS_TITLE": "币",
+      "COINS_TEXT": "所有存在且尚未花费的币。节点靠它们检查新的付款，这也是最大的一部分。",
+      "BLOCKS_TITLE": "最近的区块",
+      "BLOCKS_TEXT": "供稍微落后的节点使用；链的最后几个区块被替换时，你自己的节点也要用到。",
+      "UNDO_TITLE": "撤销数据",
+      "UNDO_TEXT": "两名矿工同时找到区块时，其中一个会被放弃，节点必须把它撤销。",
+      "WALLETS_TITLE": "你的钱包",
+      "WALLETS_TEXT": "它们很小。请做好备份，其他内容都可以重新下载。"
+    },
+    "PRUNING": {
+      "TITLE": "修剪",
+      "P1": "检查新区块时，节点只需要今天存在的币。它检查每个区块，更新币的清单，之后再删除这个区块。修剪过的节点与其他全节点做同样的检查。",
+      "P2": "修剪过的节点不再有旧区块，但可以用 getblockfrompeer 命令或 fetcholdblocks 设置向另一个节点索取，并检查收到的区块是否正确。如果从首次启动起就开启 addressindex 设置，它还能查找任何付款和任何地址的历史。要重新保存所有区块，就必须重新下载整条链。"
+    },
+    "CHOOSE": {
+      "TITLE": "选择保留多少",
+      "P1": "由 prune 选项设定。填写一个数字，节点就保留那么多 MiB 的区块。",
+      "DEFAULT": "只保留最近的区块：这是默认设置。",
+      "MORE": "再多保留几周的区块。",
+      "ALL": "从第一个起的所有区块。",
+      "INDEX": "所有区块，外加可以查找任何付款的索引。",
+      "ADDRESS": "最近的区块，外加所有付款和所有地址的索引，这个索引比其余内容加起来还大。"
+    },
+    "SMALL": {
+      "TITLE": "币的存储",
+      "SCRIPTS_TITLE": "简短的脚本",
+      "SCRIPTS_TEXT": "几乎每枚币的锁定方式都属于少数几种，所以只写下变化的那一部分。",
+      "SHARED_TITLE": "共享的表",
+      "SHARED_TEXT": "反复出现的脚本放进一张公共的表。",
+      "YOUNG_TITLE": "近期的币留在内存",
+      "YOUNG_TEXT": "许多币还没到需要写入磁盘的时候，就已经被花费了。"
+    },
+    "ROOM": {
+      "TITLE": "首次启动所需的空间",
+      "P1": "首次启动比之后占用更多空间。从第一个区块开始时，节点在途中占用的空间比结束时多：上面的数字列出了这两个值。请预留 25 GB 可用空间。",
+      "P2": "从快照启动后，节点在后台检查更早的区块。检查期间，磁盘上有两套币：当前的一套和正在重建的一套。第二套在检查结束时删除。快照文件加载完就可以删除。"
+    }
+  },
+  "MINERS": {
+    "TITLE": "为矿工打造的比特币节点",
+    "TEXT": "挖矿软件需要节点提供的功能：区块模板及其提交、Stratum 矿池，以及每个新区块的通知。",
+    "CARD": "区块模板、Stratum 矿池、ZMQ 通知。",
+    "POINTS_TITLE": "面向挖矿软件的接口",
+    "TEMPLATES_TITLE": "getblocktemplate 与 submitblock",
+    "TEMPLATES_TEXT": "区块模板与区块提交按挖矿软件期望的方式应答。",
+    "STRATUM_TITLE": "Stratum 矿池",
+    "STRATUM_TEXT": "Stratum V1 矿池可以通过节点挖矿，Stratum V2 模板提供方则连接到节点的 IPC 接口，适用于 Linux 和 macOS。",
+    "ZMQ_TITLE": "ZMQ 通知",
+    "ZMQ_TEXT": "新区块和新交易通过 ZMQ 发布。",
+    "WAY": {
+      "TITLE": "从节点到机器",
+      "STEP1": "节点挑选付费最多的付款，并围绕它们构建一个区块。",
+      "STEP2": "你的矿池软件取走这个区块，加上付给你的奖励，再把工作分给机器。",
+      "STEP3": "一台机器找到正确的数字，软件把区块送回节点。",
+      "STEP4": "节点检查这个区块，并立即向网络通告。"
+    },
+    "TIME": {
+      "TITLE": "两个区块之间的时间",
+      "P1": "别人找到区块后，你的机器在拿到新工作之前都是白干。这段延迟一部分来自网络，一部分来自准备下一个区块的节点。我们的节点随时保持付款有序，付费最多的排在最前，所以区块到达时，剩下要做的事很少。",
+      "P2": "使用 waitforminingtip 命令，新区块的区块头一经检查有效，你的软件就会得到通知，并拿到在其上构建一个空区块所需的全部数据：区块还在检查时，机器就已经有工作可做。当手续费的增长足以值得换一个新区块时，节点也会通过 IPC 套接字发出通知。"
+    },
+    "PAYMENTS": {
+      "TITLE": "付款的选择",
+      "P1": "节点选取相对于占用空间付费最多的付款，连同它们所依赖的付款。付费少的付款，如果另一笔花费它的付款替两者付够了手续费，也会被收录。"
+    },
+    "COMMANDS": {
+      "TITLE": "命令",
+      "P1": "常用的命令既可以在命令行中使用，也可以在你的程序中使用。",
+      "INFO": "显示节点的当前状态。",
+      "TEMPLATE": "索取一个待挖的区块。",
+      "TIP": "等待下一个可以在其上挖矿的区块。",
+      "SOCKET": "为挖矿软件打开套接字，适用于 Linux 和 macOS。",
+      "NEWS": "通告每个新区块。"
+    },
+    "BEFORE": {
+      "TITLE": "挖矿之前",
+      "TIP_TITLE": "等待同步完成",
+      "TIP_TEXT": "节点落后或没有任何对等节点时，不会分派工作，因为建在旧区块之上的区块会被拒绝。",
+      "ADDRESS_TITLE": "检查你的地址",
+      "ADDRESS_TEXT": "付款地址由你的软件写进区块，节点不会检查它。请在你的软件里核对。",
+      "WAIT_TITLE": "奖励的等待期",
+      "WAIT_TEXT": "再过一百个区块，网络才允许你花费奖励。"
+    }
+  },
+  "WALLET": {
+    "TITLE": "内置于节点的比特币钱包",
+    "TEXT": "节点有自己的钱包，从零编写，使用常见的钱包命令。",
+    "CARD": "自己的钱包，采用标准描述符。",
+    "POINTS_TITLE": "钱包的功能",
+    "DESCRIPTORS_TITLE": "标准描述符",
+    "DESCRIPTORS_TEXT": "每个钱包都由标准的输出描述符构成，可以列出，也可以导入。",
+    "ADDRESSES_TITLE": "标准地址",
+    "ADDRESSES_TEXT": "传统、嵌套 SegWit、原生 SegWit 和 Taproot 地址，各自由描述符生成。",
+    "LEGACY_TITLE": "旧式钱包",
+    "LEGACY_TEXT": "migratewallet 命令把旧式钱包转换为描述符钱包，并保留一份旧文件的副本。",
+    "HARDWARE_TITLE": "硬件钱包",
+    "HARDWARE_TEXT": "密钥留在设备里。节点准备付款，由 HWI 之类的程序转交给设备，你在设备屏幕上确认。",
+    "FEES_TITLE": "发送后提高手续费",
+    "FEES_TEXT": "付款还在等待区块时，bumpfee 命令会用一笔手续费更高的相同付款替换它。",
+    "SHARED_TITLE": "多人签名的付款",
+    "SHARED_TEXT": "节点可以创建、签名和合并 PSBT 文件，它的钱包支持包含多个密钥、miniscript 或 MuSig2 的描述符。",
+    "FIRST": {
+      "TITLE": "创建、收款、付款",
+      "P1": "日常使用钱包，四条命令就够了。",
+      "CREATE": "创建一个名为 savings 的钱包。",
+      "ADDRESS": "给出一个新地址：每次收款都请用新的。",
+      "BALANCE": "显示你拥有多少，以及有多少正在路上。",
+      "SEND": "按你选择的费率付款。"
+    },
+    "SAFE": {
+      "TITLE": "备份与密码",
+      "COPY_TITLE": "做一份备份",
+      "COPY_TEXT": "密钥保存在你磁盘上的一个文件里，丢失后没有人能还给你。请在另一台设备上保存一份备份。",
+      "PASSWORD_TITLE": "设置密码",
+      "PASSWORD_TEXT": "这样密钥在磁盘上是加密的，钱包只在你指定的时间内打开。如果忘记密码，币就丢失了。",
+      "RECENT_TITLE": "使用修剪过的节点时要经常备份",
+      "RECENT_TEXT": "钱包会在备份之后产生的区块里查找自己的付款。如果节点已经删除了其中一些区块，它就拒绝打开这份备份。默认情况下，节点只保证留有最近两天的区块。"
+    },
+    "OWN": {
+      "TITLE": "使用自己的节点保护隐私",
+      "P1": "依靠他人服务器的钱包，会让对方知道哪些地址是你的，还只能相信对方的回答。使用自己的节点时，余额来自节点亲自检查过的区块，你的地址也不会离开你的电脑。"
+    },
+    "LIMITS": {
+      "TITLE": "限制",
+      "P1": "钱包没有图形界面，需要通过命令行或你自己的程序使用。它不能直接打开其他节点的钱包文件：请用 migratewallet 或导出文件迁移过来。我们是用模拟设备的程序测试硬件钱包的，所以请先用小额资金试一试你的设备。"
+    }
+  },
+  "QUANTUM": {
+    "BADGE": "提案，未激活",
+    "TITLE": "提前准备的比特币抗量子地址",
+    "TEXT": "2026 年十二月，一群比特币开发者把抗量子签名列为优先事项。他们的设计 Waystone 提出了 P2MR 输出（BIP-360），其密钥可以是 P-521（一种更大的椭圆曲线）上的 Schnorr，可以是 SHRINCS（一种基于哈希的抗量子签名，BIP-363，草案），也可以两者并用。它的地址将以 bc1z 开头。",
+    "CARD": "为比特币提出的新地址，提前准备。",
+    "PROOFS": {
+      "TITLE": "{{theorems}} 条定理，{{lines}} 行，由 Lean 和 Rocq 检查",
+      "TEXT": "Lean 和 Rocq 是检查数学证明的程序。",
+      "THEOREMS": "条定理",
+      "SHRINCS_PARTS": "Rust 版本 {{lean}}，C 版本 {{rocq}}",
+      "SHRINCS_CLAIM": "可移植代码接受的签名，恰好就是 BIP-363 接受的签名。",
+      "CURVE_PARTS": "Lean 中 {{lean}}，Rocq 中 {{rocq}}",
+      "CURVE_CLAIM": "代码接受的签名，恰好就是 libp521 草案接受的签名。",
+      "SEE": "查看证明"
+    },
+    "WARNING": "这些地址类型需要经比特币社区接受的软分叉。它们尚未在比特币上激活，今天无法使用。切勿向任何自称抗量子的地址发送资金。",
+    "EXAMPLE_LABEL": "提议的格式，仅作示意，不是可用的地址。",
+    "OURS_TITLE": "我们的实现",
+    "OURS_TEXT": "我们自己依据规范编写的实现：P-521 上的 Schnorr 和 SHRINCS，两者都有 C 和 Rust 版本。代码连同证明都在 GitHub 上，面向社区，采用 MIT 许可证。",
+    "SOURCES": "来源：Waystone 提案（Delving Bitcoin，主题 3789）、关于在比特币中使用 P-521 的探讨（主题 3723），以及 BIP-360 和 BIP-363 草案。格式仍可能改变。",
+    "WHY": {
+      "TITLE": "量子计算机的风险",
+      "P1": "比特币的签名依靠椭圆曲线，足够大的量子计算机可能由公钥推算出私钥。今天还不存在这样的机器。更换整个网络的签名需要好几年，所以工作现在就开始。"
+    },
+    "CONCERNED": {
+      "TITLE": "有风险的币",
+      "P1": "风险取决于公钥是否已经在区块链上公开。",
+      "SEEN_TITLE": "已公开的公钥",
+      "SEEN_TEXT": "直接付给公钥的很老的币、Taproot 的币，以及任何已经付过款的地址。",
+      "HIDDEN_TITLE": "隐藏的公钥",
+      "HIDDEN_TEXT": "其他地址只显示公钥的哈希。花费时，公钥会在付款等待区块的这段时间里公开。",
+      "HABIT_TITLE": "预防措施",
+      "HABIT_TEXT": "每笔付款都使用新地址，这样在花费之前公钥一直保持隐藏。"
+    },
+    "TWO": {
+      "TITLE": "两种密钥",
+      "SHRINCS_TITLE": "SHRINCS",
+      "SHRINCS_TEXT": "由哈希构成的抗量子签名。使用短签名时，签名者必须记录密钥的哪些部分已经用过，同一部分绝不能用两次。较长的签名不需要这种记录。",
+      "CURVE_TITLE": "P-521",
+      "CURVE_TEXT": "更大的椭圆曲线，对普通计算机有更宽的安全余量。它不抗量子，因为大型量子计算机同样能攻破它。"
+    },
+    "PROVED": {
+      "TITLE": "证明",
+      "P1": "签名的验证有证明，并由机器检查这份证明：我们的代码接受的签名，恰好就是草案接受的签名。这适用于 P-521 上的 Schnorr，以及 SHRINCS 的可移植代码（包括 SHA-256），两者都有 C 和 Rust 版本。签名、密钥生成、批量验证签名，以及使用处理器特殊指令的版本，都没有这样的证明。它们经过测试：与参考实现对照，并故意植入错误。",
+      "P2": "这些证明针对的是我们的代码，没有一份证明说签名无法伪造。草案仍可能改变，以后的版本可能会拒绝今天的密钥和签名。"
+    }
+  },
+  "OPEN": {
+    "TITLE": "我们的比特币节点的源代码",
+    "TEXT": "节点的代码在 GitHub 上，采用 AGPL-3.0 许可证。它依据规范用 Rust 编写，附带五类测试。",
+    "CARD": "AGPL-3.0，依据规范编写。",
+    "POINTS_TITLE": "许可证与方法",
+    "LICENCE_TITLE": "AGPL-3.0 或更高版本",
+    "LICENCE_TEXT": "节点的代码采用 GNU Affero 通用公共许可证（GNU Affero General Public License）第 3 版或任何更高版本。",
+    "WRITTEN_TITLE": "原创代码",
+    "WRITTEN_TEXT": "代码依据规范编写，没有复制其他节点的代码。",
+    "TESTS_TITLE": "五类测试",
+    "TESTS_TEXT": "每项改动都附带五类测试：预期路径、被拒绝的路径、不应改变的内容、反向操作，以及间接后果。",
+    "MIT_TITLE": "面向社区的 MIT",
+    "MIT_TEXT": "面向社区的抗量子库采用 MIT 许可证，任何比特币项目都可以采用。",
+    "RESULTS_TITLE": "测试结果",
+    "LIBRARIES": {
+      "TITLE": "各个库",
+      "P1": "节点由可以单独使用的库组成，分别用来读取区块、运行脚本、存储币、压缩数据等。每个库都有一页，给出示例、测量结果和限制。"
+    },
+    "FAULTS": {
+      "TITLE": "测试",
+      "REAL_TITLE": "mainnet 的历史",
+      "REAL_TEXT": "节点逐个区块检查 mainnet 的全部历史，最后得到的币必须完全正确。",
+      "NONSENSE_TITLE": "模糊测试",
+      "NONSENSE_TEXT": "由程序把损坏的数据和任意数据发送给每个读取外部内容的部分。代码必须返回错误，并继续运行。",
+      "PLANTED_TITLE": "植入的错误",
+      "PLANTED_TEXT": "我们故意植入一个错误，然后运行测试。如果没有任何测试失败，就说明还缺一个测试。",
+      "CRASH_TITLE": "强制停止",
+      "CRASH_TEXT": "在节点写入时强行停止它，然后重新打开。它必须回到一个已经检查过的状态。"
+    },
+    "LICENCES": {
+      "TITLE": "各许可证的义务",
+      "NODE_TITLE": "AGPL-3.0：节点及其主要的库",
+      "NODE_TEXT": "如果你把用它构建的程序交给别人，就必须向他们提供程序的源代码。如果你修改了它，并让别人通过网络使用，就必须向他们提供你这个版本的源代码。",
+      "GENERAL_TITLE": "Apache-2.0：通用的库",
+      "GENERAL_TEXT": "把许可证和声明与代码放在一起。你可以在闭源程序中使用它们。",
+      "SIGNATURES_TITLE": "MIT：签名库",
+      "SIGNATURES_TEXT": "把许可证与代码放在一起。"
+    },
+    "READ": {
+      "TITLE": "阅读代码",
+      "P1": "请从读取外部数据的部分开始：对等节点的消息、区块和脚本。那里的错误后果最严重，而这部分代码是为第一次阅读的人编写的。"
+    }
+  },
+  "CRATES": {
+    "CARD": "组成节点的各个库，每个库一页，其中包括纯 Rust 编写的 zstd。"
+  },
+  "COOKBOOK": {
+    "CARD": "解决实际问题的程序，可以直接运行，也可以放进你的项目。"
+  },
+  "GLOSSARY": {
+    "CARD": "比特币的词汇，配有示意图和例子。"
+  },
+  "ROADMAP": {
+    "TITLE": "Bitcoin 2050 节点路线图",
+    "TEXT": "已经完成的每一步都包含在 1.0.1 版中，或者已经上线：你可以试用、阅读或下载。",
+    "CARD": "已经完成的每一步，以及接下来要做的事。",
+    "REACHED": "已完成的步骤",
+    "SHARE": "{{reached}} / {{all}}",
+    "CHAPTERS": {
+      "RULES": {
+        "TITLE": "比特币的规则",
+        "CHAIN_TITLE": "检查整条链",
+        "CHAIN_TEXT": "节点按顺序接收并检查从第一个起的每个区块：工作量证明、币和金额。",
+        "SCRIPTS_TITLE": "自己的脚本解释器",
+        "SCRIPTS_TEXT": "它依据规范编写，能判断每一种付款，从最早的形式到 Taproot。",
+        "HEADERS_TITLE": "区块头的全部规则",
+        "HEADERS_TEXT": "工作量、时间、版本和难度：区块头违反其中任何一条规则，节点就会拒绝它，并指出是哪一条。",
+        "CORES_TITLE": "用上每个核心的检查",
+        "CORES_TEXT": "多个区块同时检查，只有币需要排队。",
+        "BRANCH_TITLE": "工作量最大的链",
+        "BRANCH_TEXT": "两名矿工同时找到区块时，节点撤销落败的那个，跟随另一个。",
+        "TESTED_TITLE": "最常用节点的 {{ours}} 个测试脚本",
+        "TESTED_TEXT": "那个节点自己通过 {{all}} 个，这些脚本从外部操作整个节点。其余的大多数要打开那个节点自己的文件，或者要求语句与它逐字相同。"
+      },
+      "SYNC": {
+        "TITLE": "同步",
+        "FAST_TITLE": "到达网络链尖快 {{ratio}}",
+        "FAST_TEXT": "从第一个区块开始，用时 {{ours}}，同一台服务器上的另一个节点用时 {{core}}。",
+        "SNAPSHOT_TITLE": "从快照启动",
+        "SNAPSHOT_TEXT": "节点加载一个包含所有币的文件，只要有一枚币不同就拒绝它，并在后台检查更早的区块。",
+        "RESUME_TITLE": "强制停止后重新启动",
+        "RESUME_TEXT": "无论在什么时刻被强行停止，节点重新打开时都会回到一个已经检查过的区块，并从那里继续。",
+        "HINTS_TITLE": "用 SwiftSync 检查历史",
+        "HINTS_TEXT": "从快照启动后，用两项设置为节点指定一个提示文件和一台提供已花费币的服务器。一旦出现错误，节点就改用常规检查。",
+        "REBUILD_TITLE": "无需下载即可重建币",
+        "REBUILD_TEXT": "保存所有区块的节点，可以用这些区块重新生成币和索引。"
+      },
+      "DISK": {
+        "TITLE": "磁盘空间",
+        "SMALL_TITLE": "不到 10 GB 的全节点",
+        "SMALL_TEXT": "检查完整条链之后，三台服务器上最多占用 {{total}}。",
+        "COINS_TITLE": "币的占用空间减少 {{reduction}}",
+        "COINS_TEXT": "网络上所有的币占用 {{ours}}，存放在我们自己编写的存储中。",
+        "PACKED_TITLE": "更小的区块",
+        "PACKED_TEXT": "每个区块在写入之前先压缩，读出时逐字节还原。",
+        "PRUNING_TITLE": "自己选择保留多少历史",
+        "PRUNING_TEXT": "最近的区块、再多几周的区块，或者所有区块：一项设置就能决定。旧区块可以向另一个节点索取。",
+        "ARCHIVES_TITLE": "由多个节点共同保存历史",
+        "ARCHIVES_TEXT": "只需几项设置，每个 Bitcoin 2050 节点就会保存一部分旧区块，几个节点合起来就有全部旧区块。",
+        "ADDRESSES_TITLE": "任何地址的历史",
+        "ADDRESSES_TEXT": "首次启动时开启一项设置，索引就能查到一个地址的所有付款，在会删除旧区块的节点上也可以。",
+        "MASKED_TITLE": "磁盘上的区块经过掩码处理",
+        "MASKED_TEXT": "区块里有陌生人选定的字节。节点对区块做掩码处理，以免杀毒软件把它当成病毒。"
+      },
+      "NETWORK": {
+        "TITLE": "网络",
+        "PEERS_TITLE": "网络中的一个对等节点",
+        "PEERS_TEXT": "节点自己寻找其他节点，向它们提供最近的区块和付款，并跟随链尖。",
+        "ENCRYPTED_TITLE": "加密连接",
+        "ENCRYPTED_TEXT": "只要对方节点支持加密，所有消息都会加密，不需要任何设置。",
+        "TOR_TITLE": "Tor、I2P 与 CJDNS",
+        "TOR_TEXT": "同一台机器上有 Tor 时，节点会自己获得一个 onion 地址。另外两个网络用几项设置就能开启。",
+        "COMPACT_TITLE": "双向的紧凑区块",
+        "COMPACT_TEXT": "新区块以一份简短的清单传输，因为每个节点都已经有了其中的大部分付款。",
+        "LIGHT_TITLE": "为轻钱包提供服务",
+        "LIGHT_TEXT": "开启两项设置后，轻钱包可以向节点索取区块的过滤器，找到自己的付款，而不必透露自己的地址。",
+        "PRIVATE_TITLE": "隐藏来源的付款",
+        "PRIVATE_TEXT": "开启一项设置后，交给 sendrawtransaction 的付款会通过 Tor 或 I2P 发出，收到它的节点不会知道你的地址。钱包的付款仍按原来的方式发出。",
+        "GUARD_TITLE": "对每个对等节点的限制",
+        "GUARD_TEXT": "节点会统计每个对等节点占用的时间、内存和字节数，也可以封禁某个地址。"
+      },
+      "MINING": {
+        "TITLE": "付款与挖矿",
+        "MEMPOOL_TITLE": "付款随时保持有序",
+        "MEMPOOL_TEXT": "等待中的付款与它们所依赖的付款排在一起，付费最多的在最前。",
+        "TEMPLATES_TITLE": "随时可挖的区块",
+        "TEMPLATES_TEXT": "节点用付费最多的付款构建下一个区块，并按其他节点的检查方式检查它。",
+        "SOFTWARE_TITLE": "挖矿软件无需改动",
+        "SOFTWARE_TEXT": "getblocktemplate 与 submitblock 按挖矿软件期望的方式应答，Stratum V1 矿池可以通过节点挖矿。",
+        "SOCKET_TITLE": "用于 Stratum V2 的套接字",
+        "SOCKET_TEXT": "开启一项设置后，模板提供方可以直接连接节点，适用于 Linux 和 macOS。",
+        "TIP_TITLE": "区块头一到就有工作",
+        "TIP_TEXT": "使用 waitforminingtip 命令，节点还在检查新区块时，挖矿软件就会得到通知，机器不必等待。",
+        "FEES_TITLE": "合适的手续费",
+        "FEES_TEXT": "节点会给出一笔付款要在若干个区块内确认所需的手续费。",
+        "PACKAGES_TITLE": "替另一笔付费的付款",
+        "PACKAGES_TEXT": "一起发送的付款会一起判断，所以其中一笔可以替其他几笔付手续费。"
+      },
+      "WALLET": {
+        "TITLE": "钱包",
+        "OWN_TITLE": "从零编写的钱包",
+        "OWN_TEXT": "可以同时使用多个钱包，采用标准描述符，支持四种地址类型，包括 Taproot。",
+        "HARDWARE_TITLE": "硬件钱包",
+        "HARDWARE_TEXT": "密钥留在设备里，每笔付款都由你在设备屏幕上确认。",
+        "SHARED_TITLE": "多人签名的付款",
+        "SHARED_TEXT": "支持 PSBT 文件、包含多个密钥的描述符、miniscript 和 MuSig2。",
+        "RAISED_TITLE": "发送后提高手续费",
+        "RAISED_TEXT": "付款还在等待区块时，一条命令就能用一笔手续费更高的相同付款替换它。",
+        "MIGRATED_TITLE": "迁移旧式钱包",
+        "MIGRATED_TEXT": "一条命令把旧式钱包转换为描述符钱包，并保留一份旧文件的副本。",
+        "LOCKED_TITLE": "用密码保护密钥",
+        "LOCKED_TEXT": "密钥在磁盘上是加密的，钱包只在你指定的时间内打开。",
+        "WATCHING_TITLE": "只能查看、不能花费的钱包",
+        "WATCHING_TEXT": "一条命令写出一份不含任何私钥的副本，用来在另一台电脑上查看你的付款。"
+      },
+      "TOOLS": {
+        "TITLE": "命令与工具",
+        "COMMANDS_TITLE": "你的程序已经熟悉的命令",
+        "COMMANDS_TEXT": "钱包、区块浏览器和挖矿软件可以通过 JSON-RPC 使用常见名称的命令，bitcoin.conf 的语法也保持不变。",
+        "REST_TITLE": "通过 REST 获取区块和付款",
+        "REST_TEXT": "不需要密码，可供网页或脚本使用。默认关闭，需要你自己开启。",
+        "NEWS_TITLE": "每个区块的通知",
+        "NEWS_TEXT": "开启一项设置后，区块和付款一到，节点就通过 ZMQ 通知你的程序。",
+        "PROGRAMS_TITLE": "{{programs}} 个程序",
+        "PROGRAMS_TEXT": "节点、命令行工具，以及不需要节点就能处理钱包和付款的工具。",
+        "CHAIN_TITLE": "你自己的链",
+        "CHAIN_TEXT": "一条命令创建一个供你测试的网络，有自己的第一个区块、出块速度和奖励。",
+        "MEASURES_TITLE": "可以监控的节点",
+        "MEASURES_TEXT": "开启一项设置后，节点向 Prometheus 提供区块高度、对等节点、内存和磁盘的数据，供你制作图表和设置告警。"
+      },
+      "QUANTUM": {
+        "TITLE": "抗量子签名与证明",
+        "THEOREMS_TITLE": "{{theorems}} 条定理",
+        "THEOREMS_TEXT": "已经证明，我们的可移植代码接受的签名，恰好就是草案接受的签名。证明由 Lean 和 Rocq 检查。",
+        "SHRINCS_TITLE": "SHRINCS，有 Rust 和 C 版本",
+        "SHRINCS_TEXT": "一种只由哈希构成的签名，用来抵御量子计算机。",
+        "CURVE_TITLE": "P-521 上的 Schnorr，有 Rust 和 C 版本",
+        "CURVE_TEXT": "这条曲线比比特币使用的更大。在 64 位 ARM 处理器上，验证一个签名用时 {{time}}。",
+        "JUDGED_TITLE": "{{cases}} 个签名，各判断两次",
+        "JUDGED_TEXT": "无论签名有效还是损坏，我们的 SHRINCS 与其草案的参考实现每次结果都相同。",
+        "TOGETHER_TITLE": "多人共用一个签名",
+        "TOGETHER_TEXT": "在 P-521 上，可以用 MuSig2 让所有密钥一起签名，也可以用 FROST 让其中一部分密钥代表全体签名。",
+        "SECRETS_TITLE": "不残留任何秘密数据",
+        "SECRETS_TEXT": "每次调用 SHRINCS 之后，测试都会在栈和处理器寄存器中查找秘密数据。"
+      },
+      "LIBRARIES": {
+        "TITLE": "库与实例手册",
+        "CRATES_TITLE": "{{crates}} 个 Rust 库",
+        "CRATES_TEXT": "节点由多个库组成，这些库发布在 crates.io 上，其他程序也可以使用。",
+        "RECIPES_TITLE": "{{recipes}} 个实例",
+        "RECIPES_TEXT": "完整的 Rust 程序，每个都有自己的页面和测试，可以直接运行，也可以放进你的项目。",
+        "ZSTD_TITLE": "不含 C 代码的 zstd",
+        "ZSTD_TEXT": "用纯 Rust 实现这种格式，从速度最快的级别到文件最小的级别都支持。",
+        "MINISCRIPT_TITLE": "Miniscript",
+        "MINISCRIPT_TEXT": "它能读取和检查一笔付款的条件，并按条件花费，例如三个密钥中的两个，或者一年之后只需一个密钥。",
+        "LINE_TITLE": "两个程序之间的加密调用",
+        "LINE_TEXT": "两端都知道对方是谁，密钥交换的设计能够抵御量子计算机。",
+        "GUIDE_TITLE": "{{pages}} 页的指南",
+        "GUIDE_TEXT": "涵盖节点和每个库，其中的示例都经过编译。",
+        "GLOSSARY_TITLE": "解释 {{words}} 个词",
+        "GLOSSARY_TEXT": "从地址到零知识证明，配有示意图和例子。"
+      },
+      "RELEASE": {
+        "TITLE": "1.0.1 版",
+        "PRODUCTION_TITLE": "推荐用于生产环境",
+        "PRODUCTION_TEXT": "节点在主网上运行，一个公开的区块浏览器从它读取链上数据。",
+        "FILES_TITLE": "{{files}} 个可下载的文件",
+        "FILES_TEXT": "支持 Windows、macOS 和 Linux，后两个系统也支持 ARM：下载适合你系统的文件，然后启动节点。",
+        "SIGNED_TITLE": "由 GitHub 构建并签名",
+        "SIGNED_TEXT": "程序由公开的代码构建。用 SHA-256 和一条命令，就能确认你的文件是正确的。",
+        "EXPLORER_TITLE": "公开的区块浏览器",
+        "EXPLORER_TEXT": "可以查看主网上的任何区块、任何付款和任何地址，数据从我们的一个节点读取。",
+        "SOURCE_TITLE": "{{repositories}} 个开放的仓库",
+        "SOURCE_TEXT": "节点、各个库、证明、指南和实例手册，都附带测试。",
+        "TESTS_TITLE": "Linux 上 {{linux}} 个测试，Windows 上 {{windows}} 个",
+        "TESTS_TEXT": "在 1.0.1 版的代码上，所有测试都通过。",
+        "LANGUAGES_TITLE": "{{languages}} 种语言",
+        "LANGUAGES_TEXT": "包括本网站、术语表和实例手册，示意图也已翻译。"
+      }
+    },
+    "NEXT": {
+      "TITLE": "接下来的工作",
+      "PROCESSES_TITLE": "独立的进程",
+      "PROCESSES_TEXT": "网络和检查各用一个独立的进程，由系统把它们与其余部分隔离。",
+      "SAME_BYTES_TITLE": "自己构建出相同的文件",
+      "SAME_BYTES_TEXT": "你将可以自己构建程序，得到与我们逐字节相同的文件。",
+      "WINDOW_TITLE": "图形窗口",
+      "WINDOW_TEXT": "节点目前通过终端和你的程序使用。以后还会增加一个图形窗口。",
+      "ADDRESSES_TITLE": "抗量子地址",
+      "ADDRESSES_TEXT": "我们的签名实现已经可供研究。要在比特币上使用，需要更改规则，这由社区决定。"
+    }
+  },
+  "FAQ": {
+    "TITLE": "关于 Bitcoin 2050 节点的问题",
+    "TEXT": "最常见的问题。",
+    "WHAT": {
+      "QUESTION": "Bitcoin 2050 是什么？",
+      "ANSWER": "一个用 Rust 编写的比特币全节点。它自己检查每个区块，保管你的钱包，为矿工提供工作，并响应你的程序。检查完整条链之后，它占用的磁盘不到 10 GB。"
+    },
+    "SYSTEMS": {
+      "QUESTION": "它能在哪些系统上运行？",
+      "ANSWER": "Linux、macOS 和 Windows，在终端中运行，没有图形界面。在 Windows 上，挖矿软件通过 JSON-RPC 向它索取区块，并由计划任务让它随电脑启动。"
+    },
+    "DISK": {
+      "QUESTION": "需要多少磁盘？",
+      "ANSWER": "采用默认配置时会修剪旧区块，检查完整条链之后不到 10 GB。首次启动在途中占用更多：请预留 25 GB 可用空间。把 prune 设为零，节点就会保留整条链，需要几百 GB。"
+    },
+    "DOWNLOAD": {
+      "QUESTION": "在哪里下载？",
+      "ANSWER": "在下载页面，Windows、macOS 和 Linux 各有一个文件，另有一个 Docker 镜像。页面说明如何核对文件，以及如何启动节点。源代码在 GitHub 上。"
+    },
+    "TOR": {
+      "QUESTION": "它支持 Tor 吗？",
+      "ANSWER": "支持，也支持 I2P 和 CJDNS。同一台机器上有 Tor 时，节点会获得一个 onion 地址，并连接其他节点的 onion 地址。有一项设置可以让所有通往互联网的连接都经过 Tor，这样对等节点就看不到你在哪里。"
+    },
+    "FIGURES": {
+      "QUESTION": "数字从哪里来？",
+      "ANSWER": "来自本项目自己在 mainnet 上的测量。速度页面说明了测量方法。"
+    },
+    "QUANTUM": {
+      "QUESTION": "今天可以使用抗量子地址吗？",
+      "ANSWER": "不可以。提议的地址类型需要经比特币社区接受的软分叉，目前没有一种在比特币上激活。我们的实现及其证明都在 GitHub 上，决定权属于社区。"
+    },
+    "LICENCE": {
+      "QUESTION": "采用什么许可证？",
+      "ANSWER": "节点采用 AGPL-3.0 或任何更高版本，面向社区的抗量子库采用 MIT。"
+    }
+  },
+  "DOWNLOAD": {
+    "TITLE": "下载 Bitcoin 2050 节点",
+    "TEXT": "1.0.1 版可以在 Linux、macOS 和 Windows 上运行。下载适合你系统的文件，核对、解压，然后启动节点。",
+    "YOUR_SYSTEM": "你的系统",
+    "FILES": {
+      "WINDOWS_X86_64": "64 位",
+      "MACOS_AARCH64": "Apple 芯片",
+      "MACOS_X86_64": "Intel",
+      "LINUX_X86_64": "Intel、AMD",
+      "LINUX_AARCH64": "ARM 64 位"
+    },
+    "OLDEST": {
+      "WINDOWS": "{{windows}} 或更高版本",
+      "MACOS": "{{macos}} 或更高版本，Intel 机型为 {{intel}}",
+      "LINUX": "{{debian}}、{{ubuntu}} 或更高版本"
+    },
+    "CHECK_FILES": "核对文件（SHA256SUMS）",
+    "WITH_DOCKER": "用 Docker 运行",
+    "CODE": "GitHub 上的代码",
+    "STEPS": {
+      "TITLE": "从文件到节点",
+      "TEXT": "在文件所在的文件夹里打开终端，Windows 上用 PowerShell。第一条命令输出文件的 SHA-256，它必须与 SHA256SUMS 中这个文件名对应的值一致。Windows 用大写字母显示。",
+      "CHECK": "输出文件的 SHA-256。",
+      "OPEN": "解压归档文件。",
+      "START": "进入解压后的文件夹，并启动节点。",
+      "OPENED": "浏览器可能已经自动解压了归档文件，Safari 就可能这样做。SHA-256 只能对归档文件核对：请用 curl -LO 加上下载按钮的地址重新下载，然后从第一条命令开始。",
+      "NAMES": "本页的其他命令直接用名称调用程序：请把这个文件夹加入终端的 PATH，或者在每个名称前加上 ./，Windows 上则加 .\\。"
+    },
+    "WARNINGS": {
+      "TITLE": "第一次运行",
+      "MACOS_TITLE": "macOS",
+      "MACOS_TEXT": "这些程序没有 Apple 认可的开发者签名，所以每个程序首次启动时都会被 macOS 阻止，在终端里启动也一样。确认 SHA-256 正确之后，先启动一次程序，再打开“系统设置”中的“隐私与安全性”，点按“仍要打开”：这只会放行该程序，不会放行其他程序。先对 bitcoin2050d 这样操作，再对 bitcoin2050-cli 操作一次。",
+      "WINDOWS_TITLE": "Windows",
+      "WINDOWS_TEXT": "这些程序没有 Microsoft 认可的发布者签名，Windows 可能会提示它已保护你的电脑。确认 SHA-256 正确之后，打开显示更多信息的链接（More info），再点击仍然启动程序的按钮（Run anyway）：这只会放行该程序，不会放行其他程序。如果开启了 Smart App Control，它不认识且没有签名的程序无法启动。",
+      "ANTIVIRUS_TITLE": "杀毒软件",
+      "ANTIVIRUS_TEXT": "杀毒软件可能会隔离某个程序，因为它是新程序，或者因为它与比特币有关。如果 SHA-256 正确，请把这个文件从隔离区恢复，并让杀毒软件保持开启。"
+    },
+    "DOCKER": {
+      "TITLE": "Docker",
+      "P1": "有了 Docker，一条命令就能下载并启动节点。镜像包含这个版本的程序以及运行所需的一切，适用于 64 位的 Intel、AMD 和 ARM 计算机。Docker Hub 上也有同样的镜像，名称是 bitcoin2050/bitcoin-node。",
+      "RUN": "下载镜像并启动节点。",
+      "PROGRESS": "显示同步的进度。",
+      "STOP": "停止节点。",
+      "AGAIN": "再次启动节点：它会从停下的地方继续。",
+      "P2": "区块、币和你的钱包都在卷 bitcoin2050 里，删除容器后它们仍在那里。启动后的头几秒，节点可能会回答它还没有准备好：再问一次即可。",
+      "P3": "指南说明如何备份钱包、更改设置或换用新版本，也包括使用 Compose 和 Kubernetes 的做法。",
+      "GUIDE": "Docker 指南"
+    },
+    "PROGRAMS_TITLE": "版本的内容",
+    "PROGRAMS_TEXT": "节点、命令行工具、钱包工具、交易工具、几个小工具，以及一条可以启动它们的命令，采用常见的 bitcoin.conf 语法。",
+    "PROGRAMS": {
+      "DAEMON": "节点本身：同步、验证每个区块，并提供 JSON-RPC。",
+      "CLI": "向运行中的节点发送命令并显示其回复。",
+      "WALLET": "离线处理钱包文件：信息、创建和导出。",
+      "TX": "创建或修改原始交易。",
+      "UTIL": "不需要节点的小工具。其中一个可以创建你自己的链，用于测试。",
+      "NODE": "供其他程序通过套接字通信的节点。",
+      "WRAPPER": "一条用来启动其他程序的命令。"
+    },
+    "START_TITLE": "启动节点",
+    "START_TEXT": "节点读取数据目录中的 bitcoin.conf，采用常见的语法。",
+    "START": {
+      "RUN": "在 mainnet 上启动节点，默认修剪。",
+      "FULL": "改为保存所有区块。",
+      "INFO": "显示节点的当前状态。",
+      "STOP": "停止节点。",
+      "HELP": "列出所有选项。"
+    },
+    "DATA_DIRECTORY": "数据目录",
+    "BUILD": {
+      "TITLE": "构建节点",
+      "GET": "获取源代码。",
+      "ENTER": "进入源代码的文件夹。",
+      "MAKE": "构建各个程序，生成在 target/release 中。",
+      "P1": "你需要 Git、Rust 1.100 或更高版本，以及一个 C 编译器。指南列出了每个步骤，也包括 Windows 上的步骤。"
+    },
+    "NEED": {
+      "TITLE": "所需条件",
+      "SYSTEM_TITLE": "Linux、macOS 或 Windows",
+      "SYSTEM_TEXT": "节点在终端中运行，没有图形界面。每个系统的卡片上都写明了文件所支持的最低系统版本。在 Linux 上，这些文件需要 2.31 或更高版本的 C 库，也就是 Debian 11 和 Ubuntu 20.04 自带的版本。Alpine 使用另一种 C 库：请在 Alpine 上自行构建节点。每个文件的 README 列出了它在哪些系统上试用过。",
+      "DISK_TITLE": "固态硬盘",
+      "DISK_TEXT": "节点一直要从中读取币。首次启动比平时占用更多空间，请预留 25 GB 可用空间。",
+      "LINE_TITLE": "网络连接",
+      "LINE_TEXT": "从第一个区块启动时，需要下载一次整条链，约 800 GB。"
+    },
+    "FIRST": {
+      "TITLE": "首次启动",
+      "P1": "从第一个区块开始时，节点先找到其他节点，再接收所有区块并按顺序检查。",
+      "GENESIS": "从第一个区块开始。",
+      "PROGRESS": "显示同步的进度。",
+      "P2": "回复中的 Blocks 是最后一个已检查的区块，Headers 是最后一个已知的区块。当 Headers 不再增长，并且 Blocks 已经追上它时，节点就绪。你可以随时停止节点：下次启动时，它会从停下的地方继续。"
+    },
+    "SETTINGS": {
+      "TITLE": "设置",
+      "P1": "默认设置就足以运行节点。要更改某项设置，请写进 bitcoin.conf，每行一项。",
+      "PRUNE": "保存所有区块。",
+      "LISTEN": "外部无法连接进来。",
+      "CONNECTIONS": "与更少的节点通信。",
+      "WALLET": "每次启动都打开你的钱包。"
+    },
+    "HABITS": {
+      "TITLE": "停止与备份",
+      "STOP_TITLE": "关闭电脑之前先停止节点",
+      "STOP_TEXT": "节点在停止时写下自己的状态。断电之后，它会退回一点，并重新索取缺少的区块。",
+      "SAVE_TITLE": "备份你的钱包",
+      "SAVE_TEXT": "只有钱包文件夹无法重新下载。"
+    },
+    "NETWORKS": {
+      "TITLE": "Tor、I2P 与 CJDNS",
+      "P1": "同一台机器上有 Tor 时，节点会向它申请一个 onion 地址，并连接其他节点的 onion 地址。Tor 自己的设置里需要加两行，运行节点的用户还必须有权读取 Tor 的 cookie。",
+      "PORT": "允许这台机器上的程序与 Tor 通信。",
+      "COOKIE": "允许能读取 Tor cookie 的程序接入。",
+      "P2": "其他对等节点仍然看得到你在哪里。要隐藏位置，请让通往互联网的连接经过 Tor。",
+      "HIDE": "经过 Tor 连接，并且只选择 onion 地址。",
+      "I2P": "通过这台机器上的路由器，在 I2P 上发起和接受连接。",
+      "CJDNS": "也连接 CJDNS 的地址。"
+    },
+    "INTERFACES": {
+      "TITLE": "供你的程序使用的接口",
+      "RPC_TITLE": "JSON-RPC",
+      "RPC_TEXT": "钱包、区块浏览器和挖矿软件已经熟悉的命令，名称相同。",
+      "REST_TITLE": "REST",
+      "REST_TEXT": "提供区块、交易和链的状态，不需要密码。默认关闭，需要你自己开启。",
+      "ZMQ_TITLE": "ZMQ",
+      "ZMQ_TEXT": "每个新区块和每笔新交易，一到就发布。",
+      "INDEXES_TITLE": "索引",
+      "INDEXES_TEXT": "按标识符查找任何交易、一个地址的收款和付款、区块的过滤器，以及币的统计数据。每个索引对应一项设置。"
+    },
+    "EXPLORER": {
+      "TITLE": "区块浏览器",
+      "P1": "我们的区块浏览器通过我们的一个节点展示 mainnet。这个节点会删除旧区块：它用索引查找任何付款和任何地址，你打开旧区块时，它再向另一个节点索取。"
+    }
+  },
+  "FIGURES_NOTE": {
+    "TEXT": "{{date}} 的数字。"
+  },
+  "UNITS": {
+    "SECONDS": "{{value}} 秒",
+    "MICROSECONDS": "{{value}} 微秒",
+    "MINUTES": "{{value}} 分钟",
+    "HOURS_MINUTES": "{{hours}} 小时 {{minutes}} 分钟",
+    "GIGABYTES": "{{value}} GB",
+    "MEGABYTES": "{{value}} MB",
+    "GIBIBYTES": "{{value}} GiB",
+    "MEBIBYTES": "{{value}} MiB",
+    "TIMES": "{{value}}×",
+    "PERCENT": "{{value}}%"
+  },
+  "FIGURES": {
+    "FROM_ZERO": {
+      "TITLE": "mainnet，从第一个区块到链尖",
+      "HEADLINE": "快 {{ratio}}",
+      "DETAIL": "接收并检查整条链用时 {{ours}}，双方都保留 {{kept_blocks}} 的区块。"
+    },
+    "SNAPSHOT_START": {
+      "TITLE": "从 mainnet 快照启动",
+      "HEADLINE": "快 {{ratio}}",
+      "DETAIL": "快照加载并验证用时 {{ours}}。"
+    },
+    "FIRST_BLOCK": {
+      "TITLE": "从第一个区块到最后一个",
+      "HEADLINE": "{{fastest}} 至 {{slowest}}",
+      "DETAIL": "接收并检查整条链，使用三台网络连接非常快的 x86-64 服务器，每台启动一次。结束时，三台服务器上的币完全相同。"
+    },
+    "UTXO_STATE": {
+      "TITLE": "mainnet 的 UTXO 状态",
+      "HEADLINE": "{{ours}}",
+      "DETAIL": "mainnet 上所有的币，占用空间减少 {{reduction}}。节点整理文件时，大小在 {{least}} 与 {{most}} 之间变化。"
+    },
+    "MAINNET_DISK": {
+      "TITLE": "mainnet 上的全节点",
+      "HEADLINE": "{{total}}",
+      "DETAIL": "检查完整条链之后，在区块 {{height}} 附近，三台服务器中的最大值。最小值为 {{least}}。途中，节点最多占用 {{peak}}。"
+    },
+    "P521_VERIFY": {
+      "TITLE": "我们用 Rust 实现的 P-521 上的 Schnorr",
+      "HEADLINE": "{{time}}",
+      "DETAIL": "在 64 位 ARM 处理器上验证一个签名，比用 OpenSSL 的函数完成同样的工作快 {{openssl}}。两者的结果相同。"
+    },
+    "SHRINCS_EXACT": {
+      "TITLE": "我们的 SHRINCS",
+      "HEADLINE": "{{cases}} 个用例",
+      "DETAIL": "有效的和损坏的签名，分别由我们的库和 BIP-363 的参考实现判断，每次结果都相同。随该参考实现发布的 {{signatures}} 个签名全部被接受。"
+    },
+    "NODE_TESTS": {
+      "TITLE": "节点的测试",
+      "HEADLINE": "Linux 上 {{linux}}",
+      "DETAIL": "Windows 上 {{windows}}。在 1.0.1 版的代码上，所有测试都通过。"
+    },
+    "NODE_SCRIPTS": {
+      "TITLE": "最常用节点的测试脚本",
+      "HEADLINE": "{{ours}} / {{all}}",
+      "DETAIL": "那个节点附带一些脚本，从外部操作整个节点。它自己通过 {{all}} 个，我们的节点通过 {{ours}} 个。其余每一个没有通过都有原因：大多数要打开那个节点的文件，或者要求语句与它逐字相同。"
+    }
+  },
+  "FOOTER": {
+    "LICENCE": "Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.",
+    "INDEPENDENT": "一个独立项目。"
+  },
+  "CONSENT": {
+    "TEXT": "是否同意本网站使用 Google Analytics 统计访问量？它会设置 Cookie，并把数据发送给 Google。你可以在每个页面底部更改选择。",
+    "ACCEPT": "同意",
+    "REFUSE": "拒绝",
+    "CHANGE": "Cookie 选择"
+  },
+  "PAGE_LINKS": {
+    "LIBRARIES": "本页背后的库",
+    "GLOSSARY": "术语表解释本页用到的词。"
+  }
+}

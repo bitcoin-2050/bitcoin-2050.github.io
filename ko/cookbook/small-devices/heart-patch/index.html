@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 웨어러블 패치 심전도 기록 암호화 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다.">
+<link rel="canonical" href="https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/small-devices/heart-patch/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/small-devices/heart-patch/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 웨어러블 패치 심전도 기록 암호화 | Bitcoin 2050"><meta property="og:description" content="패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다."><meta property="og:url" content="https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다."><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://bitcoin2050.org/ko/"}, {"@type": "ListItem", "position": 2, "name": "쿡북", "item": "https://bitcoin2050.org/ko/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "소형 장치", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/"}, {"@type": "ListItem", "position": 4, "name": "일주일 심전도 기록, 데이터 손실 없이", "item": "https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "일주일 심전도 기록, 데이터 손실 없이", "description": "패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/", "inLanguage": "ko", "image": "https://bitcoin2050.org/cookbook/small-devices/heart-patch/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "heart-patch", "description": "패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다.", "url": "https://bitcoin2050.org/ko/cookbook/small-devices/heart-patch/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="메뉴"><a href="/ko/speed/">속도</a><a href="/ko/disk/">디스크</a><a href="/ko/mining/">채굴</a><a href="/ko/wallet/">지갑</a><a href="/ko/post-quantum/">양자 내성</a><a href="/ko/crates/">Rust 크레이트</a><a href="/ko/cookbook/" aria-current="true">쿡북</a><a href="/ko/glossary/">용어집</a></nav><a class="button button-primary top-cta" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드 </a><details name="top-menu" class="langs"><summary aria-label="언어"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">한국어</span><span class="lang-code">KO</span></summary><ul><li><a href="/cookbook/small-devices/heart-patch/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/small-devices/heart-patch/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/small-devices/heart-patch/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/small-devices/heart-patch/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/small-devices/heart-patch/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/small-devices/heart-patch/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/small-devices/heart-patch/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/small-devices/heart-patch/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/small-devices/heart-patch/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/small-devices/heart-patch/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/small-devices/heart-patch/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/small-devices/heart-patch/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="/zh/cookbook/small-devices/heart-patch/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/small-devices/heart-patch/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/small-devices/heart-patch/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/small-devices/heart-patch/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="메뉴"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="메뉴"><a class="menu-download" href="/ko/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>다운로드</a><a href="/ko/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>홈</a><a href="/ko/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>속도</a><a href="/ko/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>검증</a><a href="/ko/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>디스크</a><a href="/ko/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>채굴</a><a href="/ko/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>지갑</a><a href="/ko/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>양자 내성</a><a href="/ko/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>소스 코드</a><a href="/ko/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 크레이트</a><a href="/ko/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>쿡북</a><a href="/ko/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>용어집</a><a href="/ko/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>로드맵</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="현재 위치"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/cookbook/">쿡북</a></li><li><a href="/ko/cookbook/small-devices/">소형 장치</a></li></ol></nav><h1>일주일 심전도 기록, 데이터 손실 없이</h1><p class="book-cover"><img src="/ko/cookbook/small-devices/heart-patch/cover.svg" alt="패치가 일주일 동안 심전도를 기록하고, 휴대폰이 돌아오면 밀린 것을 보내며, 패치를 주운 사람에게는 아무것도 알려 주지 않습니다." width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p>의사가 일주일에 두 번, 30초씩 나타나는 부정맥을 의심합니다. 그래서 환자는 7일 동안 가슴에 패치를 붙입니다. 패치는 심장을 초당 250번 측정해 환자의 휴대폰에 블루투스로 보냅니다. 환자가 마당에 있는 동안 휴대폰은 부엌에 있고, 일은 물론 마당에서 벌어집니다. 10초의 공백이 바로 그 중요한 10초일 수 있습니다. 게다가 심장 기록은 사생활입니다. 보험사나 고용주가 들여다볼 일이 아닙니다.</p>
+<p>패치는 10초분씩 압축합니다. 5,000바이트가 보통 심장이면 1,925바이트, 안정된 심장이면 1,627바이트가 됩니다. 배터리를 소모하는 것은 무선인데, 그 켜져 있는 시간이 2.5~3배 줄어듭니다. 환자가 달리면 잡음이 늘고 패킷도 커집니다. 패킷은 만들어지는 즉시 패치가 곧 잊어버리는 키로 봉인되고, 휴대폰이 받았다고 할 때까지 기다립니다.</p>
+<p><strong>30년 뒤에도</strong> 키가 여러분에게만 있는 한 닫혀 있습니다. 공개 키는 전파를 타지 않습니다. 알려진 바로는 양자 컴퓨터도 더 빨리 시도할 뿐이며, 32바이트 키 없이 ChaCha20-Poly1305 봉인을 열려면 여전히 터무니없이 많은 시도가 필요합니다. 양쪽 모두 키를 갖고 있으므로 누가 측정했는지는 증명하지 못하고, 언제 측정했는지도 증명하지 못합니다. 매일의 기록에 시각을 적고, 집에서 <a href="/ko/cookbook/shrincs/signed-journal/">signed-journal</a>로 서명하세요.</p>
+<p class="book-drawing"><img src="/ko/cookbook/small-devices/heart-patch/drawing.svg" alt="패치는 패킷마다 봉인해 휴대폰이 받을 때까지 보관하며, 패치를 주운 사람은 아무것도 읽지 못합니다." width="604" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>실행해 보기</h2><p>이 명령은 끝나면 사라지는 폴더에서 프로그램을 실행합니다. Rust와 <a href="/ko/cookbook/#play-one">한 번만 설치하면 되는</a> <code>cookbook</code>이 필요합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play heart-patch
+</code></pre></div></figure>
+<p>다음 명령은 바로 빌드하고 고칠 수 있는 프로젝트로 만듭니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take heart-patch
+</code></pre></div></figure>
+<p>이 페이지의 명령은 쿡북의 프로그램을 빌드한 뒤 쿡북 폴더에서 입력합니다. <a href="/ko/cookbook/small-devices/#before-you-start">먼저 할 일</a>을 참고하세요. <a href="https://github.com/bitcoin-2050/cookbook/tree/main/small-devices/heart-patch">GitHub에서 전체 프로그램 보기</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">실행해 보기</h3>
+<p>심전도 1시간분입니다. 휴대폰은 20분 동안 다른 방에 있고, 시스템이 앱을 종료하고, 무선은 이따금 패킷을 손상시키거나 응답을 잃어버리고, 칩에는 마모된 섹터가 두 개 있고, 전극 하나가 1분 동안 떨어지고, 같은 방의 낯선 이가 침입을 시도합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>heart-patch
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>900000 measures of 2 bytes: 1800 KB
+ten seconds, sealed: 1627 bytes for this calm heart, 1925 for one whose rhythm varies
+395 packets sent, 652 KB, sealed
+sent again: 30, of which 18 damaged on the way
+a new battery while 60 packets waited
+worn sectors in the chip, that the patch went past: 2
+the application of the phone was closed, and started again
+an electrode was off for a minute: its noise took 12 packets, and each says when it began
+missing on the phone: from 30:00 to 30:10, when the battery was changed
+
+a stranger answered 120 times in the place of the phone: the patch kept its packets
+a stranger made 3 packets of their own: the phone answers 0
+a stranger recorded the 395 packets: they open 0
+a stranger steals the patch, and reads its memory: they open 0
+</code></pre></div></figure>
+<p>마지막 줄은 누군가 수영장 탈의실에서 주운 패치입니다. 그 안에서 아직 대기 중인 것조차 열리지 않습니다.</p>
+<h3 id="in-your-project">내 프로젝트에 넣기</h3>
+<p><strong>명령 하나로:</strong> 프로젝트 폴더에서 <a href="/ko/cookbook/#take-one-home"><code>cookbook add heart-patch</code></a>를 실행하면 파일을 복사하고, 크레이트를 추가하고, <code>main.rs</code> 맨 위의 <code>mod</code> 줄들을 대신할 줄을 알려 줍니다. 이 페이지에서 그 자리에 보이는 <code>use</code> 줄은 그대로 두세요. 보드용으로는 <code>cookbook take heart-patch --board nrf52840</code>이 별도의 프로젝트를 만듭니다. 그런 다음 호출하는 단계로 가서 <code>cargo run --release</code>로 실행하세요. 몇 배 빠릅니다. 같은 일을 손으로 하면 다음 순서입니다.</p>
+<p>패치는 측정값으로 <code>add</code>를 호출하고, <code>to_send</code>가 주는 것을 송신하고, 응답을 <code>hear</code>에 넘깁니다. 휴대폰은 패킷을 받을 때마다 <code>receive_in_file</code>에 넘기고, 그 결과를 돌려보냅니다. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a>는 컴퓨터 한 대에서 양쪽 역할을 모두 합니다. 이 파일부터 읽어 보세요.</p>
+<p><strong>1. 패치에서는</strong> <a href="/ko/cookbook/small-devices/#put-one-on-your-board">이 단계</a>를 따르고, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>를 <code>src</code>에 복사합니다. 패킷은 플래시 칩에서 대기하며, 칩에는 함수 일곱 개로 접근합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 패킷이 휴대폰을 기다리는 곳: 플래시 칩, 패킷마다 4KB 섹터 하나.</span>
+<span class="code-comment">///</span>
+<span class="code-comment">/// 섹터는 하나씩 마모됨. 여기서는 아무 처리도 하지 말 것. 드라이버가 오류를 내면 그대로 전달하고, 오류를 내지 않으면 읽은 바이트가 틀리므로 패치가</span>
+<span class="code-comment">/// 알아챔. 패치는 패킷마다 다시 읽어 보고, 온전하지 않으면 다음 섹터에 씀.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">trait</span> <span class="code-type">Store</span> {
+    <span class="code-keyword">type</span> <span class="code-type">Error</span>;
+
+    <span class="code-comment">/// 담을 수 있는 패킷 수. 16MB 칩은 섹터가 4,096개: 휴대폰 없이 11시간 이상.</span>
+    <span class="code-keyword">fn</span> packets(&amp;<span class="code-keyword">self</span>) -&gt; u32;
+    <span class="code-comment">/// 들어가는 가장 긴 패킷.</span>
+    <span class="code-keyword">fn</span> packet_bytes(&amp;<span class="code-keyword">self</span>) -&gt; usize;
+    <span class="code-comment">/// 패킷을 쓰고, 그다음에야 번호를 씀. 전원이 끊겨 조각난 패킷에는 번호가 없음.</span>
+    <span class="code-keyword">fn</span> write(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32, number: u32, packet: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> read(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// 휴대폰이 이 패킷을 받았음. 번호 옆의 0 몇 개가 그 표시. 플래시는 지우지 않고도 0을 쓸 수 있음.</span>
+    <span class="code-keyword">fn</span> mark_received(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-comment">/// 이 섹터는 마모됨. 번호를 덮은 0이 그 표시이며, 전원이 끊긴 뒤에도 남음.</span>
+    <span class="code-keyword">fn</span> mark_worn_out(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+    <span class="code-keyword">fn</span> find(&amp;<span class="code-keyword">self</span>, place: u32) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Found</span>, <span class="code-keyword">Self</span>::<span class="code-type">Error</span>&gt;;
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 섹터에 들어 있는 것.</span>
+#[derive(<span class="code-type">Debug</span>, <span class="code-type">Clone</span>, <span class="code-type">Copy</span>, <span class="code-type">PartialEq</span>, <span class="code-type">Eq</span>)]
+<span class="code-keyword">pub</span> <span class="code-keyword">enum</span> <span class="code-type">Found</span> {
+    <span class="code-comment">/// 온전한 패킷 없음: 지워졌거나, 쓰는 도중에 전원이 끊김.</span>
+    <span class="code-type">Nothing</span>,
+    <span class="code-type">Packet</span> {
+        number: u32,
+        is_received: bool,
+    },
+    <span class="code-type">WornOut</span>,
+}
+</code></pre></div></figure>
+<p><a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/firmware.rs">firmware.rs</a>에는 드라이버가 <code>NorFlash</code> 트레이트를 구현한 모든 플래시용으로 이 함수들이 있습니다.</p>
+<p>그러면 패치가 호출할 것은 세 가지입니다. 센서가 측정한 것은 <code>add</code>, 무선으로 보낼 패킷은 <code>to_send</code>, 응답은 <code>hear</code>입니다. 휴대폰은 다른 누구도 만들 수 없는 16바이트짜리 수신증으로 응답합니다. 패치는 패킷의 키를 곧바로 잊고, 기다리는 수신증만 보관합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 10초마다, 센서가 측정한 것.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, measures: &amp;[i16]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> content = content_of(<span class="code-keyword">self</span>.next_number, <span class="code-keyword">self</span>.measured, measures);
+    <span class="code-keyword">let</span> packed = pack(&amp;content);
+    <span class="code-keyword">let</span> fits = packed.len() + <span class="code-type">ADDED_BYTES</span> + <span class="code-type">BEHIND_BYTES</span> &lt;= <span class="code-keyword">self</span>.store.packet_bytes()
+        &amp;&amp; content.len() &lt;= <span class="code-type">MOST_OPENED_BYTES</span>;
+    <span class="code-keyword">if</span> !fits &amp;&amp; measures.len() &gt; <span class="code-number">1</span> {
+        <span class="code-comment">// 떨어진 전극은 잡음을 측정하고, 잡음은 압축되지 않음: 패킷 두 개가 필요.</span>
+        <span class="code-keyword">let</span> (first, second) = measures.split_at(measures.len() / <span class="code-number">2</span>);
+        <span class="code-keyword">let</span> first = <span class="code-keyword">self</span>.add(first);
+        <span class="code-keyword">return</span> <span class="code-keyword">self</span>.add(second).and(first);
+    }
+    <span class="code-keyword">let</span> number = <span class="code-keyword">self</span>.next_number;
+    <span class="code-keyword">self</span>.next_number = number.saturating_add(<span class="code-number">1</span>); <span class="code-comment">// 1,300년 뒤의 일</span>
+    <span class="code-keyword">self</span>.measured += measures.len() <span class="code-keyword">as</span> u64;
+    <span class="code-keyword">self</span>.keep(number, &amp;packed)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 패킷을 받아 주는 다음 섹터에 씀.</span>
+<span class="code-keyword">fn</span> keep(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, number: u32, packed: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotKept</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>, <span class="code-type">K</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-comment">// 패킷이 온전히 남지 못한 섹터는 다시 사용.</span>
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Ok</span>(oldest) = <span class="code-keyword">self</span>.oldest_whole() {
+        <span class="code-keyword">self</span>.oldest = oldest.map(|whole| whole.waiting);
+    }
+    <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+    <span class="code-keyword">let</span> (<span class="code-keyword">mut</span> packet, receipt) =
+        <span class="code-keyword">self</span>.sealer.seal_with_receipt(packed).map_err(<span class="code-type">NotKept</span>::<span class="code-type">NotSealed</span>)?;
+    <span class="code-comment">// 수신증은 여기, 패킷 뒤에 남음. 패치는 이것으로 휴대폰의 응답을 알아봄.</span>
+    packet.extend(receipt.<span class="code-number">0</span>);
+    packet.extend(<span class="code-keyword">self</span>.measured.to_be_bytes());
+    packet.extend(check_of(&amp;packet));
+
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> refused = <span class="code-type">NotKept</span>::<span class="code-type">WornOut</span>;
+    <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> <span class="code-number">0</span>..<span class="code-type">SECTORS_PER_PACKET</span> {
+        <span class="code-keyword">let</span> step = <span class="code-keyword">self</span>.next_free().ok_or(<span class="code-type">NotKept</span>::<span class="code-type">NoRoom</span>)?;
+        <span class="code-keyword">let</span> place = (<span class="code-keyword">self</span>.next_place + step) % <span class="code-keyword">self</span>.store.packets();
+        <span class="code-keyword">match</span> <span class="code-keyword">self</span>.write_and_read_back(place, number, &amp;packet) {
+            <span class="code-type">Ok</span>(()) =&gt; {
+                <span class="code-keyword">self</span>.oldest.get_or_insert(<span class="code-type">Waiting</span> { number, place });
+                (<span class="code-keyword">self</span>.next_place, <span class="code-keyword">self</span>.passed) = ((place + <span class="code-number">1</span>) % <span class="code-keyword">self</span>.store.packets(), <span class="code-number">0</span>);
+                <span class="code-keyword">return</span> <span class="code-type">Ok</span>(());
+            }
+            <span class="code-type">Err</span>(reason) =&gt; refused = reason,
+        }
+        <span class="code-keyword">self</span>.passed = step + <span class="code-number">1</span>;
+        <span class="code-comment">// 칩이 이것마저 거부하면 섹터는 표시 없이 남고, 차례가 오면 다시 시도.</span>
+        <span class="code-keyword">self</span>.store.mark_worn_out(place).ok();
+    }
+    <span class="code-type">Err</span>(refused)
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 휴대폰의 응답. 가장 오래된 패킷의 수신증이면 그 패킷은 확실히 저장된 것. 그 밖의 것은 아무것도 바꾸지 않음.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> hear(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, answer: &amp;[u8]) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">NotHeard</span>&lt;<span class="code-type">S</span>::<span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> sent = <span class="code-keyword">self</span>.oldest_whole().map_err(<span class="code-type">NotHeard</span>::<span class="code-type">Store</span>)?;
+    <span class="code-keyword">let</span> sent = sent.filter(|sent| sent.receipt.is(answer)).ok_or(<span class="code-type">NotHeard</span>::<span class="code-type">NoReceipt</span>)?.waiting;
+    <span class="code-comment">// 칩이 이 표시를 거부해도 잃는 것은 없음. 다음 패킷의 표시가 이 패킷도 휴대폰에 있음을 알려 줌.</span>
+    <span class="code-keyword">self</span>.store.mark_received(sent.place).ok();
+    <span class="code-keyword">self</span>.oldest = <span class="code-keyword">self</span>.behind(sent);
+    <span class="code-type">Ok</span>(())
+}
+</code></pre></div></figure>
+<p><code>add</code>의 오류는 이 10초분을 잃었다는 뜻입니다. 램프를 켜고 다음 10초로 넘어가세요. 번호와 시각이 있었으므로, 빠지면 휴대폰이 알아챕니다.</p>
+<p>패킷마다 패치를 붙인 뒤로 그 앞에 측정값이 몇 개 있었는지 적혀 있습니다. 이것이 패킷의 시각입니다. 번호로는 시각을 알 수 없습니다. 떨어진 전극은 잡음을 내고, 잡음은 10초에 패킷 두 개를 쓰기 때문입니다. 센서의 측정 횟수가 초당 250번이 아니라면 <code>MEASURES_PER_SECOND</code>를 바꾸세요.</p>
+<p>루프 안에서 10초마다 호출합니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>patch.add(&amp;measures)?;
+<span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(packet) = patch.to_send()? {
+    <span class="code-keyword">let</span> answer = bluetooth_exchange(&amp;packet);
+    <span class="code-keyword">if</span> answer.is_none_or(|answer| patch.hear(&amp;answer).is_err()) {
+        <span class="code-keyword">break</span>; <span class="code-comment">// 응답이 없거나 낯선 이의 응답: 같은 패킷을 10초 뒤에 다시 보냄</span>
+    }
+}
+</code></pre></div></figure>
+<p><code>bluetooth_exchange</code>는 여러분이 작성합니다. 패킷을 보내고, 이를테면 0.1초 동안 수신증을 기다리는 함수입니다. 오지 않거나 다른 것이 오면 무선은 잠들고, 같은 패킷이 10초 뒤에 다시 나갑니다. 휴대폰이 멀리 있어도 배터리가 바닥나지 않습니다.</p>
+<p><strong>2. 휴대폰에서는</strong> <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/phone.rs">phone.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/device.rs">device.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/sealed.rs">sealed.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/numbers.rs">numbers.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/shared/key_files.rs">key_files.rs</a>, <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>를 <code>src</code>에 복사하고, 다음 크레이트를 추가합니다.</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-zstd getrandom zeroize
+cargo add chacha20poly1305@0.11 --features zeroize
+cargo add sha2@0.11
+</code></pre></div></figure>
+<p>휴대폰 쪽 <code>main.rs</code>의 맨 위에 넣습니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">extern</span> <span class="code-keyword">crate</span> alloc;
+
+<span class="code-keyword">mod</span> device;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> key_files;
+<span class="code-keyword">mod</span> numbers;
+<span class="code-keyword">mod</span> phone;
+<span class="code-keyword">mod</span> sealed;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">PathBuf</span>;
+
+<span class="code-keyword">use</span> device::<span class="code-type">MESSAGES_PER_KEY</span>;
+<span class="code-keyword">use</span> key_files::{<span class="code-type">KeptFile</span>, read_key};
+<span class="code-keyword">use</span> phone::{<span class="code-type">Heart</span>, <span class="code-type">Phone</span>};
+<span class="code-keyword">use</span> sealed::<span class="code-type">Direction</span>;
+</code></pre></div></figure>
+<p>앱이 시작될 때는, 처음이든 아니든, 패치의 키와 마지막으로 기록한 내용을 갖고 있습니다. <code>files</code>는 앱의 폴더를 가리키는 <code>PathBuf</code>입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> key = read_key(&amp;files.join(<span class="code-string">&quot;patch.key&quot;</span>))?;
+<span class="code-keyword">let</span> first = key.start(<span class="code-type">Direction</span>::<span class="code-type">FromDevice</span>, <span class="code-type">MESSAGES_PER_KEY</span>).ok_or(<span class="code-string">&quot;no first key&quot;</span>)?;
+<span class="code-keyword">let</span> mark = key.mark().ok_or(<span class="code-string">&quot;no mark for this key&quot;</span>)?;
+<span class="code-keyword">let</span> kept = <span class="code-type">KeptFile</span>(files.join(<span class="code-string">&quot;patch.line&quot;</span>));
+<span class="code-keyword">let</span> saved = kept.saved()?.unwrap_or(first);
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> phone = <span class="code-type">Phone</span>::new(mark, saved, kept, <span class="code-type">Heart</span>::of(mark))?;
+</code></pre></div></figure>
+<p>그런 다음 패킷이 올 때마다 곧바로 돌려보낼 수신증이 나옵니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> receipt = phone.receive_in_file(&amp;packet, |number, packet| {
+    <span class="code-comment">// 테이블에는 패킷마다 한 행이면 충분: 이 네 가지.</span>
+    println!(<span class="code-string">&quot;{number}, {}, {}, {:?}&quot;</span>, packet.start, packet.count, packet.measures);
+    <span class="code-type">Ok</span>(())
+})?;
+</code></pre></div></figure>
+<p><code>packet</code>은 <code>Vec&lt;u8&gt;</code>입니다. 무엇이 오든 <code>receive_in_file</code>은 돌려보낼 수신증을 주거나 거부하며, 거부하면 보낼 것이 없습니다. 그 전에 기록할 측정값을 넘겨주고, 자신은 하나도 보관하지 않습니다. 일주일이면 300MB이기 때문입니다.</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 위와 같지만 일주일 치, 즉 300 MB용이다. `write`가 측정값을 패킷 번호와 함께 파일에 기록하므로 메모리에 남지 않는다. 디스크가 가득 찬 경우처럼 여기서</span>
+<span class="code-comment">/// 오류가 나면 수신 확인은 나가지 않고, 패치가 이 패킷을 다시 보낸다.</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> receive_in_file(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    write: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">self</span>.receive_with(packet, |number, packet| {
+        write(number, packet)?;
+        packet.measures = <span class="code-type">Vec</span>::new();
+        <span class="code-type">Ok</span>(())
+    })
+}
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">fn</span> take(
+    &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>,
+    packet: &amp;[u8],
+    keep: <span class="code-keyword">impl</span> <span class="code-type">FnOnce</span>(u32, &amp;<span class="code-keyword">mut</span> <span class="code-type">Packet</span>) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;u8&gt;, <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> before = <span class="code-keyword">self</span>.opener.saved().clone();
+    <span class="code-keyword">let</span> (number, <span class="code-keyword">mut</span> packet) = unpack(&amp;<span class="code-keyword">self</span>.opener.open(packet)?)?;
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = keep(number, &amp;<span class="code-keyword">mut</span> packet) {
+        <span class="code-keyword">self</span>.opener = <span class="code-type">Opener</span>::at_home(before); <span class="code-comment">// 다시 오면 다시 열림</span>
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(error);
+    }
+    <span class="code-keyword">self</span>.heart.packets.insert(number, packet);
+    <span class="code-comment">// 측정값은 파일에 있음. 이제 `answer`가 수신증을 주기 전에, 측정값이 왔다고 `kept`에 기록.</span>
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.opener.answer(b<span class="code-string">&quot;&quot;</span>, &amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.kept)?)
+}
+</code></pre></div></figure>
+<p>시스템은 아무 때나 앱을 종료하고, 환자는 앱을 다시 켭니다. <code>Phone::new</code>는 <code>kept</code>가 기록한 것과 <code>Heart</code>에서 이어 갑니다. 이 심장 데이터의 <code>packets</code>는 테이블의 행에서 측정값을 빼고 채우고, <code>receipts</code>는 이따금 기록해 두는 파일에서 채우세요. 테이블에서 가져오면 패킷을 받은 직후에 앱이 종료되었더라도 마지막 패킷까지 들어 있습니다. 심장 데이터의 오래된 사본을 쓰면 있지도 않은 누락이 의사에게 전달됩니다. 다음 주에 환자는 패킷을 0부터 세는 새 패치를 받습니다. 그 심장 데이터에는 새 파일을 쓰세요. 심장 데이터에는 <code>PairingKey::mark</code>가 돌려주는 해당 패치의 표식이 들어 있어, 다른 패치의 것이면 <code>Phone::new</code>가 덮어쓰지 않고 거부합니다.</p>
+<p>휴대폰 역할을 하는 컴퓨터에서는 같은 <code>key_files.rs</code>의 <code>KeptLine::beside(key_file, Direction::FromDevice, MESSAGES_PER_KEY)</code>가 <code>saved</code>와 <code>kept</code>를 모두 주고, 오래된 사본은 거부합니다. 1시간 전체는 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/small-devices/heart-patch/main.rs">main.rs</a>에 있으며, 양쪽이 페어링 키에서 시작하는 방법도 나옵니다.</p>
+<h3 id="good-to-know">알아 두면 좋은 점</h3>
+<ul>
+<li><code>Packet::began</code>은 패치를 붙인 때를 기준으로 각 패킷이 언제 시작하는지 알려 주고, <code>holes</code>는 언제 기록이 없었는지 알려 줍니다. 공간 부족, 패킷을 잃은 칩, 새 배터리가 그 원인입니다. 둘 다 의사에게 보여 주세요. "50분 10초 시점"이라는 말이 답의 절반입니다. 패치를 붙인 시각도 함께 적으세요.</li>
+<li>배터리를 갈 때 생긴 공백은 표시된 것보다 길 수 있습니다. 패치의 시계는 센서라서, 전원이 얼마나 오래 끊겼는지 모릅니다. 배터리를 갈면 시각을 다시 적으세요. <code>missing</code>은 끝내 오지 않은 패킷을 셉니다.</li>
+<li>전원이 끊겼다 돌아오면 패치는 칩을 읽어 어떤 패킷이 있고 휴대폰이 무엇을 받았는지 확인합니다. 그대로 이어 가며, 잃는 패킷은 없습니다. 측정 중이던 10초분만 사라집니다.</li>
+<li>칩의 섹터가 마모되어도 잃는 것은 없습니다. 패킷은 다음 섹터로 가고, 그 섹터를 다시 쓰지 말라는 표시가 남습니다. 패킷이 대기하는 동안 나중에 마모되면 그 10초분만 사라집니다.</li>
+<li>16MB 칩은 휴대폰 없이 11시간분 이상을 담습니다. 가득 차면 <code>add</code>가 <code>NoRoom</code>을 돌려줍니다. 램프를 켜서 환자가 휴대폰을 다시 가까이 두게 하세요.</li>
+<li>떨어진 전극은 잡음을 측정하고, 잡음은 압축되지 않습니다. 10초분이 5초씩 패킷 두 개에 나뉘어 들어갑니다.</li>
+<li>일주일이면 측정값은 300MB, 무선으로 보내는 양은 98~116MB입니다. <code>receive</code>는 측정값을 메모리에 보관하므로 몇 시간분에 알맞고, <code>receive_in_file</code>은 파일로 넘깁니다.</li>
+<li>페어링 키만 있는 새 휴대폰은 그때부터 오는 것을 받습니다. <code>missing</code>은 새 휴대폰이 받은 적 없는 패킷이 몇 개인지 알려 줍니다. 의사에게 알리세요.</li>
+<li>패킷 길이에서 심장 상태가 조금 드러납니다. 빨리 뛰는 심장은 압축이 덜 됩니다. 이것도 곤란하다면 봉인하기 전에 모든 패킷을 0으로 채워 2 KB로 맞추십시오.</li>
+<li>이 코드는 예제이며 인증받은 의료기기가 아닙니다. <a href="/ko/cookbook/small-devices/heart-patch/#for-a-medical-device">남은 일</a>을 확인하십시오.</li>
+</ul>
+<h3 id="for-a-medical-device">의료기기로 만들려면</h3>
+<p>이 프로그램들은 측정값을 전송하고 숨깁니다. 환자가 쓰는 기기에는 더 필요한 것이 있으며, 이는 제조사가 작성해 기관의 심사를 받아야 합니다.</p>
+<ul>
+<li><strong>아무것도 오지 않을 때의 경보.</strong> 휴대폰은 <code>holes</code>를 표시하고, 1분이 지나면 패치가 조용하다고 알립니다. 떨어졌거나, 멀리 있거나, 배터리가 다 된 것입니다.</li>
+<li><strong>실제 시각.</strong> 패치는 붙인 순간부터 시간을 셉니다. 그 시각은 휴대폰이 기록하고, 배터리를 갈 때마다 다시 기록합니다.</li>
+<li><strong>무엇이 실행되었는가.</strong> 환자마다 기록에 버전 번호를 남깁니다. 번호는 <a href="/ko/cookbook/small-devices/firmware-update/">firmware-update</a>가 버전마다 붙입니다.</li>
+<li><strong>누가, 언제.</strong> 하루치 기록마다 <a href="/ko/cookbook/shrincs/signed-journal/">signed-journal</a>로 서명하십시오. 봉인은 둘 중 어느 것도 말해 주지 않습니다.</li>
+<li><strong>표준인 것과 아닌 것.</strong> ChaCha20-Poly1305는 RFC 8439, X25519는 RFC 7748, HKDF는 RFC 5869입니다. <code>sealed.rs</code>에서 키를 다음 키로 넘기는 방식은 저희가 만든 것이고, SHRINCS는 아직 초안인 BIP 363입니다. 인증 기관이 FIPS만 인정한다면 암호는 AES-256-GCM으로, 서명은 ML-DSA(FIPS 204)로 바꾸십시오.</li>
+<li><strong>자체 시험.</strong> 실제 보드에서, 실제 배터리로 합니다.</li>
+</ul>
+</section><section class="article-links"><h2>같은 주제</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ko/cookbook/small-devices/flight-recorder/"><img src="/ko/cookbook/small-devices/flight-recorder/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>추락 직전 마지막 몇 분의 로그 남기기</strong><span>드론이 호수에 추락했지만, 작은 칩에는 추락 순간까지의 마지막 5분 30초가 남아 있습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/firmware-update/"><img src="/ko/cookbook/small-devices/firmware-update/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>무선 펌웨어 업데이트: 바뀐 부분만 보내기</strong><span>열한 배 작아진 수정본이 무선으로 센서 3,000대에 전달되고, 여러분의 것이 아닌 프로그램은 절대 시작되지 않습니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/ship-report/"><img src="/ko/cookbook/small-devices/ship-report/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>바다에서 위치 보고하기, 위성 메시지 요금은 3분의 1로</strong><span>배가 일주일 내내 위성 메시지 60건 대신 21건으로 위치를 알리고, 메시지를 엿보는 해적은 아무것도 알아내지 못합니다.</span></a></li><li class="recipe-card"><a href="/ko/cookbook/small-devices/gps-collar/"><img src="/ko/cookbook/small-devices/gps-collar/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>야생동물을 추적하고 관리원에게만 응답하기</strong><span>아이벡스의 목걸이가 관리원에게는 3주 치 이동 경로를 건네고, 밀렵꾼이 부르면 침묵합니다.</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="이 페이지의 내용"><h2>이 페이지의 내용</h2><ol><li><a href="#try-it">실행해 보기</a></li><li><a href="#in-your-project">내 프로젝트에 넣기</a></li><li><a href="#good-to-know">알아 두면 좋은 점</a></li><li><a href="#for-a-medical-device">의료기기로 만들려면</a></li></ol></nav><nav aria-label="직업별"><h2>직업별</h2><ul><li><a href="/ko/cookbook/health/">의료와 연구</a></li><li><a href="/ko/cookbook/transport/">항공기, 철도, 선박, 자동차</a></li><li><a href="/ko/cookbook/energy/">에너지, 수도, 공장</a></li><li><a href="/ko/cookbook/defence/">우주, 국방, 구조</a></li><li><a href="/ko/cookbook/law/">법률, 공증, 선거</a></li><li><a href="/ko/cookbook/shops/">은행과 상점</a></li><li><a href="/ko/cookbook/farms/">농업, 식품, 자연</a></li><li><a href="/ko/cookbook/servers/">서버, 통신, 보안</a></li><li><a href="/ko/cookbook/media/">미디어와 게임</a></li><li><a href="/ko/cookbook/bitcoin/">비트코인</a></li></ul></nav><nav aria-label="쿡북 전체"><h2>쿡북 전체</h2><ul><li><a href="/ko/cookbook/block-codec/">block-codec</a></li><li><a href="/ko/cookbook/block-files/">block-files</a></li><li><a href="/ko/cookbook/block-template/">block-template</a></li><li><a href="/ko/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ko/cookbook/consensus/">consensus</a></li><li><a href="/ko/cookbook/ipc/">ipc</a></li><li><a href="/ko/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ko/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ko/cookbook/p2p/">p2p</a></li><li><a href="/ko/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ko/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ko/cookbook/primitives/">primitives</a></li><li><a href="/ko/cookbook/private-line/">private-line</a></li><li><a href="/ko/cookbook/script/">script</a></li><li><a href="/ko/cookbook/shrincs/">shrincs</a></li><li><a href="/ko/cookbook/small-devices/" aria-current=true>소형 장치</a></li><li><a href="/ko/cookbook/snapshot/">snapshot</a></li><li><a href="/ko/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ko/cookbook/together/">여러 크레이트를 함께</a></li><li><a href="/ko/cookbook/trades/">한 직업을 위한 레시피</a></li><li><a href="/ko/cookbook/all/">모든 프로그램</a></li><li><a href="/ko/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ko/cookbook/validation/">validation</a></li><li><a href="/ko/cookbook/zmtp/">zmtp</a></li><li><a href="/ko/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ko/" aria-label="Bitcoin 2050, 홈페이지"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 노드: AGPL-3.0 이상. Copyright (C) 2026 Mounir R'Quiba.</p><p>독립 프로젝트입니다.</p></div><nav class="foot-nav" aria-label="메뉴"><ul><li><a href="/ko/">홈</a></li><li><a href="/ko/speed/">속도</a></li><li><a href="/ko/proofs/">검증</a></li><li><a href="/ko/disk/">디스크</a></li><li><a href="/ko/mining/">채굴</a></li><li><a href="/ko/wallet/">지갑</a></li><li><a href="/ko/post-quantum/">양자 내성</a></li><li><a href="/ko/open-source/">소스 코드</a></li><li><a href="/ko/crates/">Rust 크레이트</a></li><li><a href="/ko/cookbook/" aria-current="true">쿡북</a></li><li><a href="/ko/glossary/">용어집</a></li><li><a href="/ko/roadmap/">로드맵</a></li><li><a href="/ko/download/">다운로드</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub의 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

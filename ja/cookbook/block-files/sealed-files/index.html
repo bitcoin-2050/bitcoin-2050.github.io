@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rustでハッシュチェーンによる改ざん検知付きファイル保管 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。">
+<link rel="canonical" href="https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/block-files/sealed-files/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/block-files/sealed-files/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rustでハッシュチェーンによる改ざん検知付きファイル保管 | Bitcoin 2050"><meta property="og:description" content="建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。"><meta property="og:url" content="https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/block-files/sealed-files/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://bitcoin2050.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "クックブック", "item": "https://bitcoin2050.org/ja/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "block-files", "item": "https://bitcoin2050.org/ja/cookbook/block-files/"}, {"@type": "ListItem", "position": 4, "name": "ファイルが改ざんされていないことを証明する", "item": "https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "ファイルが改ざんされていないことを証明する", "description": "建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。", "url": "https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/", "inLanguage": "ja", "image": "https://bitcoin2050.org/cookbook/block-files/sealed-files/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sealed-files", "description": "建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。", "url": "https://bitcoin2050.org/ja/cookbook/block-files/sealed-files/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/block-files/sealed-files", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="メニュー"><a href="/ja/speed/">速度</a><a href="/ja/disk/">ディスク</a><a href="/ja/mining/">マイニング</a><a href="/ja/wallet/">ウォレット</a><a href="/ja/post-quantum/">耐量子</a><a href="/ja/crates/">Rustクレート</a><a href="/ja/cookbook/" aria-current="true">クックブック</a><a href="/ja/glossary/">用語集</a></nav><a class="button button-primary top-cta" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード </a><details name="top-menu" class="langs"><summary aria-label="言語"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">日本語</span><span class="lang-code">JA</span></summary><ul><li><a href="/cookbook/block-files/sealed-files/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/block-files/sealed-files/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/block-files/sealed-files/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/block-files/sealed-files/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/block-files/sealed-files/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/block-files/sealed-files/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/block-files/sealed-files/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/block-files/sealed-files/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/block-files/sealed-files/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/block-files/sealed-files/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/block-files/sealed-files/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li><li><a href="/ko/cookbook/block-files/sealed-files/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/block-files/sealed-files/" hreflang="zh" lang="zh">中文</a></li><li><a href="/ar/cookbook/block-files/sealed-files/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/block-files/sealed-files/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/block-files/sealed-files/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="メニュー"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="メニュー"><a class="menu-download" href="/ja/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>ダウンロード</a><a href="/ja/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>ホーム</a><a href="/ja/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/ja/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>検証</a><a href="/ja/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>ディスク</a><a href="/ja/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>マイニング</a><a href="/ja/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>ウォレット</a><a href="/ja/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>耐量子</a><a href="/ja/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>ソースコード</a><a href="/ja/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rustクレート</a><a href="/ja/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>クックブック</a><a href="/ja/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>用語集</a><a href="/ja/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>ロードマップ</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="現在の位置"><ol><li><a href="/ja/">ホーム</a></li><li><a href="/ja/cookbook/">クックブック</a></li><li><a href="/ja/cookbook/block-files/">block-files</a></li></ol></nav><h1>ファイルが改ざんされていないことを証明する</h1><p class="book-cover"><img src="/ja/cookbook/block-files/sealed-files/cover.svg" alt="建設業者が毎晩、現場の写真に封印をして、その封印を施主に送り、2年後に差し替えられた写真が見つかる様子。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>状況。</strong> あなたは家を建てています。毎晩、現場の写真を40枚撮ります。コンクリートを打つ前の鉄筋、壁でふさぐ前の配管。2年後、壁にひびが入り、相手側は、その写真は先週作ったものだと言います。そこで、毎晩写真を台帳に登録し、最後の封印である64文字を施主に送ります。この封印が、それまでに登録したすべての写真を保証します。1枚でも変えれば、誰の目にも明らかになります。</p>
+<p><strong>仕組み。</strong> 台帳の各ページには、ファイル1個のフィンガープリントと、前のページの封印が入っています。ページを変えれば、そのページの封印も、後に続くすべてのページの封印も変わります。ファイルは元の場所に置いたままで、封印を受け取った人に中身が知られることはありません。</p>
+<p>ビットコインも同じ方法でブロックを保存しているので、台帳はその形式を借り、残りはクレートが行います。ページを書き、読み出し、途中で切れたページを見つけます。下のコードに<code>BlockHeader</code>が出てくるのはそのためです。中には、前のページの封印、日付、フィンガープリントが入ります。最後の2つのフィールドはマイナー用で、ここでは常に同じ値です。</p>
+<p><strong>30年後</strong>：変更があれば、やはりわかります。封印の土台はSHA-256だけです。知られている限り、量子コンピュータにできるのは試行を速めることだけで、封印を保ったままページを変えるには、やはり途方もない回数の試行が必要です。封印では、誰がいつ台帳を作ったかは証明できません。<a href="/ja/cookbook/block-files/sealed-files/#sign-the-last-seal">最後の封印に署名してください</a>。</p>
+<p class="book-drawing"><img src="/ja/cookbook/block-files/sealed-files/drawing.svg" alt="追加したファイルごとに、前の封印を含む封印が作られ、最後の封印が全ファイルを保証する図。" width="550" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>動かしてみる</h2><p>このコマンドは、あとで消える一時フォルダーの中で実行します。Rustと、<a href="/ja/cookbook/#play-one">一度インストールした</a><code>cookbook</code>が必要です。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play sealed-files
+</code></pre></div></figure>
+<p>次のコマンドは、すぐにビルドして書き換えられるプロジェクトを作ります。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take sealed-files
+</code></pre></div></figure>
+<p>このページのコマンドは、クックブックのプログラムをビルドしたあと、そのフォルダーで入力します。<a href="/ja/cookbook/block-files/#before-you-start">最初にすること</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/block-files/sealed-files">プログラム全体をGitHubで見る</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">試してみる</h3>
+<p>ある晩の写真の代わりに、ファイルを2個使います。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir house
+cp sample/chain.txt house/steel.jpg
+cp sample/access.log house/pipes.jpg
+sealed-files house/register add house/steel.jpg house/pipes.jpg
+</code></pre></div></figure>
+<p>ファイルごとに、封印と名前が1行ずつ表示されます。送るのは最後の封印です。フォルダも指定できます。<code>add house</code>とすると、その中とサブフォルダの中のファイルをすべて登録します。ここで、誰かが写真を1枚変えたとします。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>echo <span class="code-string">&quot;another photo&quot;</span> &gt; house/steel.jpg
+sealed-files house/register check &lt;the last seal&gt;
+</code></pre></div></figure>
+<p>該当するファイルの名前と登録した時刻を表示し、エラーで終了するので、スクリプトからも検出できます。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>2026-12-27T04:00Z steel.jpg: CHANGED
+2026-12-27T04:00Z pipes.jpg: unchanged
+sealed-files: files that changed, or that cannot be read: 1
+</code></pre></div></figure>
+<p><code>sealed-files house/register list</code>は、台帳の内容として、各ファイルの時刻、封印、名前を表示します。ここで目的の晩の封印を探し、次にその封印が書かれたメールを探してください。</p>
+<p><strong><code>Z</code>は協定世界時（UTC）の印です。</strong> あなたにも、施主にも、別の国の裁判官にも同じ時刻です。上の例のように、ロサンゼルスの土曜の夜8時は、日曜の朝4時になります。そのため、ある晩の写真に翌日の日付が付くことがあります。</p>
+<h3 id="sign-the-last-seal">最後のシールに署名する</h3>
+<p>シールが示すのは、ファイルが同じだということです。誰がいつ台帳を作ったかは示しません。そこで、一覧の最後の行をファイルに入れて署名します。これを行うのが<a href="/ja/cookbook/shrincs/sign-files/">sign-files</a>で、<code>cargo build --release -p cookbook-shrincs</code>でビルドします。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sign-files keygen my.secret my.public
+mkdir seals
+sealed-files house/register list | tail -1 &gt; seals/monday.txt
+sign-files sign my.secret seals/monday.txt seals/monday.sig
+</code></pre></div></figure>
+<p><code>monday.txt</code>には、時刻、最後のシール、最後のファイルの名前が入っています。これを<code>monday.sig</code>と一緒に顧客へ送り、初回は<code>my.public</code>も送ります。20年後には、2つのコマンドが答えを出します。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>sign-files verify my.public seals/monday.txt seals/monday.sig
+sealed-files house/register check $(cut -d ' ' -f 2 seals/monday.txt)
+</code></pre></div></figure>
+<p><strong>時刻の裏付けは、あなたの言葉だけです</strong>。書いたのも署名したのもあなただからです。ほかの誰かにも証言してもらう必要があります。顧客にも自分の鍵で<code>monday.txt</code>に署名してもらい、その署名を送ってもらいましょう。そうすれば、このシールを受け取っていないとは後から言えません。メールにも日付があり、今のところはよい証拠になります。ただし、永久にではありません。送信したサーバーの署名に使われた鍵は、十分に大きな量子コンピュータなら割り出せるからです。</p>
+<h3 id="read-it-without-this-program">このプログラムを使わずに読む</h3>
+<p>20年後に疑いを持つ人は、あなたのプログラムの言うことをそのまま信じてはくれません。台帳はページを順に並べたもので、1ページの中身は次のものがすべてです。数値はリトルエンディアン（最下位バイトが先）です。</p>
+<div class="table-scroll book-table"><table><thead><tr><th>バイト</th><th>内容</th></tr></thead><tbody>
+<tr><td>4</td><td>文字列<code>SEAL</code></td></tr>
+<tr><td>4</td><td>後に続くバイト数</td></tr>
+<tr><td>4</td><td>数値の1</td></tr>
+<tr><td>32</td><td>前のページのシール。最初のページではゼロ</td></tr>
+<tr><td>32</td><td>下にあるフィンガープリントと名前のSHA-256</td></tr>
+<tr><td>4</td><td>時刻。1970年からの秒数</td></tr>
+<tr><td>8</td><td>全ページ共通：<code>ff ff 7f 20 00 00 00 00</code></td></tr>
+<tr><td>32</td><td>ファイルのフィンガープリント（SHA-256）</td></tr>
+<tr><td>残り</td><td>ファイル名。UTF-8、台帳のフォルダからの相対パス</td></tr>
+</tbody></table>
+</div>
+<p>ページのシールは、数値の1から始まる80バイトのSHA-256の、そのまたSHA-256で、最後のバイトから最初のバイトへと逆順に表示します。<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/sealed-files/read_register.py">read_register.py</a>は、これをPythonだけで、誰でも読める20行で行います。出力は<code>sealed-files house/register list</code>と同じ一覧で、シールしたときから変わったファイルには<code>CHANGED</code>の一語が付きます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>python3 block-files/sealed-files/read_register.py house/register
+</code></pre></div></figure>
+<h3 id="in-your-project">自分のプロジェクトで使う</h3>
+<p><strong>コマンド1つで：</strong>プロジェクトのフォルダで<a href="/ja/cookbook/#take-one-home"><code>cookbook add sealed-files</code></a>を実行すると、ファイルをコピーし、クレートを追加し、<code>main.rs</code>の先頭にある<code>mod</code>の行と置き換える行を表示します。このページでそこに示している<code>use</code>の行は残してください。あとは呼び出しの手順に進み、<code>cargo run --release</code>でプログラムを実行します。数倍速くなります。同じことを手作業で行う手順は次のとおりです。</p>
+<p><strong>1. クレートを追加します。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-block-files bitcoin2050-primitives
+</code></pre></div></figure>
+<p><strong>2. <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/sealed-files/register.rs">register.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/shared/given_files.rs">given_files.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/consensus/shared/whole_file.rs">whole_file.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>を<code>src</code>フォルダにコピーします。</strong>1つ目には、台帳の<code>Register</code>と、関数<code>check</code>と<code>list</code>があります。2つ目はフォルダをたどり、通常のファイル以外は開きません。3つ目は、ファイルを完全に書き込むか、まったく書き込まないかのどちらかです。<code>Entry</code>は、ファイルの名前とそのフィンガープリントです。追加は次のように行います。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::collections::<span class="code-type">HashMap</span>;
+<span class="code-keyword">use</span> std::error::<span class="code-type">Error</span>;
+<span class="code-keyword">use</span> std::fs::{<span class="code-keyword">self</span>, <span class="code-type">File</span>, <span class="code-type">OpenOptions</span>};
+<span class="code-keyword">use</span> std::io::{<span class="code-keyword">self</span>, <span class="code-type">ErrorKind</span>, <span class="code-type">Read</span>, <span class="code-type">Write</span>};
+<span class="code-keyword">use</span> std::mem;
+<span class="code-keyword">use</span> std::path::{<span class="code-type">Component</span>, <span class="code-type">MAIN_SEPARATOR_STR</span>, <span class="code-type">Path</span>, <span class="code-type">PathBuf</span>};
+
+<span class="code-keyword">use</span> bitcoin2050_block_files::{
+    <span class="code-type">BlockFileNumber</span>, <span class="code-type">BlockHash</span>, <span class="code-type">FileEnd</span>, <span class="code-type">IndexedBlock</span>, <span class="code-type">NetworkMagic</span>, <span class="code-type">ObfuscationKey</span>,
+    <span class="code-type">RECORD_HEADER_SIZE_BYTES</span>, <span class="code-type">ScanError</span>, encode_record, scan_file,
+};
+<span class="code-keyword">use</span> bitcoin2050_primitives::{<span class="code-type">BlockHeader</span>, <span class="code-type">Hash256</span>, <span class="code-type">MerkleRoot</span>, <span class="code-type">Sha256</span>};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::given_files::{files_in, open_file};
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::whole_file::{open_ours, remove_unfinished, with_ending, write_whole};
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 前のページのシールを持つページを追加する。`now`は1970年からの秒数。`keep`を呼ぶまでディスクには何も書かれない。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> add(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, entry: <span class="code-type">Entry</span>, now: u32) -&gt; <span class="code-type">Result</span>&lt;(), <span class="code-type">Box</span>&lt;<span class="code-keyword">dyn</span> <span class="code-type">Error</span>&gt;&gt; {
+    <span class="code-keyword">let</span> body = [&amp;entry.content_hash, entry.file.as_bytes()].concat();
+    <span class="code-keyword">let</span> header = <span class="code-type">BlockHeader</span> {
+        version: <span class="code-type">PAGE_VERSION</span>,
+        previous_block_hash: <span class="code-keyword">self</span>.last_seal,
+        merkle_root: root_of(&amp;body),
+        time: now,
+        bits: <span class="code-type">LEAST_WORK_BITS</span>,
+        nonce: <span class="code-number">0</span>,
+    };
+    <span class="code-keyword">self</span>.bytes.extend(encode_record(<span class="code-type">OUR_PAGES</span>, &amp;[header.encode(), body].concat())?);
+    <span class="code-keyword">self</span>.last_seal = header.block_hash();
+    <span class="code-keyword">self</span>.latest.insert(entry.file.clone(), entry.content_hash);
+    <span class="code-keyword">self</span>.new.push(<span class="code-type">Page</span> { time: now, entry, seal: <span class="code-keyword">self</span>.last_seal });
+    <span class="code-type">Ok</span>(())
+}
+
+<span class="code-comment">/// 新しいページをまとめてディスクに書き込み、シールと一緒に返す。途中で電源が落ちても、台帳は元のまま。完全に書き終えてから本来の名前に</span>
+<span class="code-comment">/// なる。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> keep(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Vec</span>&lt;<span class="code-type">Page</span>&gt;, <span class="code-type">String</span>&gt; {
+    <span class="code-keyword">if</span> !<span class="code-keyword">self</span>.new.is_empty() {
+        write_whole(&amp;<span class="code-keyword">self</span>.path, &amp;<span class="code-keyword">self</span>.bytes)?;
+    }
+    <span class="code-type">Ok</span>(mem::take(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>.new))
+}
+</code></pre></div></figure>
+<p><code>main.rs</code>の先頭に:</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> given_files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> register;
+<span class="code-keyword">mod</span> whole_file;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::time::{<span class="code-type">SystemTime</span>, <span class="code-type">UNIX_EPOCH</span>};
+
+<span class="code-keyword">use</span> register::{<span class="code-type">Register</span>, <span class="code-type">Rest</span>, <span class="code-type">State</span>, check};
+</code></pre></div></figure>
+<p><strong>3. 呼び出します。</strong>フォルダ内のファイルを追加するコードです。ディスクへの保存にかかる時間は1ページでも1,000ページでも同じなので、<code>keep</code>でまとめて保存し、シールもそのときに受け取ります。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> now = <span class="code-type">SystemTime</span>::now().duration_since(<span class="code-type">UNIX_EPOCH</span>)?.as_secs().try_into()?;
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> register = <span class="code-type">Register</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;register&quot;</span>))?;
+<span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(put_apart) = &amp;register.put_apart {
+    <span class="code-keyword">let</span> file = put_apart.file.display();
+    eprintln!(<span class="code-string">&quot;the end of the register was no whole page, and is in {file} now: add the last files again&quot;</span>);
+}
+<span class="code-keyword">for</span> file <span class="code-keyword">in</span> register.files_in(<span class="code-type">Path</span>::new(<span class="code-string">&quot;photos&quot;</span>)) {
+    <span class="code-keyword">let</span> entry = register.entry_of(file?)?;
+    <span class="code-keyword">if</span> register.holds_another(&amp;entry) {
+        eprintln!(<span class="code-string">&quot;{}: CHANGED since the register has it&quot;</span>, entry.file);
+    } <span class="code-keyword">else</span> <span class="code-keyword">if</span> !register.holds(&amp;entry) {
+        register.add(entry, now)?;
+    }
+}
+<span class="code-keyword">for</span> page <span class="code-keyword">in</span> register.keep()? {
+    println!(<span class="code-string">&quot;{} {}&quot;</span>, page.seal, page.file());
+}
+</code></pre></div></figure>
+<p><code>holds_another</code>は、同じ名前で中身の違うファイルがすでに台帳にある場合です。誰かが変更したということなので、あなたの判断なしに再びシールすることはありません。自分で変更したのなら、<code>register.add</code>で古いものと並べて新しいものを追加できます。次のコードは、別の場所に保管しておいた最後のシールを使って、全ファイルを検証します。<code>seal</code>は<code>String</code>です。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> rest = check(<span class="code-type">Path</span>::new(<span class="code-string">&quot;register&quot;</span>), &amp;seal.parse()?, |checked| {
+    <span class="code-keyword">if</span> !matches!(checked.state, <span class="code-type">State</span>::<span class="code-type">Unchanged</span> | <span class="code-type">State</span>::<span class="code-type">Replaced</span> { .. }) {
+        println!(<span class="code-string">&quot;{}: not as it was sealed&quot;</span>, checked.page.file());
+    }
+    <span class="code-type">Ok</span>(())
+})?;
+<span class="code-keyword">if</span> rest == <span class="code-type">Rest</span>::<span class="code-type">HalfAPage</span> {
+    <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-string">&quot;the register is cut in the middle of a page: this copy is not whole&quot;</span>.into());
+}
+</code></pre></div></figure>
+<p><code>rest</code>は、最後の完全なページの後に何があるかを示します。プログラム全体は<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/sealed-files/main.rs">main.rs</a>にあります。</p>
+<p><strong>4. 毎晩実行します。</strong><code>cron</code>から見つかる場所にプログラムを置きます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-block-files --bin sealed-files
+cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-shrincs --bin sign-files
+sudo cp ~/.cargo/bin/sealed-files ~/.cargo/bin/sign-files /usr/local/bin/
+</code></pre></div></figure>
+<p>このスクリプト<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-files/sealed-files/seal-the-evening.sh">seal-the-evening.sh</a>は、その日の写真を追加し、最後のシールに署名します。<code>/home/me/site</code>には<code>photos</code>と<code>seals</code>の2つのフォルダがあります。現場のフォルダと鍵の2か所のパスを書き換えてください。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">#!/bin/sh</span>
+<span class="code-comment"># その日の写真を台帳に追加し、最後のシールに署名する。プログラムはすべて絶対パスで書く。`cron`が探すのは/usr/binと/binだけ。</span>
+cd /home/me/site || exit 1
+<span class="code-comment"># 署名済みのシールは決して上書きしない。</span>
+set -C
+evening=seals/$(date +%F-%H%M%S)
+photos=photos/$(date +%F)
+added=0
+if [ -d <span class="code-string">&quot;$photos&quot;</span> ]; then
+    /usr/local/bin/sealed-files register add <span class="code-string">&quot;$photos&quot;</span>
+    added=$?
+else
+    echo <span class="code-string">&quot;no photo today: there is no folder $photos&quot;</span>
+fi
+/usr/local/bin/sealed-files register list | tail -1 &gt; <span class="code-string">&quot;$evening.txt&quot;</span>
+<span class="code-comment"># シールがなければファイルも作らない。空のファイルがあると、その晩はシール済みに見えてしまう。</span>
+if [ ! -s <span class="code-string">&quot;$evening.txt&quot;</span> ]; then
+    rm <span class="code-string">&quot;$evening.txt&quot;</span>
+    exit 1
+fi
+/usr/local/bin/sign-files sign /home/me/keys/my.secret <span class="code-string">&quot;$evening.txt&quot;</span> <span class="code-string">&quot;$evening.sig&quot;</span> || exit 1
+<span class="code-comment"># 追加した分には署名する。写真の欠落や変更があれば、それでも失敗とする。</span>
+exit $added
+</code></pre></div></figure>
+<p>次に<code>crontab -e</code>で1行追加します。この例では毎晩8時です。プログラムの出力は<code>cron</code>がメールで送ってくれます。</p>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>0 20 * * * sh /home/me/site/seal-the-evening.sh
+</code></pre></div></figure>
+<p><strong>最初の晩に、動いたことを確かめます。</strong><code>seals</code>にファイルが2つでき、<code>sign-files verify my.public seals/&lt;evening&gt;.txt seals/&lt;evening&gt;.sig</code>が、シールはあなたのものだと答えます。ファイルもメールもないときは、<code>cron</code>と同じ条件でスクリプトを実行すると、理由が表示されます。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>env -i HOME=<span class="code-string">&quot;$HOME&quot;</span> PATH=/usr/bin:/bin sh /home/me/site/seal-the-evening.sh
+</code></pre></div></figure>
+<h3 id="good-to-know">知っておくこと</h3>
+<ul>
+<li><strong>シールは外に送ります。</strong>台帳とそのシールをすべて持っている人は、何もかも書き直せます。他人の手元にあるシールには手が届きません。</li>
+<li>シールが保証するのは、それより前に追加されたファイルです。後から追加されたファイルも一覧に出て、その旨の印が付きます。検証には、最後に送ったシールを使ってください。末尾のページを失った台帳は、もうそのシールの台帳とは一致しません。</li>
+<li>台帳とファイルは一緒に移動します。別のディスクや別のシステムに移しても、名前からファイルにたどり着けます。台帳のフォルダの外にあるファイルは、絶対パスのまま記録されます。</li>
+<li>読めないファイルがあっても、ほかのファイルの処理は止まりません。そのファイルの名前を表示し、残りを追加して、プログラムはエラーで終了します。ディスク全体のコピーに含まれるパイプやデバイスのようにファイルでないものや、フォルダ内のリンクがあっても、処理は止まりません。問題を直したら、同じコマンドをもう一度実行してください。すでに台帳にあるものが二重に追加されることはありません。</li>
+<li><strong>ファイルの新しい版</strong>は古い版と同じ名前なので、<code>add</code>は<code>CHANGED since the register has it</code>と表示して拒否します。自分で作った版なら、<code>sealed-files house/register replace house/plan.pdf</code>でそのページを追加します。ファイルは、台帳のフォルダではなく、今いるフォルダからのパスで指定します。以後、<code>check</code>は古いページに<code>replaced on 2026-12-28T04:00Z</code>と表示し、ファイルは新しいページと照合します。それより前のシールを使うと、やはり<code>CHANGED</code>と表示されます。台帳はファイルそのものを保管しません。いつか古い版を見せる必要があるなら、別の名前で残しておいてください。</li>
+<li>2つのプログラムが同時にファイルを追加してもかまいません。一方がもう一方を待ちます。空のファイル<code>register.lock</code>はそのためのものです。</li>
+<li>電源はいつ落ちてもかまいません。台帳は別の名前で完全に書き込まれてから、本来の名前になります。中身は、以前の全ページだけか、新しいページも加わったもののどちらかです。表示されたシールは、すでにディスクに書き込まれています。</li>
+<li>コピーが最後まで終わらなかったなどの理由で途中で切れた台帳も、そこまでは読めます。<code>list</code>と<code>check</code>は、切れていることを表示してエラーで終了します。次の<code>add</code>は、この半端なページを横の別ファイルに移して続行します。最後のほうのファイルを追加し直してください。</li>
+<li>引数の順番を間違えたなどで、台帳の代わりに別のファイルを指定した場合は、拒否され、そのファイルは元のまま残ります。</li>
+<li>台帳はテキストファイルではありません。誰かがエディタで開き、末尾に改行が付いてしまっても、何も失われません。次の<code>add</code>が、それも横の別ファイルに移します。</li>
+<li>台帳の大きさは、ファイルのサイズに関係なく1件あたり約150バイトで、メモリ上に保持されます。100万ファイルで150 MBです。</li>
+</ul>
+</section><section class="article-links"><h2>同じテーマのレシピ</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/ja/cookbook/block-files/list-chain/"><img src="/ja/cookbook/block-files/list-chain/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>全ブロックを高さ付きで一覧にする</strong><span>ブロックの埋まり具合の推移を年単位で見たいとき、プログラムはノードに問い合わせず、ディスクからブロックを順に読みます。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-files/save-block/"><img src="/ja/cookbook/block-files/save-block/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>ブロックを1つ取り出す</strong><span>プログラムがあるブロックで失敗するとき、そのブロックだけを1つのファイルにして同僚に送ります。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-files/find-transaction/"><img src="/ja/cookbook/block-files/find-transaction/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>トランザクションが入ったブロックを探す</strong><span>会計士が3件の支払いの日付を必要としていて、プログラムは3件がそろうまで最後のブロックからさかのぼって読みます。</span></a></li><li class="recipe-card"><a href="/ja/cookbook/block-files/search-chain/"><img src="/ja/cookbook/block-files/search-chain/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>チェーン全体からテキストを探す</strong><span>ある夫婦が10年前、今はもうないサイトを通じて結婚の誓いをチェーンに書き込んでもらい、2つの単語だけでそれを見つけ出します。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/ja/crates/block-files/">クレートbitcoin2050-block-files</a></p></div><aside class="book-menu"><nav aria-label="このページの内容"><h2>このページの内容</h2><ol><li><a href="#try-it">試してみる</a></li><li><a href="#sign-the-last-seal">最後のシールに署名する</a></li><li><a href="#read-it-without-this-program">このプログラムを使わずに読む</a></li><li><a href="#in-your-project">自分のプロジェクトで使う</a></li><li><a href="#good-to-know">知っておくこと</a></li></ol></nav><nav aria-label="職種別"><h2>職種別</h2><ul><li><a href="/ja/cookbook/health/">医療と研究</a></li><li><a href="/ja/cookbook/transport/">航空機、鉄道、船舶、自動車</a></li><li><a href="/ja/cookbook/energy/">エネルギー、水道、工場</a></li><li><a href="/ja/cookbook/defence/">宇宙、防衛、救助</a></li><li><a href="/ja/cookbook/law/">法律、公証、選挙</a></li><li><a href="/ja/cookbook/shops/">銀行と店舗</a></li><li><a href="/ja/cookbook/farms/">農業、食品、自然</a></li><li><a href="/ja/cookbook/servers/">サーバー、通信、セキュリティ</a></li><li><a href="/ja/cookbook/media/">メディアとゲーム</a></li><li><a href="/ja/cookbook/bitcoin/">ビットコイン</a></li></ul></nav><nav aria-label="クックブック全体"><h2>クックブック全体</h2><ul><li><a href="/ja/cookbook/block-codec/">block-codec</a></li><li><a href="/ja/cookbook/block-files/" aria-current=true>block-files</a></li><li><a href="/ja/cookbook/block-template/">block-template</a></li><li><a href="/ja/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/ja/cookbook/consensus/">consensus</a></li><li><a href="/ja/cookbook/ipc/">ipc</a></li><li><a href="/ja/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/ja/cookbook/obfuscation/">obfuscation</a></li><li><a href="/ja/cookbook/p2p/">p2p</a></li><li><a href="/ja/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/ja/cookbook/partial-archives/">partial-archives</a></li><li><a href="/ja/cookbook/primitives/">primitives</a></li><li><a href="/ja/cookbook/private-line/">private-line</a></li><li><a href="/ja/cookbook/script/">script</a></li><li><a href="/ja/cookbook/shrincs/">shrincs</a></li><li><a href="/ja/cookbook/small-devices/">小型デバイス</a></li><li><a href="/ja/cookbook/snapshot/">snapshot</a></li><li><a href="/ja/cookbook/swiftsync/">swiftsync</a></li><li><a href="/ja/cookbook/together/">複数のクレートの組み合わせ</a></li><li><a href="/ja/cookbook/trades/">職種別のレシピ</a></li><li><a href="/ja/cookbook/all/">すべてのプログラム</a></li><li><a href="/ja/cookbook/utxo-store/">utxo-store</a></li><li><a href="/ja/cookbook/validation/">validation</a></li><li><a href="/ja/cookbook/zmtp/">zmtp</a></li><li><a href="/ja/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/ja/" aria-label="Bitcoin 2050、ホームページ"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050ノード：AGPL-3.0以降。Copyright (C) 2026 Mounir R'Quiba.</p><p>独立したプロジェクトです。</p></div><nav class="foot-nav" aria-label="メニュー"><ul><li><a href="/ja/">ホーム</a></li><li><a href="/ja/speed/">速度</a></li><li><a href="/ja/proofs/">検証</a></li><li><a href="/ja/disk/">ディスク</a></li><li><a href="/ja/mining/">マイニング</a></li><li><a href="/ja/wallet/">ウォレット</a></li><li><a href="/ja/post-quantum/">耐量子</a></li><li><a href="/ja/open-source/">ソースコード</a></li><li><a href="/ja/crates/">Rustクレート</a></li><li><a href="/ja/cookbook/" aria-current="true">クックブック</a></li><li><a href="/ja/glossary/">用語集</a></li><li><a href="/ja/roadmap/">ロードマップ</a></li><li><a href="/ja/download/">ダウンロード</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHubのBitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

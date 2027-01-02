@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 实现 ECU 标定双人签名审批 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/trades/calibration-gate/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/trades/calibration-gate/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 实现 ECU 标定双人签名审批 | Bitcoin 2050"><meta property="og:description" content="汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/trades/calibration-gate/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "为某一行业编写的实例", "item": "https://bitcoin2050.org/zh/cookbook/trades/"}, {"@type": "ListItem", "position": 4, "name": "两位工程师签名后才能发布标定数据", "item": "https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "两位工程师签名后才能发布标定数据", "description": "汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。", "url": "https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/trades/calibration-gate/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "calibration-gate", "description": "汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。", "url": "https://bitcoin2050.org/zh/cookbook/trades/calibration-gate/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/trades/calibration-gate", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/trades/calibration-gate/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/trades/calibration-gate/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/trades/calibration-gate/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/trades/calibration-gate/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/trades/calibration-gate/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/trades/calibration-gate/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/trades/calibration-gate/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/trades/calibration-gate/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/trades/calibration-gate/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/trades/calibration-gate/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/trades/calibration-gate/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/trades/calibration-gate/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/trades/calibration-gate/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/trades/calibration-gate/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/trades/calibration-gate/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/trades/calibration-gate/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li></ol></nav><h1>两位工程师签名后才能发布标定数据</h1><p class="book-cover"><img src="/zh/cookbook/trades/calibration-gate/cover.svg" alt="汽车制动器只接受两位工程师签过名的新标定，并拒绝去年那份带有缺陷的标定。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong>制动器的标定是一张压力表。它从研发车间传到工厂，再传到三十个国家的维修厂。一台被盗的笔记本电脑，或一位赶时间的工程师，都不应该足以造出一份新标定。而最危险的文件不是伪造的那份，而是去年的那份：人人都签过名，却带着后来已修正的缺陷。</p>
+<p><strong>原理。</strong>控制器出厂时就带有三位工程师的公钥。每位工程师都在自己的工具里阅读这张表，并在自己的计算机上签名。控制器只接受其中两位签过名、适用于自身型号、并且比现有版本更新的标定。它把标定写入闪存中未使用的那一半，在那里检查，然后改动一条很小的记录。无论何时断电，汽车都会用旧标定启动。</p>
+<p><strong>三十年后</strong>：控制器仍会拒绝工程师没有签名的内容。签名（SHRINCS，草案：BIP 363）只依赖 SHA-256；就目前所知，量子计算机只是试得更快，要伪造一个签名，需要尝试的次数仍然多得不可能完成。对一辆今天售出、2045 年还在路上跑的车来说，这很重要。标定没有加密：拿到文件的人都能读到里面的表。</p>
+<p class="book-drawing"><img src="/zh/cookbook/trades/calibration-gate/drawing.svg" alt="三位工程师中有两位为标定签名；制动控制器独自检查签名，绝不接受更旧的版本。" width="651" height="186" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play calibration-gate
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take calibration-gate
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/trades/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/trades/calibration-gate">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>程序名后面不加任何参数时，它会演示一个车间、一辆车，以及一个拿到某位工程师计算机的人：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>calibration-gate
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>version 6, signed by ana and ben:           version 6 is installed
+version 7, signed by ben and chloe:         version 7 is installed
+version 8, signed by ana alone:             2 engineers must sign it, and 1 did
+the signature of ana, put there twice:      2 engineers must sign it, and 1 did
+the second one under the number of ben:     engineer 1 did not sign this, as it is here
+version 6 again, good and dangerous:        it is version 6, and version 7 is installed
+version 6, called version 9:                engineer 0 did not sign this, as it is here
+half of version 7:                          this is no calibration, or it was cut
+version 9 of another brake:                 it is for another kind of controller
+the car starts with:                        version 7
+</code></pre></div></figure>
+<p>然后来真的：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>calibration-gate new-engineer maria
+calibration-gate new-engineer nils
+calibration-gate new-engineer olga
+calibration-gate team team.keys maria.public nils.public olga.public
+calibration-gate prepare BRAKE-MK4 7 trades/calibration-gate/sample/brake.table brake-7
+calibration-gate sign brake-7 team.keys maria.secret
+calibration-gate sign brake-7 team.keys olga.secret
+calibration-gate install flash BRAKE-MK4 team.keys brake-7
+calibration-gate start flash BRAKE-MK4 team.keys
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>…
+team.keys: three engineers, and 2 of them must sign
+brake-7: version 7 for BRAKE-MK4, 122 bytes, to sign
+brake-7: signed by engineer 0
+brake-7: signed by engineer 2
+version 7 is installed
+version 7, 122 bytes
+</code></pre></div></figure>
+<p>再次安装 <code>brake-7</code>：<code>it is version 7, and version 7 is installed</code>。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong> 在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add calibration-gate</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的那些 <code>mod</code> 行；本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，并用 <code>cargo run --release</code> 运行程序，速度会快好几倍。手动操作的话，步骤如下：</p>
+<p><strong>1. 添加 crate</strong>，在工程师的电脑上：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-shrincs --features arm-sha2,x86-avx2
+cargo add bitcoin2050-primitives
+cargo add getrandom
+</code></pre></div></figure>
+<p><strong>2. 把文件复制到你的 <code>src</code> 文件夹</strong>：<a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/calibration-gate/calibration.rs">calibration.rs</a>，以及 <a href="/zh/cookbook/shrincs/">shrincs</a> 页面的两个文件 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/shrincs/shared/files.rs">files.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/shrincs/shared/keys.rs">keys.rs</a>。带操作系统的控制器，或用来试验它的台架，还需要 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/calibration-gate/controller.rs">controller.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/shared/turn.rs">turn.rs</a>。它们还依赖 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/zstd/shared/held_file.rs">held_file.rs</a>。下面是写入任何内容之前以及每次启动车辆时所做的检查：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">pub</span> <span class="code-keyword">fn</span> check&lt;'image&gt;(
+    image: &amp;'image [u8],
+    unit: &amp;str,
+    team: &amp;<span class="code-type">Team</span>,
+    newer_than: <span class="code-type">Option</span>&lt;u32&gt;,
+) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Calibration</span>&lt;'image&gt;, <span class="code-type">Refusal</span>&gt; {
+    <span class="code-keyword">let</span> parts = parts_of(image).ok_or(<span class="code-type">Refusal</span>::<span class="code-type">NotACalibration</span>)?;
+    <span class="code-keyword">let</span> <span class="code-keyword">mut</span> has_signed = [<span class="code-keyword">false</span>; <span class="code-number">3</span>];
+    <span class="code-keyword">for</span> (engineer, signature) <span class="code-keyword">in</span> signatures(parts.signatures) {
+        <span class="code-keyword">let</span> place = usize::from(engineer);
+        <span class="code-keyword">let</span> key = team.get(place).ok_or(<span class="code-type">Refusal</span>::<span class="code-type">BadSignature</span> { engineer })?;
+        verify(parts.signed, signature, <span class="code-type">CONTEXT</span>, key)
+            .map_err(|_| <span class="code-type">Refusal</span>::<span class="code-type">BadSignature</span> { engineer })?;
+        <span class="code-comment">// 同一位工程师签两次只算一次。</span>
+        has_signed[place] = <span class="code-keyword">true</span>;
+    }
+    <span class="code-keyword">let</span> signed = has_signed.iter().filter(|has_signed| **has_signed).count();
+    <span class="code-keyword">if</span> signed &lt; <span class="code-type">NEEDED</span> {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">Refusal</span>::<span class="code-type">TooFewEngineers</span> { signed });
+    }
+    <span class="code-comment">// 到这里才信任文件头。</span>
+    <span class="code-keyword">if</span> parts.unit.strip_prefix(unit.as_bytes()).is_none_or(|rest| rest.iter().any(|end| *end != <span class="code-number">0</span>))
+    {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">Refusal</span>::<span class="code-type">AnotherUnit</span>);
+    }
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(installed) = newer_than.filter(|installed| parts.version &lt;= *installed) {
+        <span class="code-keyword">return</span> <span class="code-type">Err</span>(<span class="code-type">Refusal</span>::<span class="code-type">NotNewer</span> { version: parts.version, installed });
+    }
+    <span class="code-type">Ok</span>(<span class="code-type">Calibration</span> { version: parts.version, content: parts.content })
+}
+</code></pre></div></figure>
+<p>在你的 <code>main.rs</code> 顶部：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> calibration;
+<span class="code-keyword">mod</span> controller;
+<span class="code-keyword">mod</span> files;
+<span class="code-keyword">mod</span> held_file;
+<span class="code-keyword">mod</span> keys;
+<span class="code-keyword">mod</span> turn;
+
+<span class="code-keyword">use</span> std::fs;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_primitives::hex;
+
+<span class="code-keyword">use</span> calibration::{<span class="code-type">Team</span>, prepare, sign};
+<span class="code-keyword">use</span> controller::<span class="code-type">Controller</span>;
+<span class="code-keyword">use</span> files::read_small;
+<span class="code-keyword">use</span> keys::{read_secret_key, structure_of_keys};
+
+<span class="code-comment">/// 三把公钥，每把 96 位数字，各占一行。</span>
+<span class="code-keyword">const</span> <span class="code-type">MOST_TEAM_BYTES</span>: usize = <span class="code-number">400</span>;
+</code></pre></div></figure>
+<p><strong>3. 你的控制器用 C 编写？</strong> 从 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/calibration-gate/controller.c">controller.c</a> 复制 <code>calibration_check</code>：同样的文件，同样的规则。它需要 <a href="https://github.com/bitcoin-2050/shrincs">shrincs</a> 库，只有一个头文件和一个源文件，不分配内存，也不需要操作系统。在 Cortex-M4 上，检查占用 27 KB 代码和 14 KB 栈。</p>
+<figure class="terminal" dir="ltr" data-language="c"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>calibration_answer calibration_check(const unsigned char *image, size_t image_bytes, const char *unit,
+                                     unsigned char team[TEAM_SIZE][SHRINCS_PUBLIC_KEY_BYTES], uint32_t installed,
+                                     calibration *found) {
+    if (image_bytes &lt; HEAD_BYTES || memcmp(image, MARK, MARK_BYTES) != <span class="code-number">0</span>) {
+        return CALIBRATION_NOT_ONE;
+    }
+    uint32_t content_bytes = little_endian(image + LENGTH_AT);
+    if (content_bytes == <span class="code-number">0</span> || content_bytes &gt; MOST_CALIBRATION_BYTES || content_bytes &gt; image_bytes - HEAD_BYTES) {
+        return CALIBRATION_NOT_ONE;
+    }
+    size_t signed_bytes = HEAD_BYTES + (size_t)content_bytes;
+    size_t signature_bytes = image_bytes - signed_bytes;
+    if (signature_bytes % SIGNED_BYTES != <span class="code-number">0</span> || signature_bytes &gt; TEAM_SIZE * SIGNED_BYTES) {
+        return CALIBRATION_NOT_ONE;
+    }
+    unsigned engineers = count_engineers(image, signed_bytes, image_bytes, team);
+    if (engineers &gt; TEAM_SIZE) {
+        return CALIBRATION_BAD_SIGNATURE;
+    }
+    if (engineers &lt; NEEDED) {
+        return CALIBRATION_TOO_FEW_ENGINEERS;
+    }
+    /* Only now is the head believed. */
+    if (!is_for(image + MARK_BYTES, unit)) {
+        return CALIBRATION_FOR_ANOTHER_UNIT;
+    }
+    found-&gt;version = little_endian(image + VERSION_AT);
+    if (found-&gt;version &lt;= installed) {
+        return CALIBRATION_NOT_NEWER;
+    }
+    found-&gt;content = image + HEAD_BYTES;
+    found-&gt;content_bytes = content_bytes;
+    return CALIBRATION_GOOD;
+}
+</code></pre></div></figure>
+<p>先在电脑上用前面生成的文件试一下：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>git clone https://github.com/bitcoin-2050/shrincs shrincs-in-c
+cc -std=c99 -O2 -Ishrincs-in-c/include trades/calibration-gate/controller.c shrincs-in-c/src/shrincs.c -o controller
+./controller BRAKE-MK4 team.keys brake-7
+</code></pre></div></figure>
+<p><strong>4. 调用它。</strong> 工程师用自己在团队中的编号签名。如 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/calibration-gate/main.rs">main.rs</a> 所示：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> team = read_team(<span class="code-string">&quot;team.keys&quot;</span>)?;
+<span class="code-keyword">let</span> secret = <span class="code-string">&quot;ana.secret&quot;</span>;
+<span class="code-keyword">let</span> key = read_secret_key(<span class="code-type">Path</span>::new(secret), structure_of_keys()?)?;
+<span class="code-keyword">let</span> public = key.public_key().to_bytes();
+<span class="code-keyword">let</span> <span class="code-keyword">mut</span> image = prepare(<span class="code-string">&quot;BRAKE-MK4&quot;</span>, <span class="code-number">7</span>, &amp;fs::read(<span class="code-string">&quot;brake-7.map&quot;</span>)?)?;
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> engineer = team.iter().position(|one| *one == public);
+<span class="code-keyword">let</span> engineer =
+    engineer.ok_or_else(|| format!(<span class="code-string">&quot;{secret}: this key is not in the team&quot;</span>))?;
+sign(&amp;<span class="code-keyword">mut</span> image, &amp;team, u8::try_from(engineer)?, &amp;key)?;
+</code></pre></div></figure>
+<p>在带操作系统的控制器里，首次启动和之后的每次启动：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> controller = <span class="code-type">Controller</span>::new(<span class="code-type">Path</span>::new(<span class="code-string">&quot;flash&quot;</span>), <span class="code-string">&quot;BRAKE-MK4&quot;</span>, read_team(<span class="code-string">&quot;team.keys&quot;</span>)?)?;
+<span class="code-keyword">let</span> version = controller.install(&amp;image)?; <span class="code-comment">// 两位工程师都签名之后</span>
+<span class="code-keyword">let</span> bytes = controller.start(|calibration| calibration.content.len())?;
+</code></pre></div></figure>
+<p><code>read_team</code> 和 <code>team_of</code> 在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/trades/calibration-gate/main.rs">main.rs</a> 里。</p>
+<p><strong>5. 写上你自己的名称</strong>：修改 <code>calibration.rs</code> 和 <code>controller.c</code> 里的 <code>CONTEXT</code>，这样为你做的签名拿到别的厂商那里就无效。<strong>在工厂烧录 <code>team.keys</code></strong>，放在任何更新都写不到的闪存区域。</p>
+<h3 id="which-signature">选哪种签名？</h3>
+<div class="table-scroll book-table"><table><thead><tr><th></th><th>本方案</th><th><a href="/zh/cookbook/p521-schnorr/">two-of-three</a></th></tr></thead><tbody>
+<tr><td>两位工程师如何签名</td><td>各自签，有空就签</td><td>同时在线，一起签</td></tr>
+<tr><td>控制器里的密钥</td><td>144 字节</td><td>66 字节</td></tr>
+<tr><td>一个文件的签名</td><td>11,556 字节</td><td>131 字节</td></tr>
+<tr><td>检查签名的代码</td><td>Cortex-M4 上 27 KB</td><td>含数据表 360 KB</td></tr>
+<tr><td>谁签了名</td><td>文件里写明</td><td>没人能看出是哪两位</td></tr>
+<tr><td>三十年后</td><td>就目前所知，量子计算机只是试得更快，要伪造签名，所需的尝试次数仍然多得无法完成</td><td>量子计算机能伪造它</td></tr>
+</tbody></table>
+</div>
+<p>如果传输文件的线路上 11 KB 也嫌多，而且所保护的东西几年后就不再重要，就选另一种。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li><strong>两位工程师不看内容就签，也算签了。</strong> 在他们熟悉的工具里，把与上一版本的差异显示给他们看。</li>
+<li>一位工程师离职：其公钥仍留在已出厂的车里。另外两位照样可以发布，而单独一把密钥始终不行。之后生产的车换用新的团队。</li>
+<li>闪存坏了一个比特：车辆启动时会报告，同一版本可以重新写入。更旧的版本仍然不行，即使坏的比特就在保存版本号的记录里：两个分区里已签名的内容能说明这辆车升到过哪个版本。</li>
+<li>标明当前使用哪个分区的记录有九个字节，其中四个是其余字节的校验值，最后写入。在芯片里，请让它独占一页，并像 <code>controller.rs</code> 那样，同时从两个分区读取已安装的版本。</li>
+<li>控制器每次启动都会检查，而不只是在更新当天：有人拆开它改写闪存，同样会被发现，除非连公钥也一起改写。</li>
+<li>我们用 400 个文件比较了两种实现，有完好的、截断的和改动过的：Rust 和 C 每次给出的结果都相同。</li>
+<li>目前没有汽车行业标准提到这种签名，也没有安全芯片能生成它：请向认证人员说明这一点，并同时保留他们要求的签名。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/trades/branch-ledger/"><img src="/zh/cookbook/trades/branch-ledger/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>三家支行共用一份余额：断线重试也不重复转账</strong><span>银行支行转出 250 欧元时线路中断；再次请求后，钱只转出一次，也绝不会卡在两个账户之间。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/trade-items/"><img src="/zh/cookbook/trades/trade-items/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>游戏玩家交易：用剑换金币，绝不复制出两把剑</strong><span>Ada 用剑换 Bela 的盾和 500 金币；服务器中途崩溃，剑仍然只有一把。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/site-alarms/"><img src="/zh/cookbook/trades/site-alarms/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>基站告警排序：线路也断了，仍能查出哪个站点先故障</strong><span>雷击使多个基站和线路一起中断；线路恢复后，监控中心知道哪个基站最先故障。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/trades/sealed-posts/"><img src="/zh/cookbook/trades/sealed-posts/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>把档案存放在六个城市，丢掉两处也不怕</strong><span>总部的档案存放在六个城市；两个站点烧毁后，档案仍能完整恢复，而带走硬盘的人什么也读不到。</span></a></li></ul></section></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#which-signature">选哪种签名？</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/" aria-current=true>为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>

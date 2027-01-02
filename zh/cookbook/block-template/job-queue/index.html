@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Rust 实现带优先级和依赖的任务队列 | Bitcoin 2050</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。">
+<link rel="canonical" href="https://bitcoin2050.org/zh/cookbook/block-template/job-queue/">
+<link rel="alternate" hreflang="en" href="https://bitcoin2050.org/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="fr" href="https://bitcoin2050.org/fr/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="es" href="https://bitcoin2050.org/es/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="pt" href="https://bitcoin2050.org/pt/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="de" href="https://bitcoin2050.org/de/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="it" href="https://bitcoin2050.org/it/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ru" href="https://bitcoin2050.org/ru/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="tr" href="https://bitcoin2050.org/tr/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="id" href="https://bitcoin2050.org/id/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="vi" href="https://bitcoin2050.org/vi/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ja" href="https://bitcoin2050.org/ja/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ko" href="https://bitcoin2050.org/ko/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="zh" href="https://bitcoin2050.org/zh/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="ar" href="https://bitcoin2050.org/ar/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="he" href="https://bitcoin2050.org/he/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="hi" href="https://bitcoin2050.org/hi/cookbook/block-template/job-queue/"><link rel="alternate" hreflang="x-default" href="https://bitcoin2050.org/cookbook/block-template/job-queue/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Bitcoin 2050"><meta property="og:title" content="Rust 实现带优先级和依赖的任务队列 | Bitcoin 2050"><meta property="og:description" content="三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。"><meta property="og:url" content="https://bitcoin2050.org/zh/cookbook/block-template/job-queue/">
+<meta property="og:image" content="https://bitcoin2050.org/cookbook/block-template/job-queue/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="560"><meta property="og:image:alt" content="三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:locale:alternate" content="he_IL"><meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/cookbook/cookbook.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bitcoin2050.org/zh/"}, {"@type": "ListItem", "position": 2, "name": "实例手册", "item": "https://bitcoin2050.org/zh/cookbook/"}, {"@type": "ListItem", "position": 3, "name": "block-template", "item": "https://bitcoin2050.org/zh/cookbook/block-template/"}, {"@type": "ListItem", "position": 4, "name": "给每个 worker 派发最合适的任务", "item": "https://bitcoin2050.org/zh/cookbook/block-template/job-queue/"}]}, {"@context": "https://schema.org", "@type": "TechArticle", "headline": "给每个 worker 派发最合适的任务", "description": "三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。", "url": "https://bitcoin2050.org/zh/cookbook/block-template/job-queue/", "inLanguage": "zh", "image": "https://bitcoin2050.org/cookbook/block-template/job-queue/cover.png", "isPartOf": {"@id": "https://bitcoin2050.org/#website"}, "mainEntityOfPage": "https://bitcoin2050.org/zh/cookbook/block-template/job-queue/", "publisher": {"@id": "https://bitcoin2050.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "job-queue", "description": "三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。", "url": "https://bitcoin2050.org/zh/cookbook/block-template/job-queue/", "programmingLanguage": "Rust", "codeRepository": "https://github.com/bitcoin-2050/cookbook/tree/main/block-template/job-queue", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Person", "name": "Mounir R'Quiba"}, "isPartOf": {"@id": "https://bitcoin2050.org/#website"}}]</script>
+</head><body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="36" height="36"><span class="wordmark">BITCOIN <span>2050</span></span></a><nav class="top-nav" aria-label="菜单"><a href="/zh/speed/">速度</a><a href="/zh/disk/">磁盘</a><a href="/zh/mining/">挖矿</a><a href="/zh/wallet/">钱包</a><a href="/zh/post-quantum/">抗量子</a><a href="/zh/crates/">Rust 库</a><a href="/zh/cookbook/" aria-current="true">实例手册</a><a href="/zh/glossary/">术语表</a></nav><a class="button button-primary top-cta" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载 </a><details name="top-menu" class="langs"><summary aria-label="语言"><app-icon name="languages" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="16" height="16"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></app-icon><span class="lang-name">中文</span><span class="lang-code">ZH</span></summary><ul><li><a href="/cookbook/block-template/job-queue/" hreflang="en" lang="en">English</a></li><li><a href="/fr/cookbook/block-template/job-queue/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/cookbook/block-template/job-queue/" hreflang="es" lang="es">Español</a></li><li><a href="/pt/cookbook/block-template/job-queue/" hreflang="pt" lang="pt">Português</a></li><li><a href="/de/cookbook/block-template/job-queue/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/cookbook/block-template/job-queue/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ru/cookbook/block-template/job-queue/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/tr/cookbook/block-template/job-queue/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cookbook/block-template/job-queue/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/cookbook/block-template/job-queue/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/ja/cookbook/block-template/job-queue/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cookbook/block-template/job-queue/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/cookbook/block-template/job-queue/" hreflang="zh" lang="zh" aria-current="page">中文</a></li><li><a href="/ar/cookbook/block-template/job-queue/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/he/cookbook/block-template/job-queue/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/cookbook/block-template/job-queue/" hreflang="hi" lang="hi">हिन्दी</a></li></ul></details><details name="top-menu" class="nav-menu"><summary aria-label="菜单"><app-icon name="menu" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="20" height="20"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></app-icon></summary><nav class="menu-panel" aria-label="菜单"><a class="menu-download" href="/zh/download/"><app-icon name="download" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></app-icon>下载</a><a href="/zh/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"></path></svg></app-icon>首页</a><a href="/zh/speed/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></app-icon>速度</a><a href="/zh/proofs/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></app-icon>验证</a><a href="/zh/disk/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M22 12L2 12"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M6 16L6.01 16"></path><path d="M10 16L10.01 16"></path></svg></app-icon>磁盘</a><a href="/zh/mining/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></svg></app-icon>挖矿</a><a href="/zh/wallet/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></app-icon>钱包</a><a href="/zh/post-quantum/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg></app-icon>抗量子</a><a href="/zh/open-source/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></app-icon>源代码</a><a href="/zh/crates/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg></app-icon>Rust 库</a><a href="/zh/cookbook/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg></app-icon>实例手册</a><a href="/zh/glossary/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></app-icon>术语表</a><a href="/zh/roadmap/"><app-icon class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="18" height="18"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></app-icon>路线图</a></nav></details></div></header>
+<main id="content"><article class="article book"><header class="page-intro article-intro"><div class="wrap article-wide"><nav class="breadcrumb" aria-label="当前位置"><ol><li><a href="/zh/">首页</a></li><li><a href="/zh/cookbook/">实例手册</a></li><li><a href="/zh/cookbook/block-template/">block-template</a></li></ol></nav><h1>给每个 worker 派发最合适的任务</h1><p class="book-cover"><img src="/zh/cookbook/block-template/job-queue/cover.svg" alt="三台电脑分担夜间的工作；每台都来问下一步做什么，其他任务在等的那个任务最先派出。" width="1200" height="560" fetchpriority="high" decoding="async"></p></div></header>
+<div class="wrap article-wide book-columns"><div class="book-text"><section class="article-section book-start">
+
+<p><strong>场景。</strong> 你的商店每晚要开两百张发票、压缩当天的照片、发送邮件、统计销售额。发票要等订单导出，统计也一样。三台电脑分担这些工作：一台在办公室，两台租在别处。如果按列表执行，邮件因为快，会赶在发票之前发出；只要有一台电脑某晚变慢，所有人都得等。在这里，每台电脑都来问下一步做什么，拿到的是当时最合适的任务。</p>
+<p><strong>原理。</strong> 一个任务有名称、价值、所需秒数，以及它依赖的任务的名称。导出本身几乎没有价值，但发票在等它：合起来算，它们每分钟的收益比邮件高，所以先做导出。一部电影要等两千个镜头，也是同样的道理。多数程序用堆存放就绪的任务，取收益最高的那个：这样响应更快，但导出会排到最后，等它的任务就更晚了。</p>
+<p>各台电脑通过互联网调用队列。每台都有一把密钥，队列则有一份允许访问者的名单：其他人领不到任务，看不到任务，也不能报告任务完成。任务由办公室发送，其他电脑领取：被偷的电脑指挥不了任何人。</p>
+<p><strong>三十年后</strong>：仍然打不开。要解开一次被录下的通话，必须同时攻破 ML-KEM 和 X25519，或者在通话期间从两台电脑之一取走密钥。签名只依赖 SHA-256；就目前所知，量子计算机只是试得更快，要伪造一个签名，需要的次数仍然多得无法完成。</p>
+<p class="book-drawing"><img src="/zh/cookbook/block-template/job-queue/drawing.svg" alt="各个 worker 询问下一步做什么，领到价值最高的任务，它依赖的任务先做；陌生人什么也得不到。" width="542" height="130" loading="lazy" decoding="async"></p>
+</section><aside class="book-play"><h2>运行</h2><p>这条命令在一个用完即删的文件夹里运行它。需要 Rust 和 <code>cookbook</code>，后者<a href="/zh/cookbook/#play-one">只需安装一次</a>。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook play job-queue
+</code></pre></div></figure>
+<p>这条命令把它做成一个项目，可以直接构建和修改：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cookbook take job-queue
+</code></pre></div></figure>
+<p>本页的命令要在手册的文件夹里输入，并且程序已经构建好：<a href="/zh/cookbook/block-template/#before-you-start">先做什么</a>。 <a href="https://github.com/bitcoin-2050/cookbook/tree/main/block-template/job-queue">GitHub 上的完整程序</a>.</p>
+</aside><section class="article-section"><h3 id="try-it">试一试</h3>
+<p>名称后面不带任何参数时，程序会依次扮演队列、办公室、一个 worker、一个在线路上什么都试的人，以及一个小偷：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="text"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>the office sends export 1 60:            noted
+the office sends invoices 90 30 export:  noted
+the office sends mail 5 10:              noted
+ana asks what is next:                   export
+somebody listens to the list:            they read nothing
+they change one bit of a `done`:         the call ends
+they say an `add` again:                 the queue has 1 report
+they stand in the middle:                another key answers, or a program of another name, or somebody stands in the middle
+they ask with their own key:             the other end does not let us in: is our public key in its list, and are the two clocks right?
+ana says that the export is done:        noted
+ana asks what is next:                   invoices
+a thief sends a job with the key of ana: the other end says no: ana takes jobs, and may not send or cancel any
+we take ana.public away, and they go on: the other end says no: this key is no longer in the list
+</code></pre></div></figure>
+<p>然后正式使用。双方各自生成密钥，队列有一个文件夹，存放所有允许访问者的公钥：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>mkdir -p night/people
+job-queue new-keys night/queue
+job-queue new-keys night/office
+job-queue new-keys night/ana
+cp night/office.public night/ana.public night/people
+job-queue serve 127.0.0.1:7400 night/queue.secret night/people night/journal office
+</code></pre></div></figure>
+<p>最后一个词指定谁可以发送和取消任务：<code>office</code>，两个人则写 <code>office,ben</code>。其他人领取任务，并报告结果。</p>
+<p>在第二个终端里，办公室发送任务，一个 worker 来询问。双方都要给出队列的公钥，以确认应答的确实是它：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add export 1 60
+job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add invoices 90 30 export
+job-queue ask 127.0.0.1:7400 night/office.secret night/queue.public add mail 5 10
+job-queue ask 127.0.0.1:7400 night/ana.secret night/queue.public next
+</code></pre></div></figure>
+<p>回答是 <code>export</code>。做完后，把 <code>next</code> 换成 <code>done export</code> 来报告，这时才会有人领到发票任务。其他命令：<code>again export</code> 表示任务失败；<code>list</code> 列出正在运行的任务、在哪台电脑上运行、哪些在等待，以及由谁发送。办公室还可以撤下任务：<code>cancel mail</code>。</p>
+<h3 id="on-your-computers">在你的电脑上使用</h3>
+<p><strong>1. 安装程序</strong>，每台电脑都要装。用 <a href="https://rustup.rs">Rust</a> 构建，再放到存放程序的位置：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo install --git https://github.com/bitcoin-2050/cookbook cookbook-block-template --bin job-queue
+sudo cp ~/.cargo/bin/job-queue /usr/local/bin/
+</code></pre></div></figure>
+<p><strong>2. 生成密钥。</strong> 在每台电脑上运行 <code>job-queue new-keys &lt;its name&gt;</code>。<code>.secret</code> 文件留在本机。<code>.public</code> 文件交给对方，比如用邮件发送：邮件在途中可能被人改动，所以请通过电话互相核对程序显示的数字。</p>
+<p><strong>3. 启动队列</strong>，放在其他电脑都能访问的那台上。最后一个词是特意要求写的：不写的话，队列只应答本机。</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>job-queue serve 0.0.0.0:7400 queue.secret people journal office --from-anywhere
+</code></pre></div></figure>
+<p><strong>4. 启动 worker</strong>，其他电脑每台一个。下面是一个完整的 worker，<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/worker.sh">worker.sh</a>：一个文件，用 <code>sh worker.sh</code> 启动。<code>run-job</code> 由你来写，它会收到任务的名称：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>queue() { job-queue ask queue.example:7400 ana.secret queue.public <span class="code-string">&quot;$@&quot;</span>; }
+while true; do
+    if ! job=$(queue next); then
+        sleep 10 <span class="code-comment"># 没有就绪的任务，或者队列没有应答</span>
+        continue
+    fi
+    if ./run-job <span class="code-string">&quot;$job&quot;</span>; then
+        for pause in 0 5 15 30 60; do <span class="code-comment"># 队列可能暂时离线：不要因此重做任务</span>
+            sleep $pause
+            queue done <span class="code-string">&quot;$job&quot;</span> &amp;&amp; break
+        done
+    else
+        queue again <span class="code-string">&quot;$job&quot;</span>
+        sleep 60 <span class="code-comment"># 可能是磁盘或网络的问题：等一会儿</span>
+    fi
+done
+</code></pre></div></figure>
+<p><strong>要让某人退出</strong>，从 <code>people</code> 文件夹里删除他的文件。从他的下一次询问起生效，已经打开的连接也一样。</p>
+<h3 id="when-a-key-is-stolen">密钥被盗时</h3>
+<p>一台干活的电脑 <code>ana</code> 被偷了，密钥就在里面。小偷可以冒充它领取任务，没做完却说做完了。但他不能向你的其他电脑发送任务，不能取消任务，不能结束别人的任务，也读不到以前的通信内容。256 条连接里他最多占 16 条，所以你的电脑仍然连得上，队列会写出 <code>ana has 16 lines open, and gets no more</code>。</p>
+<ol>
+<li>删除 <code>people/ana.public</code>。小偷下一次发话就会被拒绝，他手上的任务超时后会交给别人。</li>
+<li>查看这把密钥做过什么。日志的每一行都以询问者开头：<code>grep -E '^ana(/[^ ]*)? / ' journal</code>。如果某个任务它说已完成而你不放心，就换个名称重新发送。</li>
+<li>给接替它的电脑一把新密钥，放进 <code>people</code>，愿意的话可以沿用原来的名字。</li>
+</ol>
+<p>办公室的密钥更重要：它给所有其他电脑派活。请把它放在一台不做别的事的电脑上。如果这台被偷，处理方法相同；然后用 <code>list</code> 查看每个等待中的任务是谁发送的，再用办公室的新密钥取消那些不是你发送的。</p>
+<h3 id="in-your-project">用在你的项目里</h3>
+<p><strong>一条命令搞定：</strong> 在你的项目文件夹里运行 <a href="/zh/cookbook/#take-one-home"><code>cookbook add job-queue</code></a>，它会复制文件、添加 crate，并告诉你用哪一行替换 <code>main.rs</code> 开头的那些 <code>mod</code> 行：本页在那里列出的 <code>use</code> 行要保留。然后直接看调用它的那一步，用 <code>cargo run --release</code> 运行程序：速度快好几倍。手动操作的步骤如下：</p>
+<p><strong>1. 添加 crate。</strong></p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-block-template bitcoin2050-mempool-cluster bitcoin2050-primitives
+</code></pre></div></figure>
+<p><strong>2. 把 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a> 复制到你的 <code>src</code> 文件夹。</strong> 它们完全不涉及网络。顺序由节点用来管理交易的那种图维护，只重新计算受改动影响的任务。它最多关联 64 个任务：更大的一组由 <code>order.rs</code> 排序。</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">use</span> std::cmp::<span class="code-type">Ordering</span>;
+<span class="code-keyword">use</span> std::collections::{<span class="code-type">BTreeMap</span>, <span class="code-type">BTreeSet</span>, <span class="code-type">HashMap</span>, <span class="code-type">HashSet</span>, <span class="code-type">VecDeque</span>};
+<span class="code-keyword">use</span> std::iter;
+
+<span class="code-keyword">use</span> bitcoin2050_block_template::graph::{<span class="code-type">ClusterLimits</span>, <span class="code-type">TransactionGraph</span>};
+<span class="code-keyword">use</span> bitcoin2050_mempool_cluster::{
+    <span class="code-type">FeeAndWeight</span>, <span class="code-type">MAX_CLUSTER_TRANSACTIONS</span>, <span class="code-type">MAX_TRANSACTION_FEE_SATS</span>, <span class="code-type">MAX_TRANSACTION_WEIGHT_UNITS</span>,
+};
+<span class="code-keyword">use</span> bitcoin2050_primitives::{<span class="code-type">Hash256</span>, <span class="code-type">Txid</span>};
+
+<span class="code-keyword">use</span> <span class="code-keyword">crate</span>::order::{<span class="code-type">Group</span>, <span class="code-type">MOST</span>, <span class="code-type">Thing</span>, best_order};
+</code></pre></div></figure>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-comment">/// 依赖均已完成的最佳任务。worker 在报告 `done` 之前再次询问，会得到同一个任务：上次的回答可能在途中丢失了。</span>
+<span class="code-keyword">pub</span> <span class="code-keyword">fn</span> next(&amp;<span class="code-keyword">mut</span> <span class="code-keyword">self</span>, worker: &amp;str, now: u64) -&gt; <span class="code-type">Result</span>&lt;<span class="code-type">Option</span>&lt;<span class="code-type">String</span>&gt;, <span class="code-type">String</span>&gt; {
+    <span class="code-keyword">self</span>.take_back_from_those_who_left(now);
+    <span class="code-keyword">let</span> its_own = <span class="code-keyword">self</span>.running.get(worker).and_then(|id| <span class="code-keyword">self</span>.jobs.get(id));
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(job) = its_own {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">Some</span>(job.name.clone()));
+    }
+    <span class="code-keyword">let</span> abandoned = <span class="code-keyword">self</span>.abandoned.pop_front();
+    <span class="code-keyword">let</span> best = <span class="code-keyword">match</span> abandoned {
+        <span class="code-type">Some</span>(id) =&gt; <span class="code-type">Some</span>(id),
+        <span class="code-type">None</span> =&gt; <span class="code-keyword">self</span>.first_that_is_ready()?,
+    };
+    <span class="code-keyword">let</span> <span class="code-type">Some</span>(id) = best.or_else(|| <span class="code-keyword">self</span>.failed.pop_front()) <span class="code-keyword">else</span> {
+        <span class="code-keyword">return</span> <span class="code-type">Ok</span>(<span class="code-type">None</span>);
+    };
+    <span class="code-keyword">if</span> <span class="code-keyword">self</span>.is(&amp;id, &amp;<span class="code-type">State</span>::<span class="code-type">Waiting</span>) {
+        <span class="code-keyword">self</span>.take_out_of_the_order(id)?;
+    }
+    <span class="code-keyword">self</span>.give(id, worker, now)?;
+    <span class="code-type">Ok</span>(<span class="code-keyword">self</span>.jobs.get(&amp;id).map(|job| job.name.clone()))
+}
+</code></pre></div></figure>
+<p><strong>3. 调用它</strong>，在你的程序里。</p>
+<p>如果程序自己执行任务，在它的 <code>main.rs</code> 开头写：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+
+<span class="code-keyword">use</span> queue::<span class="code-type">Queue</span>;
+</code></pre></div></figure>
+<p>这里程序自己逐个执行任务。<code>do_it(job)</code> 由你来写，返回 <code>()</code>；<code>now()</code> 也由你来写，返回 <code>u64</code>，是一个按秒计数的时钟，起点任意：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> <span class="code-keyword">mut</span> queue = <span class="code-type">Queue</span>::new();
+<span class="code-comment">// 名称、价值、所需秒数，然后是它依赖的任务的名称。还有发送者。</span>
+queue.add(<span class="code-string">&quot;export 1 60&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+queue.add(<span class="code-string">&quot;invoices 90 30 export&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+queue.add(<span class="code-string">&quot;mail 5 10&quot;</span>, <span class="code-string">&quot;me&quot;</span>)?;
+<span class="code-keyword">while</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(job) = queue.next(<span class="code-string">&quot;me&quot;</span>, now())? {
+    do_it(&amp;job);
+    queue.finish(&amp;job, <span class="code-string">&quot;me&quot;</span>)?;
+}
+</code></pre></div></figure>
+<p>失败的任务用 <code>give_back</code> 退回，排到最后重试。</p>
+<p><strong>4. 如果 worker 在其他电脑上</strong>，在存放任务的那台上复制 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/service.rs">service.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/journal.rs">journal.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>。它们还需要一个 crate，用来在电脑之间建立通话：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-private-line --features fast-signatures
+</code></pre></div></figure>
+<p>在队列这一方的 <code>main.rs</code> 开头写：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> journal;
+<span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+<span class="code-keyword">mod</span> service;
+
+<span class="code-keyword">use</span> std::net::<span class="code-type">TcpListener</span>;
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+<span class="code-keyword">use</span> std::sync::<span class="code-type">Arc</span>;
+<span class="code-keyword">use</span> std::time::<span class="code-type">Instant</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Door</span>, <span class="code-type">OwnKey</span>, <span class="code-type">PeopleInFolder</span>, serve};
+
+<span class="code-keyword">use</span> service::{<span class="code-type">House</span>, <span class="code-type">PURPOSE</span>, <span class="code-type">Service</span>};
+</code></pre></div></figure>
+<p><code>people</code> 是存放密钥的文件夹，包括各个 worker 和任务发送者的密钥，这里的发送者是 <code>office</code>：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> people = <span class="code-type">PeopleInFolder</span>::new(<span class="code-type">Path</span>::new(<span class="code-string">&quot;people&quot;</span>))?;
+<span class="code-keyword">let</span> door = <span class="code-type">Arc</span>::new(<span class="code-type">Door</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;queue.secret&quot;</span>)?, people)?);
+<span class="code-keyword">let</span> house = <span class="code-type">House</span>::new(<span class="code-type">Arc</span>::clone(&amp;door), <span class="code-type">Service</span>::open(<span class="code-type">Path</span>::new(<span class="code-string">&quot;jobs.journal&quot;</span>), &amp;[<span class="code-string">&quot;office&quot;</span>])?);
+<span class="code-keyword">let</span> started = <span class="code-type">Instant</span>::now();
+<span class="code-keyword">let</span> listener = <span class="code-type">TcpListener</span>::bind(<span class="code-string">&quot;0.0.0.0:7700&quot;</span>)?;
+serve(&amp;listener, &amp;door, <span class="code-keyword">move</span> |address, caller| <span class="code-keyword">match</span> caller {
+    <span class="code-type">Ok</span>(peer) =&gt; {
+        <span class="code-keyword">let</span> clock = || started.elapsed().as_secs();
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Err</span>(error) = house.converse(peer, clock, |said| println!(<span class="code-string">&quot;{address}: {said}&quot;</span>)) {
+            eprintln!(<span class="code-string">&quot;the journal cannot be written: {error}&quot;</span>);
+            std::process::exit(<span class="code-number">1</span>); <span class="code-comment">// 记录过的内容都在磁盘上：下次启动从那里继续</span>
+        }
+    }
+    <span class="code-type">Err</span>(refusal) =&gt; println!(<span class="code-string">&quot;{address}: {refusal}&quot;</span>),
+})?;
+</code></pre></div></figure>
+<p><strong>5. 在每个 worker 上</strong>，复制同样的 4 个文件：<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/service.rs">service.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/journal.rs">journal.rs</a>、<a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/queue.rs">queue.rs</a> 和 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/mempool-cluster/shared/order.rs">order.rs</a>，同样再加上那个 crate：</p>
+<figure class="terminal" dir="ltr" data-language="sh"><div class="terminal-body"><pre tabindex="0" class="code-block"><code>cargo add bitcoin2050-private-line --features fast-signatures
+</code></pre></div></figure>
+<p>在 worker 的 <code>main.rs</code> 开头写：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">mod</span> journal;
+<span class="code-keyword">mod</span> order;
+<span class="code-keyword">mod</span> queue;
+<span class="code-keyword">mod</span> service;
+
+<span class="code-keyword">use</span> std::path::<span class="code-type">Path</span>;
+
+<span class="code-keyword">use</span> bitcoin2050_private_line::{<span class="code-type">Caller</span>, <span class="code-type">OwnKey</span>, read_person};
+
+<span class="code-keyword">use</span> service::{<span class="code-type">PURPOSE</span>, ask};
+</code></pre></div></figure>
+<p><code>ask</code> 发送命令里的某个词，对 worker 来说是 <code>next</code> 或 <code>done</code>，并返回回答：</p>
+<figure class="terminal" dir="ltr" data-language="rust"><div class="terminal-body"><pre tabindex="0" class="code-block"><code><span class="code-keyword">let</span> caller = <span class="code-type">Caller</span>::new(<span class="code-type">PURPOSE</span>, <span class="code-type">OwnKey</span>::from_file(<span class="code-string">&quot;worker-1.secret&quot;</span>)?);
+<span class="code-keyword">let</span> queue = read_person(<span class="code-type">Path</span>::new(<span class="code-string">&quot;queue.public&quot;</span>))?;
+println!(<span class="code-string">&quot;{}&quot;</span>, ask(<span class="code-string">&quot;203.0.113.7:7700&quot;</span>, &amp;caller, &amp;queue, <span class="code-string">&quot;next&quot;</span>)?);
+</code></pre></div></figure>
+<p>全部代码都在 <a href="https://github.com/bitcoin-2050/cookbook/blob/main/block-template/job-queue/main.rs">main.rs</a> 里。</p>
+<h3 id="good-to-know">须知</h3>
+<ul>
+<li>窃听者能看到两台电脑在通信以及通信量，但看不到内容，也不知道是谁在调用。量子计算机也看不到更多：参见 <a href="/zh/cookbook/private-line/private-line/#what-a-quantum-computer-would-see">它能看到什么</a>。</li>
+<li><code>ana.secret</code> 旁边会出现 <code>ana.day-….secret</code>：这是程序每天签署一两次的密钥。启用 <code>fast-signatures</code> feature 时会使用处理器的专用指令，签署只需 0.1 s；不启用则需要 5 到 7 倍的时间。这两个文件都不要放进备份。</li>
+<li>任务的价值是整数，单位随你定，可以是 0。耗时以秒计，从 1 到 4,194,303，即 48 天多。</li>
+<li><strong>worker 挂掉，什么也不会丢。</strong> 它的时限是任务耗时的 3 倍再加一分钟：超时后，任务交给下一个来询问的 worker。断线的 worker 再次询问，会得到同一个任务。</li>
+<li><strong>任务失败，不会耽误别人。</strong> 报告 <code>again</code> 之后，等到没有其他就绪任务时再试一次。</li>
+<li>两个任务单位时间的价值相同？耗时短的先做；如果耗时也一样，先来的先做。任务没有截止时间：有急事，就给它一个高于所有其他任务的价值。</li>
+<li><strong>队列可能会停。</strong> 发出了什么、谁手里有什么、什么已经做完，都在文件 <code>journal</code> 里，而且在答复发出之前就已写入。队列重新启动后，每个 worker 手里的任务还在，时限重新算足，它的 <code>done</code> 照样有效。</li>
+<li>如果 worker 只是慢，任务被转给了别人，它说 <code>done</code> 时会读到 <code>`export` does not run at ana</code>。这个任务就做了两遍：任务要写成重复执行也无害，并按情况糟糕时所需的时间给每个任务定时限。</li>
+<li>写到一行中间时断电，只会丢掉这一行，而且还没有人被告知它已记下。</li>
+<li>磁盘改动了 journal 的一个字节，会被指出来。每行末尾都有校验和，队列发现有一个不对就不启动：<code>line 7 of the journal: the disk has changed it</code>。用你的 journal 备份恢复，或者删掉这个任务的那些行，再重新发送。</li>
+<li>同一时间只有一个队列能使用这个 journal，第二个会被拒绝：空文件 <code>journal.lock</code> 就是干这个用的。</li>
+<li>每个任务都有自己的名字。每晚都要跑的任务，把日期写进名字：<code>export-2026-12-27</code>。</li>
+<li>一次一个请求，占一行。许多程序会在后面加上换行符，这没有影响。</li>
+<li>等待的任务数量不限，依赖同一个任务的数量不限，一个任务也可以依赖所有其他任务：每个任务都会计入它所等待的任务的排名。两千个任务连在一起时，一次请求耗时千分之一秒。</li>
+<li>几个 worker 共用一个密钥时，各自用一个词说明自己是谁：先 <code>next kitchen</code>，再 <code>done export kitchen</code>。队列把它叫作 <code>ana/kitchen</code>，而人不能取这样的名字。</li>
+<li>做完的任务会一直按名字记着，因为新任务可能依赖它。十万个任务，相当于每晚两百个、连续一年半，占 110 MB 内存和 15 MB journal，不会拖慢任何人。要从头开始，就在没有任务等待时停掉队列，把 journal 移到别处。</li>
+<li>受限的是空间，而不是时间？一次无线电过境、一部手机或一块磁盘里该放什么，由 <a href="/zh/cookbook/mempool-cluster/offline-pack/">offline-pack</a> 来选。</li>
+<li>任务之间没有依赖？那么按价值与耗时之比排序即可，用堆（Rust 里的 <code>BinaryHeap</code>）更快，也不需要这个 crate。</li>
+<li>想看看线路上的人能对你自己的通话做什么，用 <a href="/zh/cookbook/private-line/attack-a-call/">attack-a-call</a>。如果列表不会变，<a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a> 就够了。</li>
+</ul>
+</section><section class="article-links"><h2>同一主题</h2><ul class="recipe-cards"><li class="recipe-card"><a href="/zh/cookbook/block-template/private-chain/"><img src="/zh/cookbook/block-template/private-chain/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在自己的比特币网络上测试应用</strong><span>一家商店的测试在内存里的小型比特币网络上看到付款到达，并等到它的第六个区块；区块随要随出。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/block-template/mine-by-hand/"><img src="/zh/cookbook/block-template/mine-by-hand/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>手动挖一个区块</strong><span>三十名学生寻找能挖出区块的数，并看到多拿一个比特币的人会怎样。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/block-template/pool-payouts/"><img src="/zh/cookbook/block-template/pool-payouts/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>在一个区块里付款给一百名矿工</strong><span>一百个人一起挖一个区块，由区块本身付款给每个人；没有哪个钱包握着所有人的钱。</span></a></li><li class="recipe-card"><a href="/zh/cookbook/block-template/chain-simulator/"><img src="/zh/cookbook/block-template/chain-simulator/cover.svg" alt="" width="1200" height="560" loading="lazy" decoding="async"><strong>不用节点，在内存里挖一条链</strong><span>你的程序需要读取区块；一秒内就能为测试生成一条小链，代替 700 GB 的真实区块链。</span></a></li></ul></section><p class="article-back"><a class="button button-secondary" href="/zh/crates/block-template/">bitcoin2050-block-template crate</a></p></div><aside class="book-menu"><nav aria-label="本页内容"><h2>本页内容</h2><ol><li><a href="#try-it">试一试</a></li><li><a href="#on-your-computers">在你的电脑上使用</a></li><li><a href="#when-a-key-is-stolen">密钥被盗时</a></li><li><a href="#in-your-project">用在你的项目里</a></li><li><a href="#good-to-know">须知</a></li></ol></nav><nav aria-label="按行业"><h2>按行业</h2><ul><li><a href="/zh/cookbook/health/">医疗与科研</a></li><li><a href="/zh/cookbook/transport/">飞机、火车、船舶与汽车</a></li><li><a href="/zh/cookbook/energy/">能源、水务与工厂</a></li><li><a href="/zh/cookbook/defence/">航天、国防与救援</a></li><li><a href="/zh/cookbook/law/">法律、公证与选举</a></li><li><a href="/zh/cookbook/shops/">银行与商店</a></li><li><a href="/zh/cookbook/farms/">农业、食品与自然</a></li><li><a href="/zh/cookbook/servers/">服务器、电信与安全</a></li><li><a href="/zh/cookbook/media/">媒体与游戏</a></li><li><a href="/zh/cookbook/bitcoin/">比特币</a></li></ul></nav><nav aria-label="整本手册"><h2>整本手册</h2><ul><li><a href="/zh/cookbook/block-codec/">block-codec</a></li><li><a href="/zh/cookbook/block-files/">block-files</a></li><li><a href="/zh/cookbook/block-template/" aria-current=true>block-template</a></li><li><a href="/zh/cookbook/compact-encoding/">compact-encoding</a></li><li><a href="/zh/cookbook/consensus/">consensus</a></li><li><a href="/zh/cookbook/ipc/">ipc</a></li><li><a href="/zh/cookbook/mempool-cluster/">mempool-cluster</a></li><li><a href="/zh/cookbook/obfuscation/">obfuscation</a></li><li><a href="/zh/cookbook/p2p/">p2p</a></li><li><a href="/zh/cookbook/p521-schnorr/">p521-schnorr</a></li><li><a href="/zh/cookbook/partial-archives/">partial-archives</a></li><li><a href="/zh/cookbook/primitives/">primitives</a></li><li><a href="/zh/cookbook/private-line/">private-line</a></li><li><a href="/zh/cookbook/script/">script</a></li><li><a href="/zh/cookbook/shrincs/">shrincs</a></li><li><a href="/zh/cookbook/small-devices/">小型设备</a></li><li><a href="/zh/cookbook/snapshot/">snapshot</a></li><li><a href="/zh/cookbook/swiftsync/">swiftsync</a></li><li><a href="/zh/cookbook/together/">多个 crate 组合使用</a></li><li><a href="/zh/cookbook/trades/">为某一行业编写的实例</a></li><li><a href="/zh/cookbook/all/">全部程序</a></li><li><a href="/zh/cookbook/utxo-store/">utxo-store</a></li><li><a href="/zh/cookbook/validation/">validation</a></li><li><a href="/zh/cookbook/zmtp/">zmtp</a></li><li><a href="/zh/cookbook/zstd/">zstd</a></li></ul></nav></aside></div></article></main>
+<footer class="site-foot"><div class="wrap foot-grid"><div class="foot-brand"><a class="logo" href="/zh/" aria-label="Bitcoin 2050，首页"><img src="/logo.svg" alt="" width="28" height="28"><span class="wordmark">BITCOIN <span>2050</span></span></a><p>Bitcoin 2050 节点：AGPL-3.0 或更高版本。Copyright (C) 2026 Mounir R'Quiba.</p><p>一个独立项目。</p></div><nav class="foot-nav" aria-label="菜单"><ul><li><a href="/zh/">首页</a></li><li><a href="/zh/speed/">速度</a></li><li><a href="/zh/proofs/">验证</a></li><li><a href="/zh/disk/">磁盘</a></li><li><a href="/zh/mining/">挖矿</a></li><li><a href="/zh/wallet/">钱包</a></li><li><a href="/zh/post-quantum/">抗量子</a></li><li><a href="/zh/open-source/">源代码</a></li><li><a href="/zh/crates/">Rust 库</a></li><li><a href="/zh/cookbook/" aria-current="true">实例手册</a></li><li><a href="/zh/glossary/">术语表</a></li><li><a href="/zh/roadmap/">路线图</a></li><li><a href="/zh/download/">下载</a></li><li><a rel="noopener" id="footer_github" href="https://github.com/bitcoin-2050"><app-icon name="github" class="icon-host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon" width="14" height="14"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></app-icon>GitHub 上的 Bitcoin 2050</a></li></ul></nav></div></footer>
+</body></html>
